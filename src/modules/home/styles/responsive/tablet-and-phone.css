@@ -1,0 +1,130 @@
+/* Home sections below 900px: they fall back to a stacked flow layout. */
+@media (max-width: 900px) {
+  .hero__glow, .hero__bar, .gpu__side, .gpu__glow { display: none; }
+
+  .hero { height: auto; display: flex; flex-direction: column; gap: 2.4rem; padding: 2.4rem 1.6rem 4rem; }
+  .hero > * { position: relative !important; left: auto !important; top: auto !important; }
+  .hero__mark { width: 100%; height: auto; aspect-ratio: 1020 / 146; }
+  .hero__coords { width: auto; padding: 0; align-self: flex-end; }
+  .hero__pattern { width: calc(100% + 3.2rem); margin: 0 -1.6rem; height: auto; aspect-ratio: 1067 / 538; order: 3; }
+  .hero__cta { width: 100%; order: 4; }
+  .hero__info { width: auto; order: 5; flex-direction: row; align-items: flex-end; justify-content: space-between; }
+
+  .gpu { height: auto; padding: 4rem 1.6rem 2rem; }
+  .gpu__spec { position: relative; left: auto; top: auto; padding: 0; }
+  .gpu__stage { position: relative; left: auto; top: auto; width: 100%; height: auto; margin-top: 2.4rem; }
+  .gpu__title { position: relative; left: auto; top: auto; width: 100%; font-size: 2.8rem; letter-spacing: -0.1rem; }
+  .gpu__fig { position: relative; left: auto; top: auto; margin: 2rem auto 0; zoom: 0.8; }
+  /* tablet / phone: callout labels scale with the drawing (rem, inside its zoom), so they keep the same
+     size against it as the 12px labels on desktop */
+  .gpu__lbl { font-size: 1.2rem; }
+
+  .stats { height: auto; }
+  .stats__wrap { position: relative; left: auto; right: auto; flex-direction: column; padding: 0 1.6rem 4rem; }
+  .stats__lead { padding: 4rem 0 2rem; }
+  .stats__grid { width: 100%; height: auto; padding: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; border-left: 1px solid var(--line-soft); }
+  .stat { min-height: 20rem; }
+  /* no hover on the number cards here: no tint, no turning icon, no glyph glow */
+  .stat:hover { background-color: transparent; }
+  .stat:hover .stat__icon { transform: none; }
+  .stat__glow { display: none; }
+  .stat:nth-child(-n + 3) { border-top: 0; }
+  .stat:nth-child(-n + 2) { border-top: 1px solid var(--line-soft); }
+  .stat__value { font-size: 4rem; }
+
+  .problem { padding: 0 1.6rem 12rem; align-items: stretch; }
+  .pcards.is-stacking .pcard { position: relative; top: auto; }
+  .pcard__in { flex-direction: column; }
+  .pcard__main { flex-direction: column; }
+  .pcard__num { width: auto; padding: 1.6rem 1.2rem; border-bottom: 1px solid var(--line); }
+  .pcard__art { height: 32rem; border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+  /* the drawing shrinks so its callouts (which reach past it on both sides) stay inside the card;
+     labels scale with the drawing, as on desktop (1.2rem inside its zoom) */
+  /* stacked card: the art keeps its own height (flex: 1 in a column would shrink it to the drawing,
+     leaving the parts and callouts against the card edges); the drawing fills it with room around */
+  .pcard__art { flex: none; height: 38rem; }
+  .pill { zoom: 0.9; }
+  .pco__tag { font-size: 1.2rem; }
+  .pcard__copy { width: auto; gap: 3.2rem; padding: 2.4rem 1.6rem; border-top: 1px solid var(--line); }
+  .pcard__title, .pcard__text, .pcard__text--wide { width: auto; }
+  .pcard__title { font-size: 2.6rem; }
+
+  .lsec { padding: 4rem 1.6rem 6rem; }
+  .lsec__head, .lsec__band { flex-direction: column; }
+  .lsec__label, .lsec__side { width: auto; padding: 2rem 1.2rem; border-right: 0; border-bottom: 1px solid rgba(10, 10, 10, 0.12); }
+  .lsec__heading { padding: 2rem 1.2rem 4rem; align-items: flex-start; }
+  .lsec__heading--right .display { width: auto; text-align: left; }
+  .lsec__heading .ind { display: none; }
+  /* chart: desktop's proportions (the fan about a tenth of the bar, the track a little under half the
+     fan), scaled to the narrower row */
+  .perf__chart { padding: 2rem 1.2rem; }
+  .prow { width: 100%; height: 5.6rem; }
+  .prow__name { width: 11rem; margin-right: 1rem; font-size: 1.6rem; }
+  .prow__bar { flex: 1; min-width: 0; width: auto; height: 4.2rem; }
+  .prow__track, .prow__fill { top: 1.25rem; height: 1.6rem; }
+  .prow__fan { width: 4.2rem; height: 4.2rem; }
+  .prow__val { padding-left: 1.4rem; font-size: 1.6rem; }
+  .calc__content { flex-direction: column; padding: 2rem 1.2rem; }
+  .calc__inputs { width: auto; }
+  .slider__ctl { --w: calc(100% - 0.2rem); flex: 1; width: auto; }
+  .slider__out { width: 10rem; }
+  .cmp { width: auto; border-right: 1px solid rgba(10, 10, 10, 0.1); }
+  .cmp__item { gap: 1.2rem; }
+  .plans { height: auto; flex-direction: column; padding: 2rem 1.2rem; }
+  .plans__card { width: auto; overflow-x: auto; }   /* scrolls sideways only if a screen is narrower still */
+  /* five columns fit a phone's card: the size column fixed, the other four share the rest */
+  .plans__table thead th:nth-child(1) { width: 13rem; }
+  .plans__table thead th:nth-child(n + 2) { width: auto; }
+  .plans__table { min-width: 30rem; }
+  .plans__table tbody th, .plans__table tbody td { font-size: 1.4rem; }
+  .saving { width: auto; border-right: 1px solid rgba(10, 10, 10, 0.1); }
+  .why { --why-pad: 0px; height: auto; padding: 0 1.6rem 8rem; gap: 0; }
+  .why__stage { display: flex; flex-direction: column; gap: 3.2rem; padding: 14rem 0 8rem; }
+  /* points switching in place (effects/why/why-points.ts adds .why--switch when the screen is tall enough): the stage
+     stays on screen (sticky) for 2.2 screens of scrolling while the timeline runs. overflow: clip, not
+     hidden, or the section would become the sticky's scroll box and it would never stick */
+  .why.why--switch { overflow: clip; }
+  .why.why--switch::after { content: ""; display: block; height: 220vh; }
+  .why--switch .why__stage { position: sticky; top: 0; padding: 9rem 0 3rem; }
+  .why__head { height: auto; }
+  .why__body { width: auto; }
+  .why__text { width: auto; text-align: left; }
+  /* the server large, its front corner a tenth of the way in and its back running off the right edge:
+     about two thirds of it in view (chassis 1.5× the column wide, its front at 10%) */
+  /* (the frame's empty bottom strip, 138 of its 986 units, is pulled back with a negative margin; the
+     chassis' back walls and the PSU reach 65 units above the frame, so here the frame doesn't clip and
+     a top margin makes room for them: no hard cut across the top of the server) */
+  /* sized by --aw (its width as a multiple of the column; effects/why/why-points.ts lowers it if the held block would be
+     taller than the screen) with the margins in proportion, and --front (where its front corner sits) */
+  .why { --aw: 2.1; --front: 10%; }
+  .why__art {
+    position: relative; left: auto; top: auto; height: auto; aspect-ratio: 2012 / 986; order: 3; overflow: visible;
+    width: calc(var(--aw) * 100%);
+    margin: calc(var(--aw) * 3.23%) 0 calc(var(--aw) * -6.86%) calc(var(--front) - var(--aw) * 15.21%);
+  }
+  /* callouts here: labels sized with the drawing (14px at desktop scale, never under 9px) and wrapped
+     right-aligned rather than run past the left edge (effects/why sets --art-k and --tag-max) */
+  .why-co__tag {
+    font-size: max(9px, calc(14px * var(--art-k, 1))); line-height: 1.25;
+    white-space: normal; width: max-content; max-width: var(--tag-max, none); text-align: right;
+  }
+
+  .partners { padding: 4rem 1.6rem 8rem; }
+  .logos { height: auto; flex-wrap: wrap; }
+  .tile { flex: 0 0 50%; height: auto; aspect-ratio: 1; }   /* square tiles, two to a row */
+  .tile:nth-child(n + 4) { border-top: 0; }
+  .tile:nth-child(odd) { border-right: 1px solid var(--line-dark); }
+  .tile__name { width: auto; font-size: 2.4rem; }
+
+  .cta { padding: 0 1.6rem; }
+  .cta__bg { left: 0; width: 100%; height: 100%; }
+  .cta__field { left: 1.6rem; right: 0; width: auto; height: 100%; clip-path: inset(0.1rem 0 0.1rem 0.1rem); }   /* out to the right edge */
+  .cta__top { height: auto; }
+  /* flex: 1 + min-width 0, so the sentence wraps to the column (as a fixed-basis item it took its one-line
+     width, 454px on a phone, and ran off the screen) */
+  .cta__lead { flex: 1 1 auto; min-width: 0; width: auto; height: auto; padding: 1.6rem 1.2rem 6rem; border-right: 0; }
+  .cta__bottom { height: auto; padding-left: 0; }
+  .cta__action { padding: 10rem 1.2rem 2rem; }
+  .cta__title { font-size: 3.4rem; letter-spacing: -0.12rem; }
+  .cta__notch-a { width: calc(100% - 37rem); }
+}

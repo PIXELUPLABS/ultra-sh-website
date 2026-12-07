@@ -1,0 +1,16 @@
+.display {
+  font-family: var(--f-display); font-weight: 500;
+  font-size: 5.6rem; line-height: 1.2; letter-spacing: -0.224rem;
+  text-transform: uppercase; color: #fff;
+}
+.display .dim { color: rgba(255, 255, 255, 0.4); }
+.display--dark { color: #000; }
+.display--dark .dim { color: rgba(0, 0, 0, 0.55); }
+.display .dim3 { color: #676767; }
+.display--right { text-align: right; }
+/* 11 leading spaces in the design: 11 × (space advance − tracking) */
+.ind { display: inline-block; width: 2.475em; }
+
+/* split-word reveal */
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.w__i { display: inline-block; }

@@ -1,0 +1,93 @@
+/* ---------- 05 why ultra ---------- */
+.why {
+  /* held on screen (desktop pin), the window shows only black: the section is at least a window plus
+     both cream notches (8.4rem each) tall, and the pin (effects/why/why-points.ts) centres the window on it, so the notches
+     sit just outside. In a window taller than the design, --why-pad keeps the content centred too.
+     A whole number of pixels: the pin spacer that holds this section's place is rounded, and a
+     fractional height left a sub-pixel seam below it through which the fixed footer showed */
+  --why-pad: max(0px, (100vh + 16.8rem + 4px - 100rem) / 2);
+  position: relative; height: round(up, max(100rem, 100vh + 16.8rem + 4px), 1px); overflow: hidden; background: #000;
+  padding: calc(16rem + var(--why-pad)) 2.4rem 16rem; display: flex; flex-direction: column; gap: 5.6rem;
+}
+.why__stage { display: contents; }   /* desktop: its children lay out as the section's own */
+.why__head { flex: none; height: 38.6rem; }
+/* the column runs from the section's 2.4rem padding to the divider at 48.8rem; the text keeps the same
+   2.4rem clear of the divider and is justified, so every full line ends exactly that far from it and
+   the gap reads the same on both sides for all three points (ragged lines ended 33–40px short) */
+.why__body { position: relative; width: 44rem; display: flex; flex-direction: column; gap: 4.8rem; }
+.why__text { width: 44rem; font: 500 1.6rem/1.4 var(--f-sans); letter-spacing: -0.048rem; color: #fff; text-align: justify; hyphens: none; }
+/* the three points stack in a column by default (phones, no JS); on desktop the script lays them over
+   one another in a single cell and switches between them as the pinned section scrolls */
+.why__texts { display: flex; flex-direction: column; gap: 2.4rem; }
+.why__texts.is-stacked { display: grid; }
+.why__texts.is-stacked .why__text { grid-area: 1 / 1; }
+.why__text .ch, .why__text .wd { display: inline; }
+.why__bars { display: flex; gap: 0.4rem; }
+.why__bars span { position: relative; width: 6.5rem; height: 0.2rem; background: rgba(255, 255, 255, 0.5); overflow: hidden; }
+.why__bars i { position: absolute; inset: 0; background: var(--lime-2); transform: scaleX(0); transform-origin: left; }
+.why__bars span:first-child i { transform: scaleX(1); }
+.why__art { position: absolute; left: 29.7rem; top: var(--why-pad); width: 201.2rem; height: 98.6rem; overflow: hidden; }
+
+/* one part per point, lifted out and lit while its point is read (effects/why: .is-lit), in the
+   manner of the problem cards. Coolers: a soft lime halo that breathes, the fins lighting in turn, the
+   top face pulsing warm. RAM: a light running along the sticks. Fans: housings glow, blades turn lime. */
+.why__art [data-part] { will-change: translate; }
+.why__art.is-playing [data-part="cpu"].is-lit { animation: why-cpu 2.4s ease-in-out infinite; animation-delay: calc(var(--k) * -0.4s); }
+@keyframes why-cpu {
+  0%, 100% { filter: drop-shadow(0 0 0.8rem rgba(226, 246, 99, 0.28)); }
+  50% { filter: brightness(1.12) drop-shadow(0 0 2.2rem rgba(226, 246, 99, 0.55)); }
+}
+.why__art.is-playing .is-lit .why-fin { animation: why-fin 1.3s linear infinite; animation-delay: calc(var(--j) * 0.07s); }
+@keyframes why-fin { 0%, 14% { stroke: #F8FFC2; } 38%, 100% { stroke: #9DAE30; } }
+.why__art.is-playing .is-lit .why-top { animation: pill-chip 1.6s ease-in-out infinite; }
+.why__art [data-part="ram"].is-lit { filter: drop-shadow(0 0 1rem rgba(226, 246, 99, 0.22)); }
+.why__art.is-playing [data-part="ram"].is-lit .ram-stick path { animation: why-ram 1.8s linear infinite; animation-delay: calc(var(--j) * 0.11s + var(--k) * 0.3s); }
+@keyframes why-ram { 0%, 12% { stroke: #D0EF0E; } 36%, 100% { stroke: #9A9A9A; } }
+/* fans: the blades stay grey; the light is on the base instead. The footprint each lifted fan leaves
+   on the board fills lime and glows, like the lit board on the problem cards, and breathes */
+.why-base { fill: #D0EF0E; fill-opacity: 0.2; stroke: #D0EF0E; stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.why-ghost.is-lit { filter: drop-shadow(0 0 0.9rem rgba(208, 239, 14, 0.55)); }
+.why__art.is-playing .why-ghost.is-lit .why-base { animation: why-base 2s ease-in-out infinite; animation-delay: calc(var(--k) * 0.14s); }
+@keyframes why-base { 50% { fill-opacity: 0.36; } }
+/* where a lifted cooler or fan sat: its outline, dashed lime, and guides down its corners */
+.why-ghost { opacity: 0; pointer-events: none; }
+.why-ghost__line, .why-guide {
+  fill: none; stroke: #D0EF0E; stroke-opacity: 0.6; stroke-width: 1px; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke;
+}
+/* callouts, 14px: lime node on the part, a white 1px line to the left, lime node, label beyond. Near
+   node pops, line draws out, far node pops, label slides in and decodes; all fold away at once */
+.why-co { position: absolute; inset: 0; pointer-events: none; }
+.why-co__line {
+  position: absolute; height: 1px; margin-top: -0.5px; background: rgba(255, 255, 255, 0.75);
+  transform: scaleX(0); transform-origin: right center; transition: transform 0.45s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.why-co__node {
+  position: absolute; width: 6px; height: 6px; margin: -3px 0 0 -3px; background: #D0EF0E;
+  opacity: 0; transform: scale(0.4); transition: opacity 0.2s ease, transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.why-co__tag {
+  position: absolute; white-space: nowrap; color: #fff; text-transform: uppercase;
+  font: 400 14px/normal var(--f-plex); letter-spacing: 0.08em;
+  opacity: 0; transform: translate(calc(-100% + 0.6rem), -50%); transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+/* leader down from the node, only when the label row sits lower than the node (effects/why/why-callouts.ts placeRow) */
+.why-co__drop {
+  position: absolute; width: 1px; margin-left: -0.5px; background: rgba(255, 255, 255, 0.75);
+  transform: scaleY(0); transform-origin: center top; transition: transform 0.3s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.why-co.is-on .why-co__node--near { opacity: 1; transform: scale(1); }
+.why-co.is-on .why-co__drop { transform: scaleY(1); transition-delay: 100ms; }
+.why-co.is-on .why-co__line { transform: scaleX(1); transition-delay: 120ms; }
+.why-co.is-on .why-co__node--far { opacity: 1; transform: scale(1); transition-delay: 450ms; }
+.why-co.is-on .why-co__tag { opacity: 0.85; transform: translate(-100%, -50%); transition-delay: 520ms; }
+/* with a leader the line waits for it, and the far end follows on */
+.why-co.is-on.has-drop .why-co__line { transition-delay: 360ms; }
+.why-co.is-on.has-drop .why-co__node--far { transition-delay: 690ms; }
+.why-co.is-on.has-drop .why-co__tag { transition-delay: 760ms; }
+@media (prefers-reduced-motion: reduce) {
+  .why__art [data-part], .why__art [data-part] * { animation: none !important; }
+  .why-co * { transition: none !important; }
+}
+/* pieces inlined by effects/why (RAM banks, fan rotors) take the <img>'s place */
+.pc > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.pc__b > svg { display: block; width: 100%; height: 100%; overflow: visible; }

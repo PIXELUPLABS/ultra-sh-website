@@ -1,0 +1,38 @@
+/* The one stylesheet entry. Order is the cascade: shared foundations, then the home sections, then
+   the breakpoint overrides for both (they must come last to win over the desktop rules). */
+
+/* foundations */
+@import "../styles/base/tokens.css";
+@import "../styles/base/reset.css";
+@import "../styles/base/lenis.css";
+
+/* shared components */
+@import "../styles/components/atoms.css";
+@import "../styles/components/eyebrow.css";
+@import "../styles/components/display.css";
+@import "../styles/components/section-head.css";
+@import "../styles/components/notch.css";
+@import "../styles/components/button.css";
+
+/* site chrome */
+@import "../styles/layout/nav.css";
+@import "../styles/layout/footer.css";
+
+/* home sections, top to bottom */
+@import "../modules/home/styles/sections/hero.css";
+@import "../modules/home/styles/sections/gpu.css";
+@import "../modules/home/styles/sections/stats.css";
+@import "../modules/home/styles/sections/problem.css";
+@import "../modules/home/styles/sections/light-section.css";
+@import "../modules/home/styles/sections/performance.css";
+@import "../modules/home/styles/sections/calculator.css";
+@import "../modules/home/styles/sections/why.css";
+@import "../modules/home/styles/sections/partners.css";
+@import "../modules/home/styles/sections/cta.css";
+
+/* breakpoints */
+@import "../styles/responsive.css";
+@import "../modules/home/styles/responsive/tablet-and-phone.css";
+@import "../modules/home/styles/responsive/tablet.css";
+@import "../modules/home/styles/responsive/phone.css";
+@import "../styles/base/reduced-motion.css";

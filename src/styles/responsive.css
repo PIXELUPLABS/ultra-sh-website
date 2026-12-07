@@ -1,0 +1,53 @@
+/* =========================================================
+   Tablet / mobile — the design is a 1440 desktop frame;
+   below 900px sections fall back to a stacked flow layout.
+   Site-wide pieces (scale, chrome, shared components) here;
+   the home sections' own rules live in modules/home/styles.
+   ========================================================= */
+@media (max-width: 900px) {
+  html { font-size: clamp(8.5px, 2.5641vw, 11px); }
+
+  .ln, .node { display: none; }
+
+  .nav__inner { padding: 0 1.2rem; }
+  .nav__link { padding: 0 1.4rem; font-size: 1.3rem; }
+  /* five section links are wider than a phone: the row scrolls sideways beside the logo (no scrollbar) */
+  .nav__links { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .nav__link { flex: none; }   /* each link keeps its full name; the row scrolls instead of squeezing them */
+  .nav__links::-webkit-scrollbar { display: none; }
+
+  .sec-head { flex-direction: column; }
+  .sec-head__lead { width: auto; padding: 4rem 1.2rem 1.2rem; border-right: 0; }
+  .sec-head__title { width: auto; padding: 1.2rem 1.2rem 4rem; border-left: 1px solid var(--line); }
+  .sec-head--light .sec-head__title { border-left-color: rgba(255, 255, 255, 0.2); }
+  .sec-head .display, .display { width: auto; font-size: 3rem; letter-spacing: -0.1rem; }
+  .btn, .btn--sm { width: 100%; }
+
+  /* the cream notches scale down with the screen instead of running past it (they pushed phones' pages
+     ~70px wider than the screen, so the whole page could be dragged sideways) */
+  .notch { max-width: 100%; height: auto; }
+
+  .footer { padding-top: 9.6rem; }
+  .footer__main { padding: 3rem 1.6rem 0; }
+  .footer__box { flex-direction: column; height: auto; }
+  .footer__brand { width: auto; padding: 2rem 1.6rem; }
+  .footer__logo { width: 13.4rem; height: 13rem; }
+  .footer__nav { padding: 2rem 1.6rem; border-left: 0; border-top: 1px solid rgba(17, 17, 17, 0.3); }
+  .footer__cols { flex-wrap: wrap; gap: 1.2rem 2rem; }
+  .footer__col { flex: 1 1 40%; }
+  .flink { font-size: 1.6rem; }
+}
+
+/* tablet only: the footer's "Get in touch" runs the full width of its column (the desktop gutter on
+   its right is dropped) */
+@media (min-width: 601px) and (max-width: 900px) {
+  .footer__btn-wrap { padding-right: 0; }
+}
+
+@media (max-width: 600px) {
+  .nav__link { padding: 0 1.1rem; }
+  /* phone type scale: headings a step down from the tablet sizes (they ran 27–38px on a 375px screen) */
+  .sec-head .display, .display { font-size: 2.4rem; letter-spacing: -0.08rem; }
+  .sec-head__lead { padding: 3.2rem 1.2rem 1.2rem; }
+  .sec-head__title { padding: 1.2rem 1.2rem 3.2rem; }
+}

@@ -1,0 +1,6 @@
+/* each notch overhangs its section's edge by 2px: scaled (and flipped), the image's outer pixel row is
+   only partly opaque, and at the section edge the black behind showed through it as a dark hairline
+   between the cream band and the cream notch. The overhang is clipped, so the edge row is solid cream */
+.notch { position: absolute; width: 46.4rem; height: calc(8.4rem + 2px); pointer-events: none; }
+.notch--bl { left: 0; bottom: -2px; }
+.notch--tl { left: 0; top: -2px; transform: scaleY(-1); }

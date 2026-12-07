@@ -1,0 +1,22 @@
+/* ---------- 04 cpu performance + 05 calculator (light bands) ---------- */
+.lsec { position: relative; background: var(--cream); color: #0a0a0a; padding: 6rem 2.4rem; }
+.lsec__head { display: flex; border: 1px solid rgba(10, 10, 10, 0.12); }
+.lsec__band { display: flex; border: 1px solid rgba(10, 10, 10, 0.12); border-top: 0; }
+.lsec__label { flex: none; width: 34.8rem; padding: 8.8rem 1.2rem 2.4rem; border-right: 1px solid rgba(10, 10, 10, 0.12); }
+.lsec__label .eyebrow { color: rgba(10, 10, 10, 0.85); }
+.lsec__heading {
+  flex: 1; min-width: 0; padding: 8.8rem 11.4rem 6.4rem 14.8rem;
+  display: flex; flex-direction: column; align-items: flex-end; justify-content: center;
+}
+.lsec__heading .display { width: 100%; }
+.lsec__heading--right .display { flex: none; width: 87.1348rem; text-align: right; text-wrap: balance; }
+.lsec__side {
+  flex: none; width: 34.8rem; padding: 4rem 1.2rem; border-right: 1px solid rgba(10, 10, 10, 0.12);
+  display: flex; flex-direction: column; gap: 2.4rem;
+}
+.lsec__side--split { justify-content: space-between; }
+.lsec__cap { font: 400 1.2rem/1.68rem var(--f-mono); letter-spacing: -0.036rem; color: #676767; text-transform: uppercase; }
+/* the design sets these headings white in "difference" blend on the cream; these are the colours that gives */
+.display--ink { color: #13121e; }
+.display--ink .dim { color: #959593; }
+.calc__title .dim { color: #8a8a89; }

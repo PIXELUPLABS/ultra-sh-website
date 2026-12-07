@@ -1,0 +1,18 @@
+/* Design tokens. Units: 1rem = 10px at a 1440px viewport (the root is scaled by
+   lib/dom/root-scale.ts on desktop), so every rem value = Figma px / 10. */
+
+:root {
+  --lime: #d0ef0e;
+  --lime-2: #d2f113;
+  --cream: #ecede1;
+  --ink: #010101;
+  --line: rgba(255, 255, 255, 0.2);
+  --line-soft: rgba(255, 255, 255, 0.15);
+  --line-dark: rgba(0, 0, 0, 0.14);
+  --ease-out: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease-io: cubic-bezier(0.77, 0, 0.175, 1);
+  --f-sans: var(--font-geist), system-ui, sans-serif;
+  --f-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --f-plex: var(--font-plex-mono), ui-monospace, monospace;
+  --f-display: var(--font-bounded), "Unbounded", var(--font-geist), sans-serif;
+}

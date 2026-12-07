@@ -1,0 +1,8 @@
+.eyebrow {
+  display: flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0;
+  font: 400 1.2rem/1.2rem var(--f-sans); text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85); white-space: nowrap;
+}
+.eyebrow img { width: 2rem; height: 2rem; }
+.eyebrow--dark { color: rgba(0, 0, 0, 0.85); }
+.eyebrow-wrap { padding: 0.4rem 0; }

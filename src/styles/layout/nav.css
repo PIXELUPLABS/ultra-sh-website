@@ -1,0 +1,39 @@
+/* ---------- nav ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 50; background: #000;
+  transition: transform 0.6s var(--ease-io);
+}
+.nav.is-hidden { transform: translateY(-100%); }
+.nav__inner {
+  display: flex; align-items: center; height: 5.5rem; padding: 0 2.4rem;
+  border-bottom: 1px solid var(--line);
+}
+.nav__logo {
+  display: grid; place-items: center; width: 5.4rem; height: 5.4rem; flex: none;
+  background: var(--lime); overflow: hidden;
+  transition: background-color 0.35s var(--ease-out);
+}
+.nav__logo img { width: 2.89427rem; height: 2.89829rem; }
+.nav__logo:hover, .nav__logo:focus-visible { background-color: #fff; }
+.nav__links { display: flex; height: 5.4rem; }
+/* nav links share the button hover: lime wipe + brand-letter scramble */
+.nav__link {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; align-items: center; gap: 0.3rem;
+  padding: 0 3.2rem; border-right: 1px solid var(--line);
+  font: 500 1.4rem/1 var(--f-mono); letter-spacing: -0.02778rem; text-transform: uppercase; color: #fff;
+  white-space: nowrap;
+  transition: color 0.45s var(--ease-out);
+}
+.nav__link:first-child { border-left: 1px solid var(--line); }
+.nav__fill {
+  position: absolute; inset: 0; z-index: -1; background: var(--lime);
+  transform: scaleX(0); transform-origin: right center;
+  transition: transform 0.6s var(--ease-io);
+}
+.nav__link:hover, .nav__link:focus-visible { color: #000; }
+.nav__link:hover .nav__fill, .nav__link:focus-visible .nav__fill { transform: scaleX(1); transform-origin: left center; }
+.nav__txt { position: relative; }
+.nav__ext { position: relative; width: 0.902344rem; height: 0.902344rem; transition: transform 0.45s var(--ease-out), filter 0.45s var(--ease-out); }
+.nav__link:hover .nav__ext, .nav__link:focus-visible .nav__ext { transform: translate(0.2rem, -0.2rem); filter: invert(1); }
+.nav__link:focus-visible { outline: none; }

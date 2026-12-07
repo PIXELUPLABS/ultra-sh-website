@@ -1,0 +1,21 @@
+/* tablets: the server large, its front corner 14% of the way in, its back running off the right; the
+   spacing in the held block is a little tighter so it still fits a portrait tablet's screen */
+@media (min-width: 601px) and (max-width: 900px) {
+  /* hero: fills the first screen under the nav, the wordmark a little lower; the pattern takes the free
+     space evenly above and below it, so the next section's spec text starts on the next screen */
+  .hero { min-height: calc(100vh - 5.5rem); min-height: calc(100svh - 5.5rem); padding-top: 4.8rem; }
+  .hero__pattern { margin: auto -1.6rem; }
+  /* GPU section: one screen tall with its content (spec text first) centred, so while it holds the
+     statement and drawing sit in the middle, no empty band above */
+  .gpu { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+  .why { --aw: 2.05; --front: 14%; }
+  .why__stage { gap: 2.6rem; }
+  .why__body { gap: 3.6rem; }
+  /* the notch under the CTA: one black band whose right end slants at the same angle as the cream
+     notches (run ≈ 1.09 × height, 91.6 : 84). The stretched SVG pieces made it almost vertical here */
+  .cta__notch { top: calc(100% - 0.1rem); height: 9.7rem; background: #000; clip-path: polygon(0 0, 100% 0, calc(100% - 10.47rem) 100%, 0 100%); }
+  .cta__notch-a, .cta__notch-b { display: none; }
+  /* the CTA's column takes the heading's width, so "Choose your plan" ends where the heading's longest
+     line does instead of running across the section */
+  .cta__action { flex: 0 1 auto; }
+}

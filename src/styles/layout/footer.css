@@ -1,0 +1,52 @@
+/* ---------- 08 footer ---------- */
+/* fixed footer: it sticks to the viewport bottom underneath the page,
+   and everything above (main, z-index 2) slides up off it like a sheet */
+/* black behind the page's sections: wherever two sections meet at a fractional pixel, or a pinned section
+   leaves its spacer empty (the GPU hold on tablet, shorter than the screen), the sticky lime footer
+   underneath showed through, as a lime band or a lime hairline with bits of its links */
+main { position: relative; z-index: 2; background: #000; }
+.footer {
+  position: sticky; bottom: 0; z-index: 1;
+  background: var(--lime); color: #111; padding: 10rem 0 4.4rem; overflow: hidden;
+}
+.footer__main { position: relative; display: flex; flex-direction: column; gap: 2rem; padding: 4rem 2.4rem 0; }
+.footer__box { display: flex; height: 73.4rem; border: 1px solid rgba(17, 17, 17, 0.3); }
+/* desktop: the footer is exactly one screen tall; the bordered box takes whatever height is left (its
+   brand column and links are pinned to its top and bottom edges, so they spread with it) */
+@media (min-width: 901px) {
+  .footer { height: 100vh; display: flex; flex-direction: column; }
+  .footer__main { flex: 1; min-height: 0; }
+  .footer__box { flex: 1; min-height: 0; height: auto; }
+}
+.footer__brand { flex: none; width: 61.2rem; display: flex; flex-direction: column; gap: 3.6rem; padding: 2.4rem 0 3.6rem 2.4rem; overflow: hidden; }
+.footer__brand-top { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 3.6rem; }
+.footer__title { width: 100%; }
+.footer__btn-wrap { padding-right: 3.2rem; }
+.footer__logo { width: 26.8rem; height: 26rem; }
+/* desktop: the footer is one screen tall but sized in rem (the window's width), so a wide window leaves
+   the box less height than the design (about 52rem at 1920×1080 against 68rem at 1440×900). The logo
+   gives up height first, drawn smaller at its corner, so the button above never runs into it */
+@media (min-width: 901px) {
+  .footer__brand-top { flex: 1 0 auto; }
+  .footer__logo { flex: 0 1 26rem; height: auto; min-height: 8rem; object-fit: contain; object-position: left bottom; }
+}
+.footer__nav {
+  flex: 1; min-width: 0; padding: 10.4rem 2.4rem 2.4rem;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  border-left: 1px solid rgba(17, 17, 17, 0.3);
+}
+.footer__cols { display: flex; align-items: flex-start; gap: 2.4rem; }
+.footer__col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1.2rem; }
+.flink {
+  position: relative; display: flex; align-items: flex-start; height: 4rem; padding-top: 1.2rem;
+  border-bottom: 1px solid rgba(17, 17, 17, 0.35);
+  font: 500 2rem/2.4rem var(--f-mono); text-transform: uppercase; color: #111; white-space: nowrap;
+}
+.flink::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: #111;
+  transform: scaleX(0); transform-origin: right; transition: transform 0.6s var(--ease-io);
+}
+.flink__t { display: inline-block; }
+.flink:hover::after, .flink:focus-visible::after { transform: scaleX(1); transform-origin: left; }
+.flink:focus-visible { outline: none; }
+.footer__legal { font: 500 1.2rem/1.6rem var(--f-mono); text-transform: uppercase; color: #111; }

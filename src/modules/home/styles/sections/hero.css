@@ -1,0 +1,41 @@
+/* ---------- 01 hero ---------- */
+.hero { position: relative; height: 80rem; overflow: hidden; border-bottom: 1px solid var(--line); background: #000; }
+.hero__pattern { position: absolute; left: 37.3rem; top: 33rem; width: 106.7rem; height: 53.8rem; opacity: 0.7; }
+.hero__pattern img { width: 100%; height: 100%; }
+
+/* live Beam Loop glyph fields (hero + CTA); the static artwork shows until WebGL2 takes over */
+.glyph-live { position: absolute; display: block; opacity: 0; transition: opacity 0.6s ease; }
+[data-glyph-host].is-live .glyph-live { opacity: 1; }
+/* same stepped silhouette as the original artwork (its alpha mask): a block at the top-left, then
+   the full width from 21.19% down; also limits hover to that shape. 0.7 = the artwork's baked alpha */
+/* the library blocks touch on interactive fields; keep page scrolling on touch-screen laptops */
+.glyph-live { touch-action: pan-y !important; }
+/* the canvas is drawn 1:1 in device pixels; at fractional page offsets the browser would otherwise
+   resample it bilinearly and soften every glyph by half a pixel */
+.glyph-live { image-rendering: pixelated; }
+.hero__pattern .glyph-live {
+  inset: 0; width: 100%; height: 100%;
+  clip-path: polygon(0 0, 21.51% 0, 21.51% 21.19%, 100% 21.19%, 100% 100%, 0 100%);
+}
+.hero__pattern.is-live .glyph-live { opacity: 0.8; }   /* thinner strokes at 16px cells; matches the art's brightness */
+.hero__pattern.is-live img { visibility: hidden; }
+.hero__glow {
+  position: absolute; left: 25.724rem; top: 25.284rem; width: 154.804rem; height: 74.907rem;
+  display: flex; align-items: center; justify-content: center;
+  mix-blend-mode: overlay; pointer-events: none;
+}
+.hero__glow .rot { width: 34.6854rem; height: 151.0914rem; transform: rotate(-74.03deg); }
+.hero__bar { position: absolute; left: 141.7rem; top: -4.5rem; width: 13.7rem; height: 25.4rem; transform-origin: top; }
+.hero__mark { position: absolute; left: 3.6rem; top: 3.2rem; width: 102rem; height: 14.6rem; }
+.hero__mark .mask { display: block; width: 100%; height: 100%; overflow: hidden; }
+.hero__mark img { width: 100%; height: 100%; }
+.hero__coords {
+  position: absolute; left: 79.1rem; top: 21rem; width: 27.7rem; padding: 1.2rem;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 0.4rem;
+  font: 400 1.2rem/normal var(--f-mono); letter-spacing: 0.024rem; text-transform: uppercase; white-space: nowrap;
+}
+.hero__coords p { opacity: 0.5; }
+.hero__cta { position: absolute; left: 108.1rem; top: 39.4rem; }
+.hero__info { position: absolute; left: 3.6rem; top: 65.7rem; width: 17.4rem; display: flex; flex-direction: column; align-items: flex-start; gap: 3.3rem; }
+.hero__tags { font: 400 1.2rem/1.4 var(--f-mono); letter-spacing: -0.036rem; text-transform: uppercase; white-space: nowrap; }
+.hero__layers { width: 3.94885rem; height: 4.41342rem; }
