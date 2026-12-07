@@ -2,9 +2,9 @@ import { Fragment } from "react";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { ScrambleButton } from "@/components/ui/scramble-button";
 import { SplitHeading } from "@/components/ui/split-heading";
+import { BenchmarkRow } from "@/components/sections/benchmark-row";
 import { PERF_CAPTION, PERF_NOTE, PERF_ROWS } from "../../data/performance";
 import { LightSectionHead } from "../light-section/light-section-head";
-import { PerformanceRow } from "./performance-row";
 
 /** 04 · CPU performance: the benchmark chart, played when it scrolls into view (effects/performance/performance-chart.ts). */
 export function PerformanceSection() {
@@ -34,7 +34,7 @@ export function PerformanceSection() {
         {/* bar length = runs per second against a 30.06/s → 85% scale; the fan handle rides the end of each fill */}
         <ol className="perf__chart" aria-label="V8 Web Tooling Benchmark, runs per second by provider">
           {PERF_ROWS.map((row) => (
-            <PerformanceRow key={row.name} {...row} />
+            <BenchmarkRow key={row.name} {...row} />
           ))}
         </ol>
       </div>

@@ -1,10 +1,20 @@
 import { cssVars } from "@/lib/utils/css-vars";
 import { cx } from "@/lib/utils/cx";
 import { img } from "@/lib/utils/asset";
-import type { PerfRow } from "../../data/performance";
 
-/** A provider's bar: the fill grows to its score with the fan handle rolling on its end. */
-export function PerformanceRow({ name, score, to, fan, ultra }: PerfRow) {
+export interface BenchmarkRowData {
+  name: string;
+  /** runs per second */
+  score: string;
+  /** bar length: the fill's share of the track (0–1) */
+  to: number;
+  /** the fan handle riding the end of the bar */
+  fan: { src: string; size: number };
+  ultra?: boolean;
+}
+
+/** A provider's bar: the fill reaches its score with the fan handle on its end (the home page rolls it out). */
+export function BenchmarkRow({ name, score, to, fan, ultra }: BenchmarkRowData) {
   return (
     <li className={cx("prow", ultra && "prow--ultra")} style={cssVars({ "--to": to })}>
       <p className="prow__name">{name}</p>

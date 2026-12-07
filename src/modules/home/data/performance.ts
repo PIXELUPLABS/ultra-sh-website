@@ -1,3 +1,5 @@
+import type { BenchmarkRowData } from "@/components/sections/benchmark-row";
+
 /* Copy and figures follow boat.dev's "Competitive CPU speed" chart (placeholders until Ultra's own run). */
 
 export const PERF_CAPTION = ["StarSling results", "V8 Web Tooling Benchmark", "4 vCPU · 8 GB at each provider"];
@@ -5,16 +7,7 @@ export const PERF_CAPTION = ["StarSling results", "V8 Web Tooling Benchmark", "4
 export const PERF_NOTE =
   "V8 Web Tooling Benchmark on a 4 vCPU / 8 GB VM at each provider, in StarSling’s run of 3 October 2026. Ultra: 28.06 runs per second, second fastest.";
 
-export interface PerfRow {
-  name: string;
-  /** runs per second */
-  score: string;
-  /** bar length: the score against a 30.06/s → 85% scale */
-  to: number;
-  /** the fan handle riding the end of the bar */
-  fan: { src: string; size: number };
-  ultra?: boolean;
-}
+export type PerfRow = BenchmarkRowData;
 
 const GREY_FAN = { src: "principles/fan-grey.svg", size: 50 };
 

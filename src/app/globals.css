@@ -14,6 +14,8 @@
 @import "../styles/components/split-head.css";
 @import "../styles/components/notch.css";
 @import "../styles/components/button.css";
+@import "../styles/components/slider.css";
+@import "../styles/components/benchmark-row.css";
 
 /* site chrome */
 @import "../styles/layout/announcement.css";
@@ -48,6 +50,14 @@
 @import "../modules/company/styles/sections/values.css";
 @import "../modules/company/styles/sections/regions.css";
 
+/* compare sections, top to bottom */
+@import "../modules/compare/styles/sections/shared.css";
+@import "../modules/compare/styles/sections/hero.css";
+@import "../modules/compare/styles/sections/performance.css";
+@import "../modules/compare/styles/sections/calculator.css";
+@import "../modules/compare/styles/sections/capabilities.css";
+@import "../modules/compare/styles/sections/providers.css";
+
 /* breakpoints */
 @import "../styles/responsive.css";
 @import "../modules/home/styles/responsive/tablet-and-phone.css";
@@ -59,4 +69,6 @@
 @import "../modules/blog/styles/responsive/phone.css";
 @import "../modules/company/styles/responsive/tablet-and-phone.css";
 @import "../modules/company/styles/responsive/phone.css";
+@import "../modules/compare/styles/responsive/tablet-and-phone.css";
+@import "../modules/compare/styles/responsive/phone.css";
 @import "../styles/base/reduced-motion.css";

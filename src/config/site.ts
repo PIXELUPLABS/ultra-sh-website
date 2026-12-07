@@ -41,7 +41,7 @@ export const FOOTER_COLUMNS: SiteLink[][] = [
 ];
 
 /* ---- inner pages (the newer chrome in the Figma file: contact, and pages after it) ----
-   There are no Pricing, Compare, Docs, Status, Blog, Careers, sign-in or dashboard pages yet, so these
+   There are no Pricing, Docs, Status, Blog, Careers, sign-in or dashboard pages yet, so these
    point at the closest part of the home page; change them here when those pages exist. */
 
 /** The thin bar above the nav. */
@@ -53,7 +53,7 @@ export const ANNOUNCEMENT = {
 
 export const SITE_NAV_LINKS: SiteLink[] = [
   { label: "Pricing", href: "/#calculator" },
-  { label: "Compare", href: "/#performance" },
+  { label: "Compare", href: "/compare" },
   { label: "Docs", href: "/#why", external: true },
 ];
 

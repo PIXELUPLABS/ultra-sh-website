@@ -1,0 +1,18 @@
+/* ---------- compare: pieces shared by its sections ---------- */
+/* cream sections are positioned, so they paint over the black notches' 2px overhang above them */
+.cp-light { position: relative; background: var(--cream); color: #0a0a0a; }
+.cp-title { width: 100%; font-size: 5.2rem; line-height: 1.2; letter-spacing: -0.208rem; }
+.cp-light .split-head, .cp-cap .split-head { min-height: 34rem; }
+.cp-hero .split-head__text, .cp-cap .split-head__text, .cp-prov .split-head__text { width: auto; }
+.cp-dim--perf { color: #6c6c6c; }
+.cp-dim--calc { color: #4e4e4e; }
+/* a body row under a head: a lead column beside the content, framed in lines */
+.cp-row { display: flex; border: 1px solid rgba(10, 10, 10, 0.12); border-top: 0; }
+.cp-lead {
+  flex: none; width: 34.8rem; display: flex; flex-direction: column; justify-content: space-between; gap: 2.4rem;
+  padding: 4rem 1.2rem; border-right: 1px solid rgba(10, 10, 10, 0.12);
+}
+.cp-lead--top { justify-content: flex-start; }
+.cp-mono { display: flex; flex-direction: column; font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: #676767; }
+.cp-text { font: 400 1.6rem/1.3 var(--f-sans); letter-spacing: -0.016rem; color: rgba(10, 10, 10, 0.8); }
+.cp-btn { padding: 0.6rem 1.4rem; font-family: var(--f-mono); }

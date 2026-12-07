@@ -30,4 +30,7 @@ every page (worked out on the home page and the contact page):
 - **Filter lists** (a sidebar of topics): a row of chips that scrolls sideways, above the grid.
 - **Pagination**: page numbers on their own row on phones, Previous and Next under them, half width each.
 - **A featured row** (details | picture | copy): eyebrow, picture, copy and button, then the details.
+- **Wide comparison tables** (a feature column and several provider columns): fit on tablet with the feature
+  column at 30% and its text wrapping; on phones the table keeps readable columns and scrolls sideways inside
+  its frame, the feature column pinned.
 - **Tap targets**: 4.4rem (44px) or more, including icon buttons (extend the hit area with a pseudo-element).

@@ -26,16 +26,18 @@ To try the export locally: `PAGES_BASE_PATH=/ultra-sh-website npm run build`.
 
 ```
 src/
-  app/                 routes: layout.tsx (fonts, metadata), page.tsx (/), contact/, blog/, company/, globals.css (the one CSS entry)
+  app/                 routes: layout.tsx (fonts, metadata), page.tsx (/), contact/, blog/, company/, compare/, globals.css (the one CSS entry)
   components/
     layout/            site chrome: site-nav, site-footer, announcement-bar and their links (each page renders its own)
-    sections/          sections used by more than one page: cta (+ the inner pages' settings), split-head, pattern-art
-    ui/                shared building blocks: scramble-button, eyebrow, section-header, split-heading, glyph-field…
+    sections/          sections used by more than one page: cta (+ the inner pages' settings), split-head, pattern-art,
+                       benchmark-row (the CPU chart's bar)
+    ui/                shared building blocks: scramble-button, eyebrow, section-header, split-heading, stepped-slider, glyph-field…
   config/              site-wide settings: site.ts (copy, nav and footer links), fonts.ts (next/font)
   lib/                 framework-free helpers, reusable anywhere
     dom/               disposer, media queries, root scale, restoring DOM after an effect
     effects/           effect-scope: what every page effect gets (motion preference, teardown, GSAP context);
-                       init-inner-page: the shared start-up of the inner pages
+                       init-inner-page: the shared start-up of the inner pages;
+                       stepped-slider: the calculator sliders' behaviour (home and compare)
     glyph-field/       starts the Beam Loop fields on canvas[data-glyph-field]
     math/  svg/  utils/
     motion/            GSAP setup, text scramble, word splitting, smooth scroll
@@ -52,6 +54,7 @@ src/
     contact/           the contact page (/contact): the same layout (components, data, effects, lib, styles)
     blog/              the blog (/blog): featured post, archive with search and topics
     company/           the company page (/company): team, values, network and regions
+    compare/           the compare page (/compare): CPU chart, fleet calculator, capabilities table, providers
   styles/              shared styles: tokens, reset, shared components, chrome, shared breakpoints
 public/assets/img/     images and SVG artwork
 ```

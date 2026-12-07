@@ -1,0 +1,36 @@
+import { preload } from "react-dom";
+import { BleedImage } from "@/components/ui/bleed-image";
+import { img } from "@/lib/utils/asset";
+
+/**
+ * The band under the headline: the CTA's glyph artwork (its images, shade, fade and glow), drawn wider and
+ * faded in from the left. The two pictures are stretched to their boxes, as drawn, so they are backgrounds
+ * rather than <img>s (preloaded: they are in the first screen).
+ */
+export function HeroBand() {
+  preload(img("cta-bg-3.webp"), { as: "image", fetchPriority: "high" });
+  preload(img("cta-bg-contact.webp"), { as: "image", fetchPriority: "high" });
+  return (
+    <div className="cp-band" aria-hidden="true">
+      <div className="cp-band__art">
+        <div className="cta__layer cta__dim"></div>
+        <div className="cta__layer">
+          <span className="cp-band__img cp-band__img-a" style={{ backgroundImage: `url(${img("cta-bg-3.webp")})` }}></span>
+        </div>
+        <div className="cta__layer">
+          <span className="cp-band__img cp-band__img-b" style={{ backgroundImage: `url(${img("cta-bg-contact.webp")})` }}></span>
+        </div>
+        <img className="cp-band__shade" src={img("cta-overlay.svg")} alt="" />
+        <span className="cp-band__fade">
+          <span></span>
+        </span>
+        <span className="cp-band__glow">
+          <span className="cp-band__rot">
+            <BleedImage src={img("compare/band-glow.svg")} inset="-4.53% -13.57%" />
+          </span>
+        </span>
+      </div>
+      <span className="cp-band__grad"></span>
+    </div>
+  );
+}

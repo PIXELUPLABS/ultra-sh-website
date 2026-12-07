@@ -10,6 +10,8 @@ interface BaseProps {
   size?: "md" | "sm";
   /** fades up as it scrolls into view */
   reveal?: boolean;
+  /** read out by screen readers after the label, when the label alone ("Learn more") doesn't say where it goes */
+  srContext?: string;
   className?: string;
 }
 
@@ -21,7 +23,7 @@ type ActionProps = BaseProps & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "cl
  * icon's two squares swap. A link when given `href`, otherwise a <button>.
  */
 export function ScrambleButton(props: LinkProps | ActionProps) {
-  const { label, variant, size = "md", reveal, className, ...rest } = props;
+  const { label, variant, size = "md", reveal, srContext, className, ...rest } = props;
   const classes = cx("btn", `btn--${variant}`, size === "sm" && "btn--sm", className);
   const shared = { className: classes, "data-scramble-hover": "", ...(reveal ? { "data-reveal": "" } : {}) };
   const inner = (
@@ -30,6 +32,7 @@ export function ScrambleButton(props: LinkProps | ActionProps) {
       <span className="btn__label" data-scramble-hover-text="">
         {label}
       </span>
+      {srContext && <span className="sr-only"> {srContext}</span>}
       <span className="btn__icon">
         <i></i>
         <i></i>

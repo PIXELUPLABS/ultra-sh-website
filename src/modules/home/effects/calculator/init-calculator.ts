@@ -2,7 +2,7 @@ import type { EffectScope } from "@/lib/effects/effect-scope";
 import { gsap } from "@/lib/motion/gsap";
 import { INITIAL_STATE, type CalculatorKey, type CalculatorState } from "../../data/calculator";
 import { money, providerMonthly, quote, sliderOutput, ULTRA_BAR_SHARE } from "../../lib/calculator-model";
-import { createCalculatorSlider, type SliderController } from "./calculator-slider";
+import { createCalculatorSlider, type SliderController } from "@/lib/effects/stepped-slider";
 
 /**
  * The calculator: four sliders (and the size table's rows) set the fleet; the quote updates every

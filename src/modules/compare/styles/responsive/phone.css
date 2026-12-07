@@ -1,0 +1,31 @@
+/* compare on phones */
+@media (max-width: 600px) {
+  .cp-band { height: 24rem; }
+  .cp-band__art { left: -48rem; top: -34rem; }
+  /* figures one under another */
+  .cp-stats__list { flex-direction: column; }
+  .cp-stat, .cp-stat:nth-child(2) { gap: 1.6rem; padding: 2rem 1.2rem; border-right: 0; border-bottom: 1px solid var(--line-soft); }
+  .cp-stat:last-child { border-bottom: 0; }
+  .cp-stat__figure { font-size: 3.6rem; letter-spacing: -0.12rem; }
+
+  .cp-calc__content, .cp-plans { padding: 1.6rem 1.2rem; }
+  .cp-plans__table thead th:nth-child(1) { width: 9.6rem; }
+  .cp-plans__table tbody th, .cp-plans__table tbody td { font-size: 1.4rem; }
+  .cp-saving__value b { font-size: 3.6rem; letter-spacing: -0.12rem; }
+  .cp-saving__fleet { font-size: 1.4rem; }
+  .cp-saving__mo { font-size: 1.4rem; }
+  .cp-cost__fig { font-size: 1.4rem; }
+
+  /* capabilities: the table keeps readable columns and scrolls sideways, the feature column pinned */
+  .cp-cap__wrap { overflow-x: auto; overscroll-behavior-x: contain; }
+  .cp-cap__table { width: 64rem; }
+  .cp-cap__table thead th:nth-child(1) { width: 16rem; }
+  .cp-cap__table tr > :first-child { position: sticky; left: 0; z-index: 1; background: #010101; }
+
+  /* providers: one column */
+  .cp-prov__grid { grid-template-columns: minmax(0, 1fr); }
+  .cp-prov__card, .cp-prov__card:nth-child(odd) { border-right: 0; border-bottom: 1px solid rgba(10, 10, 10, 0.12); }
+  .cp-prov__card:nth-child(odd):nth-last-child(2) { border-bottom: 1px solid rgba(10, 10, 10, 0.12); }
+  .cp-prov__card:last-child { border-bottom: 0; }
+  .cp-prov__title { font-size: 1.8rem; }
+}

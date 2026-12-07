@@ -1,0 +1,65 @@
+/* ---------- compare: 03 calculator (cream) ---------- */
+.cp-incl { list-style: none; }
+.cp-incl li {
+  position: relative; padding: 1.6rem 2rem 1.6rem 1.9rem; border-bottom: 1px solid rgba(10, 10, 10, 0.08);
+  font: 400 1.6rem/1.3 var(--f-sans); letter-spacing: -0.016rem; color: rgba(10, 10, 10, 0.8);
+}
+.cp-incl li:last-child { border-bottom: 0; }
+.cp-incl li::before { content: ""; position: absolute; left: 0; top: 2.4rem; width: 0.7rem; height: 0.7rem; background: #a5ba21; }
+
+/* sliders | the same fleet at each provider */
+.cp-calc__content { flex: 1; min-width: 0; display: flex; justify-content: space-between; gap: 2.4rem; padding: 4rem 0 4rem 2.4rem; }
+.cp-calc__inputs { flex: none; width: 53.3rem; }
+.cp-calc .slider { padding: 0.8rem 0; }
+.cp-calc .slider__label { line-height: 1.3; letter-spacing: -0.032rem; }
+.cp-calc .slider__fill { left: 0; top: 0; bottom: 0; width: calc(var(--p) * var(--wh, var(--w))); border-radius: 0.3rem; background: rgba(10, 10, 10, 0.09); box-shadow: none; }
+.cp-calc .slider__track { background: rgba(10, 10, 10, 0.04); border-color: rgba(10, 10, 10, 0.16); border-radius: 0.3rem; box-shadow: none; }
+.cp-info { flex: none; width: 1.6rem; height: 1.6rem; }
+
+.cp-costs { flex: none; width: 45.2rem; display: flex; flex-direction: column; background: #e5e6d9; border: 1px solid rgba(10, 10, 10, 0.1); border-right: 0; }
+.cp-cost { min-height: 9.7rem; padding: 2rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.2rem; border-bottom: 1px solid rgba(10, 10, 10, 0.08); }
+.cp-cost:last-child { flex: 1; border-bottom: 0; }
+.cp-cost__name { font: 500 1.6rem/1.3 var(--f-sans); letter-spacing: -0.032rem; color: rgba(10, 10, 10, 0.75); }
+.cp-cost--ultra .cp-cost__name { color: #0a0a0a; }
+.cp-cost__line { display: flex; align-items: center; }
+.cp-cost__track { position: relative; flex: 1; min-width: 0; height: 0.8rem; background: #d0d0c6; overflow: hidden; }
+.cp-cost__bar { position: absolute; left: 0; top: 0; width: min(16.2rem, 58%); height: 100%; background: #a5ba21; border-radius: 0.2rem; }
+.cp-cost__fig { flex: none; font: 400 1.6rem/1.3 var(--f-sans); letter-spacing: -0.016rem; color: #3f3f3f; white-space: nowrap; }
+.cp-cost__x { flex: none; width: 4rem; margin-left: 1.2rem; text-align: right; font: 400 1.4rem/1.3 var(--f-sans); letter-spacing: -0.014rem; color: rgba(10, 10, 10, 0.5); }
+
+/* plans | annual saving */
+/* the table's natural height runs past the saving card's (as drawn) */
+.cp-plans { flex: 1; min-width: 0; height: 32rem; display: flex; align-items: flex-start; gap: 2.4rem; padding: 4rem 1.2rem; }
+.cp-plans__card { flex: 1; min-width: 0; border: 1px solid rgba(10, 10, 10, 0.1); overflow: hidden; }
+.cp-plans__table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.cp-plans__table th, .cp-plans__table td { padding: 1.6rem 0; text-align: left; font-weight: 400; white-space: nowrap; }
+.cp-plans__table tr > :first-child { padding-left: 2rem; }
+.cp-plans__table tr > :last-child { padding-right: 2rem; }
+.cp-plans__table thead th { font: 400 1.2rem/normal var(--f-sans); color: rgba(10, 10, 10, 0.6); border-bottom: 1px solid rgba(10, 10, 10, 0.08); }
+.cp-plans__table thead th:nth-child(1) { width: 17.6rem; }
+.cp-plans__table thead th:nth-child(2) { width: 8.4rem; }
+.cp-plans__table thead th:nth-child(3) { width: 9.6rem; }
+.cp-plans__table thead th:nth-child(4) { width: 10.8rem; }
+.cp-plans__table tbody th { font: 400 1.6rem/1.3 var(--f-sans); letter-spacing: -0.016rem; color: rgba(10, 10, 10, 0.85); }
+.cp-plans__table tbody td { font: 400 1.6rem/normal var(--f-mono); color: #0a0a0a; }
+.cp-plans__table tbody tr { cursor: pointer; transition: background-color 0.35s var(--ease-out); }
+.cp-plans__table tbody tr:first-child { border-bottom: 1px solid rgba(10, 10, 10, 0.08); }
+.cp-plans__table tbody tr:hover { background: rgba(165, 186, 33, 0.25); }
+.cp-plans__table tbody tr.is-on { background: #a5ba21; }
+.cp-plans__table tbody tr.is-on td { color: #141414; }
+
+.cp-saving {
+  flex: none; width: 45.2rem; display: flex; flex-direction: column; justify-content: space-between; white-space: nowrap;
+  height: 100%; background: #e5e6d9; border: 1px solid rgba(10, 10, 10, 0.1);
+}
+.cp-saving__top { display: flex; flex-direction: column; gap: 1.2rem; padding: 2rem; border-bottom: 1px solid rgba(10, 10, 10, 0.08); }
+.cp-saving__label { display: flex; align-items: center; justify-content: space-between; font: 500 1.6rem/1.3 var(--f-sans); letter-spacing: -0.032rem; color: #0a0a0a; }
+.cp-saving__vs { font: 400 1.4rem/1.3 var(--f-sans); letter-spacing: -0.014rem; color: rgba(10, 10, 10, 0.5); }
+.cp-saving__value { display: flex; align-items: baseline; gap: 0.8rem; }
+.cp-saving__value b { font: 400 5.2rem/1 var(--f-sans); letter-spacing: -0.208rem; color: #0a0a0a; }
+.cp-saving__value span { font: 400 1.6rem/1.3 var(--f-sans); letter-spacing: -0.016rem; color: rgba(10, 10, 10, 0.5); }
+.cp-saving__fleet {
+  display: flex; align-items: center; justify-content: space-between; gap: 1.2rem; padding: 1.6rem 2rem;
+  font: 400 1.6rem/1.3 var(--f-sans); letter-spacing: -0.016rem; text-transform: uppercase; color: rgba(10, 10, 10, 0.85);
+}
+.cp-saving__mo { font: 400 1.6rem/normal var(--f-mono); letter-spacing: 0; text-transform: none; color: #0a0a0a; }
