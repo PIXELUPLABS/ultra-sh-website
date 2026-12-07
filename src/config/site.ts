@@ -14,13 +14,14 @@ export interface SiteLink {
   external?: boolean;
 }
 
-/** The page's own sections, named as in their eyebrows. */
+/** The home page's nav: its own sections, named as in their eyebrows, then the contact page. */
 export const NAV_LINKS: SiteLink[] = [
   { label: "Problem", href: "#problem" },
   { label: "Performance", href: "#performance" },
   { label: "Calculator", href: "#calculator" },
   { label: "Why Ultra", href: "#why" },
   { label: "Partners", href: "#partners" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export const FOOTER_COLUMNS: SiteLink[][] = [
