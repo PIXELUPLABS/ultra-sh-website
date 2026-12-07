@@ -3,6 +3,7 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 import { SplitHeading } from "@/components/ui/split-heading";
 import { img } from "@/lib/utils/asset";
 import { WHY_COPY, WHY_STATS } from "../../data/why";
+import { HoverGlow } from "../hover-glow";
 
 /** 07 · Why Ultra.sh (cream): three figures; a hovered card glows lime. */
 export function WhySection() {
@@ -35,16 +36,8 @@ export function WhySection() {
         </div>
         <ul className="hp-why__cards">
           {WHY_STATS.map((s) => (
-            <li className="hp-why__card" key={s.figure}>
-              {/* the lime glow, shown on the hovered card */}
-              <span className="hp-why__lines" aria-hidden="true">
-                <img src={img("home/why-glow-lines.svg")} alt="" loading="lazy" />
-              </span>
-              <span className="hp-why__glow" aria-hidden="true">
-                <span>
-                  <img src={img("home/why-glow.svg")} alt="" loading="lazy" />
-                </span>
-              </span>
+            <li className="hp-why__card hp-glow-host" key={s.figure}>
+              <HoverGlow />
               <img className="hp-why__icon" src={img("home/node-light.svg")} alt="" width={25.32} height={25.32} />
               <div className="hp-why__copy">
                 <p className="hp-figure">{s.figure}</p>

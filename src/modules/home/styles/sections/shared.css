@@ -29,3 +29,22 @@
   flex: none; padding: 0.4rem 0.8rem; border: 1px dashed rgba(165, 186, 33, 0.7);
   font: 400 1rem/normal var(--f-mono); text-transform: uppercase; color: #a5ba21; letter-spacing: 0;
 }
+
+/* the lime hover glow (components/hover-glow.tsx), from the design's customers card: blurred lines rising
+   from the card's bottom and a soft disc (hard-light), anchored to the bottom centre as drawn on its
+   440px card. It fades and rises in on hover (a tap on touch screens) and fades out as the pointer leaves */
+.hp-glow-host { position: relative; overflow: hidden; }
+.hp-glow-host > :not(.hp-glow__lines, .hp-glow__disc) { position: relative; }
+.hp-glow__lines { position: absolute; left: calc(50% + 0.012rem - 17.3875rem); bottom: -0.05rem; width: 34.775rem; height: 28.9rem; pointer-events: none; }
+.hp-glow__lines img { position: absolute; left: -6.9%; top: -8.3%; width: 113.8%; height: 116.6%; max-width: none; }
+.hp-glow__disc {
+  position: absolute; left: calc(50% - 2.68rem - 35.4294rem); bottom: -14.702rem; width: 70.8588rem; height: 70.9123rem;
+  display: flex; align-items: center; justify-content: center; mix-blend-mode: hard-light; pointer-events: none;
+}
+.hp-glow__disc > span { position: relative; flex: none; width: 59.1712rem; height: 59.2423rem; transform: rotate(-12.84deg); }
+.hp-glow__disc img { position: absolute; left: -10.82%; top: -10.8%; width: 121.64%; height: 121.6%; max-width: none; }
+.hp-glow__lines, .hp-glow__disc { opacity: 0; translate: 0 4rem; transition: opacity 0.6s var(--ease-out), translate 0.8s var(--ease-out); }
+.hp-glow-host:hover .hp-glow__lines, .hp-glow-host:hover .hp-glow__disc { opacity: 1; translate: 0 0; }
+@media (prefers-reduced-motion: reduce) {
+  .hp-glow__lines, .hp-glow__disc { transition: none; }
+}

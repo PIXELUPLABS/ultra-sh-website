@@ -33,3 +33,7 @@
   width: 102rem; margin: 2.4rem 1.2rem 0 auto;
   font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: rgba(10, 10, 10, 0.4);
 }
+/* hover (with the lime glow): the text a step darker, as on the why cards */
+.hp-feat__text { transition: color 0.5s var(--ease-out); }
+.hp-feat__card:hover .hp-feat__text { color: rgba(10, 10, 10, 0.75); }
+@media (prefers-reduced-motion: reduce) { .hp-feat__text { transition: none; } }
