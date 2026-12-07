@@ -5,7 +5,7 @@ import { cx } from "@/lib/utils/cx";
 import { img } from "@/lib/utils/asset";
 import { WHY_COPY, WHY_STATS } from "../../data/why";
 
-/** 07 · Why Ultra.sh (cream): three figures; the customers card glows lime. */
+/** 07 · Why Ultra.sh (cream): three figures; the customers card glows lime, and the glow moves to a hovered card. */
 export function WhySection() {
   return (
     <section className="inner-section hp-light hp-why" id="why" aria-labelledby="why-title">
@@ -37,18 +37,15 @@ export function WhySection() {
         <ul className="hp-why__cards">
           {WHY_STATS.map((s) => (
             <li className={cx("hp-why__card", s.glow && "hp-why__card--glow")} key={s.figure}>
-              {s.glow && (
-                <>
-                  <span className="hp-why__lines" aria-hidden="true">
-                    <img src={img("home/why-glow-lines.svg")} alt="" loading="lazy" />
-                  </span>
-                  <span className="hp-why__glow" aria-hidden="true">
-                    <span>
-                      <img src={img("home/why-glow.svg")} alt="" loading="lazy" />
-                    </span>
-                  </span>
-                </>
-              )}
+              {/* the lime glow: shown on the customers card, and on whichever card is hovered */}
+              <span className="hp-why__lines" aria-hidden="true">
+                <img src={img("home/why-glow-lines.svg")} alt="" loading="lazy" />
+              </span>
+              <span className="hp-why__glow" aria-hidden="true">
+                <span>
+                  <img src={img("home/why-glow.svg")} alt="" loading="lazy" />
+                </span>
+              </span>
               <img className="hp-why__icon" src={img("home/node-light.svg")} alt="" width={25.32} height={25.32} />
               <div className="hp-why__copy">
                 <p className="hp-figure">{s.figure}</p>
