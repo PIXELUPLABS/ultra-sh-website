@@ -41,6 +41,13 @@
 @import "../modules/blog/styles/sections/hero.css";
 @import "../modules/blog/styles/sections/archive.css";
 
+/* company sections, top to bottom */
+@import "../modules/company/styles/sections/shared.css";
+@import "../modules/company/styles/sections/hero.css";
+@import "../modules/company/styles/sections/team.css";
+@import "../modules/company/styles/sections/values.css";
+@import "../modules/company/styles/sections/regions.css";
+
 /* breakpoints */
 @import "../styles/responsive.css";
 @import "../modules/home/styles/responsive/tablet-and-phone.css";
@@ -50,4 +57,6 @@
 @import "../modules/contact/styles/responsive/phone.css";
 @import "../modules/blog/styles/responsive/tablet-and-phone.css";
 @import "../modules/blog/styles/responsive/phone.css";
+@import "../modules/company/styles/responsive/tablet-and-phone.css";
+@import "../modules/company/styles/responsive/phone.css";
 @import "../styles/base/reduced-motion.css";

@@ -1,0 +1,18 @@
+/* ---------- company: 01 hero ---------- */
+.co-hero { position: relative; padding-bottom: 12rem; }
+/* the nav's bottom line is this frame's top edge */
+.co-hero .split-head { min-height: 33.9rem; border-top: 0; }
+.co-hero .split-head__text { width: auto; }
+.co-hero__title { width: 100%; font-size: 6rem; line-height: 1.2; letter-spacing: -0.24rem; }
+
+/* the glyph band: the CTA's artwork at 1.34×, faded in from the left; the trust line at its bottom left */
+.co-band {
+  position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 37.2rem;
+  padding: 2.4rem; background: #0d0d0d; border: 1px solid var(--line-soft); border-top: 0; overflow: hidden;
+}
+.co-band__art { position: absolute; left: 14.8rem; top: -27.6rem; width: 106.8rem; height: 80rem; overflow: hidden; transform: scale(1.34); transform-origin: 0 0; pointer-events: none; }
+.co-band__img-b { position: absolute; left: -1.25%; top: 4.89%; width: 99.67%; height: 74.85%; max-width: none; }
+.co-band__fade { position: absolute; left: 0; top: 0; width: 139.1rem; height: 52rem; background: linear-gradient(to right, #010101 0%, rgba(1, 1, 1, 0) 45%); pointer-events: none; }
+.co-band__trust { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 3.2rem; }
+.co-band__line { display: flex; flex-direction: column; font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: #fff; white-space: nowrap; }
+.co-band__trust img { width: 3.94885rem; height: 4.41342rem; }

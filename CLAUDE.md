@@ -26,6 +26,7 @@ every page (worked out on the home page and the contact page):
 - **Card grids**: 3 columns on desktop, 2 on tablet, 1 on phones. A card left alone on the last tablet row
   spans both columns and lies on its side (picture left, text right). Column and row hairlines follow the
   visible cards (filtered-out ones are moved to the end of the grid).
+- **People grids** (portrait cards): 2 columns on phones as well; empty spacer cells are dropped below 900px.
 - **Filter lists** (a sidebar of topics): a row of chips that scrolls sideways, above the grid.
 - **Pagination**: page numbers on their own row on phones, Previous and Next under them, half width each.
 - **A featured row** (details | picture | copy): eyebrow, picture, copy and button, then the details.

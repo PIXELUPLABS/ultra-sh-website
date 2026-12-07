@@ -1,0 +1,20 @@
+/* company on phones: one column throughout */
+@media (max-width: 600px) {
+  .co-band { min-height: 26rem; }
+  .co-band__art { left: -20rem; top: -24rem; }
+  .co-values__cards, .co-regions__cards { grid-template-columns: minmax(0, 1fr); }
+  /* people stay two to a row (a column of seven portraits ran over 3,000px) */
+  .co-person { gap: 1.2rem; padding: 0.8rem 0.8rem 2rem; }
+  .co-person__name { font-size: 1.7rem; }
+  .co-person__role { font-size: 1.4rem; }
+  .co-person__in { width: 2.2rem; height: 2.2rem; }
+  .co-value, .co-value:nth-child(2) { border-right: 0; }
+  .co-value:not(:first-child) { border-top: 1px solid var(--line-soft); }
+  .co-region, .co-region:nth-child(2) { border-right: 0; }
+  .co-region:not(:first-child) { border-top: 1px solid rgba(10, 10, 10, 0.12); }
+  .co-net { flex-direction: column; }
+  .co-net__body { border-right: 0; border-bottom: 1px solid var(--line-soft); }
+  .co-net__media { width: auto; aspect-ratio: 347 / 399; }
+  .co-net__title { font-size: 2.4rem; letter-spacing: -0.08rem; }
+  .co-btn { width: 100%; }
+}

@@ -26,10 +26,10 @@ To try the export locally: `PAGES_BASE_PATH=/ultra-sh-website npm run build`.
 
 ```
 src/
-  app/                 routes: layout.tsx (fonts, metadata), page.tsx (/), contact/, blog/, globals.css (the one CSS entry)
+  app/                 routes: layout.tsx (fonts, metadata), page.tsx (/), contact/, blog/, company/, globals.css (the one CSS entry)
   components/
     layout/            site chrome: site-nav, site-footer, announcement-bar and their links (each page renders its own)
-    sections/          sections used by more than one page: cta (+ the inner pages' settings), split-head
+    sections/          sections used by more than one page: cta (+ the inner pages' settings), split-head, pattern-art
     ui/                shared building blocks: scramble-button, eyebrow, section-header, split-heading, glyph-field…
   config/              site-wide settings: site.ts (copy, nav and footer links), fonts.ts (next/font)
   lib/                 framework-free helpers, reusable anywhere
@@ -51,6 +51,7 @@ src/
       styles/          section styles and their breakpoints
     contact/           the contact page (/contact): the same layout (components, data, effects, lib, styles)
     blog/              the blog (/blog): featured post, archive with search and topics
+    company/           the company page (/company): team, values, network and regions
   styles/              shared styles: tokens, reset, shared components, chrome, shared breakpoints
 public/assets/img/     images and SVG artwork
 ```

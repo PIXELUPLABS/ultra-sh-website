@@ -1,17 +1,17 @@
 import { Notch } from "@/components/ui/notch";
 import { Eyebrow } from "@/components/ui/eyebrow";
+import { PatternArt } from "@/components/sections/pattern-art";
 import { SplitHead } from "@/components/sections/split-head";
 import { SplitHeading } from "@/components/ui/split-heading";
 import { HERO_COPY } from "../../data/blog-copy";
 import { FeaturedPost } from "./featured-post";
-import { HeroArt } from "./hero-art";
 
 /** 01 · Blog: the headline, then the featured post; a cream notch leads into the archive below. */
 export function BlogHeroSection() {
   return (
     <section className="inner-section b-hero" aria-labelledby="blog-title">
       <SplitHead
-        art={<HeroArt />}
+        art={<PatternArt />}
         lead={
           <>
             <Eyebrow label={HERO_COPY.eyebrow} bracket="lime" />
