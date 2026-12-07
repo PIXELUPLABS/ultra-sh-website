@@ -7,12 +7,14 @@ interface EyebrowProps {
   bracket: "lime" | "olive" | "dark";
   /** dark text, for the cream sections */
   dark?: boolean;
+  /** sentence case instead of capitals */
+  plain?: boolean;
 }
 
 /** Small uppercase section label with its bracket mark. */
-export function Eyebrow({ label, bracket, dark }: EyebrowProps) {
+export function Eyebrow({ label, bracket, dark, plain }: EyebrowProps) {
   return (
-    <p className={cx("eyebrow", dark && "eyebrow--dark")}>
+    <p className={cx("eyebrow", dark && "eyebrow--dark", plain && "eyebrow--plain")}>
       <img src={img(`brackets-${bracket}.svg`)} alt="" width={20} height={20} />
       <span>{label}</span>
     </p>

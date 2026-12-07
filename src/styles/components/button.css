@@ -49,3 +49,10 @@
 .btn--ink .btn__fill { background: #0a0a0a; }
 .btn--ink:hover, .btn--ink:focus-visible { color: var(--lime); border-color: #0a0a0a; }
 .btn--ink:focus-visible { outline-color: #0a0a0a; }
+
+/* filled lime (forms' main action): a white wipe on hover, the label stays dark */
+.btn--lime { padding: 0.6rem 1.4rem; background: var(--lime); border-color: var(--lime); color: #0a0a0a; }
+.btn--lime .btn__fill { background: #fff; }
+.btn--lime:hover, .btn--lime:focus-visible { color: #0a0a0a; border-color: #fff; }
+.btn--lime:focus-visible { outline-color: #fff; }
+.btn--lime:disabled { cursor: not-allowed; opacity: 0.5; }

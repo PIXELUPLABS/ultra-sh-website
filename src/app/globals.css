@@ -1,5 +1,5 @@
-/* The one stylesheet entry. Order is the cascade: shared foundations, then the home sections, then
-   the breakpoint overrides for both (they must come last to win over the desktop rules). */
+/* The one stylesheet entry. Order is the cascade: shared foundations, then each page's sections, then
+   the breakpoint overrides for all (they must come last to win over the desktop rules). */
 
 /* foundations */
 @import "../styles/base/tokens.css";
@@ -15,6 +15,7 @@
 @import "../styles/components/button.css";
 
 /* site chrome */
+@import "../styles/layout/announcement.css";
 @import "../styles/layout/nav.css";
 @import "../styles/layout/footer.css";
 
@@ -28,11 +29,19 @@
 @import "../modules/home/styles/sections/calculator.css";
 @import "../modules/home/styles/sections/why.css";
 @import "../modules/home/styles/sections/partners.css";
-@import "../modules/home/styles/sections/cta.css";
+@import "../styles/sections/cta.css";
+
+/* contact sections, top to bottom */
+@import "../modules/contact/styles/sections/page.css";
+@import "../modules/contact/styles/sections/hero.css";
+@import "../modules/contact/styles/sections/form.css";
+@import "../modules/contact/styles/sections/locations.css";
 
 /* breakpoints */
 @import "../styles/responsive.css";
 @import "../modules/home/styles/responsive/tablet-and-phone.css";
 @import "../modules/home/styles/responsive/tablet.css";
 @import "../modules/home/styles/responsive/phone.css";
+@import "../modules/contact/styles/responsive/tablet-and-phone.css";
+@import "../modules/contact/styles/responsive/phone.css";
 @import "../styles/base/reduced-motion.css";

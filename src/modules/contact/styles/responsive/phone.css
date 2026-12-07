@@ -1,0 +1,21 @@
+/* contact on phones */
+@media (max-width: 600px) {
+  .c-hero__title, .c-loc__title { font-size: 2.4rem; letter-spacing: -0.08rem; }
+  .c-hero .c-head__title { min-height: 18rem; }
+  .cform__fields { grid-template-columns: minmax(0, 1fr); gap: 2.4rem; }
+  .cform__foot { flex-direction: column-reverse; align-items: stretch; gap: 1.6rem; }
+  .cform__foot-start { justify-content: space-between; }
+  .cform .btn { width: 100%; }
+  .cform__review-row { flex-direction: column; gap: 0.4rem; }
+  .cform__review dd { text-align: left; }
+  /* the cities sit a few px apart at this size: only the selected one is named (the card names it too) */
+  .loc__marker:not(.is-active) .loc__name { display: none; }
+  .loc__lat { display: none; }
+  /* the US cities sit in the map's first few px here: the zoom buttons move to the top right, clear of them */
+  .loc__zoom-ctl { align-self: flex-end; }
+  .loc__pager-col { align-self: stretch; }
+  .loc__pager { width: 100%; }
+  .loc__row { flex-direction: column; gap: 0.4rem; }
+  .loc__row dd { text-align: left; }
+  .loc__city { font-size: 2.8rem; }
+}

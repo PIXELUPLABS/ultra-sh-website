@@ -1,6 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { SiteFooter } from "@/components/layout/site-footer";
-import { SiteNav } from "@/components/layout/site-nav";
 import { fontVariables } from "@/config/fonts";
 import { site } from "@/config/site";
 import { ROOT_SCALE_BOOT_SCRIPT } from "@/lib/dom/root-scale";
@@ -24,11 +22,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: ROOT_SCALE_BOOT_SCRIPT }} />
       </head>
-      <body>
-        <SiteNav />
-        {children}
-        <SiteFooter />
-      </body>
+      {/* each page renders its own nav and footer (their links differ between the home page and the rest) */}
+      <body>{children}</body>
     </html>
   );
 }

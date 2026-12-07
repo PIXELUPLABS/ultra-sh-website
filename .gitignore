@@ -31,3 +31,6 @@ npm-debug.log*
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# build-page working files (Figma and page screenshots)
+/.build/

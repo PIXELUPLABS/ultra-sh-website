@@ -1,0 +1,11 @@
+/* ---------- announcement bar (inner pages) ---------- */
+.announce {
+  position: relative; z-index: 51; display: flex; align-items: center; justify-content: center; gap: 1.2rem;
+  min-height: 4rem; padding: 0 2.4rem; background: #000;
+}
+.announce__dot { flex: none; width: 0.6rem; height: 0.6rem; background: var(--lime); }
+.announce__text { font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: #fff; }
+/* the design's 12px gap between the sentence and the link: a space plus 0.48rem */
+.announce__link { margin-left: 0.48rem; color: #fff; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.3rem; transition: color 0.3s var(--ease-out), text-decoration-color 0.3s var(--ease-out); }
+.announce__link:hover, .announce__link:focus-visible { color: var(--lime); text-decoration-color: var(--lime); }
+.announce__link:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }

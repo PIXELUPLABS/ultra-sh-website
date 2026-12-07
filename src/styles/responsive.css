@@ -15,6 +15,15 @@
   .nav__links { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
   .nav__link { flex: none; }   /* each link keeps its full name; the row scrolls instead of squeezing them */
   .nav__links::-webkit-scrollbar { display: none; }
+  /* inner pages: the links and "Sign in" scroll together; the lime call to action stays at the right */
+  .nav--inner .nav__inner { padding-right: 0; }
+  .nav__row { overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .nav__row::-webkit-scrollbar { display: none; }
+  .nav__row .nav__links { flex: none; overflow: visible; }
+  .nav__row .nav__link--action { margin-left: auto; }
+  .nav__cta { width: auto; padding: 0 1.4rem; gap: 1rem; font-size: 1.3rem; }
+  .announce { padding: 0.8rem 1.6rem; }
+  .announce__text { text-align: center; }
 
   .sec-head { flex-direction: column; }
   .sec-head__lead { width: auto; padding: 4rem 1.2rem 1.2rem; border-right: 0; }

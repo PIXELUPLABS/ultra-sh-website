@@ -26,11 +26,12 @@ To try the export locally: `PAGES_BASE_PATH=/ultra-sh-website npm run build`.
 
 ```
 src/
-  app/                 routes: layout.tsx (fonts, metadata, nav + footer), page.tsx, globals.css (the one CSS entry)
+  app/                 routes: layout.tsx (fonts, metadata), page.tsx (/), contact/page.tsx, globals.css (the one CSS entry)
   components/
-    layout/            site chrome: site-nav, site-footer and their links
+    layout/            site chrome: site-nav, site-footer, announcement-bar and their links (each page renders its own)
+    sections/          sections used by more than one page: cta
     ui/                shared building blocks: scramble-button, eyebrow, section-header, split-heading, glyph-field…
-  config/              site-wide settings: site.ts (copy, links), fonts.ts (next/font)
+  config/              site-wide settings: site.ts (copy, nav and footer links), fonts.ts (next/font)
   lib/                 framework-free helpers, reusable anywhere
     dom/               disposer, media queries, root scale, restoring DOM after an effect
     effects/           effect-scope: what every page effect gets (motion preference, teardown, GSAP context)
@@ -47,6 +48,7 @@ src/
       effects/         the page's behaviour, one folder per section; init-home-page.ts starts them in order
       lib/             page-specific logic: the calculator's pricing model, the why-section channel
       styles/          section styles and their breakpoints
+    contact/           the contact page (/contact): the same layout (components, data, effects, lib, styles)
   styles/              shared styles: tokens, reset, shared components, chrome, shared breakpoints
 public/assets/img/     images and SVG artwork
 ```
@@ -72,3 +74,6 @@ public/assets/img/     images and SVG artwork
 - File names are kebab-case (`site-nav.tsx`, `calculator-model.ts`); components are PascalCase exports.
 - Content and numbers go in `data/`; pure logic in `lib/`; DOM behaviour in `effects/`; markup in `components/`.
 - Page-specific code lives in its module (`modules/<page>`); anything shared by two pages moves to `src/components` or `src/lib`.
+- Links to another page go through `route()` (`lib/utils/route.ts`), files in `public/` through `asset()` / `img()`:
+  both add the GitHub Pages base path.
+- Responsive layouts are derived from the desktop frames by the rules in `CLAUDE.md`.

@@ -1,11 +1,21 @@
 import { ScrambleButton } from "@/components/ui/scramble-button";
 import { SplitHeading } from "@/components/ui/split-heading";
-import { FOOTER_COLUMNS, site } from "@/config/site";
+import { FOOTER_COLUMNS, site, type SiteLink } from "@/config/site";
 import { img } from "@/lib/utils/asset";
+import { route } from "@/lib/utils/route";
 import { FooterLink } from "./footer-link";
 
+interface SiteFooterProps {
+  /** the button under the headline (default: "Get in touch", by email) */
+  cta?: SiteLink;
+  /** link columns (default: the home page's) */
+  columns?: SiteLink[][];
+}
+
+const DEFAULT_CTA: SiteLink = { label: "Get in touch", href: `mailto:${site.contactEmail}` };
+
 /** Lime footer, sticky under the page: the content above slides up off it like a sheet. */
-export function SiteFooter() {
+export function SiteFooter({ cta = DEFAULT_CTA, columns = FOOTER_COLUMNS }: SiteFooterProps) {
   return (
     <footer className="footer">
       <div className="footer__main" data-footer="">
@@ -16,14 +26,14 @@ export function SiteFooter() {
                 STRONGEST FOUNDATION
               </SplitHeading>
               <div className="footer__btn-wrap">
-                <ScrambleButton variant="dark" href={`mailto:${site.contactEmail}`} label="Get in touch" />
+                <ScrambleButton variant="dark" href={route(cta.href)} label={cta.label} />
               </div>
             </div>
             <img className="footer__logo" src={img("footer-logo.svg")} alt={site.name} loading="lazy" width={268} height={260} data-footer-logo="" />
           </div>
           <div className="footer__nav">
             <div className="footer__cols">
-              {FOOTER_COLUMNS.map((links, i) => (
+              {columns.map((links, i) => (
                 <div className="footer__col" key={i}>
                   {links.map((link) => (
                     <FooterLink key={link.label} {...link} />

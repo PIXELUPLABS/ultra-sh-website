@@ -8,7 +8,10 @@ export const site = {
 
 export interface SiteLink {
   label: string;
+  /** "#id" on the same page, "/path" for another page of the site (route() adds the base path), or a full URL */
   href: string;
+  /** opens outside the site: the nav shows an arrow beside it */
+  external?: boolean;
 }
 
 /** The page's own sections, named as in their eyebrows. */
@@ -32,4 +35,41 @@ export const FOOTER_COLUMNS: SiteLink[][] = [
     { label: "Careers/", href: "#top" },
   ],
   [{ label: "Contact/", href: "#get-started" }],
+];
+
+/* ---- inner pages (the newer chrome in the Figma file: contact, and pages after it) ----
+   There are no Pricing, Compare, Docs, Status, Blog, Careers, sign-in or dashboard pages yet, so these
+   point at the closest part of the home page; change them here when those pages exist. */
+
+/** The thin bar above the nav. */
+export const ANNOUNCEMENT = {
+  text: "Introducing Ultra.sh sandboxes for AI agents.",
+  /** `context` is read out by screen readers after the label (the link on its own says only "Learn more") */
+  link: { label: "Learn more", context: "about Ultra.sh sandboxes", href: "/" },
+} as const;
+
+export const SITE_NAV_LINKS: SiteLink[] = [
+  { label: "Pricing", href: "/#calculator" },
+  { label: "Compare", href: "/#performance" },
+  { label: "Docs", href: "/#why", external: true },
+];
+
+/** Right side of the nav: a plain link, then the lime call to action. */
+export const SITE_NAV_ACTIONS = {
+  secondary: { label: "Sign in", href: "/#calculator" },
+  primary: { label: "Create a sandbox", href: "/#calculator" },
+} as const;
+
+export const SITE_FOOTER_COLUMNS: SiteLink[][] = [
+  [
+    { label: "Pricing/", href: "/#calculator" },
+    { label: "Regions/", href: "/contact#locations" },
+    { label: "Docs/", href: "/#why" },
+  ],
+  [
+    { label: "Status/", href: "/" },
+    { label: "Blog/", href: "/" },
+    { label: "Careers/", href: "/" },
+  ],
+  [{ label: "Contact/", href: "/contact" }],
 ];

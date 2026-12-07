@@ -1,11 +1,11 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes } from "react";
 import { cx } from "@/lib/utils/cx";
 
-type Variant = "light" | "dark" | "ink";
+type Variant = "light" | "dark" | "ink" | "lime";
 
 interface BaseProps {
   label: string;
-  /** light: white outline on black · dark: black on lime · ink: black outline on cream */
+  /** light: white outline on black · dark: black on lime · ink: black outline on cream · lime: filled lime, dark label */
   variant: Variant;
   size?: "md" | "sm";
   /** fades up as it scrolls into view */

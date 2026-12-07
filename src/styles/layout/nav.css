@@ -37,3 +37,24 @@
 .nav__ext { position: relative; width: 0.902344rem; height: 0.902344rem; transition: transform 0.45s var(--ease-out), filter 0.45s var(--ease-out); }
 .nav__link:hover .nav__ext, .nav__link:focus-visible .nav__ext { transform: translate(0.2rem, -0.2rem); filter: invert(1); }
 .nav__link:focus-visible { outline: none; }
+
+/* inner pages: links + a plain action on one row, the lime call to action at the right end */
+.nav__row { flex: 1; min-width: 0; display: flex; height: 5.4rem; }
+.nav__row .nav__links { flex: 1; }
+.nav__link--ext { gap: 0.4rem; }
+.nav__arrow { position: relative; width: 1.2rem; height: 1.2rem; transition: transform 0.45s var(--ease-out), filter 0.45s var(--ease-out); }
+.nav__link:hover .nav__arrow, .nav__link:focus-visible .nav__arrow { transform: translate(0.2rem, -0.2rem); filter: invert(1); }
+.nav__link--action { border-left: 1px solid var(--line); border-right: 0; }
+.nav__cta {
+  position: relative; flex: none; display: flex; align-items: center; justify-content: center; gap: 1.6rem;
+  width: 22.4rem; height: 5.4rem; padding: 0 2.8rem; background: var(--lime); color: #0a0a0a;
+  font: 500 1.4rem/1 var(--f-mono); text-transform: uppercase; white-space: nowrap;
+  transition: background-color 0.35s var(--ease-out);
+}
+.nav__cta-dot { flex: none; width: 0.8rem; height: 0.8rem; background: #0a0a0a; transition: transform 0.45s var(--ease-out); }
+.nav__cta:hover, .nav__cta:focus-visible { background: #fff; }
+.nav__cta:hover .nav__cta-dot, .nav__cta:focus-visible .nav__cta-dot { transform: rotate(90deg); }
+.nav__cta:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+/* under the announcement bar: a line above as well (the design's 1px border between the two) */
+.nav--inner .nav__inner { height: 5.6rem; border-top: 1px solid var(--line); }
+.nav--inner .nav__link, .nav--inner .nav__cta { letter-spacing: 0; }
