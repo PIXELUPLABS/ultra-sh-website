@@ -23,6 +23,10 @@ export function initInnerPage(...pageEffects: Array<(scope: EffectScope) => void
     initGlyphFields(scope);
     initHoverScramble(scope);
     initSmoothScroll(scope, document.querySelector<HTMLElement>("[data-nav]"));
+    // images and artwork can't be dragged off the page (the CSS covers Chrome and Safari; this, Firefox)
+    scope.on(document, "dragstart", (e) => {
+      if (e.target instanceof Element && e.target.closest("img, svg")) e.preventDefault();
+    });
     pageEffects.forEach((init) => init(scope));
 
     // the page is already visible (see styles/components/split-head.css); once the fonts are in, drop the
