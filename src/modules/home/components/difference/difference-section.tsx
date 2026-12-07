@@ -3,9 +3,9 @@ import { Notch } from "@/components/ui/notch";
 import { ScrambleButton } from "@/components/ui/scramble-button";
 import { SplitHeading } from "@/components/ui/split-heading";
 import { cx } from "@/lib/utils/cx";
-import { img } from "@/lib/utils/asset";
 import { route } from "@/lib/utils/route";
 import { DIFFERENCE_COPY, DIFFERENCE_ROWS } from "../../data/difference";
+import { DifferenceArt } from "./difference-art";
 
 /** 03 · The difference: three rows, each an illustration between its number and its point. */
 export function DifferenceSection() {
@@ -25,7 +25,7 @@ export function DifferenceSection() {
         <article className="hp-diff__row" key={row.code} aria-labelledby={`diff-${row.code}`}>
           <p className="hp-diff__code">{row.code}</p>
           <div className="hp-diff__art">
-            <img src={img(row.image)} alt={row.alt} width={695} height={540} loading="lazy" />
+            <DifferenceArt name={row.art} alt={row.alt} />
           </div>
           <div className={cx("hp-diff__card", row.lowered && "hp-diff__card--lowered")}>
             <h3 className="hp-diff__title-sm" id={`diff-${row.code}`}>
