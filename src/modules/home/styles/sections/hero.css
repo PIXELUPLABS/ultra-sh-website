@@ -1,41 +1,81 @@
-/* ---------- 01 hero ---------- */
-.hero { position: relative; height: 80rem; overflow: hidden; border-bottom: 1px solid var(--line); background: #000; }
-.hero__pattern { position: absolute; left: 37.3rem; top: 33rem; width: 106.7rem; height: 53.8rem; opacity: 0.7; }
-.hero__pattern img { width: 100%; height: 100%; }
-
-/* live Beam Loop glyph fields (hero + CTA); the static artwork shows until WebGL2 takes over */
-.glyph-live { position: absolute; display: block; opacity: 0; transition: opacity 0.6s ease; }
-[data-glyph-host].is-live .glyph-live { opacity: 1; }
-/* same stepped silhouette as the original artwork (its alpha mask): a block at the top-left, then
-   the full width from 21.19% down; also limits hover to that shape. 0.7 = the artwork's baked alpha */
-/* the library blocks touch on interactive fields; keep page scrolling on touch-screen laptops */
-.glyph-live { touch-action: pan-y !important; }
-/* the canvas is drawn 1:1 in device pixels; at fractional page offsets the browser would otherwise
-   resample it bilinearly and soften every glyph by half a pixel */
-.glyph-live { image-rendering: pixelated; }
-.hero__pattern .glyph-live {
+/* ---------- home: 01 hero ---------- */
+/* positions of the art and rules are from the top of the frame, under its 1px top line */
+.hp-hero { position: relative; padding: 0 2.4rem; background: #000; border-top: 1px solid var(--line); overflow: hidden; }
+.hp-hero__pattern { position: absolute; left: 37.3rem; top: 62.2rem; width: 106.7rem; height: 45.9rem; opacity: 0.7; }
+.hp-hero__pattern img { width: 100%; height: 100%; }
+/* the art's stepped silhouette: a block at the top-left, then the full width from 21.19% down */
+.hp-hero__pattern .glyph-live {
   inset: 0; width: 100%; height: 100%;
   clip-path: polygon(0 0, 21.51% 0, 21.51% 21.19%, 100% 21.19%, 100% 100%, 0 100%);
 }
-.hero__pattern.is-live .glyph-live { opacity: 0.8; }   /* thinner strokes at 16px cells; matches the art's brightness */
-.hero__pattern.is-live img { visibility: hidden; }
-.hero__glow {
-  position: absolute; left: 25.724rem; top: 25.284rem; width: 154.804rem; height: 74.907rem;
-  display: flex; align-items: center; justify-content: center;
-  mix-blend-mode: overlay; pointer-events: none;
+.hp-hero__pattern.is-live .glyph-live { opacity: 0.8; }
+.hp-hero__pattern.is-live img { visibility: hidden; }
+.hp-hero__glow {
+  position: absolute; left: 25.724rem; top: 54.484rem; width: 154.804rem; height: 74.907rem;
+  display: flex; align-items: center; justify-content: center; mix-blend-mode: overlay; pointer-events: none;
 }
-.hero__glow .rot { width: 34.6854rem; height: 151.0914rem; transform: rotate(-74.03deg); }
-.hero__bar { position: absolute; left: 141.7rem; top: -4.5rem; width: 13.7rem; height: 25.4rem; transform-origin: top; }
-.hero__mark { position: absolute; left: 3.6rem; top: 3.2rem; width: 102rem; height: 14.6rem; }
-.hero__mark .mask { display: block; width: 100%; height: 100%; overflow: hidden; }
-.hero__mark img { width: 100%; height: 100%; }
-.hero__coords {
-  position: absolute; left: 79.1rem; top: 21rem; width: 27.7rem; padding: 1.2rem;
-  display: flex; flex-direction: column; align-items: flex-end; gap: 0.4rem;
-  font: 400 1.2rem/normal var(--f-mono); letter-spacing: 0.024rem; text-transform: uppercase; white-space: nowrap;
+.hp-hero__glow .rot { width: 34.6854rem; height: 151.0914rem; transform: rotate(-74.03deg); }
+.hp-hero__strip { position: absolute; left: 141.6rem; top: -0.2rem; width: 2.4rem; height: 54.4rem; background: #dcff00; }
+
+/* top row: headline, install box and calls to action | the intro */
+.hp-hero__top { position: relative; display: flex; height: 54.4rem; }
+.hp-hero__head { flex: none; width: 104.4rem; display: flex; flex-direction: column; gap: 5.2rem; padding: 8rem 1.2rem 4rem; }
+.hp-hero__title {
+  font: 500 6rem/1.2 var(--f-display); letter-spacing: -0.24rem; text-transform: uppercase; color: #fff; white-space: nowrap;
 }
-.hero__coords p { opacity: 0.5; }
-.hero__cta { position: absolute; left: 108.1rem; top: 39.4rem; }
-.hero__info { position: absolute; left: 3.6rem; top: 65.7rem; width: 17.4rem; display: flex; flex-direction: column; align-items: flex-start; gap: 3.3rem; }
-.hero__tags { font: 400 1.2rem/1.4 var(--f-mono); letter-spacing: -0.036rem; text-transform: uppercase; white-space: nowrap; }
-.hero__layers { width: 3.94885rem; height: 4.41342rem; }
+.hp-hero__start { width: 56rem; display: flex; flex-direction: column; gap: 2.4rem; }
+.hp-hero__ctas { display: flex; gap: 0.8rem; margin-top: -1.2rem; }
+.hp-hero__btn { width: 27.6rem; padding: 0.6rem 1.4rem; }
+.hp-hero__btn--outline { background: #000; }
+.hp-hero__note { font: 400 1.2rem/normal var(--f-sans); color: rgba(255, 255, 255, 0.6); }
+.hp-hero__intro {
+  flex: 1; min-width: 0; align-self: flex-end; padding: 4rem 1.1rem 4rem 1.2rem;   /* 1px more line: the first line is 0.4px wider here than in Figma */
+  font: 400 1.6rem/1.3 var(--f-sans); letter-spacing: -0.016rem; color: rgba(255, 255, 255, 0.85);
+}
+
+/* the install command */
+.hp-install { background: #000; border: 1px solid var(--line); }
+.hp-install__tabs { display: flex; border-bottom: 1px solid var(--line); }
+.hp-install__tab {
+  display: flex; align-items: center; gap: 0.8rem; height: 3.6rem; padding: 0 1.6rem;
+  border: 0; border-right: 1px solid var(--line); background: none; cursor: pointer;
+  font: 400 1.2rem/normal var(--f-mono); color: rgba(255, 255, 255, 0.45); transition: color 0.2s ease;
+}
+.hp-install__tab:hover { color: rgba(255, 255, 255, 0.8); }
+.hp-install__tab.is-on { color: #fff; }
+.hp-install__tab.is-on::before { content: ""; flex: none; width: 0.6rem; height: 0.6rem; background: var(--lime); }
+.hp-install__tab:focus-visible, .hp-install__copy:focus-visible { outline: 2px solid var(--lime); outline-offset: -2px; }
+.hp-install__cmd { display: flex; height: 5.4rem; }
+.hp-install__line {
+  flex: 1; min-width: 0; display: flex; align-items: center; padding: 0 1.6rem; overflow: hidden;
+  font: 500 1.4rem/normal var(--f-mono); color: #fff; white-space: nowrap;
+}
+.hp-install__prompt { color: var(--lime); white-space: pre; }
+.hp-install__line code { font: inherit; }
+.hp-install__copy {
+  flex: none; padding: 0 1.6rem; border: 0; border-left: 1px solid var(--line); background: none; cursor: pointer;
+  font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.7); transition: color 0.2s ease;
+}
+.hp-install__copy:hover { color: #fff; }
+
+/* middle row: the trust line | the sandbox's status, over the glyph field */
+.hp-hero__mid { position: relative; display: flex; height: 54rem; }
+.hp-hero__mid::after { content: ""; flex: none; width: 34.8rem; }
+.hp-hero__trust { flex: none; width: 20rem; display: flex; flex-direction: column; justify-content: flex-end; gap: 3.2rem; padding: 4rem 1.2rem; }
+.hp-hero__trust img { width: 3.94885rem; height: 4.41342rem; }
+.hp-hero__status {
+  flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-end; padding: 1.2rem;
+  font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.7); text-align: right; white-space: nowrap;
+}
+
+/* the proof strip */
+.hp-proofs { position: relative; display: flex; list-style: none; }
+.hp-proof {
+  position: relative; flex: 1 1 0; min-width: 0; height: 20rem; display: flex; flex-direction: column; justify-content: flex-end; gap: 1rem;
+  padding: 2rem 1.2rem; background: #000; border: 1px solid var(--line-soft); border-left: 0; overflow: hidden;
+}
+.hp-proof:nth-child(2) { gap: 0.6rem; }
+.hp-proof--empty { padding: 4rem 1.2rem; }
+.hp-proof__icon { position: absolute; left: 1.2rem; top: 1.5rem; width: 2.532rem; height: 2.532rem; }
+.hp-proof__title { font: 500 2rem/1.3 var(--f-sans); letter-spacing: -0.06rem; color: #fff; white-space: nowrap; }
+.hp-proof__text { min-height: 3.2rem; font: 400 1.4rem/1.3 var(--f-sans); letter-spacing: -0.014rem; color: rgba(255, 255, 255, 0.6); }

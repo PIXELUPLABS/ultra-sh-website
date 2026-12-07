@@ -14,7 +14,7 @@ export const INNER_PAGE_CTA: ComponentProps<typeof CtaSection> = {
     </>
   ),
   titleIndent: true,
-  button: { label: "Connect a sandbox", href: "/#calculator" },
+  button: { label: "Connect a sandbox", href: "/#pricing" },
   layout: "wide",
   art: [{}, { src: "cta-bg-3.webp", className: "cta__img3" }, { src: "cta-bg-contact.webp", className: "cta__img2" }],
 };

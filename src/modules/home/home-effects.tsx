@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect } from "react";
-import { initHomePage } from "./effects/init-home-page";
+import { initInnerPage } from "@/lib/effects/init-inner-page";
+import { initPerformanceChart } from "./effects/performance-chart";
+import { initHeadlineReveals } from "./effects/headline-reveals";
+import { initInstallBox } from "./effects/install-box";
 
-/**
- * The home page's behaviour. The sections are static server-rendered markup; this starts their
- * interactions and scroll motion once the page is in the browser, and undoes them on unmount.
- */
+/** The home page's behaviour: the shared page start-up, the install box, the chart and the headline reveals. */
 export function HomeEffects() {
-  useEffect(() => initHomePage(), []);
+  useEffect(() => initInnerPage(initInstallBox, initPerformanceChart, initHeadlineReveals), []);
   return null;
 }

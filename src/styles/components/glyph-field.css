@@ -1,0 +1,9 @@
+/* live Beam Loop glyph fields (components/ui/glyph-field.tsx: the home hero, the CTA); the static artwork
+   shows until WebGL2 takes over */
+.glyph-live { position: absolute; display: block; opacity: 0; transition: opacity 0.6s ease; }
+[data-glyph-host].is-live .glyph-live { opacity: 1; }
+/* the library blocks touch on interactive fields; keep page scrolling on touch-screen laptops */
+.glyph-live { touch-action: pan-y !important; }
+/* the canvas is drawn 1:1 in device pixels; at fractional page offsets the browser would otherwise
+   resample it bilinearly and soften every glyph by half a pixel */
+.glyph-live { image-rendering: pixelated; }

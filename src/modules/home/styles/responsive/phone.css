@@ -1,44 +1,39 @@
+/* home on phones: one column throughout; the two wide tables scroll sideways inside their frames with
+   their first column pinned */
 @media (max-width: 600px) {
-  .pcard__art { height: 26rem; }
-  .pill { zoom: 0.56; }   /* the drawing and its callouts fit a 375px card */
-  .plans__table thead th:nth-child(1) { width: 9.6rem; }   /* narrower size column: all five fit a phone's card */
-  /* chart rows stack: name and score on one line, the bar full width beneath with a smaller fan, so
-     the bar keeps a desktop-like length against its fan */
-  .prow { flex-wrap: wrap; height: auto; padding: 1.2rem 0 0.4rem; }
-  .prow:last-child { height: auto; }
-  .prow__name { flex: 1; width: auto; margin: 0; font-size: 1.4rem; }
-  .prow__val { padding-left: 0; font-size: 1.4rem; }
-  .prow__bar { order: 3; flex: 0 0 100%; height: 3.4rem; margin-top: 0.4rem; }
-  .prow__track, .prow__fill { top: 1.05rem; height: 1.3rem; border-radius: 0.3rem; }
-  .prow__fan { width: 3.4rem; height: 3.4rem; }
-  /* scaled with the drawing like everywhere else, but never under 8px on screen */
-  .pco__tag { font-size: max(1.2rem, calc(8px / 0.56)); }
+  .hp-hero__title { font-size: 2.4rem; letter-spacing: -0.08rem; }
+  .hp-hero__ctas { flex-direction: column; }
+  .hp-hero__btn { width: 100%; }
+  .hp-hero__mid { flex-direction: column; align-items: stretch; }
+  .hp-hero__status { order: -1; padding-bottom: 0; }
+  .hp-proofs { flex-direction: column; }
+  .hp-proof, .hp-proof:nth-child(2) { height: auto; min-height: 14rem; padding-top: 6rem; border-left: 1px solid var(--line-soft); border-top: 0; }
+  .hp-proof:nth-child(2) { border-top: 1px solid var(--line-soft); }
 
-  /* ---- phone type scale and spacing: headings and figures a step down from the tablet sizes (they
-     ran 27–38px on a 375px screen), long paragraphs a touch smaller, section padding tightened ---- */
-  .gpu__title { font-size: 2.2rem; letter-spacing: -0.08rem; }
-  .pcard__title { font-size: 2.1rem; letter-spacing: -0.08rem; }
-  .cta__title { font-size: 2.6rem; letter-spacing: -0.09rem; }
-  .stat { min-height: 15rem; }
-  .stat__value { font-size: 3rem; letter-spacing: -0.1rem; }
-  .saving__value b { font-size: 3.2rem; }
-  .pcard__text, .perf__note, .why__text, .incl li, .cta__text { font-size: 1.5rem; }
-  /* partner tiles: name and mark scaled to the half-width tile (SERVER ran past its edge) */
-  .tile__name { font-size: 1.8rem; }
-  .tile__brand { gap: 0.8rem; }
-  .tile:nth-child(2) .tile__brand img { width: 2.4rem; height: 2.351rem; }
-  .tile:nth-child(3) .tile__brand img { width: 7.226rem; height: 2.24rem; }
-  .tile:nth-child(4) .tile__brand img, .tile:nth-child(5) .tile__brand img { width: 2.4rem; height: 2.4rem; }
+  .hp-perf .hp-lead { flex-direction: column; align-items: flex-start; }
+  .hp-figure { font-size: 3.6rem; letter-spacing: -0.12rem; }
+  .hp-diff__title-sm { font-size: 2.2rem; letter-spacing: -0.08rem; }
 
-  .problem { padding-bottom: 6rem; }
-  .pcard__copy { gap: 2.4rem; }
-  .lsec { padding: 3.2rem 1.6rem 4.8rem; }
-  .lsec__heading { padding: 1.6rem 1.2rem 3.2rem; }
-  .partners { padding: 3.2rem 1.6rem 6rem; }
-  .cta__lead { padding-bottom: 4rem; }
-  .cta__action { padding: 6.4rem 1.2rem 2rem; }
-  /* phone: the notch under the CTA is one flat black band, full width with a straight bottom edge
-     (the two diagonal-ended pieces met in a step at the right) */
-  .cta__notch { background: #000; }
-  .cta__notch-a, .cta__notch-b { display: none; }
+  .hp-feat__grid { grid-template-columns: minmax(0, 1fr); }
+  .hp-feat__card, .hp-feat__card:nth-child(odd), .hp-feat__card:nth-last-child(-n + 2) { min-height: 0; border-right: 0; border-bottom: 1px solid rgba(10, 10, 10, 0.12); }
+  .hp-feat__card:last-child { border-bottom: 0; }
+  .hp-feat__soon { flex-direction: column; }
+  .hp-feat__soon-item { border-right: 0; border-bottom: 1px dashed rgba(10, 10, 10, 0.2); padding: 2.4rem 1.2rem; }
+  .hp-feat__soon-item:last-child { border-bottom: 0; }
+
+  .hp-prices__scroll { overflow-x: auto; overscroll-behavior-x: contain; margin: 0 -1.2rem; padding: 0 1.2rem; }
+  .hp-prices__table { width: 62rem; }
+  .hp-prices__table thead th:nth-child(1) { width: 16rem; }
+  .hp-prices__table tr > :first-child { position: sticky; left: -1.2rem; z-index: 1; background: #e5e6d9; }
+  .hp-prices__table tbody tr.is-ultra > :first-child { background: #a5ba21; }
+  .hp-sizes { overflow-x: auto; overscroll-behavior-x: contain; }
+  .hp-sizes__table { width: 52rem; }
+  .hp-sizes__table tr > :first-child { position: sticky; left: -1.2rem; z-index: 1; background: #0d0d0d; }
+
+  .hp-plan, .hp-plan:nth-child(2) { flex: 1 1 100%; border-right: 0; }
+  .hp-plan:nth-child(2) { border-top: 1px solid var(--line-soft); }
+  .hp-plan__price b { font-size: 4rem; letter-spacing: -0.16rem; }
+
+  .hp-why__cards { flex-direction: column; }
+  .hp-why__card { flex: none; min-height: 30rem; }
 }

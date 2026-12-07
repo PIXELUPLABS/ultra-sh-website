@@ -33,4 +33,11 @@ every page (worked out on the home page and the contact page):
 - **Wide comparison tables** (a feature column and several provider columns): fit on tablet with the feature
   column at 30% and its text wrapping; on phones the table keeps readable columns and scrolls sideways inside
   its frame, the feature column pinned.
+- **Hero with a glyph field behind its lower half** (home): headline, install box, buttons and intro first, then
+  the field as its own full-width row, then the trust line and status, then the proofs (three across on
+  tablet, stacked on phones). Purely decorative strips and glows are dropped.
+- **Illustration rows** (number | illustration | point): the number, the illustration full width at its own
+  proportions, then the point and its button.
+- **Plan cards with a table in the last one**: two to a row on tablet, the last across both on its side
+  (name and price left, its table right); one column on phones.
 - **Tap targets**: 4.4rem (44px) or more, including icon buttons (extend the hit area with a pseudo-element).

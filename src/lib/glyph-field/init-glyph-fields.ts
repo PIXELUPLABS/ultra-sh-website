@@ -82,10 +82,28 @@ export function initGlyphFields(scope: EffectScope): void {
     return r.top < vh * 2 && r.bottom > -vh;
   };
 
+  // touch screens (no hover, so the field is idle motion only): a field already near the viewport starts on
+  // the visitor's first scroll, touch or key rather than during load, which kept the main thread busy
+  // while the page was starting; its static art shows until then and the live field fades in over it
+  const afterFirstInput = (start: () => void) => {
+    let done = false;
+    const go = () => {
+      if (done) return;
+      done = true;
+      events.forEach((t) => window.removeEventListener(t, go));
+      start();
+    };
+    const events = ["scroll", "touchstart", "pointerdown", "keydown", "wheel"] as const;
+    events.forEach((t) => window.addEventListener(t, go, { passive: true, once: true }));
+    scope.add(() => events.forEach((t) => window.removeEventListener(t, go)));
+  };
+
   document.querySelectorAll<HTMLCanvasElement>("[data-glyph-field]").forEach((cv) => {
     if (cv.offsetWidth && cv.offsetHeight) {
-      if (isNear(cv)) startField(cv);
-      else startWhenNear(cv);
+      if (isNear(cv)) {
+        if (finePointer) startField(cv);
+        else afterFirstInput(() => startField(cv));
+      } else startWhenNear(cv);
       return;
     }
     // hidden in this layout (the GPU side below 900px): start it once it gets a size, e.g. after the

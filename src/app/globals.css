@@ -16,6 +16,7 @@
 @import "../styles/components/button.css";
 @import "../styles/components/slider.css";
 @import "../styles/components/benchmark-row.css";
+@import "../styles/components/glyph-field.css";
 
 /* site chrome */
 @import "../styles/layout/announcement.css";
@@ -23,15 +24,14 @@
 @import "../styles/layout/footer.css";
 
 /* home sections, top to bottom */
+@import "../modules/home/styles/sections/shared.css";
 @import "../modules/home/styles/sections/hero.css";
-@import "../modules/home/styles/sections/gpu.css";
-@import "../modules/home/styles/sections/stats.css";
-@import "../modules/home/styles/sections/problem.css";
-@import "../modules/home/styles/sections/light-section.css";
 @import "../modules/home/styles/sections/performance.css";
-@import "../modules/home/styles/sections/calculator.css";
+@import "../modules/home/styles/sections/difference.css";
+@import "../modules/home/styles/sections/features.css";
+@import "../modules/home/styles/sections/prices.css";
+@import "../modules/home/styles/sections/pricing.css";
 @import "../modules/home/styles/sections/why.css";
-@import "../modules/home/styles/sections/partners.css";
 @import "../styles/sections/cta.css";
 
 /* contact sections, top to bottom */
@@ -60,9 +60,7 @@
 
 /* breakpoints */
 @import "../styles/responsive.css";
-@import "../modules/home/styles/responsive/tablet-and-phone.css";
-@import "../modules/home/styles/responsive/tablet.css";
-@import "../modules/home/styles/responsive/phone.css";
+@import "../styles/shared-small-screens.css";
 @import "../modules/contact/styles/responsive/tablet-and-phone.css";
 @import "../modules/contact/styles/responsive/phone.css";
 @import "../modules/blog/styles/responsive/tablet-and-phone.css";
@@ -71,4 +69,6 @@
 @import "../modules/company/styles/responsive/phone.css";
 @import "../modules/compare/styles/responsive/tablet-and-phone.css";
 @import "../modules/compare/styles/responsive/phone.css";
+@import "../modules/home/styles/responsive/tablet-and-phone.css";
+@import "../modules/home/styles/responsive/phone.css";
 @import "../styles/base/reduced-motion.css";

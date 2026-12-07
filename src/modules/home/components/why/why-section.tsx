@@ -1,45 +1,70 @@
+import { SplitHead } from "@/components/sections/split-head";
 import { Eyebrow } from "@/components/ui/eyebrow";
-import { GridLine } from "@/components/ui/grid-line";
-import { Notch } from "@/components/ui/notch";
-import { WHY_POINTS } from "../../data/why";
-import { WhyArt } from "./why-art";
+import { SplitHeading } from "@/components/ui/split-heading";
+import { cx } from "@/lib/utils/cx";
+import { img } from "@/lib/utils/asset";
+import { WHY_COPY, WHY_STATS } from "../../data/why";
 
-/**
- * 06 · Why Ultra: three points beside the server drawing. Desktop: the section holds (pinned) while
- * each point lights up and the lime bar moves to it. Tablets / phones: the stage stays on screen
- * (sticky) while the section scrolls past, and the points switch in place the same way
- * (effects/why/why-points.ts).
- */
+/** 07 · Why Ultra.sh (cream): three figures; the customers card glows lime. */
 export function WhySection() {
   return (
-    <section className="why" id="why">
-      {/* runs from the left edge to the server's bottom-left edge, which crosses this height at 75rem */}
-      <GridLine axis="h" style={{ top: "calc(56.8rem + var(--why-pad, 0px))", right: "auto", width: "75.1rem" }} />
-      <div className="why__stage">
-        <div className="why__head">
-          <Eyebrow label="Why Ultra?" bracket="lime" />
-        </div>
-        <div className="why__body" data-why="">
-          <div className="why__texts">
-            {WHY_POINTS.map((text) => (
-              <p className="why__text" data-why-text="" key={text}>
-                {text}
-              </p>
+    <section className="inner-section hp-light hp-why" id="why" aria-labelledby="why-title">
+      <SplitHead
+        light
+        lead={
+          <>
+            <Eyebrow label={WHY_COPY.eyebrow} bracket="olive" dark />
+            <p className="split-head__text">{WHY_COPY.text}</p>
+          </>
+        }
+      >
+        <SplitHeading id="why-title" className="split-display hp-title" indent="2.7em">
+          We built the cloud
+          <br />
+          <span className="split-dim hp-why__dim">we wanted.</span>
+        </SplitHeading>
+      </SplitHead>
+      <span className="hp-why__node" aria-hidden="true"></span>
+      <div className="hp-why__body">
+        <div className="hp-why__lead">
+          <p className="hp-mono-lines hp-mono-lines--ink">
+            {WHY_COPY.network.map((l) => (
+              <span key={l}>{l}</span>
             ))}
-          </div>
-          <div className="why__bars" aria-hidden="true">
-            {WHY_POINTS.map((text) => (
-              <span key={text}>
-                <i></i>
-              </span>
-            ))}
-          </div>
+          </p>
+          <img src={img("home/icon-stack.svg")} alt="" width={40} height={40} />
         </div>
-        <WhyArt />
+        <ul className="hp-why__cards">
+          {WHY_STATS.map((s) => (
+            <li className={cx("hp-why__card", s.glow && "hp-why__card--glow")} key={s.figure}>
+              {s.glow && (
+                <>
+                  <span className="hp-why__lines" aria-hidden="true">
+                    <img src={img("home/why-glow-lines.svg")} alt="" loading="lazy" />
+                  </span>
+                  <span className="hp-why__glow" aria-hidden="true">
+                    <span>
+                      <img src={img("home/why-glow.svg")} alt="" loading="lazy" />
+                    </span>
+                  </span>
+                </>
+              )}
+              <img className="hp-why__icon" src={img("home/node-light.svg")} alt="" width={25.32} height={25.32} />
+              <div className="hp-why__copy">
+                <p className="hp-figure">{s.figure}</p>
+                <p className="hp-why__caption">
+                  <span aria-hidden="true">/</span>
+                  <span>
+                    <span className="hp-why__label">{s.label}</span>
+                    <span className="hp-why__sub">{s.sub}</span>
+                  </span>
+                </p>
+                <p className="hp-why__text">{s.text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
-      <GridLine axis="v" style={{ left: "48.8rem", top: 0, bottom: 0 }} />
-      <Notch src="notch-why-bottom.svg" position="bl" />
-      <Notch src="notch-why-top.svg" position="tl" />
     </section>
   );
 }

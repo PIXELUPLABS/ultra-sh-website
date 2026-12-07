@@ -1,0 +1,57 @@
+/* Small-screen rules for shared pieces: the CTA, the benchmark chart rows and the stepped sliders. They
+   lived with the previous home page's breakpoints; moved here unchanged and in the same order when the
+   home page was redesigned, so the other pages render exactly as before. */
+@media (max-width: 900px) {
+  /* chart: desktop's proportions (the fan about a tenth of the bar, the track a little under half the
+     fan), scaled to the narrower row */
+  .prow { width: 100%; height: 5.6rem; }
+  .prow__name { width: 11rem; margin-right: 1rem; font-size: 1.6rem; }
+  .prow__bar { flex: 1; min-width: 0; width: auto; height: 4.2rem; }
+  .prow__track, .prow__fill { top: 1.25rem; height: 1.6rem; }
+  .prow__fan { width: 4.2rem; height: 4.2rem; }
+  .prow__val { padding-left: 1.4rem; font-size: 1.6rem; }
+  .slider__ctl { --w: calc(100% - 0.2rem); flex: 1; width: auto; }
+  .slider__out { width: 10rem; }
+
+  .cta { padding: 0 1.6rem; }
+  .cta__bg { left: 0; width: 100%; height: 100%; }
+  .cta__field { left: 1.6rem; right: 0; width: auto; height: 100%; clip-path: inset(0.1rem 0 0.1rem 0.1rem); }   /* out to the right edge */
+  .cta__top { height: auto; }
+  /* flex: 1 + min-width 0, so the sentence wraps to the column (as a fixed-basis item it took its one-line
+     width, 454px on a phone, and ran off the screen) */
+  .cta__lead { flex: 1 1 auto; min-width: 0; width: auto; height: auto; padding: 1.6rem 1.2rem 6rem; border-right: 0; }
+  .cta__bottom { height: auto; padding-left: 0; }
+  .cta__action { padding: 10rem 1.2rem 2rem; }
+  .cta__title { font-size: 3.4rem; letter-spacing: -0.12rem; }
+  .cta__notch-a { width: calc(100% - 37rem); }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+  /* the notch under the CTA: one black band whose right end slants at the same angle as the cream
+     notches (run ≈ 1.09 × height, 91.6 : 84). The stretched SVG pieces made it almost vertical here */
+  .cta__notch { top: calc(100% - 0.1rem); height: 9.7rem; background: #000; clip-path: polygon(0 0, 100% 0, calc(100% - 10.47rem) 100%, 0 100%); }
+  .cta__notch-a, .cta__notch-b { display: none; }
+  /* the CTA's column takes the heading's width, so its button ends where the heading's longest line
+     does instead of running across the section */
+  .cta__action { flex: 0 1 auto; }
+}
+
+@media (max-width: 600px) {
+  /* chart rows stack: name and score on one line, the bar full width beneath with a smaller fan, so
+     the bar keeps a desktop-like length against its fan */
+  .prow { flex-wrap: wrap; height: auto; padding: 1.2rem 0 0.4rem; }
+  .prow:last-child { height: auto; }
+  .prow__name { flex: 1; width: auto; margin: 0; font-size: 1.4rem; }
+  .prow__val { padding-left: 0; font-size: 1.4rem; }
+  .prow__bar { order: 3; flex: 0 0 100%; height: 3.4rem; margin-top: 0.4rem; }
+  .prow__track, .prow__fill { top: 1.05rem; height: 1.3rem; border-radius: 0.3rem; }
+  .prow__fan { width: 3.4rem; height: 3.4rem; }
+  .cta__title { font-size: 2.6rem; letter-spacing: -0.09rem; }
+  .cta__text { font-size: 1.5rem; }
+  .cta__lead { padding-bottom: 4rem; }
+  .cta__action { padding: 6.4rem 1.2rem 2rem; }
+  /* phone: the notch under the CTA is one flat black band, full width with a straight bottom edge
+     (the two diagonal-ended pieces met in a step at the right) */
+  .cta__notch { background: #000; }
+  .cta__notch-a, .cta__notch-b { display: none; }
+}

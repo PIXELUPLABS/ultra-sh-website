@@ -18,7 +18,7 @@ export const REGIONS_COPY = {
   text: "Deploy close to your users. Every location runs on our own network.",
   aside: "Not sure where to deploy? Pick the city closest to most of your users.",
   compare: { label: "Compare locations", href: "/contact#locations" },
-  deploy: { label: "Deploy here", href: "/#calculator" },
+  deploy: { label: "Deploy here", href: "/#pricing" },
 } as const;
 
 export const REGIONS: Region[] = [

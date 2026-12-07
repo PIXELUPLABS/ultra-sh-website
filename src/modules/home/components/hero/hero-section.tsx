@@ -2,48 +2,89 @@ import { BleedImage } from "@/components/ui/bleed-image";
 import { GlyphField } from "@/components/ui/glyph-field";
 import { GridLine, GridNode } from "@/components/ui/grid-line";
 import { ScrambleButton } from "@/components/ui/scramble-button";
+import { SplitHeading } from "@/components/ui/split-heading";
 import { img } from "@/lib/utils/asset";
-import { HERO_REGIONS } from "../../data/hero";
-import { HeroInfo } from "./hero-info";
+import { route } from "@/lib/utils/route";
+import { HERO, PROOFS } from "../../data/hero";
+import { InstallBox } from "./install-box";
 
-/** 01 · The ULTRA.SH wordmark over a live glyph field, the coordinates tour and the plan CTA. */
+/** 01 · The headline, install command and calls to action over a live glyph field, then three proofs. */
 export function HeroSection() {
-  const [lat, lon] = HERO_REGIONS[0];
   return (
-    <section className="hero" data-hero="">
-      <GridLine axis="h" style={{ top: "20.9rem" }} />
-      <GridLine axis="v" style={{ left: "22.3rem", top: "21rem", bottom: 0 }} />
-      <GridLine axis="v" style={{ left: "106.8rem", top: 0, bottom: 0 }} />
-      <GridLine axis="v" style={{ left: "2.4rem", top: 0, bottom: 0 }} />
-      <GridLine axis="v" style={{ left: "141.6rem", top: 0, bottom: 0 }} />
-
-      <div className="hero__pattern" data-hero-pattern="" data-glyph-host="">
+    <section className="hp-hero" aria-labelledby="hero-title">
+      <div className="hp-hero__pattern" data-glyph-host="" aria-hidden="true">
         {/* the fallback without WebGL2 */}
-        <img src={img("hero-pattern.webp")} alt="" width={1067} height={538} />
+        <img
+          src={img("home/hero-pattern.webp")}
+          srcSet={`${img("home/hero-pattern-800.webp")} 800w, ${img("home/hero-pattern.webp")} 2134w`}
+          sizes="(max-width: 900px) 100vw, 74vw"
+          alt=""
+          width={1067}
+          height={459}
+          fetchPriority="high"
+        />
         {/* glyph cells: 1.1rem on desktop, 1.6rem on tablets and phones */}
         <GlyphField cell={1.1} cellTablet={1.6} cellPhone={1.6} outline color="#C8F808" hidden />
       </div>
-      <div className="hero__glow" aria-hidden="true">
+      <div className="hp-hero__glow" aria-hidden="true">
         <span className="rot">
           <BleedImage src={img("hero-glow.svg")} inset="-3.31% -14.42%" />
         </span>
       </div>
-      <img className="hero__bar" src={img("hero-bar.svg")} alt="" width={137} height={254} data-hero-bar="" />
+      <span className="hp-hero__strip" aria-hidden="true"></span>
+      <GridLine axis="h" style={{ top: "54.2rem" }} />
+      <GridLine axis="v" style={{ left: "2.4rem", top: "-0.2rem", height: "128.4rem" }} />
+      <GridLine axis="v" style={{ left: "141.6rem", top: "-0.2rem", height: "72.1rem" }} />
+      <GridLine axis="v" style={{ left: "106.8rem", top: "-0.2rem", height: "71.8rem" }} />
+      <GridLine axis="v" style={{ left: "22.4rem", top: "54.2rem", height: "54.1rem" }} />
+      <GridNode left="106.5rem" top="53.9rem" />
+      <GridNode left="71.6rem" top="107.9rem" />
 
-      <h1 className="hero__mark">
-        <span className="mask">
-          <img src={img("ultra-wordmark.svg")} alt="Ultra.sh" width={1020} height={146} data-hero-mark="" />
-        </span>
-      </h1>
-      <div className="hero__coords" aria-hidden="true">
-        <p>{lat}</p>
-        <p>{lon}</p>
+      <div className="hp-hero__top">
+        <div className="hp-hero__head">
+          <SplitHeading as="h1" id="hero-title" className="hp-hero__title" indent>
+            Give every agent
+            <br />
+            the fastest computer.
+          </SplitHeading>
+          <div className="hp-hero__start">
+            <InstallBox />
+            <div className="hp-hero__ctas">
+              <ScrambleButton variant="lime" href={route(HERO.primary.href)} label={HERO.primary.label} className="hp-hero__btn" />
+              <ScrambleButton variant="light" href={route(HERO.secondary.href)} label={HERO.secondary.label} className="hp-hero__btn hp-hero__btn--outline" />
+            </div>
+            <p className="hp-hero__note">{HERO.note}</p>
+          </div>
+        </div>
+        <p className="hp-hero__intro">{HERO.intro}</p>
       </div>
-      <GridNode left="106.5rem" top="20.6rem" />
 
-      <ScrambleButton variant="light" href="#calculator" label="Choose your plan" className="hero__cta" reveal />
+      <div className="hp-hero__mid">
+        <div className="hp-hero__trust">
+          <p className="hp-mono-lines">
+            {HERO.trust.map((l) => (
+              <span key={l}>{l}</span>
+            ))}
+          </p>
+          <img src={img("icon-layers.svg")} alt="" width={39.4885} height={44.1342} />
+        </div>
+        <p className="hp-hero__status" aria-hidden="true">
+          {HERO.status.map((l) => (
+            <span key={l}>{l}</span>
+          ))}
+        </p>
+      </div>
 
-      <HeroInfo />
+      <ul className="hp-proofs">
+        <li className="hp-proof hp-proof--empty" aria-hidden="true"></li>
+        {PROOFS.map((p) => (
+          <li className="hp-proof" key={p.title}>
+            <img className="hp-proof__icon" src={img("home/node-dark.svg")} alt="" width={25.32} height={25.32} />
+            <p className="hp-proof__title">{p.title}</p>
+            <p className="hp-proof__text">{p.text}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

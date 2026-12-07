@@ -52,7 +52,7 @@ export function CtaSection({
     </>
   ),
   titleIndent,
-  button = { label: "Choose your plan", href: "#calculator" },
+  button = { label: "Choose your plan", href: "#pricing" },
   layout = "home",
   art = HOME_ART,
 }: CtaSectionProps) {
