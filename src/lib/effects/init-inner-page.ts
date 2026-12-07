@@ -1,0 +1,41 @@
+import type { Cleanup } from "@/lib/dom/disposer";
+import { setRootScale } from "@/lib/dom/root-scale";
+import { createEffectScope, type EffectScope } from "@/lib/effects/effect-scope";
+import { initGlyphFields } from "@/lib/glyph-field/init-glyph-fields";
+import { ScrollTrigger } from "@/lib/motion/gsap";
+import { initHoverScramble } from "@/lib/motion/scramble";
+import { initSmoothScroll } from "@/lib/motion/smooth-scroll";
+
+/** How long a page waits for its fonts before measuring its scroll triggers anyway (ms). */
+const FONT_WAIT = 1500;
+
+/**
+ * Starts an inner page (contact, blog): the shared chrome (scale, smooth scroll, the nav that hides,
+ * hover scrambles, live glyph fields), then the page's own effects. Returns one cleanup for all of it.
+ */
+export function initInnerPage(...pageEffects: Array<(scope: EffectScope) => void>): Cleanup {
+  const scope = createEffectScope();
+  const root = document.documentElement;
+
+  scope.safe(() => {
+    setRootScale();
+    scope.on(window, "resize", setRootScale);
+    initGlyphFields(scope);
+    initHoverScramble(scope);
+    initSmoothScroll(scope, document.querySelector<HTMLElement>("[data-nav]"));
+    pageEffects.forEach((init) => init(scope));
+
+    // the page is already visible (see styles/components/split-head.css); once the fonts are in, drop the
+    // loading class and measure the scroll triggers against the final layout
+    let done = false;
+    const ready = () => {
+      if (done || scope.disposed) return;
+      done = true;
+      root.classList.remove("is-loading");
+      ScrollTrigger.refresh();
+    };
+    Promise.race([document.fonts?.ready ?? Promise.resolve(), new Promise((r) => setTimeout(r, FONT_WAIT))]).then(ready);
+  })();
+
+  return () => scope.dispose();
+}

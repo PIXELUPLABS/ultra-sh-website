@@ -11,6 +11,7 @@
 @import "../styles/components/eyebrow.css";
 @import "../styles/components/display.css";
 @import "../styles/components/section-head.css";
+@import "../styles/components/split-head.css";
 @import "../styles/components/notch.css";
 @import "../styles/components/button.css";
 
@@ -32,10 +33,13 @@
 @import "../styles/sections/cta.css";
 
 /* contact sections, top to bottom */
-@import "../modules/contact/styles/sections/page.css";
 @import "../modules/contact/styles/sections/hero.css";
 @import "../modules/contact/styles/sections/form.css";
 @import "../modules/contact/styles/sections/locations.css";
+
+/* blog sections, top to bottom */
+@import "../modules/blog/styles/sections/hero.css";
+@import "../modules/blog/styles/sections/archive.css";
 
 /* breakpoints */
 @import "../styles/responsive.css";
@@ -44,4 +48,6 @@
 @import "../modules/home/styles/responsive/phone.css";
 @import "../modules/contact/styles/responsive/tablet-and-phone.css";
 @import "../modules/contact/styles/responsive/phone.css";
+@import "../modules/blog/styles/responsive/tablet-and-phone.css";
+@import "../modules/blog/styles/responsive/phone.css";
 @import "../styles/base/reduced-motion.css";

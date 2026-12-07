@@ -23,4 +23,10 @@ every page (worked out on the home page and the contact page):
 - **Maps and wide illustrations**: their own full-width row, cropped to the content; labels that would
   collide on a phone are reduced to the selected one; controls move clear of the content.
 - **Cards beside a visual**: below it, full width.
+- **Card grids**: 3 columns on desktop, 2 on tablet, 1 on phones. A card left alone on the last tablet row
+  spans both columns and lies on its side (picture left, text right). Column and row hairlines follow the
+  visible cards (filtered-out ones are moved to the end of the grid).
+- **Filter lists** (a sidebar of topics): a row of chips that scrolls sideways, above the grid.
+- **Pagination**: page numbers on their own row on phones, Previous and Next under them, half width each.
+- **A featured row** (details | picture | copy): eyebrow, picture, copy and button, then the details.
 - **Tap targets**: 4.4rem (44px) or more, including icon buttons (extend the hit area with a pseudo-element).

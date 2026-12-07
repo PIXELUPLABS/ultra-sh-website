@@ -1,0 +1,9 @@
+/* blog on phones */
+@media (max-width: 600px) {
+  .b-hero .split-head__title { min-height: 18rem; }
+  .arch__grid { grid-template-columns: minmax(0, 1fr); }
+  .post, .post:nth-child(3n) { border-right: 0; }
+  /* page numbers on their own row, Previous and Next under them */
+  .arch__pages { order: -1; flex-basis: 100%; justify-content: center; }
+  .arch__step { flex: 1; justify-content: center; }
+}

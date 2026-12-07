@@ -1,0 +1,30 @@
+/* ---------- blog: 01 hero ---------- */
+/* the featured row ends 12rem above the section's bottom, where the cream notch leads into the archive */
+.b-hero { position: relative; padding-bottom: 12rem; }
+/* the nav's bottom line is this frame's top edge */
+.b-hero .split-head { min-height: 33.9rem; border-top: 0; }
+.b-hero .split-head__text { width: auto; }
+.b-hero__title { width: 100%; font-size: 6rem; line-height: 1.2; letter-spacing: -0.24rem; }
+.b-hero__art { position: absolute; inset: 0; pointer-events: none; }
+.b-hero__pattern { position: absolute; left: 24.9rem; top: -13.9rem; width: 91.3rem; height: 30.9543rem; opacity: 0.55; }
+.b-hero__fade { position: absolute; }
+.b-hero__fade--y { left: 0; top: -9.9rem; width: 116.2rem; height: 27.9rem; background: linear-gradient(to top, #010101 0%, rgba(1, 1, 1, 0) 50%); }
+.b-hero__fade--x { left: 20.8rem; top: 2rem; width: 95.4rem; height: 29.5rem; background: linear-gradient(to right, #010101 0%, rgba(1, 1, 1, 0) 60%); }
+
+/* featured post: details | illustration | title, summary and button */
+.b-feat { display: flex; min-height: 50.5rem; border: 1px solid var(--line-soft); border-top: 0; }
+.b-feat__lead {
+  flex: none; width: 34.8rem; display: flex; flex-direction: column; justify-content: space-between; gap: 4rem;
+  padding: 4rem 1.2rem; border-right: 1px solid var(--line-soft);
+}
+.b-feat__row { display: flex; align-items: center; justify-content: space-between; gap: 1.6rem; padding: 1.2rem 0; border-top: 1px solid var(--line-soft); }
+.b-feat__row dt { font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.5); white-space: nowrap; }
+.b-feat__row dd { font: 400 1.4rem/1.3 var(--f-sans); letter-spacing: -0.014rem; color: #fff; text-align: right; }
+.b-feat__media { flex: none; width: 69.6rem; }
+.b-feat__media img { width: 100%; height: 100%; object-fit: cover; }
+.b-feat__body { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 4rem; padding: 4rem 1.2rem; }
+.b-feat__copy { display: flex; flex-direction: column; gap: 1.6rem; }
+.b-feat__title { font: 500 2.4rem/1.1 var(--f-sans); letter-spacing: -0.072rem; color: #fff; }
+.b-feat__text { font: 400 1.6rem/1.3 var(--f-sans); letter-spacing: -0.016rem; color: rgba(255, 255, 255, 0.6); }
+.b-feat__cta { width: 100%; }
+.b-feat__cta[aria-disabled="true"] { cursor: default; }

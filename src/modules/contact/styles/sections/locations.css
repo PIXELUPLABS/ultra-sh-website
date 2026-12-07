@@ -1,5 +1,5 @@
 /* ---------- contact: 02 where we are ---------- */
-.c-loc .c-head { min-height: 30rem; }
+.c-loc .split-head { min-height: 30rem; }
 .c-loc__title { width: 100%; font-size: 5.2rem; line-height: 1.2; letter-spacing: -0.208rem; }
 
 /* the map stage: the dotted map fills it edge to edge; zoom controls and readout at the left, the pager

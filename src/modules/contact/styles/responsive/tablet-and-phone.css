@@ -2,15 +2,10 @@
    rules): split heads stack, the form's aside moves under the form, the map gets its own row cropped to
    the dots, then the pager and the card */
 @media (max-width: 900px) {
-  .c-section { padding: 0 1.6rem 6rem; }
-  .c-head { flex-direction: column; }
-  .c-head__lead { width: auto; padding: 4rem 1.2rem 1.2rem; border-right: 0; }
-  .c-head__text { width: auto; max-width: 48rem; }
-  .c-head__title { align-items: flex-start; padding: 1.2rem 1.2rem 4rem; }
-  .c-hero__title, .c-loc__title { width: auto; font-size: 3rem; letter-spacing: -0.1rem; }
-  .c-hero .c-head, .c-loc .c-head { min-height: 0; }
+  .c-hero .split-head, .c-loc .split-head { min-height: 0; }
+  .c-hero__title, .c-loc__title { width: auto; }
   /* the glyph art: top right of the headline row, which leaves room for it */
-  .c-hero .c-head__title { min-height: 22rem; justify-content: flex-end; }
+  .c-hero .split-head__title { min-height: 22rem; justify-content: flex-end; }
   .c-hero__art { left: auto; right: 0; top: -1rem; width: min(66.154rem, 85%); height: auto; aspect-ratio: 661.54 / 284.58; }
 
   .c-hero__body { flex-direction: column; }

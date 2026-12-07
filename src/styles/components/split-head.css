@@ -1,0 +1,30 @@
+/* ---------- inner pages: section frame and split head ---------- */
+/* sections sit 2.4rem in from the page's sides with 8.4rem below; each opens with a split head: a 34.8rem
+   lead column (eyebrow, short text) beside the headline column, framed in hairlines */
+.inner-section { padding: 0 2.4rem 8.4rem; }
+.split-head { display: flex; border: 1px solid var(--line-soft); }
+.split-head__lead {
+  flex: none; width: 34.8rem; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem;
+  padding: 4rem 1.2rem; border-right: 1px solid var(--line-soft); overflow: hidden;
+}
+.split-head__text { width: 31.5rem; font: 400 1.6rem/1.3 var(--f-sans); letter-spacing: -0.016rem; color: rgba(255, 255, 255, 0.8); }
+.split-head__title {
+  position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-end; justify-content: flex-end;
+  padding: 8.8rem 6rem 4rem 4rem; overflow: hidden;
+}
+.split-display { position: relative; font-family: var(--f-display); font-weight: 500; text-transform: uppercase; color: #fff; }
+.split-dim { color: rgba(255, 255, 255, 0.45); }
+.split-dim--grey { color: #737373; }
+
+/* on cream: dark text and lines */
+.split-head--light { border-color: rgba(10, 10, 10, 0.12); }
+.split-head--light .split-head__lead { border-right-color: rgba(10, 10, 10, 0.12); }
+.split-head--light .split-head__text { color: rgba(10, 10, 10, 0.8); }
+.split-head--light .eyebrow { color: rgba(10, 10, 10, 0.85); }
+.split-head--light .split-display { color: #0a0a0a; }
+.split-head--light .split-dim { color: #676767; }
+
+/* inner pages have no intro to wait for, so they show at once rather than staying hidden until the fonts
+   are in (the <head> boot script hides every page until then, for the home page's intro). Hidden and then
+   revealed, a page also never registered a first contentful paint in Chrome */
+html.is-loading body:has(> main.inner-page) { opacity: 1; transition: none; }

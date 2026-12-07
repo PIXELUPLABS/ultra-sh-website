@@ -32,6 +32,14 @@
   .sec-head .display, .display { width: auto; font-size: 3rem; letter-spacing: -0.1rem; }
   .btn, .btn--sm { width: 100%; }
 
+  /* inner pages: split heads stack (lead first), display type a step down */
+  .inner-section { padding: 0 1.6rem 6rem; }
+  .split-head { flex-direction: column; }
+  .split-head__lead { width: auto; padding: 4rem 1.2rem 1.2rem; border-right: 0; }
+  .split-head__text { width: auto; max-width: 48rem; }
+  .split-head__title { align-items: flex-start; padding: 1.2rem 1.2rem 4rem; }
+  .split-display { font-size: 3rem; letter-spacing: -0.1rem; }
+
   /* the cream notches scale down with the screen instead of running past it (they pushed phones' pages
      ~70px wider than the screen, so the whole page could be dragged sideways) */
   .notch { max-width: 100%; height: auto; }
@@ -59,4 +67,5 @@
   .sec-head .display, .display { font-size: 2.4rem; letter-spacing: -0.08rem; }
   .sec-head__lead { padding: 3.2rem 1.2rem 1.2rem; }
   .sec-head__title { padding: 1.2rem 1.2rem 3.2rem; }
+  .split-display { font-size: 2.4rem; letter-spacing: -0.08rem; }
 }

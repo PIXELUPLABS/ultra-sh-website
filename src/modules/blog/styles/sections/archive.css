@@ -1,0 +1,87 @@
+/* ---------- blog: 02 all posts (cream) ---------- */
+/* positioned, so it paints over the hero notch's 2px overhang: its top line runs across the notch, as drawn */
+.arch { position: relative; background: var(--cream); color: #0a0a0a; }
+.arch .split-head { min-height: 34rem; }
+.arch .split-head__text { width: auto; }
+.arch__title { width: 100%; font-size: 5.2rem; line-height: 1.2; letter-spacing: -0.208rem; }
+
+.arch__body { display: flex; border: 1px solid rgba(10, 10, 10, 0.12); border-top: 0; }
+
+/* sidebar: search and topics at the top, the RSS feed at the bottom */
+.arch__side {
+  flex: none; width: 34.8rem; display: flex; flex-direction: column; justify-content: space-between; gap: 4rem;
+  padding: 4rem 1.2rem; border-right: 1px solid rgba(10, 10, 10, 0.12);
+}
+.arch__filters { display: flex; flex-direction: column; gap: 4rem; }
+.arch__search {
+  display: flex; align-items: center; gap: 0.8rem; height: 4.4rem; padding: 0 1.6rem; cursor: text;
+  border: 1px solid rgba(10, 10, 10, 0.2); transition: border-color 0.3s var(--ease-out);
+}
+.arch__search:hover { border-color: rgba(10, 10, 10, 0.4); }
+.arch__search:focus-within { border-color: #0a0a0a; }
+.arch__search img { flex: none; width: 1.8rem; height: 1.8rem; }
+.arch__search input {
+  flex: 1; min-width: 0; padding: 0; background: transparent; border: 0; border-radius: 0; outline: 0; appearance: none;
+  font: 400 1.4rem/1.3 var(--f-sans); letter-spacing: -0.014rem; color: #0a0a0a; caret-color: #0a0a0a;
+}
+.arch__search input::placeholder { color: rgba(10, 10, 10, 0.45); opacity: 1; }
+.arch__search input::-webkit-search-cancel-button { appearance: none; }
+.arch__topics { display: flex; flex-direction: column; gap: 1.6rem; }
+.arch__topics-label { font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: rgba(10, 10, 10, 0.5); }
+.arch__topic-list { list-style: none; border-bottom: 1px solid rgba(10, 10, 10, 0.12); }
+.arch__topic {
+  display: flex; align-items: center; justify-content: space-between; gap: 1.6rem; width: 100%; padding: 1.2rem 0;
+  background: none; border: 0; border-top: 1px solid rgba(10, 10, 10, 0.12); cursor: pointer; text-align: left; color: inherit;
+}
+.arch__topic-name {
+  display: inline-flex; align-items: center; gap: 0.8rem;
+  font: 400 1.6rem/1.3 var(--f-sans); letter-spacing: -0.016rem; color: rgba(10, 10, 10, 0.7);
+  transition: color 0.3s var(--ease-out);
+}
+.arch__topic-count { font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: rgba(10, 10, 10, 0.5); }
+.arch__topic:hover .arch__topic-name { color: #0a0a0a; }
+.arch__topic.is-active .arch__topic-name { font-weight: 500; letter-spacing: -0.032rem; color: #0a0a0a; }
+.arch__topic.is-active .arch__topic-name::before { content: ""; flex: none; width: 0.6rem; height: 0.6rem; background: #0a0a0a; }
+.arch__topic.is-active .arch__topic-count { color: #0a0a0a; }
+.arch__topic:focus-visible { outline: 2px solid #0a0a0a; outline-offset: 2px; }
+.arch__rss { display: inline-flex; align-items: center; gap: 0.8rem; align-self: flex-start; font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: #0a0a0a; }
+.arch__rss img { width: 1.6rem; height: 1.6rem; }
+
+/* the grid: three columns, a hairline between columns and between rows (the last row's is the frame's) */
+.arch__results { flex: 1; min-width: 0; overflow: hidden; }
+.arch__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: -1px; }
+.post { display: flex; flex-direction: column; gap: 3.2rem; padding: 1.2rem 1.2rem 2.4rem; border-bottom: 1px solid rgba(10, 10, 10, 0.12); }
+.post[hidden] { display: none; }
+.post:not(:nth-child(3n)) { border-right: 1px solid rgba(10, 10, 10, 0.12); }
+.post__main { display: flex; flex-direction: column; gap: 2.4rem; }
+/* the illustration frame; its tag is placed and sized in units of the frame (322 × 204 in the design) */
+.post__media { position: relative; height: 20.4rem; overflow: hidden; background: #0a0a0a; container-type: inline-size; }
+.post__media img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.post__tag {
+  position: absolute; left: calc(var(--tx) * 100% / 322); top: calc(var(--ty) * 100% / 204);
+  font: 400 calc(800cqw / 322)/normal var(--f-mono); letter-spacing: calc(32cqw / 322); text-transform: uppercase; color: #a1a1a6; white-space: nowrap;
+}
+.post__body { display: flex; flex-direction: column; gap: 1.2rem; }
+/* two lines each, like the design's fixed boxes */
+.post__title, .post__text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.post__title { height: 5.2rem; font: 500 2rem/1.3 var(--f-sans); letter-spacing: -0.06rem; color: #0a0a0a; }
+.post__text { height: 4rem; font: 400 1.4rem/1.3 var(--f-sans); letter-spacing: -0.014rem; color: rgba(10, 10, 10, 0.6); }
+.post__foot { display: flex; align-items: center; justify-content: space-between; }
+.post__foot time { font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: rgba(10, 10, 10, 0.5); }
+.post__foot img { width: 2rem; height: 2rem; }
+.arch__empty:not([hidden]) { padding: 4rem 1.2rem; font: 400 1.6rem/1.3 var(--f-sans); letter-spacing: -0.016rem; color: rgba(10, 10, 10, 0.6); }
+
+/* pagination row */
+.arch__pager-row { display: flex; border: 1px solid rgba(10, 10, 10, 0.12); border-top: 0; }
+.arch__pager-side { flex: none; width: 34.8rem; border-right: 1px solid rgba(10, 10, 10, 0.12); }
+.arch__pager { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 1.2rem; padding: 1.2rem; }
+.arch__step {
+  display: inline-flex; align-items: center; gap: 1rem; padding: 0.6rem 1.4rem; border: 1px solid rgba(10, 10, 10, 0.4);
+  font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: #0a0a0a; white-space: nowrap;
+}
+.arch__step img { width: 1.6rem; height: 1.6rem; }
+.arch__step--off { border-color: rgba(10, 10, 10, 0.12); color: rgba(10, 10, 10, 0.35); }
+.arch__pages { list-style: none; display: flex; align-items: center; gap: 0.4rem; }
+.arch__page { display: inline-flex; align-items: center; justify-content: center; width: 4rem; height: 3rem; font: 500 1.4rem/normal var(--f-mono); color: #0a0a0a; }
+.arch__page.is-current { background: #0a0a0a; color: var(--cream); }
+.arch__page--gap { color: rgba(10, 10, 10, 0.4); }

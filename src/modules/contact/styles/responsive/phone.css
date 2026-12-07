@@ -1,7 +1,6 @@
 /* contact on phones */
 @media (max-width: 600px) {
-  .c-hero__title, .c-loc__title { font-size: 2.4rem; letter-spacing: -0.08rem; }
-  .c-hero .c-head__title { min-height: 18rem; }
+  .c-hero .split-head__title { min-height: 18rem; }
   .cform__fields { grid-template-columns: minmax(0, 1fr); gap: 2.4rem; }
   .cform__foot { flex-direction: column-reverse; align-items: stretch; gap: 1.6rem; }
   .cform__foot-start { justify-content: space-between; }

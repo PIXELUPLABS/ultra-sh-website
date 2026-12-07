@@ -1,0 +1,52 @@
+/* blog below 900px (no tablet or phone design: derived from the desktop frame and the rules in CLAUDE.md):
+   heads stack; the featured post reads eyebrow, illustration, title and button, then its details; the
+   topics become a row that scrolls sideways; posts go two columns on tablet, one on phones */
+@media (max-width: 900px) {
+  .b-hero { padding-bottom: 9.6rem; }
+  .b-hero .split-head { min-height: 0; }
+  .b-hero__title, .arch__title { width: auto; }
+  .b-hero .split-head__title { min-height: 22rem; justify-content: flex-end; }
+  .b-hero__pattern { left: auto; right: -12rem; top: -6rem; width: 91.3rem; height: auto; }
+  .b-hero__fade--y { left: 0; right: 0; width: auto; top: auto; bottom: 0; height: 60%; background: linear-gradient(to top, #010101 0%, rgba(1, 1, 1, 0) 100%); }
+  .b-hero__fade--x { left: 0; width: 70%; top: 0; height: 100%; }
+
+  /* featured: the lead's two parts take their own places in the column */
+  .b-feat { flex-direction: column; min-height: 0; }
+  .b-feat__lead { display: contents; }
+  .b-feat__lead .eyebrow { order: 1; padding: 3.2rem 1.2rem 1.6rem; }
+  .b-feat__media { order: 2; width: auto; aspect-ratio: 696 / 504; border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); }
+  .b-feat__body { order: 3; padding: 2.4rem 1.2rem; gap: 3.2rem; }
+  .b-feat__meta { order: 4; padding: 0 1.2rem 1.2rem; }
+  .b-feat__cta { width: 100%; }
+
+  .arch .split-head { min-height: 0; }
+  .arch__body { flex-direction: column; }
+  .arch__side { width: auto; padding: 2.4rem 1.2rem; gap: 2.4rem; border-right: 0; border-bottom: 1px solid rgba(10, 10, 10, 0.12); }
+  .arch__filters { gap: 2.4rem; }
+  /* topics: a row of chips that scrolls sideways (no scrollbar) */
+  .arch__topic-list { display: flex; gap: 0.8rem; overflow-x: auto; border-bottom: 0; scrollbar-width: none; overscroll-behavior-x: contain; margin: 0 -1.2rem; padding: 0 1.2rem; }
+  .arch__topic-list::-webkit-scrollbar { display: none; }
+  .arch__topic-list li { flex: none; }
+  .arch__topic { gap: 0.8rem; min-height: 4.4rem; padding: 0 1.4rem; border: 1px solid rgba(10, 10, 10, 0.2); }
+  .arch__topic.is-active { border-color: #0a0a0a; }
+
+  .arch__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .post__media { height: auto; aspect-ratio: 322 / 204; }
+  .post:nth-child(3n) { border-right: 1px solid rgba(10, 10, 10, 0.12); }
+  .post:nth-child(2n) { border-right: 0; }
+  /* an odd post left alone on the last row runs across both columns */
+  .post:nth-child(odd of :not([hidden])):nth-last-child(1 of :not([hidden])) { grid-column: 1 / -1; border-right: 0; }
+
+  .arch__pager-side { display: none; }
+  .arch__pager { flex-wrap: wrap; }
+  .arch__step { min-height: 4.4rem; }
+  .arch__page { width: 4.4rem; height: 4.4rem; }
+}
+
+/* tablet: that lone, full-width post lies on its side (illustration left, text right), so its picture
+   isn't twice the height of the others */
+@media (min-width: 601px) and (max-width: 900px) {
+  .post:nth-child(odd of :not([hidden])):nth-last-child(1 of :not([hidden])) .post__main { flex-direction: row; }
+  .post:nth-child(odd of :not([hidden])):nth-last-child(1 of :not([hidden])) .post__media { flex: none; width: calc(50% - 1.2rem); }
+  .post:nth-child(odd of :not([hidden])):nth-last-child(1 of :not([hidden])) .post__body { flex: 1; min-width: 0; justify-content: center; }
+}
