@@ -9,12 +9,10 @@ export interface WhyStat {
   label: string;
   sub: string;
   text: string;
-  /** the lime card */
-  glow?: boolean;
 }
 
 export const WHY_STATS: WhyStat[] = [
   { figure: "Tier-1", label: "Our own servers", sub: "and network", text: "We own the hardware and the network under your sandboxes, in multiple locations around the world. Every location is tier-1." },
-  { figure: "35,000+", label: "Active customers", sub: "on the Ultra network", text: "That is how many the Ultra network serves today. Hosting since 2011.", glow: true },
+  { figure: "35,000+", label: "Active customers", sub: "on the Ultra network", text: "That is how many the Ultra network serves today. Hosting since 2011." },
   { figure: "24/7", label: "People", sub: "on duty", text: "Open a ticket from the dashboard any time and a real person picks it up." },
 ];
