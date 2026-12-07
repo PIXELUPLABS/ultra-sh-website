@@ -15,6 +15,13 @@ npm run lint      # ESLint
 npm run typecheck # TypeScript
 ```
 
+## Deploy
+
+Every push to `main` publishes the site to GitHub Pages (https://pixeluplabs.github.io/ultra-sh-website/)
+through `.github/workflows/deploy-pages.yml`: it builds a static export (`out/`) under the repo's path by
+setting `PAGES_BASE_PATH` (see `next.config.ts`). The repo's Settings → Pages → Source must be "GitHub Actions".
+To try the export locally: `PAGES_BASE_PATH=/ultra-sh-website npm run build`.
+
 ## Structure
 
 ```
