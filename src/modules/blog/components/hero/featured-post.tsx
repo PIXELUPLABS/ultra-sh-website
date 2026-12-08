@@ -23,8 +23,8 @@ export function FeaturedPost() {
       </div>
       <div className="b-feat__media">
         {/* the largest image on first view: fetched first; 1x screens get the 1x export. The same art as an
-            SVG in named parts replaces it to assemble, idle and lean with the pointer (lib/effects/iso-art.ts,
-            effects/featured-art.ts) */}
+            SVG in named parts replaces it to assemble, idle and shift its nodes on hover (lib/effects/iso-art.ts,
+            styles/sections/featured-art.css) */}
         <div className="iso-wrap iso-wrap--featured" data-iso="" data-iso-src={img(FEATURED.image.svg)}>
           <img
             src={img(FEATURED.image.src)}
