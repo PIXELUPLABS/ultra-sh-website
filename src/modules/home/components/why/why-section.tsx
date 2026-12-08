@@ -3,12 +3,15 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 import { SplitHeading } from "@/components/ui/split-heading";
 import { img } from "@/lib/utils/asset";
 import { WHY_COPY, WHY_STATS } from "../../data/why";
-import { HoverGlow } from "../hover-glow";
 
-/** 07 · Why Ultra.sh (cream): three figures; a hovered card glows lime. */
+/** 07 · Why Ultra.sh (cream): three figures; a lime wave rises in the hovered card (effects/card-wave.ts). */
 export function WhySection() {
   return (
-    <section className="inner-section hp-light hp-why" id="why" aria-labelledby="why-title">
+    <section
+      className="inner-section hp-light hp-why"
+      id="why"
+      aria-labelledby="why-title"
+    >
       <SplitHead
         light
         lead={
@@ -18,7 +21,11 @@ export function WhySection() {
           </>
         }
       >
-        <SplitHeading id="why-title" className="split-display hp-title" indent="2.7em">
+        <SplitHeading
+          id="why-title"
+          className="split-display hp-title"
+          indent="2.7em"
+        >
           We built the cloud
           <br />
           <span className="split-dim hp-why__dim">we wanted.</span>
@@ -34,25 +41,37 @@ export function WhySection() {
           </p>
           <img src={img("home/icon-stack.svg")} alt="" width={40} height={40} />
         </div>
-        <ul className="hp-why__cards">
-          {WHY_STATS.map((s) => (
-            <li className="hp-why__card hp-glow-host" key={s.figure}>
-              <HoverGlow />
-              <img className="hp-why__icon" src={img("home/node-light.svg")} alt="" width={25.32} height={25.32} />
-              <div className="hp-why__copy">
-                <p className="hp-figure">{s.figure}</p>
-                <p className="hp-why__caption">
-                  <span aria-hidden="true">/</span>
-                  <span>
-                    <span className="hp-why__label">{s.label}</span>
-                    <span className="hp-why__sub">{s.sub}</span>
-                  </span>
-                </p>
-                <p className="hp-why__text">{s.text}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <div className="hp-why__wave-row" data-wave-row="">
+          <canvas
+            className="hp-why__wave"
+            data-wave=""
+            aria-hidden="true"
+          ></canvas>
+          <ul className="hp-why__cards">
+            {WHY_STATS.map((s) => (
+              <li className="hp-why__card" key={s.figure} data-wave-tile="">
+                <img
+                  className="hp-why__icon"
+                  src={img("home/node-light.svg")}
+                  alt=""
+                  width={25.32}
+                  height={25.32}
+                />
+                <div className="hp-why__copy">
+                  <p className="hp-figure">{s.figure}</p>
+                  <p className="hp-why__caption">
+                    <span aria-hidden="true">/</span>
+                    <span>
+                      <span className="hp-why__label">{s.label}</span>
+                      <span className="hp-why__sub">{s.sub}</span>
+                    </span>
+                  </p>
+                  <p className="hp-why__text">{s.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
