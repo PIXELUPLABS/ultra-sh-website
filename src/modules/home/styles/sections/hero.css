@@ -61,6 +61,10 @@
 
 /* middle row: the trust line | the sandbox's status, over the glyph field */
 .hp-hero__mid { position: relative; display: flex; height: 54rem; }
+/* the row lies over the glyph field: it lets the pointer through, so the field's hover (heat, cursor,
+   ripples) works under it; the trust line, clear of the field on the left, stays selectable */
+.hp-hero__mid { pointer-events: none; }
+.hp-hero__trust { pointer-events: auto; }
 .hp-hero__mid::after { content: ""; flex: none; width: 34.8rem; }
 .hp-hero__trust { flex: none; width: 20rem; display: flex; flex-direction: column; justify-content: flex-end; gap: 3.2rem; padding: 4rem 1.2rem; }
 .hp-hero__trust img { width: 3.94885rem; height: 4.41342rem; }
