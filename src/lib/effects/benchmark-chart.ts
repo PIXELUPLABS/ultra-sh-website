@@ -1,7 +1,8 @@
 import type { EffectScope } from "@/lib/effects/effect-scope";
 import { gsap, ScrollTrigger } from "@/lib/motion/gsap";
 
-/* CPU performance: fans roll out to each provider's score.
+/* Benchmark charts ([data-perf] sections of components/sections/benchmark-row; the home and compare pages):
+   fans roll out to each provider's score.
    Each bar's fill grows to its share (--to) with the fan handle riding its end, and the score counts up.
    The fan moves on a transform (sub-pixel, no layout) and turns as if rolling on a 7rem wheel: slow
    enough that its 11 blades never strobe (a 2.5rem wheel spun ~5 turns a second at the start and
@@ -14,6 +15,10 @@ interface Row {
   /** the fan's left edge from the fill end, as a share of the fan's width */
   offK: number;
   offPx: number;
+  /** the row's track */
+  bar: HTMLElement;
+  /** its width, px */
+  bw: number;
   /** the bar's final share of the track */
   to: number;
   /** the final score */
@@ -24,14 +29,16 @@ interface Row {
   k: number;
 }
 
-export function initPerformanceChart(scope: EffectScope): void {
-  const perf = document.querySelector<HTMLElement>("[data-perf]");
-  if (!perf) return;
+export function initBenchmarkCharts(scope: EffectScope): void {
+  document.querySelectorAll<HTMLElement>("[data-perf]").forEach((perf) => initChart(scope, perf));
+}
+
+function initChart(scope: EffectScope, perf: HTMLElement): void {
   const rows: Row[] = [...perf.querySelectorAll<HTMLElement>(".prow")].map((row) => {
     const val = row.querySelector<HTMLElement>(".prow__val")!, fan = row.querySelector<HTMLElement>(".prow__fan")!;
     fan.style.left = "0px";
     return {
-      val, fan, fill: row.querySelector<HTMLElement>(".prow__fill")!,
+      val, fan, fill: row.querySelector<HTMLElement>(".prow__fill")!, bar: row.querySelector<HTMLElement>(".prow__bar")!, bw: 0,
       // desktop: -1.5rem / -2.43rem of 5rem; the fan is smaller on tablets and phones, so the offset follows its size
       offK: row.classList.contains("prow--ultra") ? -0.486 : -0.3, offPx: 0,
       to: parseFloat(row.style.getPropertyValue("--to")) || 0, end: parseFloat(val.dataset.val!) || 0, count: !Number.isNaN(parseFloat(val.dataset.val!)), k: 1,
@@ -44,10 +51,10 @@ export function initPerformanceChart(scope: EffectScope): void {
       r.val.textContent = `${r.val.dataset.val}${r.val.dataset.unit ?? "/s"}`;
     }),
   );
-  const bar = perf.querySelector<HTMLElement>(".prow__bar");
-  let bw = 0, roll = 1;
+  let roll = 1;
   const measure = () => {
-    bw = bar ? bar.getBoundingClientRect().width : 0;
+    // each row's own track (Ultra's can be a little shorter than the rest)
+    rows.forEach((r) => (r.bw = r.bar.getBoundingClientRect().width));
     const fw = rows.length ? rows[0].fan.offsetWidth : 0;
     rows.forEach((r) => {
       r.offPx = r.offK * fw;
@@ -56,7 +63,7 @@ export function initPerformanceChart(scope: EffectScope): void {
   };
   const setRow = (r: Row, k: number) => {
     r.k = k;
-    const x = r.to * k * bw;
+    const x = r.to * k * r.bw;
     r.fill.style.width = `${x.toFixed(2)}px`;
     r.fan.style.transform = `translate3d(${(x + r.offPx).toFixed(2)}px,0,0) rotate(${((x / roll) * 57.2958).toFixed(2)}deg)`;
     // scores count up with the bar; a rank ("#1") stays as it is
@@ -94,7 +101,7 @@ export function initPerformanceChart(scope: EffectScope): void {
     });
   });
   scope.add(() => tl?.kill());
-  if (scope.motion) ScrollTrigger.create({ trigger: perf.querySelector("[data-perf-chart]") ?? perf.querySelector(".perf__chart"), start: "top 75%", once: true, onEnter: play });
+  if (scope.motion) ScrollTrigger.create({ trigger: perf.querySelector("[data-perf-chart]") ?? perf, start: "top 75%", once: true, onEnter: play });
   const replay = perf.querySelector<HTMLElement>("[data-perf-replay]");
   if (replay) scope.on(replay, "click", play);
 }
