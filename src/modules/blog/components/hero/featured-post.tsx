@@ -23,9 +23,9 @@ export function FeaturedPost() {
       </div>
       <div className="b-feat__media">
         {/* the largest image on first view: fetched first; 1x screens get the 1x export. The same art as an
-            SVG in named parts replaces it, with no reveal, to play and show its callouts and shift its nodes on hover (lib/effects/iso-art.ts,
-            styles/sections/featured-art.css) */}
-        <div className="iso-wrap iso-wrap--featured" data-iso="" data-iso-still="" data-iso-src={img(FEATURED.image.svg)}>
+            SVG in named parts replaces it, in place, to play like the /home-2 problem cards
+            (effects/featured-art.ts, styles/sections/featured-art.css) */}
+        <div className="feat-art" data-feat-art={img(FEATURED.image.svg)}>
           <img
             src={img(FEATURED.image.src)}
             srcSet={`${img(FEATURED.image.src1x)} 696w, ${img(FEATURED.image.src)} 1392w`}

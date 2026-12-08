@@ -1,0 +1,231 @@
+import type { EffectScope } from "@/lib/effects/effect-scope";
+import { matches } from "@/lib/dom/media";
+import { clamp01 } from "@/lib/math/clamp";
+import { easeOutBack } from "@/lib/math/easing";
+import { gsap } from "@/lib/motion/gsap";
+import { scrambleOnce } from "@/lib/motion/scramble";
+
+/* The blog's featured illustration (three server nodes on a rack), animated like the /home-2 problem cards
+   (modules/home-classic/effects/problem): no reveal, in place from the first frame.
+   - Playing while it is in view: an exploded view, the top node springs up (ease-out-back) and the middle
+     one half as far, dashed guides rising from the rack's edges to the top node's and lengthening with it
+     (drawn from the rack up, so the dashes keep their places); a light band sweeps the lowest node and the
+     status lights blink. It drops back unseen once fully off screen, so it plays again.
+   - Callouts on hover / focus (a tap toggles them on touch): /home-2's horizontal leaders. The near node
+     pops on the part, the white line draws out, the end node pops and the label slides in, scrambling.
+   The SVG is inlined so its parts can move; the picture stays as the fallback (and with reduced motion). */
+
+const NS = "http://www.w3.org/2000/svg";
+const LIME_TOP = "#E2F663";
+const VB = { w: 696, h: 504 };
+/** units the top node rises; the middle node rises half as far */
+const RISE = 44;
+
+interface Callout {
+  text: string;
+  /** the node on the part, in drawing units */
+  at: [number, number];
+  /** where the line ends (x) */
+  to: number;
+  /** how much of RISE the part it is on lifts (1 top, 0.5 middle, 0 rack / lowest) */
+  lift: number;
+  d: number;
+}
+
+const CALLOUTS: Callout[] = [
+  { text: "Node_02 · Active", at: [470, 263], to: 528, lift: 0.5, d: 0 },
+  { text: "Node_01", at: [228, 300], to: 110, lift: 0, d: 160 },
+  { text: "Rack · Dallas", at: [430, 392], to: 540, lift: 0, d: 320 },
+];
+
+const el = <K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<string, string | number>, parent?: Element) => {
+  const n = document.createElementNS(NS, tag);
+  Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, String(v)));
+  parent?.append(n);
+  return n;
+};
+
+/** Points along a shape's outline (drawing units), for finding its corners. */
+function outline(p: SVGGeometryElement, step = 1.5): [number, number][] {
+  const len = p.getTotalLength(), pts: [number, number][] = [];
+  for (let s = 0; s <= len; s += step) {
+    const q = p.getPointAtLength(s);
+    pts.push([q.x, q.y]);
+  }
+  return pts;
+}
+
+/** The three visible vertical edges of an isometric slab: left, front and right, as x with the top / bottom y there. */
+function edges(pts: [number, number][]) {
+  const xs = pts.map((p) => p[0]), minX = Math.min(...xs), maxX = Math.max(...xs);
+  const front = pts.reduce((a, b) => (b[1] > a[1] ? b : a));
+  const at = (x: number) => pts.filter((p) => Math.abs(p[0] - x) < 1.2).map((p) => p[1]);
+  return [minX, front[0], maxX].map((x) => ({ x, top: Math.min(...at(x)), bottom: Math.max(...at(x)) }));
+}
+
+export function initFeaturedArt(scope: EffectScope): void {
+  if (scope.reduceMotion) return;
+  const media = document.querySelector<HTMLElement>(".b-feat__media");
+  const holder = media?.querySelector<HTMLElement>("[data-feat-art]");
+  const pic = holder?.querySelector("img");
+  if (!media || !holder || !pic || !holder.dataset.featArt) return;
+
+  void fetch(holder.dataset.featArt)
+    .then((r) => (r.ok ? r.text() : null))
+    .catch(() => null)
+    .then((text) => {
+      if (scope.disposed || !text?.includes("<svg")) return;
+      const box = document.createElement("div");
+      box.innerHTML = text;
+      const svg = box.querySelector("svg");
+      if (!svg) return;
+      svg.removeAttribute("class");
+      svg.classList.add("feat__svg");
+      svg.setAttribute("aria-hidden", "true");
+      pic.replaceWith(svg);
+      scope.add(() => svg.replaceWith(pic));
+      build(scope, media, holder, svg);
+    });
+}
+
+function build(scope: EffectScope, media: HTMLElement, holder: HTMLElement, svg: SVGSVGElement): void {
+  // the drawing's own callouts and hover targets give way to /home-2's
+  svg.querySelectorAll(".iso-callout, .iso-hits").forEach((n) => n.remove());
+  const top = svg.querySelector<SVGGElement>(".iso-node--top");
+  const mid = svg.querySelector<SVGGElement>(".iso-node--mid");
+  const low = svg.querySelector<SVGGElement>(".iso-node--low");
+  const rack = svg.querySelector<SVGGElement>(".iso-rack");
+  if (!top || !mid || !low || !rack) return;
+  const defs = svg.querySelector("defs") || svg.insertBefore(el("defs", {}), svg.firstChild);
+
+  // ---- exploded view: guides from the rack's edges up to the top node's, drawn behind the nodes ----
+  const topEdges = edges(outline(top.querySelector<SVGGeometryElement>("path")!));
+  // the rack's upper dashed outline (its second path)
+  const rackOutline = rack.querySelectorAll<SVGGeometryElement>("path")[1] ?? rack.querySelector<SVGGeometryElement>("path");
+  if (!rackOutline) return;
+  const rackEdges = edges(outline(rackOutline));
+  const guides = el("g", { class: "feat__guides", fill: "none", stroke: "#5A5A60", "stroke-width": 0.9, "stroke-dasharray": "3 3" });
+  rack.closest(".iso-par")!.after(guides);
+  const guideLines = topEdges
+    .map((t, k) => (rackEdges[k] ? { x: t.x, from: rackEdges[k].top, to: t.bottom, p: el("path", {}, guides) } : null))
+    .filter((g): g is { x: number; from: number; to: number; p: SVGPathElement } => !!g);
+
+  // ---- the scan: a lime copy of the lowest node, under a gradient band sweeping along it ----
+  const grad = el("linearGradient", { id: "feat-scan-g", gradientUnits: "userSpaceOnUse" }, defs);
+  [[0, 0], [0.5, 1], [1, 0]].forEach(([o, a]) => el("stop", { offset: o, "stop-color": "#fff", "stop-opacity": a }, grad));
+  const mask = el("mask", { id: "feat-scan-m", maskUnits: "userSpaceOnUse", x: -50, y: -50, width: VB.w + 100, height: VB.h + 100 }, defs);
+  el("rect", { x: -50, y: -50, width: VB.w + 100, height: VB.h + 100, fill: "url(#feat-scan-g)" }, mask);
+  const scanCopy = low.cloneNode(true) as SVGGElement;
+  [scanCopy, ...scanCopy.querySelectorAll<SVGElement>("*")].forEach((n) => {
+    n.removeAttribute("class");
+    const st = n.getAttribute("stroke"), fl = n.getAttribute("fill");
+    if (st && st !== "none") n.setAttribute("stroke", LIME_TOP);
+    if (fl && fl !== "none") {
+      n.setAttribute("fill", LIME_TOP);
+      n.setAttribute("fill-opacity", "0.12");
+    }
+  });
+  scanCopy.setAttribute("class", "feat__scan");
+  scanCopy.setAttribute("mask", "url(#feat-scan-m)");
+  low.append(scanCopy);
+  const lb = low.getBBox();
+  const s0 = [lb.x - 30, lb.y + lb.height * 0.2], s1 = [lb.x + lb.width + 30, lb.y + lb.height * 0.8];
+  const span = [s1[0] - s0[0], s1[1] - s0[1]], bw = 0.16;
+  const scan = (u: number) => {
+    const cx = s0[0] + span[0] * u, cy = s0[1] + span[1] * u;
+    grad.setAttribute("x1", (cx - span[0] * bw).toFixed(2));
+    grad.setAttribute("y1", (cy - span[1] * bw).toFixed(2));
+    grad.setAttribute("x2", (cx + span[0] * bw).toFixed(2));
+    grad.setAttribute("y2", (cy + span[1] * bw).toFixed(2));
+  };
+  scan(-1);
+
+  // ---- callouts: an overlay in the drawing's units (percentages, so it scales with the picture) ----
+  const tags = CALLOUTS.map((c) => {
+    const [x, y] = c.at, side = c.to > x ? "right" : "left";
+    const co = document.createElement("div");
+    co.className = "pco";
+    co.setAttribute("aria-hidden", "true");
+    co.style.setProperty("--d", `${c.d}ms`);
+    co.dataset.lift = String(c.lift);
+    const s = el("svg", { class: "pco__svg", viewBox: `0 0 ${VB.w} ${VB.h}`, preserveAspectRatio: "xMidYMid slice", fill: "none" });
+    co.append(s);
+    el("path", { class: "pco__line", d: `M${x} ${y}H${c.to}`, pathLength: 1 }, s);
+    el("rect", { class: "pco__node pco__node--near", x: x - 3, y: y - 3, width: 6, height: 6 }, s);
+    el("rect", { class: "pco__node pco__node--far", x: c.to - 3, y: y - 3, width: 6, height: 6 }, s);
+    const tag = document.createElement("span");
+    tag.className = `pco__tag pco__tag--${side}`;
+    tag.style.left = `${((c.to + (side === "right" ? 12 : -12)) / VB.w) * 100}%`;
+    tag.style.top = `${(y / VB.h) * 100}%`;
+    tag.textContent = c.text;
+    co.append(tag);
+    holder.append(co);
+    return { co, tag, text: c.text, lift: c.lift, delay: (c.d + 520) / 1000 };
+  });
+  scope.add(() => tags.forEach(({ co, tag }) => {
+    gsap.killTweensOf(tag);
+    co.remove();
+  }));
+
+  // ---- pose: e = 0 as drawn, 1 = exploded ----
+  const pose = (e: number) => {
+    const up = RISE * e;
+    top.setAttribute("transform", `translate(0 ${(-up).toFixed(2)})`);
+    mid.setAttribute("transform", `translate(0 ${(-up / 2).toFixed(2)})`);
+    // each guide runs from the rack up to its edge of the top node, wherever that is now
+    guideLines.forEach((g) => g.p.setAttribute("d", `M${g.x.toFixed(2)} ${g.from.toFixed(2)}V${(g.to - up).toFixed(2)}`));
+    tags.forEach(({ co, lift }) => (co.style.translate = `0 ${((-up * lift) / VB.h) * 100}%`));
+  };
+  pose(0);
+
+  // ---- callouts on hover / focus ----
+  const card = media;
+  const show = scope.safe(() => {
+    if (card.classList.contains("is-hover")) return;
+    card.classList.add("is-hover");
+    tags.forEach(({ tag, text, delay }) => scrambleOnce(tag, text, delay));
+  });
+  const hide = () => {
+    card.classList.remove("is-hover");
+    tags.forEach(({ tag, text }) => {
+      gsap.killTweensOf(tag);
+      tag.textContent = text;
+    });
+  };
+  scope.on(card, "pointerenter", (e) => e.pointerType !== "touch" && show());
+  scope.on(card, "pointerleave", (e) => e.pointerType !== "touch" && hide());
+  scope.on(card, "focusin", show);
+  scope.on(card, "focusout", (e) => !card.contains(e.relatedTarget as Node | null) && hide());
+  if (!matches("(hover: hover)")) scope.on(holder, "click", () => (card.classList.contains("is-hover") ? hide() : show()));
+  scope.add(() => card.classList.remove("is-hover", "is-playing"));
+
+  // ---- play while in view ----
+  let raf = 0, playing = false, t0 = 0;
+  const tick = (now: number) => {
+    const t = now - t0;
+    pose(easeOutBack(clamp01((t - 60) / 750)));
+    scan((t % 2600) / 2600);
+    raf = requestAnimationFrame(tick);
+  };
+  const play = () => {
+    if (playing) return;
+    playing = true;
+    card.classList.add("is-playing");
+    t0 = performance.now();
+    raf = requestAnimationFrame(tick);
+  };
+  const stop = () => {
+    if (!playing) return;
+    playing = false;
+    card.classList.remove("is-playing");
+    cancelAnimationFrame(raf);
+    pose(0);
+    scan(-1);
+  };
+  scope.add(() => cancelAnimationFrame(raf));
+  scope
+    .observe(
+      new IntersectionObserver(([en]) => (en.intersectionRatio >= 0.4 ? play() : !en.isIntersecting && stop()), { threshold: [0, 0.4] }),
+    )
+    .observe(holder);
+}

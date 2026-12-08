@@ -7,12 +7,12 @@ import { scrambleOnce } from "@/lib/motion/scramble";
 
 const NS = "http://www.w3.org/2000/svg";
 const LIME = "#E2F663";
-/** the part that lifts, first match: a server node, a lid, a chat bubble, a lime core */
-const LIFT = [".iso-node--top", ".iso-lid", ".iso-core--bubble", ".iso-core"];
-/** what the scan light sweeps: the board, or the lowest server node */
-const SCAN = [".iso-board", ".iso-node--low"];
+/** the part that lifts, first match: a lid, a chat bubble, a lime core */
+const LIFT = [".iso-lid", ".iso-core--bubble", ".iso-core"];
+/** what the scan light sweeps */
+const SCAN = [".iso-board"];
 /** the card whose hover shows the callouts */
-const HOSTS = ".hp-diff__row, .co-value, .co-net, .b-feat__media";
+const HOSTS = ".hp-diff__row, .co-value, .co-net";
 /** how long the assembly takes before the live motion starts (s) */
 const ASSEMBLED = 2.3;
 /** one sweep of the scan light (ms) */

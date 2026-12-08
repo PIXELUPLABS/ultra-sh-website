@@ -8,10 +8,7 @@ import { initIsoLive, type IsoLive } from "./iso-live";
  * (.is-in), and its idle motion runs only while it is on screen (.is-visible). The motion itself is CSS
  * (styles/components/iso-art.css and each page's choreography). Once assembled it plays the /home-2 problem
  * cards' motion (lib/effects/iso-live.ts): the top part lifts, a scan light sweeps the board, the callouts
- * show on hover. A wrap marked data-iso-still has no scroll reveal: it shows as drawn at once and plays
- * straight away (the blog's featured illustration). With reduced motion the images stay.
- * A wrap may name its SVG in data-iso-src when its image is a raster of the same art (the blog's featured
- * illustration, the first view's largest image).
+ * show on hover. With reduced motion the images stay.
  */
 export function initIsoArt(scope: EffectScope): void {
   if (scope.reduceMotion) return;
@@ -45,7 +42,7 @@ export function initIsoArt(scope: EffectScope): void {
     if (!pic) return;
     let svg: string;
     try {
-      const res = await fetch(wrap.dataset.isoSrc ?? pic.getAttribute("src")!);
+      const res = await fetch(pic.getAttribute("src")!);
       if (!res.ok) return;
       svg = await res.text();
     } catch {
@@ -70,11 +67,7 @@ export function initIsoArt(scope: EffectScope): void {
       wrap.removeAttribute("aria-hidden");
       wrap.innerHTML = original;
     });
-    if ("isoStill" in wrap.dataset) {
-      // no reveal: in place from the first frame, playing as soon as it is on screen
-      wrap.classList.add("is-in");
-      lives.get(wrap)?.entered(0);
-    } else enter.observe(wrap);
+    enter.observe(wrap);
     visible.observe(wrap);
   };
 

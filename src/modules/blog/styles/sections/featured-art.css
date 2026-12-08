@@ -1,25 +1,41 @@
 /* ---------- blog: the featured post's isometric illustration (components/hero/featured-post.tsx) ----------
-   No reveal (data-iso-still): it is in place from the first frame and plays like the /home-2 problem cards
-   straight away (lib/effects/iso-live.ts): the top node lifts, a scan light sweeps the lowest node, the
-   status lights blink, and the callouts show on hover. Hovering a node also shifts that node alone sideways (the top one and the
-   lowest to the left, the middle one to the right) until the pointer leaves it. The hover targets are fixed
-   outlines of the nodes at rest (.iso-hit), so a node can't slide out from under the pointer.
-   Shared parts: styles/components/iso-art.css. */
+   Animated like the /home-2 problem cards (effects/featured-art.ts), with no reveal: while in view it
+   explodes (the top node rises, the middle one half as far, dashed guides lengthening from the rack), a
+   light band sweeps the lowest node and the status lights blink; on hover the callouts come out. */
+.feat-art { position: relative; width: 100%; height: 100%; container-type: size; }
+.feat-art > img, .feat__svg { display: block; width: 100%; height: 100%; object-fit: cover; }
+.feat__svg { overflow: hidden; }
+.feat__scan { opacity: 0; transition: opacity 0.3s ease; pointer-events: none; }
+.is-playing .feat__scan { opacity: 1; }
+.is-playing .feat__svg .iso-led { animation: feat-blink 1.2s steps(1, end) calc(var(--i, 0) * -0.4s) infinite; }
+.is-playing .feat__svg .iso-node--low .iso-led { animation-duration: 1.7s; }
+.is-playing .feat__svg .iso-node--mid .iso-led { animation-duration: 0.9s; }
+@keyframes feat-blink { 0% { opacity: 1; } 55% { opacity: 0.15; } }
 
-.b-feat__media .iso-wrap img { width: 100%; height: 100%; object-fit: cover; }
-.iso-art--featured .iso-hit { pointer-events: none; }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .iso-art--featured { pointer-events: none; }
-  .is-in .iso-art--featured .iso-hit { pointer-events: visiblePainted; }
-  .iso-art--featured .iso-par { transition: transform 0.55s var(--ease-back); }
-  .iso-art--featured:has(.iso-hit--top:hover) .iso-par--top { transform: translateX(-14px); }
-  .iso-art--featured:has(.iso-hit--mid:hover) .iso-par--mid { transform: translateX(14px); }
-  .iso-art--featured:has(.iso-hit--low:hover) .iso-par--low { transform: translateX(-12px); }
+/* callouts, hover / focus only (/home-2's): a straight white 1px line to the left or right, 6px lime nodes at
+   both ends, the IBM Plex Mono label beyond the end node. The near node pops, the line draws out, the end
+   node pops, the label slides in; all reverse on hover-out */
+.feat-art .pco { position: absolute; inset: 0; pointer-events: none; }
+.feat-art .pco__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.feat-art .pco__line { stroke: #fff; stroke-width: 1; stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.45s cubic-bezier(0.6, 0, 0.2, 1); }
+.feat-art .pco__node {
+  fill: #d0ef0e; opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(0.4);
+  transition: opacity 0.2s ease, transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  /* the status lights */
-  .is-in .iso-art--featured .iso-led { animation: iso-blink 1.8s ease-in-out calc(0.3s + var(--i, 0) * 0.45s) infinite; }
-  .is-in .iso-node--low .iso-led { animation-duration: 2.6s; }
-  .is-in .iso-node--mid .iso-led { animation-duration: 1.2s; }
+.feat-art .pco__tag {
+  position: absolute; white-space: nowrap; color: #fff; text-transform: uppercase;
+  /* 12 of the drawing's 696 units: 12px at its desktop size, scaling with it below */
+  font: 400 calc(1200cqw / 696)/normal var(--f-plex); letter-spacing: 0.08em;
+  opacity: 0; transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.feat-art .pco__tag--right { transform: translate(calc(-600cqw / 696), -50%); }
+.feat-art .pco__tag--left { transform: translate(calc(-100% + 600cqw / 696), -50%); }
+.is-hover .feat-art .pco__node--near { opacity: 1; transform: scale(1); transition-delay: var(--d); }
+.is-hover .feat-art .pco__line { stroke-dashoffset: 0; transition-delay: calc(var(--d) + 120ms); }
+.is-hover .feat-art .pco__node--far { opacity: 1; transform: scale(1); transition-delay: calc(var(--d) + 450ms); }
+.is-hover .feat-art .pco__tag { opacity: 0.75; transition-delay: calc(var(--d) + 520ms); }
+.is-hover .feat-art .pco__tag--right { transform: translate(0, -50%); }
+.is-hover .feat-art .pco__tag--left { transform: translate(-100%, -50%); }
+@media (prefers-reduced-motion: reduce) {
+  .feat-art .pco * { transition: none !important; }
 }
