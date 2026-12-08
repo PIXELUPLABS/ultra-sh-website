@@ -30,8 +30,10 @@ export function ChooseSection() {
         </div>
         <div className="ve-pair">
           {CHOOSE.picks.map((p) => (
-            <div className={cx("ve-pick", p.ours && "ve-pick--ours")} key={p.title}>
-              <h3 className="ve-pick__title">{p.title}</h3>
+            <div className={cx("ve-pick", p.ours && "ve-pick--ours")} key={p.title} data-card="">
+              <h3 className="ve-pick__title">
+                <span data-figure="">{p.title}</span>
+              </h3>
               <ul className="ve-pick__list">
                 {p.points.map((t) => (
                   <li key={t}>

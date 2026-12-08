@@ -17,3 +17,4 @@
 .ve-choose .ve-pick__title { padding-bottom: 2.4rem; }
 .ve-choose .ve-pick__list { display: contents; }
 .ve-choose .ve-pick__list li:last-child { border-bottom: 1px solid var(--line-soft); }
+.ve-pick__title span { display: inline-block; white-space: nowrap; }
