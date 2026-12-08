@@ -12,11 +12,8 @@
 .cp-calc__inputs { flex: none; width: 53.3rem; }
 .cp-calc .slider { padding: 0.8rem 0; }
 .cp-calc .slider__label { line-height: 1.3; letter-spacing: -0.032rem; }
-.cp-calc .slider__fill { left: 0; top: 0; bottom: 0; width: calc(var(--p) * var(--wh, var(--w))); border-radius: 0.3rem; background: rgba(10, 10, 10, 0.09); box-shadow: none; }
-.cp-calc .slider__track { background: rgba(10, 10, 10, 0.04); border-color: rgba(10, 10, 10, 0.16); border-radius: 0.3rem; box-shadow: none; }
-/* no sweep or brightening while dragging (the shared slider's drag state) */
-.cp-calc .slider.is-active .slider__fill { filter: none; }
-.cp-calc .slider__fill::after { content: none; }
+/* the fill, track and drag sheen are the shared slider's as they are (/home-2's calculator): a lime fill with
+   ticks, brightening and swept by a light sheen while dragged (styles/components/slider.css) */
 .cp-info { flex: none; width: 1.6rem; height: 1.6rem; }
 
 .cp-costs { flex: none; width: 45.2rem; display: flex; flex-direction: column; background: #e5e6d9; border: 1px solid rgba(10, 10, 10, 0.1); border-right: 0; }
