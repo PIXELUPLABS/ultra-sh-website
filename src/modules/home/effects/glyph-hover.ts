@@ -5,7 +5,7 @@ import { mulberry32 } from "@/lib/math/random";
 import { ScrollTrigger } from "@/lib/motion/gsap";
 import { originalText, scrambleIn } from "@/lib/motion/scramble";
 
-/* The first home page's card hover (its numbers grid, Figma 2112:3178), on the pricing plans: a faint glyph
+/* The first home page's card hover (its numbers grid, Figma 2112:3178), on the pricing plans and the hero's proofs: a faint glyph
    field shows through a soft spot that eases after the cursor, heavy glyphs (×, ▢, ◎, ⌘…) near its centre
    and light ones (dots, slashes) further out, over a whisper of lime. The two glyph tiles are drawn once
    here as SVG (seeded, so they never change) in the grid's ink colour; mouse / pen only. The card's tint
@@ -38,7 +38,7 @@ function glyphTile(rnd: () => number, kinds: GlyphKind[], empty: number, ink: st
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 }
 
-/** Every [data-glyph-hover] grid's cards (its children) get the glow. */
+/** Every [data-glyph-hover] grid's cards (its children, but not empty spacer cells) get the glow. */
 export function initGlyphHover(scope: EffectScope): void {
   if (!matches("(hover: hover)")) return;
   document.querySelectorAll<HTMLElement>("[data-glyph-hover]").forEach((grid) => {
@@ -48,7 +48,7 @@ export function initGlyphHover(scope: EffectScope): void {
     grid.style.setProperty("--glyph-light", glyphTile(rnd, ["dot", "dot", "slash", "slash", "plus"], 0.25, ink));
     scope.add(() => ["--glyph-heavy", "--glyph-light"].forEach((p) => grid.style.removeProperty(p)));
 
-    [...grid.children].forEach((child) => {
+    [...grid.children].filter((c) => c.getAttribute("aria-hidden") !== "true").forEach((child) => {
       const cell = child as HTMLElement;
       const glow = document.createElement("span");
       glow.className = "gglow";
