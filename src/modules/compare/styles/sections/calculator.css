@@ -72,9 +72,12 @@
   /* the head row as drawn: 6.4rem (its "$/month" on two lines there), the labels centred in it */
   .cp-plans__table thead th { height: 6.4rem; }
   .cp-plans__th-price { white-space: normal; }
-  /* the readouts and multipliers start at their column's left edge, as drawn */
-  .cp-calc .slider__out { justify-content: flex-start; }
-  .cp-cost__x { text-align: left; }
+  /* the provider costs card: 1.2rem between each bar and its figure, as drawn (the multiplier keeps its own
+     1.2rem and its 4rem column, right-aligned in it, empty on Ultra's row) */
+  .cp-cost__line { gap: 1.2rem; }
+  .cp-cost__x { margin-left: 0; }
+  /* Ultra's bar 16.2rem, as drawn (its track is 26.8rem now) */
+  .cp-cost__bar { width: 16.2rem; }
   .cp-costs { border-right: 1px solid rgba(10, 10, 10, 0.1); }
   .cp-plans { padding: 2rem; }
 }
