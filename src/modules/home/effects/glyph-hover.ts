@@ -132,3 +132,30 @@ export function initPlanPrices(scope: EffectScope): void {
     onEnter: scope.safe(() => scrambleIn(scope, example, 0.15)),
   });
 }
+
+/**
+ * The why cards' figures (Tier-1, 35,000+, 24/7) decode in, the site's text scramble, one card after another
+ * as the cards come into view. Each keeps its size meanwhile, so nothing in its card moves.
+ */
+export function initWhyFigures(scope: EffectScope): void {
+  if (scope.reduceMotion) return;
+  const cards = document.querySelector<HTMLElement>(".hp-why__cards");
+  const figures = [...document.querySelectorAll<HTMLElement>(".hp-why__card .hp-figure")];
+  if (!cards || !figures.length) return;
+  figures.forEach((el) => {
+    const text = originalText(el);
+    const r = el.getBoundingClientRect();
+    el.style.width = `${(r.width / remPx()).toFixed(3)}rem`;
+    el.style.height = `${(r.height / remPx()).toFixed(3)}rem`;
+    el.textContent = "\u00a0";
+    scope.add(() => {
+      el.textContent = text;
+      ["width", "height"].forEach((p) => el.style.removeProperty(p));
+      delete el.dataset.originalText;
+    });
+  });
+  ScrollTrigger.create({
+    trigger: cards, start: "top 75%", once: true,
+    onEnter: scope.safe(() => figures.forEach((el, i) => scrambleIn(scope, el, 0.1 + i * 0.15))),
+  });
+}
