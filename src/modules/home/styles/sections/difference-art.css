@@ -1,76 +1,42 @@
-/* ---------- home: the difference rows' isometric illustrations (components/difference/difference-art.tsx) ----------
-   They assemble once well into view (effects/difference-art.ts adds .is-in): the base and board first, then
-   the parts drop onto it, the lime part last of them, the guide lines rise and the top part lowers into
-   place, and the callouts draw out to their labels. Then they idle: the top part floats (its guide lines
-   and callout with it), the lime part's glow breathes, signals run along the traces, lights blink and a
-   pulse runs down the uplink cables. Idle motion pauses off screen. Lengths are in the art's own units
-   (it's 695 × 540), so the motion scales with it. */
-.iso-wrap { --ease-back: cubic-bezier(0.34, 1.45, 0.64, 1); width: 100%; height: 100%; }
-.iso-wrap svg { display: block; width: 100%; height: 100%; }
-.iso-art g, .iso-art path, .iso-callout, .iso-callout * { transform-box: fill-box; }
-.iso-glow { opacity: 0; }   /* the lime part's glow shows only while it animates (the art as drawn has none) */
-.iso-flow { opacity: 0; stroke-dasharray: 0.07 0.93; }
-.is-in .iso-flows { opacity: 1; }   /* the pulses' group is hidden in the file (the plain image); each pulse fades itself */
+/* ---------- home: the difference rows' illustrations (components/difference/difference-art.tsx) ----------
+   They assemble (the base and board first, then the parts drop onto it, the lime part last of them, the
+   guide lines rise and the top part lowers into place, and the callouts draw out to their labels), then
+   idle: the top part floats (its guide lines and callout with it), the lime part's glow breathes, signals
+   run along the traces, lights blink and a pulse runs down the uplink cables. Shared parts:
+   styles/components/iso-art.css. */
 .iso-wrap--cpu { --g: 1.078; }       /* the guide lines' stretch as the top part floats 8 units: (length + 8) / length */
 .iso-wrap--network { --g: 1.154; }
 .iso-wrap--hardware { --g: 1.066; }
-.iso-guides { transform-origin: center bottom; }
-.iso-callout__dot { transform-origin: center; }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* waiting to be seen: hidden, the callout lines undrawn */
-  .iso-wrap.is-armed:not(.is-in) :is(.iso-art > g, .iso-callout) { opacity: 0; }
-  .iso-wrap.is-armed .iso-callout__line { stroke-dasharray: 1; }
-
   /* assembling */
-  .is-in .iso-base { animation: iso-fade 0.8s var(--ease-out) both; }
-  .is-in .iso-board { animation: iso-rise 0.9s var(--ease-out) 0.1s both; }
-  .is-in :is(.iso-pins, .iso-ports, .iso-drives, .iso-traces, .iso-trail) { animation: iso-fade 0.7s ease 0.45s both; }
-  .is-in :is(.iso-caps, .iso-mods, .iso-chips) { animation: iso-drop 0.8s var(--ease-back) 0.55s both; }
-  .is-in .iso-ram--a { animation: iso-drop 0.8s var(--ease-back) 0.55s both; }
-  .is-in .iso-ram--b { animation: iso-drop 0.8s var(--ease-back) 0.65s both; }
-  .is-in .iso-ram--c { animation: iso-drop 0.8s var(--ease-back) 0.75s both; }
-  .is-in .iso-chip { animation: iso-drop 0.8s var(--ease-back) 0.7s both; }
-  .is-in :is(.iso-chip--right, .iso-chip--b) { animation-delay: 0.8s; }
-  .is-in .iso-chip--left { animation-delay: 0.9s; }
-  .is-in .iso-core { animation: iso-drop-high 0.95s var(--ease-back) 1s both; }
-  .is-in .iso-glow { animation: iso-breathe 2.8s ease-in-out 1.9s infinite; }
-  .is-in .iso-cables { animation: iso-fade 0.6s ease 1.35s both; }
-  .is-in .iso-guides { animation: iso-grow 0.6s var(--ease-out) 1.35s both, iso-stretch 5s ease-in-out 2.6s infinite; }
-  .is-in .iso-lid { animation: iso-lower 1s var(--ease-out) 1.25s both, iso-float 5s ease-in-out 2.6s infinite; }
-  .is-in .iso-callout--lid { animation: iso-float 5s ease-in-out 2.6s infinite; }
-  .is-in .iso-callout__line { animation: iso-draw 0.7s var(--ease-out) 1.9s both; }
-  .is-in .iso-callout__dot { animation: iso-pop 0.4s var(--ease-back) 1.85s both; }
-  .is-in .iso-callout__dot + .iso-callout__dot { animation-delay: 2.45s; }
-  .is-in .iso-callout__label { animation: iso-fade 0.5s ease 2.5s both; }
-  .is-in .iso-callout + .iso-callout :is(.iso-callout__line, .iso-callout__dot, .iso-callout__label) { animation-delay: 2.15s; }
-  .is-in .iso-callout + .iso-callout .iso-callout__dot + .iso-callout__dot, .is-in .iso-callout + .iso-callout .iso-callout__label { animation-delay: 2.75s; }
+  .hp-diff .is-in .iso-base { animation: iso-fade 0.8s var(--ease-out) both; }
+  .hp-diff .is-in .iso-board { animation: iso-rise 0.9s var(--ease-out) 0.1s both; }
+  .hp-diff .is-in :is(.iso-pins, .iso-ports, .iso-drives, .iso-traces, .iso-trail) { animation: iso-fade 0.7s ease 0.45s both; }
+  .hp-diff .is-in :is(.iso-caps, .iso-mods, .iso-chips) { animation: iso-drop 0.8s var(--ease-back) 0.55s both; }
+  .hp-diff .is-in .iso-ram--a { animation: iso-drop 0.8s var(--ease-back) 0.55s both; }
+  .hp-diff .is-in .iso-ram--b { animation: iso-drop 0.8s var(--ease-back) 0.65s both; }
+  .hp-diff .is-in .iso-ram--c { animation: iso-drop 0.8s var(--ease-back) 0.75s both; }
+  .hp-diff .is-in .iso-chip { animation: iso-drop 0.8s var(--ease-back) 0.7s both; }
+  .hp-diff .is-in :is(.iso-chip--right, .iso-chip--b) { animation-delay: 0.8s; }
+  .hp-diff .is-in .iso-chip--left { animation-delay: 0.9s; }
+  .hp-diff .is-in .iso-core { animation: iso-drop-high 0.95s var(--ease-back) 1s both; }
+  .hp-diff .is-in .iso-glow { animation: iso-breathe 2.8s ease-in-out 1.9s infinite; }
+  .hp-diff .is-in .iso-cables { animation: iso-fade 0.6s ease 1.35s both; }
+  .hp-diff .is-in .iso-guides { animation: iso-grow 0.6s var(--ease-out) 1.35s both, iso-stretch 5s ease-in-out 2.6s infinite; }
+  .hp-diff .is-in .iso-lid { animation: iso-lower 1s var(--ease-out) 1.25s both, iso-float 5s ease-in-out 2.6s infinite; }
+  .hp-diff .is-in .iso-callout--lid { animation: iso-float 5s ease-in-out 2.6s infinite; }
+  .hp-diff .is-in .iso-callout__line { animation: iso-draw 0.7s var(--ease-out) 1.9s both; }
+  .hp-diff .is-in .iso-callout__dot { animation: iso-pop 0.4s var(--ease-back) 1.85s both; }
+  .hp-diff .is-in .iso-callout__dot + .iso-callout__dot { animation-delay: 2.45s; }
+  .hp-diff .is-in .iso-callout__label { animation: iso-fade 0.5s ease 2.5s both; }
+  .hp-diff .is-in .iso-callout + .iso-callout :is(.iso-callout__line, .iso-callout__dot, .iso-callout__label) { animation-delay: 2.15s; }
+  .hp-diff .is-in .iso-callout + .iso-callout .iso-callout__dot + .iso-callout__dot, .hp-diff .is-in .iso-callout + .iso-callout .iso-callout__label { animation-delay: 2.75s; }
 
   /* idling */
-  .is-in.iso-wrap--cpu .iso-traces path, .is-in .iso-trail path { animation: iso-signal 3s ease-in-out calc(2.4s + var(--i, 0) * 0.15s) infinite; }
-  .is-in .iso-led { animation: iso-blink 1.8s ease-in-out calc(2.4s + var(--i, 0) * 0.45s) infinite; }
-  .is-in .iso-flow { animation: iso-flow 2.2s linear 2.2s infinite; }
-  .is-in .iso-flow + .iso-flow { animation-delay: 2.5s; }
-  /* off screen: nothing runs */
-  .iso-wrap.is-armed:not(.is-visible) * { animation-play-state: paused; }
+  .hp-diff .is-in.iso-wrap--cpu .iso-traces path, .hp-diff .is-in .iso-trail path { animation: iso-signal 3s ease-in-out calc(2.4s + var(--i, 0) * 0.15s) infinite; }
+  .hp-diff .is-in .iso-led { animation: iso-blink 1.8s ease-in-out calc(2.4s + var(--i, 0) * 0.45s) infinite; }
+  .hp-diff .is-in .iso-flow { animation: iso-flow 2.2s linear 2.2s infinite; }
+  .hp-diff .is-in .iso-flow + .iso-flow { animation-delay: 2.5s; }
 }
 
-@keyframes iso-fade { from { opacity: 0; } }
-@keyframes iso-rise { from { opacity: 0; translate: 0 14px; } }
-@keyframes iso-drop { from { opacity: 0; translate: 0 -22px; } 40% { opacity: 1; } }
-@keyframes iso-drop-high { from { opacity: 0; translate: 0 -40px; } 40% { opacity: 1; } }
-@keyframes iso-lower { from { opacity: 0; translate: 0 -46px; } }
-@keyframes iso-grow { from { scale: 1 0; } }
-@keyframes iso-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
-@keyframes iso-stretch { 0%, 100% { scale: 1 1; } 50% { scale: 1 var(--g); } }
-@keyframes iso-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes iso-pop { from { opacity: 0; scale: 0; } }
-@keyframes iso-breathe { 0%, 100% { opacity: 0.2; } 50% { opacity: 0.85; } }
-@keyframes iso-signal { 0%, 22%, 100% { stroke: #738021; stroke-opacity: 0.75; } 9% { stroke: #d1f00d; stroke-opacity: 1; } }
-@keyframes iso-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
-@keyframes iso-flow {
-  0% { stroke-dashoffset: 1; opacity: 0; }
-  12% { opacity: 1; }
-  88% { opacity: 1; }
-  100% { stroke-dashoffset: 0; opacity: 0; }
-}

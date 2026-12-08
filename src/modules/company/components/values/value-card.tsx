@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { img } from "@/lib/utils/asset";
 import type { Value } from "../../data/values";
 
-/** One promise: its number, an illustration with its labels, the title and a line. */
+/** One promise: its number, an illustration (animated) with its labels, the title and a line. */
 export function ValueCard({ value }: { value: Value }) {
   return (
     <article className="co-value">
@@ -12,7 +12,10 @@ export function ValueCard({ value }: { value: Value }) {
           <img src={img("icon-arrow-up-right-white.svg")} alt="" width={20} height={20} />
         </div>
         <div className="co-value__media">
-          <img src={img(value.image)} alt="" width={322} height={268} loading="lazy" />
+          {/* an animated illustration (lib/effects/iso-art.ts): loads as this image, then assembles in view */}
+          <div className="iso-wrap" data-iso="">
+            <img src={img(value.image)} alt="" width={322} height={268} loading="lazy" />
+          </div>
           {value.tags.map((t) => (
             <span className="co-value__tag" key={t.text} style={{ "--tx": t.x, "--ty": t.y } as CSSProperties} aria-hidden="true">
               {t.text}

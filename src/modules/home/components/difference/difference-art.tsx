@@ -4,7 +4,7 @@ export type DifferenceArtName = "cpu" | "network" | "hardware";
 
 /**
  * One of the difference rows' isometric illustrations. It loads as an image (the art as drawn); shortly
- * before it scrolls into view effects/difference-art.ts swaps in the same SVG inline, split into named
+ * before it scrolls into view lib/effects/iso-art.ts swaps in the same SVG inline, split into named
  * parts, so it can assemble and idle (styles/sections/difference-art.css). Kept out of the page's HTML so
  * the first load stays light.
  */

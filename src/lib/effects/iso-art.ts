@@ -1,12 +1,13 @@
 import type { EffectScope } from "@/lib/effects/effect-scope";
 
 /**
- * The difference rows' illustrations. Each loads as a plain image; within a screen of the viewport its SVG
- * is fetched and put inline (its parts named for animation), then it assembles once well into view
- * (.is-in), and its idle motion runs only while it is on screen (.is-visible). With reduced motion the
- * images stay as they are.
+ * Animated isometric illustrations ([data-iso] wrapping an <img> of a prepared SVG, its parts named for
+ * animation: the home page's difference rows, the company page's values). Each loads as a plain image;
+ * within a screen of the viewport its SVG is fetched and put inline, then it assembles once well into view
+ * (.is-in), and its idle motion runs only while it is on screen (.is-visible). The motion itself is CSS
+ * (styles/components/iso-art.css and each page's choreography). With reduced motion the images stay.
  */
-export function initDifferenceArt(scope: EffectScope): void {
+export function initIsoArt(scope: EffectScope): void {
   if (scope.reduceMotion) return;
   const wraps = [...document.querySelectorAll<HTMLElement>("[data-iso]")];
   if (!wraps.length) return;

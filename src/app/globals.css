@@ -17,6 +17,7 @@
 @import "../styles/components/slider.css";
 @import "../styles/components/benchmark-row.css";
 @import "../styles/components/glyph-field.css";
+@import "../styles/components/iso-art.css";
 
 /* site chrome */
 @import "../styles/layout/announcement.css";
@@ -49,6 +50,7 @@
 @import "../modules/company/styles/sections/hero.css";
 @import "../modules/company/styles/sections/team.css";
 @import "../modules/company/styles/sections/values.css";
+@import "../modules/company/styles/sections/values-art.css";
 @import "../modules/company/styles/sections/regions.css";
 
 /* compare sections, top to bottom */
