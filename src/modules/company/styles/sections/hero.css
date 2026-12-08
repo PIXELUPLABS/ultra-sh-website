@@ -16,6 +16,11 @@
   transform: scale(calc(1 / 1.34)); transform-origin: 0 0;
 }
 .co-band__field .glyph-live { left: 0; top: 0; width: 100%; height: 100%; }
+/* the field takes the pointer, with the home hero's hover (the art frame and the layers over it don't) */
+.co-band__field { pointer-events: auto; }
+/* the trust line's row spans the band: only its text and mark take the pointer, the rest lets it through */
+.co-band__trust { pointer-events: none; }
+.co-band__trust > * { pointer-events: auto; }
 .co-band__art:has(.co-band__field.is-live) :is(.cta__img3, .co-band__img-b) { visibility: hidden; }
 .co-band__img-b { position: absolute; left: -1.25%; top: 4.89%; width: 99.67%; height: 74.85%; max-width: none; }
 .co-band__fade { position: absolute; left: 0; top: 0; width: 139.1rem; height: 52rem; background: linear-gradient(to right, #010101 0%, rgba(1, 1, 1, 0) 45%); pointer-events: none; }

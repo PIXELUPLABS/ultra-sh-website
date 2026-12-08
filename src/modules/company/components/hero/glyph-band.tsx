@@ -6,7 +6,7 @@ import { HERO } from "../../data/hero";
 /**
  * The band under the company headline: the CTA's glyph artwork, drawn 1.34× larger and faded in from the
  * left, with the trust line and the layers mark at its bottom left. Once the page runs, a live glyph field
- * takes the pictures' place, moving like the one behind the home page's CTA.
+ * takes the pictures' place, moving like the one behind the home page's CTA, with the home hero's hover.
  */
 export function GlyphBand() {
   return (
@@ -23,7 +23,7 @@ export function GlyphBand() {
             at the page's scale, not the art's 1.34×, so it stays sharp), under the shade, fade and glow; the
             pictures above are its fallback (no WebGL2) and hide once it runs */}
         <div className="co-band__field" data-glyph-host="">
-          <GlyphField cell={1.1} cellTablet={1} cellPhone={1.6} color="#D8E808" interactive={false} />
+          <GlyphField cell={1.1} cellTablet={1} cellPhone={1.6} color="#D8E808" />
         </div>
         <CtaOverlays />
       </div>
