@@ -4,14 +4,14 @@ import { gsap } from "@/lib/motion/gsap";
 import { splitWords } from "@/lib/motion/split-words";
 
 /**
- * Section headlines ([data-split]) rise word by word as they scroll into view, as on the previous home
- * page. The hero's headline is left as it is (it's the first thing on screen), and so is everything in the
- * footer, which sits under the page.
+ * Section headlines ([data-split]) rise word by word as they scroll into view, on every page. The first
+ * section's headline (the page's hero, already on screen when it opens) is left as it is, and so is
+ * everything in the footer, which sits under the page.
  */
 export function initHeadlineReveals(scope: EffectScope): void {
   if (!scope.motion) return;
   document.querySelectorAll<HTMLElement>("main [data-split]").forEach((el) => {
-    if (el.closest(".hp-hero")) return;
+    if (el.closest("main > section:first-of-type")) return;
     const { words, revert } = splitWords(el);
     scope.add(revert);
     gsap.from(words, {

@@ -1,6 +1,7 @@
 import type { Cleanup } from "@/lib/dom/disposer";
 import { setRootScale } from "@/lib/dom/root-scale";
 import { createEffectScope, type EffectScope } from "@/lib/effects/effect-scope";
+import { initHeadlineReveals } from "@/lib/effects/headline-reveals";
 import { initGlyphFields } from "@/lib/glyph-field/init-glyph-fields";
 import { ScrollTrigger } from "@/lib/motion/gsap";
 import { initHoverScramble } from "@/lib/motion/scramble";
@@ -10,8 +11,8 @@ import { initSmoothScroll } from "@/lib/motion/smooth-scroll";
 const FONT_WAIT = 1500;
 
 /**
- * Starts an inner page (contact, blog): the shared chrome (scale, smooth scroll, the nav that hides,
- * hover scrambles, live glyph fields), then the page's own effects. Returns one cleanup for all of it.
+ * Starts a page: the shared chrome (scale, smooth scroll, the nav that hides, hover scrambles, live glyph
+ * fields), then the page's own effects, then the section headlines' reveals. Returns one cleanup for all of it.
  */
 export function initInnerPage(...pageEffects: Array<(scope: EffectScope) => void>): Cleanup {
   const scope = createEffectScope();
@@ -28,6 +29,8 @@ export function initInnerPage(...pageEffects: Array<(scope: EffectScope) => void
       if (e.target instanceof Element && e.target.closest("img, svg")) e.preventDefault();
     });
     pageEffects.forEach((init) => init(scope));
+    // section headlines rise word by word as they scroll in (every page)
+    initHeadlineReveals(scope);
 
     // the page is already visible (see styles/components/split-head.css); once the fonts are in, drop the
     // loading class and measure the scroll triggers against the final layout
