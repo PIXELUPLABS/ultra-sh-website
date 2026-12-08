@@ -5,3 +5,17 @@
 .co-side-text { font: 400 1.6rem/1.3 var(--f-sans); letter-spacing: -0.016rem; color: rgba(10, 10, 10, 0.8); }
 .co-btn { width: 27.6rem; padding: 0.6rem 1.4rem; }
 .co-mono-label { font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
+
+/* the updated frame (Figma 2481:1066): every head's lead and headline, the body rows' leads, the value
+   cards and the network row 2rem in where they were 4rem; the value cards 46.9rem tall; the region cards
+   2rem under "Deploy here" */
+@media (min-width: 901px) {
+  .co-hero .split-head__lead, .co-team .split-head__lead, .co-values .split-head__lead, .co-regions .split-head__lead { padding-top: 2rem; padding-bottom: 2rem; }
+  .co-hero .split-head__title, .co-team .split-head__title, .co-values .split-head__title, .co-regions .split-head__title { padding-bottom: 2rem; }
+  /* (main: these load before the sections' own files) */
+  main .co-team__side, main .co-regions__side, main .co-values__lead { padding-top: 2rem; padding-bottom: 2rem; }
+  main .co-value { min-height: 46.9rem; padding-top: 2rem; padding-bottom: 2rem; }
+  /* the network row: its title and button at the bottom (the design dropped the line of text) */
+  main .co-net__body { justify-content: flex-end; gap: 2.2rem; padding-top: 2rem; padding-bottom: 2rem; }
+  main .co-region { padding-bottom: 2rem; }
+}

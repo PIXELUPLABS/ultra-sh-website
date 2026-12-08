@@ -32,7 +32,7 @@ export function TeamSection() {
         </div>
         <ul className="co-team__grid">
           {TEAM_GRID.map((p, i) => (
-            <li key={p?.name ?? `empty-${i}`} className={cx("co-team__cell", !p && "co-team__cell--empty")} aria-hidden={p ? undefined : true}>
+            <li key={i} className={cx("co-team__cell", !p && "co-team__cell--empty")} aria-hidden={p ? undefined : true}>
               {p && <TeamCard person={p} />}
             </li>
           ))}

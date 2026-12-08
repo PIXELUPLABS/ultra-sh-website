@@ -49,7 +49,6 @@ export function ValuesSection() {
           <div className="co-net__body">
             <div className="co-net__copy">
               <h3 className="co-net__title">{NETWORK.title}</h3>
-              <p className="co-net__text">{NETWORK.text}</p>
             </div>
             <ScrambleButton variant="light" href={route(NETWORK.cta.href)} label={NETWORK.cta.label} className="co-btn" />
           </div>

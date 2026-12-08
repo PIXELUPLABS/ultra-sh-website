@@ -35,7 +35,6 @@ export const NETWORK = {
   label: "Our network",
   cities: "Dallas, Los Angeles, New York, Amsterdam and Singapore on one network.",
   title: "Our own network, with DDoS mitigation in line.",
-  text: "Attack traffic is dropped on our network before it reaches your server, and 3 Tbps+ of capacity leaves room for spikes.",
   cta: { label: "View network status", href: "/" },
   /* animated (lib/effects/iso-art.ts): loads as this image, then assembles in view */
   image: { src: "company/network.svg", width: 347, height: 399 },

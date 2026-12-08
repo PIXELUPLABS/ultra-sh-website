@@ -27,3 +27,9 @@
 .co-band__trust { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 3.2rem; }
 .co-band__line { display: flex; flex-direction: column; font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: #fff; white-space: nowrap; }
 .co-band__trust img { width: 3.94885rem; height: 4.41342rem; }
+
+/* the intro (effects/hero-intro.ts): while the fonts load these wait hidden, so they don't show and then jump
+   into their start pose; the rest of the page shows at once */
+@media (prefers-reduced-motion: no-preference) {
+  html.is-loading .co-hero :is(.co-hero__title, .split-head__text, .eyebrow > span, .co-band__line) { visibility: hidden; }
+}
