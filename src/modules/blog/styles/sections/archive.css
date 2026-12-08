@@ -57,6 +57,18 @@
 /* the illustration frame; its tag is placed and sized in units of the frame (322 × 204 in the design) */
 .post__media { position: relative; height: 20.4rem; overflow: hidden; background: #0a0a0a; container-type: inline-size; }
 .post__media img { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* the illustration inline (effects/archive/card-art.ts), in the image's place; while its card is hovered
+   its object rises a few units (.pc-lift, by --lift, layered parts a beat apart) and settles back after,
+   and the laptop's screen lines retype one after another (.pc-type). Mouse / pen only */
+.post__art { position: absolute; inset: 0; }
+.post__art svg { display: block; width: 100%; height: 100%; }
+.pc-lift { transition: transform 0.7s var(--ease-out) var(--d, 0s); }
+.post:hover .pc-lift { transform: translateY(var(--lift)); }
+@keyframes pc-type { 0%, 30% { opacity: 0; } 100% { opacity: 1; } }
+.post:hover .pc-type > * { animation: pc-type 0.45s steps(3, end) both; }
+.post:hover .pc-type > :nth-child(2) { animation-delay: 0.12s; }
+.post:hover .pc-type > :nth-child(3) { animation-delay: 0.24s; }
+.post:hover .pc-type > :nth-child(4) { animation-delay: 0.36s; }
 .post__tag {
   position: absolute; left: calc(var(--tx) * 100% / 322); top: calc(var(--ty) * 100% / 204);
   font: 400 calc(800cqw / 322)/normal var(--f-mono); letter-spacing: calc(32cqw / 322); text-transform: uppercase; color: #a1a1a6; white-space: nowrap;
