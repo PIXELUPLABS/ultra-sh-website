@@ -34,7 +34,8 @@ function initRow(scope: EffectScope, row: HTMLElement): void {
   const level = tiles.map(() => 0);
   const target = tiles.map(() => 0);
   const m = { x: 0, y: 0, tx: 0, ty: 0, fresh: true };
-  let W = 0, H = 0, cssW = 0, cssH = 0, img: ImageData | null = null, rects: TileRect[] = [], raf = 0, last = 0;
+  let lastClip = "";
+  let W = 0, H = 0, img: ImageData | null = null, rects: TileRect[] = [], raf = 0, last = 0;
 
   const paint = (time: number) => {
     if (!img) return;
@@ -74,24 +75,25 @@ function initRow(scope: EffectScope, row: HTMLElement): void {
     });
     ctx.putImageData(img, 0, 0);
     // each card's patch runs a canvas pixel past its edges (so the upscaled, softened edge falls outside the
-    // card); the canvas is clipped to the lit cards' own edges, so the colour reaches them, solid, and stops
-    let cl = Infinity, ct = Infinity, cr = -Infinity, cb = -Infinity;
-    rects.forEach((rc, k) => {
-      if (level[k] < 0.003) return;
-      cl = Math.min(cl, rc.box.l); ct = Math.min(ct, rc.box.t); cr = Math.max(cr, rc.box.r); cb = Math.max(cb, rc.box.b);
-    });
-    // the clip is always set (it only moves): adding and dropping it as cards light up made the browser
+    // card); the canvas is clipped to the lit cards' own boxes, each one exactly, so the colour reaches their
+    // edges, solid, and stops there. (One box around all the lit cards let a card that was fading out bleed
+    // into its neighbour, and in a grid took in cards between them.)
+    const boxes = rects
+      .filter((_, k) => level[k] >= 0.003)
+      .map(({ box: { l, t: bt, r, b } }) => `M${l.toFixed(2)} ${bt.toFixed(2)}H${r.toFixed(2)}V${b.toFixed(2)}H${l.toFixed(2)}Z`);
+    // the clip is always set (it only changes): adding and dropping it as cards light up made the browser
     // rebuild the canvas's layer, which flickered for a frame or two
-    if (cl < cr) {
-      const clip = `inset(${ct.toFixed(2)}px ${(cssW - cr).toFixed(2)}px ${(cssH - cb).toFixed(2)}px ${cl.toFixed(2)}px)`;
-      if (cv.style.clipPath !== clip) cv.style.clipPath = clip;
+    if (boxes.length) {
+      const clip = `path("${boxes.join(" ")}")`;
+      if (clip !== lastClip) {
+        cv.style.clipPath = clip;
+        lastClip = clip;
+      }
     }
   };
 
   const size = () => {
     const cw = row.clientWidth, ch = row.clientHeight;
-    cssW = cw;
-    cssH = ch;
     if (!cv.style.clipPath) cv.style.clipPath = "inset(0 100% 0 0)"; // closed until a card lights up
     W = Math.max(1, Math.round(cw * RES));
     H = Math.max(1, Math.round(ch * RES));
