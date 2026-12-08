@@ -52,9 +52,12 @@
 }
 .hp-install__tab:hover { color: rgba(255, 255, 255, 0.8); }
 .hp-install__tab.is-on { color: #fff; }
-/* every tab keeps room for the lime square, shown on the chosen one only, so switching tabs moves nothing */
+/* every tab keeps room for the lime square, shown on the chosen one only, so switching tabs changes no width;
+   on the others half that room (0.7rem: half the square and its gap) moves from the left padding to the right,
+   so their label sits centred in the tab */
 .hp-install__tab::before { content: ""; flex: none; width: 0.6rem; height: 0.6rem; background: transparent; }
 .hp-install__tab.is-on::before { background: var(--lime); }
+.hp-install__tab:not(.is-on) { padding-left: 0.9rem; padding-right: 2.3rem; }
 .hp-install__tab:focus-visible, .hp-install__copy:focus-visible { outline: 2px solid var(--lime); outline-offset: -2px; }
 .hp-install__cmd { display: flex; height: 5.4rem; }
 .hp-install__line {
