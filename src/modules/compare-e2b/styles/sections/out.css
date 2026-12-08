@@ -1,19 +1,21 @@
 /* ---------- ultra vs e2b: 02 where ultra stands out (cream) ---------- */
 .ve-out { padding-bottom: 8.4rem; }
 .ve-out .ve-lead { justify-content: flex-start; }
-.ve-out__cards { flex: 1; min-width: 0; display: flex; list-style: none; }
+/* the cards over the lime wave canvas (lib/effects/card-wave.ts: drawn only in the hovered card), as the home page's features */
+.ve-out__wave-row { position: relative; flex: 1; min-width: 0; display: flex; }
+.ve-out__wave { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.ve-out__cards { position: relative; z-index: 1; flex: 1; min-width: 0; display: flex; list-style: none; }
 .ve-out__card {
-  position: relative; overflow: hidden; flex: none; width: 34.7rem; min-height: 29.9rem;
+  flex: none; width: 34.7rem; min-height: 29.9rem;
   display: flex; flex-direction: column; justify-content: space-between; gap: 2.4rem; padding: 1.2rem;
-  border-right: 1px solid rgba(10, 10, 10, 0.12); transition: background-color 0.5s var(--ease-out);
+  border-right: 1px solid rgba(10, 10, 10, 0.12);
 }
 .ve-out__card:nth-child(2) { width: 34.8rem; }
 .ve-out__card:last-child { flex: 1; width: auto; border-right: 0; }
-.ve-out__card > :not(.gglow) { position: relative; }
 .ve-out__copy { display: flex; flex-direction: column; gap: 1.2rem; }
 .ve-out__title { font: 500 2rem/1.3 var(--f-sans); letter-spacing: -0.06rem; color: #0a0a0a; }
 .ve-out__text { font: 400 1.6rem/1.3 var(--f-sans); letter-spacing: -0.016rem; color: rgba(10, 10, 10, 0.6); }
-/* hovered, as the pricing page's balance cards: the node icon turns, the card tints, the glyph glow follows the pointer */
-.ve-out__card:hover { background-color: rgba(10, 10, 10, 0.025); }
+/* hovered, as the home page's feature cards: the lime wave rises, the node icon turns, the text a step darker */
+.ve-out__text { transition: color 0.5s var(--ease-out); }
 .ve-out__card:hover .ve-node { transform: rotate(90deg); }
-.ve-out__card:hover .gglow { opacity: 1; }
+.ve-out__card:hover .ve-out__text { color: rgba(10, 10, 10, 0.75); }

@@ -24,7 +24,7 @@
   .ve-row--light .ve-lead { border-bottom-color: rgba(10, 10, 10, 0.12); }
   .ve-lead:has(> :only-child) { padding-bottom: 1.6rem; }
   .ve-lead--deep { padding-top: 2.4rem; padding-bottom: 1.6rem; }
-  .ve-pair, .ve-out__cards, .ve-more { flex: 0 0 100%; }
+  .ve-pair, .ve-out__wave-row, .ve-more { flex: 0 0 100%; }
 
   /* at a glance: three across */
   .ve-glance__col, .ve-glance__col:nth-child(3), .ve-glance__col:last-child { flex: 1 1 0; width: auto; gap: 2.4rem; }
