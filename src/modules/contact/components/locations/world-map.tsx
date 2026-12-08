@@ -1,7 +1,6 @@
 import type { CSSProperties } from "react";
 import { img } from "@/lib/utils/asset";
 import { CITIES, inPanel } from "../../data/cities";
-import { MapAim } from "./map-aim";
 import { MapMarker } from "./map-marker";
 import { MapReadout } from "./map-readout";
 
@@ -29,7 +28,6 @@ export function WorldMap() {
         <MapMarker key={c.id} city={c} index={i} active={i === 0} />
       ))}
       <MapReadout />
-      <MapAim />
     </div>
   );
 }
