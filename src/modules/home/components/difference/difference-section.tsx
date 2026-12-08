@@ -2,12 +2,13 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 import { Notch } from "@/components/ui/notch";
 import { ScrambleButton } from "@/components/ui/scramble-button";
 import { SplitHeading } from "@/components/ui/split-heading";
+import { cssVars } from "@/lib/utils/css-vars";
 import { cx } from "@/lib/utils/cx";
 import { route } from "@/lib/utils/route";
 import { DIFFERENCE_COPY, DIFFERENCE_ROWS } from "../../data/difference";
 import { DifferenceArt } from "./difference-art";
 
-/** 03 · The difference: three rows, each an illustration between its number and its point. */
+/** 03 · The difference: three rows, each an illustration between its number and its point; they stack as they scroll. */
 export function DifferenceSection() {
   return (
     <section className="inner-section hp-diff" id="difference" aria-labelledby="diff-title">
@@ -21,8 +22,10 @@ export function DifferenceSection() {
           </SplitHeading>
         </div>
       </div>
-      {DIFFERENCE_ROWS.map((row) => (
-        <article className="hp-diff__row" key={row.code} aria-labelledby={`diff-${row.code}`}>
+      {/* the rows stack as they scroll (effects/difference-stack.ts) */}
+      <div className="hp-diff__rows" data-diff-stack="">
+      {DIFFERENCE_ROWS.map((row, i) => (
+        <article className="hp-diff__row" key={row.code} aria-labelledby={`diff-${row.code}`} style={cssVars({ "--i": i })}>
           <p className="hp-diff__code">{row.code}</p>
           <div className="hp-diff__art">
             <DifferenceArt name={row.art} alt={row.alt} />
@@ -39,6 +42,7 @@ export function DifferenceSection() {
           </div>
         </article>
       ))}
+      </div>
       <Notch src="notch-problem.svg" position="bl" />
     </section>
   );
