@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { fontVariables } from "@/config/fonts";
 import { site } from "@/config/site";
+import { PageTransition } from "@/components/layout/page-transition";
 import { ROOT_SCALE_BOOT_SCRIPT } from "@/lib/dom/root-scale";
 import { img } from "@/lib/utils/asset";
 import "./globals.css";
@@ -23,7 +24,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: ROOT_SCALE_BOOT_SCRIPT }} />
       </head>
       {/* each page renders its own nav and footer (their links differ between the home page and the rest) */}
-      <body>{children}</body>
+      <body>
+        {children}
+        <PageTransition />
+      </body>
     </html>
   );
 }

@@ -2,6 +2,7 @@ import type { Cleanup } from "@/lib/dom/disposer";
 import { setRootScale } from "@/lib/dom/root-scale";
 import { createEffectScope, type EffectScope } from "@/lib/effects/effect-scope";
 import { initHeadlineReveals } from "@/lib/effects/headline-reveals";
+import { initTextReveals } from "@/lib/effects/text-reveals";
 import { initGlyphFields } from "@/lib/glyph-field/init-glyph-fields";
 import { ScrollTrigger } from "@/lib/motion/gsap";
 import { initHoverScramble } from "@/lib/motion/scramble";
@@ -31,6 +32,8 @@ export function initInnerPage(...pageEffects: Array<(scope: EffectScope) => void
     pageEffects.forEach((init) => init(scope));
     // section headlines rise word by word as they scroll in (every page)
     initHeadlineReveals(scope);
+    // paragraphs fill in letter by letter and labels decode in as they scroll in (every page)
+    initTextReveals(scope);
 
     // the page is already visible (see styles/components/split-head.css); once the fonts are in, drop the
     // loading class and measure the scroll triggers against the final layout
