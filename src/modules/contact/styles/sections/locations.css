@@ -77,7 +77,10 @@
 .loc__zbtn:disabled img { opacity: 0.35; }
 .loc__readout { display: flex; flex-direction: column; font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.6); white-space: nowrap; pointer-events: none; }
 
-.loc__pager-col { position: relative; z-index: 1; flex: none; align-self: flex-start; height: 57.1rem; display: flex; flex-direction: column; justify-content: flex-end; }
+/* the column is as tall as the map and lies over it (Singapore sits under it on desktop): only the pager
+   takes clicks, the rest lets them through to the markers */
+.loc__pager-col { position: relative; z-index: 1; flex: none; align-self: flex-start; height: 57.1rem; display: flex; flex-direction: column; justify-content: flex-end; pointer-events: none; }
+.loc__pager { pointer-events: auto; }
 .loc__pager { display: flex; align-items: center; justify-content: space-between; width: 16.6rem; padding: 0.6rem 1.4rem; background: var(--lime); }
 .loc__pbtn { display: grid; place-items: center; width: 2rem; height: 2rem; padding: 0; background: none; border: 0; cursor: pointer; position: relative; }
 /* a 4.4rem tap area around the 2rem arrow */
