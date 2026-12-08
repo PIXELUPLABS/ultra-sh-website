@@ -8,7 +8,8 @@
 .pr-btn { width: 100%; padding: 0.6rem 1.4rem; font-family: var(--f-mono); }
 /* every head: 34rem of content and its bottom rule; no top rule (the section or notch above draws it) */
 .pr-compare .split-head, .pr-sizes .split-head, .pr-balance .split-head { min-height: 34.1rem; border-top: 0; }
-/* the leads and headlines 2rem in from their top and bottom, as on the other pages */
-.pr-compare .split-head__lead, .pr-sizes .split-head__lead, .pr-balance .split-head__lead { padding: 2rem 1.2rem; }
-.pr-compare .split-head__title, .pr-sizes .split-head__title, .pr-balance .split-head__title { padding: 2rem 4rem; }
+.pr-compare .split-head__lead, .pr-sizes .split-head__lead { padding: 2rem 1.2rem; }
+.pr-compare .split-head__title, .pr-sizes .split-head__title { padding: 2rem 4rem; }
+.pr-balance .split-head__lead { padding: 4rem 1.2rem; }
+.pr-balance .split-head__title { padding: 4rem; }
 .pr-compare .split-head__text, .pr-sizes .split-head__text, .pr-balance .split-head__text, .pr-hero .split-head__text { width: auto; }
