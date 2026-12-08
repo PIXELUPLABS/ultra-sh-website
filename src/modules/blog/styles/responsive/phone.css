@@ -7,3 +7,8 @@
   .arch__pages { order: -1; flex-basis: 100%; justify-content: center; }
   .arch__step { flex: 1; justify-content: center; }
 }
+
+@media (max-width: 600px) {
+  /* the field's phone cell (components/sections/pattern-art.tsx); 12 × 6 cells past the column, as the picture */
+  .b-hero .pattern-art__live { --cell: 1rem; right: calc(-12 * var(--cell)); top: calc(-6 * var(--cell)); width: calc(91 * var(--cell)); height: calc(31 * var(--cell)); }
+}

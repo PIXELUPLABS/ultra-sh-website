@@ -33,6 +33,14 @@ html.is-loading body:has(> main.inner-page) { opacity: 1; transition: none; }
 .pattern-art { position: absolute; inset: 0; pointer-events: none; }
 .pattern-art__img { position: absolute; left: 24.9rem; top: calc(-13.9rem - var(--raise)); width: 91.3rem; height: 30.9543rem; opacity: 0.55; }
 .pattern-art__live { position: absolute; left: 24.9rem; top: calc(-13.9rem - var(--raise)); width: 91.3rem; height: 30.9543rem; opacity: 0.35; }
+/* the live field sits where the picture does, reaching past the headline column's top and right edges (so the
+   field's frame, its rulers and readouts, stays out of sight) by whole cells, and is a whole number of cells
+   in size: the column's hard top and right edges fall between glyphs rather than through them. --cell is the
+   field's cell (GlyphField in components/sections/pattern-art.tsx) */
+.pattern-art__live {
+  --cell: 1.375rem; left: auto; right: calc(-9 * var(--cell)); top: calc(-10 * var(--cell) - var(--raise));
+  width: calc(66 * var(--cell)); height: calc(23 * var(--cell));
+}
 .pattern-art__live .glyph-live { left: 0; top: 0; width: 100%; height: 100%; }
 /* the live field takes the pointer (the pattern's frame and fades don't) */
 .pattern-art__live { pointer-events: auto; }
