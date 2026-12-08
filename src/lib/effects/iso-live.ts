@@ -11,8 +11,8 @@ const LIME = "#E2F663";
 const LIFT = [".iso-lid", ".iso-core--bubble", ".iso-core"];
 /** what the scan light sweeps */
 const SCAN = [".iso-board"];
-/** the card whose hover shows the callouts */
-const HOSTS = ".hp-diff__row, .co-value, .co-net";
+/** what shows the callouts while hovered: the home rows' illustration itself, the company's whole card */
+const HOSTS = ".hp-diff__art, .co-value, .co-net";
 /** how long the assembly takes before the live motion starts (s) */
 const ASSEMBLED = 2.3;
 /** one sweep of the scan light (ms) */
