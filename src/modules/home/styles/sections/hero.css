@@ -95,14 +95,7 @@
   padding: 1.2rem; background: #000; border: 1px solid var(--line-soft); border-left: 0; overflow: hidden;
 }
 .hp-proof:nth-child(2) { gap: 0.6rem; }
-/* hover: the pricing plans' glyph glow (effects/glyph-hover.ts, styles/sections/pricing.css); the black card
-   tints as a plan does (white at 2.5%) */
-.hp-proof { transition: background-color 0.5s var(--ease-out); }
-.hp-proof > :not(.gglow, .hp-proof__icon) { position: relative; }
-.hp-proof:not(.hp-proof--empty):hover { background-color: #060606; }
-.hp-proof:hover .gglow { opacity: 1; }
-/* the glyphs a step smaller here than on the plans: 1rem cells (9 to a 9rem tile; the plans' are 1.3rem) */
-.hp-proof .gglow__light, .hp-proof .gglow__heavy { background-size: 9rem 9rem; }
+/* no hover glow or tint: the cards' titles morph instead (effects/proof-titles.ts) */
 /* the hero's corner squares sit over the proof cards (whose black backgrounds otherwise cover them) */
 .hp-hero .node { z-index: 3; }
 /* closed on all four sides: its left edge drawn inside it (a border would widen it and shift the cells) */

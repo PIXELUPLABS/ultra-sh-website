@@ -78,12 +78,12 @@ export function HeroSection() {
         </p>
       </div>
 
-      <ul className="hp-proofs" data-glyph-hover="#ffffff">
+      <ul className="hp-proofs">
         <li className="hp-proof hp-proof--empty" aria-hidden="true"></li>
         {PROOFS.map((p) => (
           <li className="hp-proof" key={p.title}>
             <img className="hp-proof__icon" src={img("home/node-dark.svg")} alt="" width={25.32} height={25.32} />
-            <p className="hp-proof__title">{p.title}</p>
+            <p className="hp-proof__title" data-proof-title="">{p.title}</p>
             <p className="hp-proof__text">{p.text}</p>
           </li>
         ))}
