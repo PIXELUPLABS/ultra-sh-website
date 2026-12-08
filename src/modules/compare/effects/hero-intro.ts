@@ -1,0 +1,17 @@
+import type { EffectScope } from "@/lib/effects/effect-scope";
+import { initHeroIntro } from "@/lib/effects/hero-intro";
+
+/**
+ * The compare hero's intro, as the home page's and the blog's (lib/effects/hero-intro.ts): the headline rises
+ * word by word, the "Compare" label decodes and the intro text fills in; then the figures' row: the labels
+ * (CPU, Price, Locations) decode and the lines under the figures fill in (the figures themselves decode in
+ * effects/hero-figures.ts). Hidden until the fonts are in: styles/sections/hero.css.
+ */
+export function initCompareHeroIntro(scope: EffectScope): void {
+  const hero = document.querySelector(".cp-hero");
+  initHeroIntro(
+    scope,
+    { root: hero?.querySelector(".split-head") ?? null, rise: ".cp-hero__title", labels: ".eyebrow > span", fill: ".split-head__text" },
+    [{ root: hero?.querySelector(".cp-stats") ?? null, labels: ".cp-stat__label", fill: ".cp-stat__text" }],
+  );
+}
