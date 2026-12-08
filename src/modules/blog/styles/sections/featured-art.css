@@ -1,16 +1,20 @@
 /* ---------- blog: the featured post's isometric illustration (components/hero/featured-post.tsx) ----------
    It assembles as the page opens: the rack's outline, then the three nodes settle onto it one above the
    other, the top one lowering last, and the callouts draw out to their labels. Then it idles: the top node
-   floats and the status lights blink. On hover the nodes shift apart sideways, the top one to the left, the
-   one under it to the right and the lowest a little left, one after another, and settle back on leaving.
+   floats and the status lights blink. Hovering a node shifts that node alone sideways (the top one and the
+   lowest to the left, the middle one to the right) until the pointer leaves it. The hover targets are fixed
+   outlines of the nodes at rest (.iso-hit), so a node can't slide out from under the pointer.
    Shared parts: styles/components/iso-art.css. */
 
 .b-feat__media .iso-wrap img { width: 100%; height: 100%; object-fit: cover; }
+.iso-art--featured .iso-hit { pointer-events: none; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .iso-art--featured { pointer-events: none; }
+  .is-in .iso-art--featured .iso-hit { pointer-events: visiblePainted; }
   .iso-art--featured .iso-par { transition: transform 0.55s var(--ease-back); }
-  .b-feat__media:hover .iso-art--featured .iso-par--top { transform: translateX(-14px); }
-  .b-feat__media:hover .iso-art--featured .iso-par--mid { transform: translateX(12px); transition-delay: 0.06s; }
-  .b-feat__media:hover .iso-art--featured .iso-par--low { transform: translateX(-5px); transition-delay: 0.12s; }
+  .iso-art--featured:has(.iso-hit--top:hover) .iso-par--top { transform: translateX(-14px); }
+  .iso-art--featured:has(.iso-hit--mid:hover) .iso-par--mid { transform: translateX(14px); }
+  .iso-art--featured:has(.iso-hit--low:hover) .iso-par--low { transform: translateX(-12px); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
