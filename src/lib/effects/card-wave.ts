@@ -80,13 +80,19 @@ function initRow(scope: EffectScope, row: HTMLElement): void {
       if (level[k] < 0.003) return;
       cl = Math.min(cl, rc.box.l); ct = Math.min(ct, rc.box.t); cr = Math.max(cr, rc.box.r); cb = Math.max(cb, rc.box.b);
     });
-    cv.style.clipPath = cl < cr ? `inset(${ct.toFixed(2)}px ${(cssW - cr).toFixed(2)}px ${(cssH - cb).toFixed(2)}px ${cl.toFixed(2)}px)` : "";
+    // the clip is always set (it only moves): adding and dropping it as cards light up made the browser
+    // rebuild the canvas's layer, which flickered for a frame or two
+    if (cl < cr) {
+      const clip = `inset(${ct.toFixed(2)}px ${(cssW - cr).toFixed(2)}px ${(cssH - cb).toFixed(2)}px ${cl.toFixed(2)}px)`;
+      if (cv.style.clipPath !== clip) cv.style.clipPath = clip;
+    }
   };
 
   const size = () => {
     const cw = row.clientWidth, ch = row.clientHeight;
     cssW = cw;
     cssH = ch;
+    if (!cv.style.clipPath) cv.style.clipPath = "inset(0 100% 0 0)"; // closed until a card lights up
     W = Math.max(1, Math.round(cw * RES));
     H = Math.max(1, Math.round(ch * RES));
     cv.width = W;
