@@ -4,6 +4,14 @@
 .c-hero__title { width: 95rem; font-size: 6rem; line-height: 1.2; letter-spacing: -0.24rem; }
 .c-hero__art { position: absolute; left: 42.046rem; top: -2rem; width: 66.154rem; height: 28.458rem; pointer-events: none; }
 .c-hero__art img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.7; }
+/* the live field: the picture's stepped outline (a block at the top left, full width from 21% down) */
+.c-hero__live { position: absolute; inset: 0; opacity: 0.7; }
+.c-hero__live .glyph-live {
+  inset: 0; width: 100%; height: 100%;
+  clip-path: polygon(0 0, 21.53% 0, 21.53% 21.05%, 100% 21.05%, 100% 100%, 0 100%);
+}
+.c-hero__live.is-live .glyph-live { opacity: 0.7; }
+.c-hero__art:has(.c-hero__live.is-live) img { visibility: hidden; }
 .c-hero__fade { position: absolute; inset: 0; }
 .c-hero__fade--x { background: linear-gradient(to right, #010101 0%, rgba(1, 1, 1, 0) 55%); }
 .c-hero__fade--y { background: linear-gradient(to bottom, rgba(1, 1, 1, 0) 35%, #010101 100%); }
