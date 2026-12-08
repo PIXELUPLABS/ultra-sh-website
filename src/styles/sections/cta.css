@@ -55,20 +55,26 @@
   letter-spacing: -0.224rem; text-transform: uppercase; color: #fff;
 }
 
-/* ---- wide layout (inner pages): the grid runs out to the page's right edge, a 77.7rem frame, and the
+/* ---- wide layout (inner pages): the grid runs out to the page's right edge, a 64rem frame, and the
    headline sits in a wider column, centred in its row ---- */
 .cta__title .cta__dim { color: #92928b; }
 @media (min-width: 901px) {
   .cta--wide { padding-right: 0; }
-  /* the two 40rem rows overrun the frame (the bottom one is clipped, as in the design): they don't shrink */
-  .cta--wide .cta__grid { height: 77.7rem; }
-  .cta--wide .cta__top, .cta--wide .cta__bottom { flex-shrink: 0; }
+  /* a 64rem frame (it was 77.7rem, the design's): a 28rem top row for the lead, the rest for the headline
+     and button, centred in it. --h is the frame's height; the live field and its clip follow it */
+  .cta--wide { --h: 64rem; }
+  .cta--wide .cta__grid { height: var(--h); }
+  .cta--wide .cta__top, .cta--wide .cta__lead { height: 28rem; flex-shrink: 0; }
+  .cta--wide .cta__bottom { flex: 1; height: auto; min-height: 0; }
   .cta--wide .cta__lead { padding-top: 4rem; }
   .cta--wide .cta__bottom { padding-left: 38.8rem; }
   .cta--wide .cta__action { justify-content: center; padding: 4rem 1.2rem; }
   .cta--wide .cta__title { font-size: 5.2rem; letter-spacing: -0.208rem; }
   /* the live field: through the shorter frame and on down the notch */
-  .cta--wide .cta__field { height: 87.5rem; clip-path: polygon(0 0.1rem, 100% 0.1rem, 100% 77.8rem, 85.55rem 77.8rem, 76.586rem 87.45rem, 0 87.45rem); }
+  .cta--wide .cta__field {
+    height: calc(var(--h) + 9.8rem);
+    clip-path: polygon(0 0.1rem, 100% 0.1rem, 100% calc(var(--h) + 0.1rem), 85.55rem calc(var(--h) + 0.1rem), 76.586rem calc(var(--h) + 9.75rem), 0 calc(var(--h) + 9.75rem));
+  }
 }
 /* the fallback art keeps its proportions in a frame of another shape (below 900px the frame is the column) */
 .cta--wide .cta__img1, .cta--wide .cta__img3 { object-fit: cover; }
