@@ -17,7 +17,9 @@
   display: flex; align-items: center; gap: 0.6rem;
   font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: rgba(10, 10, 10, 0.45); white-space: nowrap;
 }
-.hp-feat__label img { flex: none; width: 2.532rem; height: 2.532rem; }
+.hp-feat__label img { flex: none; width: 2.532rem; height: 2.532rem; transition: transform 0.7s var(--ease-io); }
+/* on hover the icon makes a quarter turn, as the first home page's stat cards' did (/home-2) */
+.hp-feat__card:hover .hp-feat__label img { transform: rotate(90deg); }
 .hp-feat__label--strong { color: rgba(10, 10, 10, 0.6); }
 .hp-feat__copy { display: flex; flex-direction: column; gap: 0.8rem; }
 .hp-feat__title { font: 500 2rem/1.3 var(--f-sans); letter-spacing: -0.06rem; color: #0a0a0a; }
