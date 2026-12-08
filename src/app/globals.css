@@ -62,6 +62,13 @@
 @import "../modules/compare/styles/sections/calculator.css";
 @import "../modules/compare/styles/sections/capabilities.css";
 @import "../modules/compare/styles/sections/providers.css";
+/* pricing sections, top to bottom */
+@import "../modules/pricing/styles/sections/shared.css";
+@import "../modules/pricing/styles/sections/hero.css";
+@import "../modules/pricing/styles/sections/plans.css";
+@import "../modules/pricing/styles/sections/compare.css";
+@import "../modules/pricing/styles/sections/sizes.css";
+@import "../modules/pricing/styles/sections/balance.css";
 
 /* breakpoints */
 @import "../styles/responsive.css";
@@ -74,6 +81,8 @@
 @import "../modules/company/styles/responsive/phone.css";
 @import "../modules/compare/styles/responsive/tablet-and-phone.css";
 @import "../modules/compare/styles/responsive/phone.css";
+@import "../modules/pricing/styles/responsive/tablet-and-phone.css";
+@import "../modules/pricing/styles/responsive/phone.css";
 @import "../modules/home/styles/responsive/tablet-and-phone.css";
 @import "../modules/home/styles/responsive/phone.css";
 /* the first home page (/home-2), scoped to .home-classic */

@@ -54,7 +54,7 @@ export const ANNOUNCEMENT = {
 
 export const SITE_NAV_LINKS: SiteLink[] = [
   { label: "Home 2", href: "/home-2" },
-  { label: "Pricing", href: "/#pricing" },
+  { label: "Pricing", href: "/pricing" },
   { label: "Compare", href: "/compare" },
   { label: "Docs", href: "/#why", external: true },
 ];
@@ -67,7 +67,7 @@ export const SITE_NAV_ACTIONS = {
 
 export const SITE_FOOTER_COLUMNS: SiteLink[][] = [
   [
-    { label: "Pricing/", href: "/#pricing" },
+    { label: "Pricing/", href: "/pricing" },
     { label: "Regions/", href: "/contact#locations" },
     { label: "Docs/", href: "/#why" },
   ],

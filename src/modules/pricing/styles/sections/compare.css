@@ -1,0 +1,29 @@
+/* ---------- pricing: 03 compare plans (cream) ---------- */
+.pr-compare { padding-bottom: 0; }
+.pr-compare__wrap { border: 1px solid rgba(10, 10, 10, 0.12); border-top: 0; border-bottom: 0; }
+.pr-compare__table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.pr-compare__table th, .pr-compare__table td { font-weight: 400; border-bottom: 1px solid rgba(10, 10, 10, 0.12); }
+.pr-compare__table thead th, .pr-compare__table tbody tr:not(.pr-compare__group) > * { border-right: 1px solid rgba(10, 10, 10, 0.12); }
+.pr-compare__table tr > :last-child { border-right: 0 !important; }
+/* the head: plan names and prices on the darker cream, the corner's label at the left */
+.pr-compare__table thead th { padding: 2rem 1.2rem; background: #e5e6d9; text-align: center; white-space: nowrap; }
+.pr-compare__table thead .pr-compare__corner { width: 34.8rem; text-align: left; font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: rgba(10, 10, 10, 0.5); }
+.pr-compare__plan { display: block; font: 500 1.6rem/1.3 var(--f-sans); letter-spacing: -0.032rem; color: #0a0a0a; }
+.pr-compare__price { display: block; margin-top: 0.2rem; font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: rgba(10, 10, 10, 0.5); }
+/* a group's title row */
+.pr-compare__group th { padding: 2.8rem 1.2rem 1.2rem; text-align: left; font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: rgba(10, 10, 10, 0.5); }
+/* a feature row: its name, then a figure, a dash or a check per plan */
+.pr-compare__table tbody th[scope="row"] { padding: 1.6rem 1.2rem; text-align: left; font: 400 1.6rem/1.3 var(--f-sans); letter-spacing: -0.016rem; color: #0a0a0a; }
+.pr-compare__table tbody td { padding: 1.6rem 1.2rem; text-align: center; vertical-align: middle; font: 400 1.6rem/normal var(--f-mono); color: rgba(10, 10, 10, 0.8); white-space: nowrap; }
+.pr-compare__table tbody td.is-none { color: rgba(10, 10, 10, 0.35); }
+.pr-compare__table tbody td img { display: block; width: 2rem; height: 2rem; margin: 0 auto; }
+.pr-compare__table tbody:last-of-type tr:last-child > * { border-bottom: 0; }
+/* rows as drawn: an 8rem head, 5.7rem group titles, 5.4rem rows (each with its rule; the last 5.3rem) */
+.pr-compare__table thead tr { height: 8rem; }
+.pr-compare__table tbody tr { height: 5.4rem; }
+.pr-compare__table tbody tr.pr-compare__group { height: 5.7rem; }
+.pr-compare__table tbody:last-of-type tr:last-child { height: 5.3rem; }
+.pr-compare__note {
+  padding: 1.6rem 1.2rem; border: 1px solid rgba(10, 10, 10, 0.12); border-top: 0; border-bottom: 0;
+  font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: rgba(10, 10, 10, 0.5);
+}

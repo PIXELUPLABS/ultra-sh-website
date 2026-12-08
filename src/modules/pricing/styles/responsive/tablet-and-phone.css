@@ -1,0 +1,52 @@
+/* pricing below 900px (no tablet or phone design: derived by the rules in CLAUDE.md). Heads and lead columns
+   stack; the calls to action above the glyph band; plan cards two to a row with Pro across both on its side;
+   the comparison table fits with its feature column at 30%; the balance's lead above its three facts */
+@media (max-width: 900px) {
+  .pr-hero .split-head, .pr-compare .split-head, .pr-sizes .split-head, .pr-balance .split-head { min-height: 0; }
+  .pr-hero .split-head__lead, .pr-compare .split-head__lead, .pr-sizes .split-head__lead, .pr-balance .split-head__lead { padding: 4rem 1.2rem 1.2rem; }
+  .pr-hero .split-head__title, .pr-compare .split-head__title, .pr-sizes .split-head__title, .pr-balance .split-head__title { padding: 1.2rem 1.2rem 4rem; }
+  .pr-hero__title, .pr-title { width: auto; }
+
+  /* hero: the buttons, then the band (its artwork's busy right part in view) */
+  .pr-hero__row { flex-direction: column; height: auto; }
+  .pr-hero__actions { width: auto; padding: 2.4rem 1.2rem; border-right: 0; border-bottom: 1px solid var(--line-soft); }
+  .pr-band { flex: none; height: 24rem; }
+  .pr-band__art { left: auto; right: -2rem; }
+  .pr-band__grad { width: 100%; background: linear-gradient(to right, #010101 0%, rgba(1, 1, 1, 0) 60%); }
+  .pr-hero__tail { height: 4rem; }
+
+  /* plans: the note above; Starter and Essentials side by side, Pro across both on its side */
+  .pr-plans { padding-bottom: 9.6rem; }
+  .pr-plans__frame { flex-direction: column; }
+  .pr-plans__lead { width: auto; padding: 2.4rem 1.2rem; border-right: 0; border-bottom: 1px solid var(--line-soft); }
+  .pr-plans__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pr-plan:nth-child(2) { border-right: 0; }
+  .pr-plan--pro { grid-column: 1 / -1; border-top: 1px solid var(--line-soft); }
+  .pr-plan--pro .pr-plan__top { flex-direction: row; align-items: flex-start; gap: 2.4rem; }
+  .pr-plan--pro .pr-plan__head { flex: none; width: 40%; }
+  .pr-plan--pro .pr-tiers { flex: 1; min-width: 0; }
+  .pr-tiers__col { width: auto; }
+  .pr-plan__price b { font-size: 4.4rem; line-height: 1.1; letter-spacing: -0.176rem; }
+
+  /* compare: the whole table fits, the feature column at 30% and its text wrapping */
+  .pr-compare__table thead .pr-compare__corner { width: 30%; }
+  .pr-compare__table thead th { padding: 1.6rem 0.6rem; white-space: normal; }
+  .pr-compare__table tbody td { padding: 1.4rem 0.6rem; font-size: 1.4rem; }
+  .pr-compare__table tbody th[scope="row"] { padding: 1.4rem 1.2rem; font-size: 1.4rem; }
+  .pr-compare__table thead tr, .pr-compare__table tbody tr, .pr-compare__table tbody tr.pr-compare__group,
+  .pr-compare__table tbody:last-of-type tr:last-child { height: auto; }
+
+  /* sizes: the facts and note above the table */
+  .pr-sizes { padding-bottom: 9.6rem; }
+  .pr-sizes__body { flex-direction: column; }
+  .pr-sizes__lead { width: auto; min-height: 0; gap: 2.4rem; padding: 2.4rem 1.2rem; border-right: 0; border-bottom: 1px solid rgba(10, 10, 10, 0.12); }
+  .pr-sizes__content { padding: 2rem 1.2rem; }
+
+  /* balance: the lead across the top, the three facts in a row under it */
+  .pr-balance { padding-bottom: 9.6rem; }
+  .pr-balance__row { flex-wrap: wrap; min-height: 0; }
+  .pr-balance__lead { flex: 0 0 100%; width: auto; gap: 2.4rem; border-right: 0; border-bottom: 1px solid var(--line-soft); }
+  .pr-fact, .pr-fact:last-child { gap: 4rem; padding: 2.4rem 1.2rem; }
+  .pr-fact__figure b { font-size: 3.2rem; letter-spacing: -0.128rem; }
+  .pr-balance__tail { height: 2.4rem; }
+}

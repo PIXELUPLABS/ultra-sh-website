@@ -1,0 +1,16 @@
+/* ---------- pricing: 05 past the plan (black, under a cream notch) ---------- */
+.pr-balance { position: relative; padding-top: 8.4rem; padding-bottom: 12rem; }
+.pr-balance__row { display: flex; min-height: 35.7rem; border: 1px solid var(--line-soft); border-top: 0; }
+.pr-balance__lead, .pr-fact { display: flex; flex-direction: column; justify-content: space-between; gap: 3.2rem; padding: 2.4rem 1.2rem; }
+.pr-balance__lead { flex: none; width: 34.8rem; border-right: 1px solid var(--line-soft); }
+.pr-fact { flex: 1 1 0; min-width: 0; }
+.pr-fact:not(:last-child) { border-right: 1px solid var(--line-soft); }
+.pr-fact:last-child { padding-top: 4rem; padding-bottom: 4rem; }
+.pr-fact__body { display: flex; flex-direction: column; gap: 2.8rem; }
+/* three lines' room under the first two figures, so they line up (as drawn; the running one's text is two
+   lines and a break) */
+.pr-fact:not(:last-child) .pr-fact__body .pr-text { min-height: 6.24rem; }
+.pr-fact__figure { display: flex; flex-direction: column; gap: 0.8rem; white-space: nowrap; }
+.pr-fact__figure b { font: 400 4rem/1.1 var(--f-sans); letter-spacing: -0.16rem; color: #fff; }
+.pr-fact__figure span { font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
+.pr-balance__tail { height: 4.9rem; border: 1px solid var(--line-soft); border-top: 0; }

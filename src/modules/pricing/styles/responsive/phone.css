@@ -1,0 +1,28 @@
+/* pricing on phones */
+@media (max-width: 600px) {
+  .pr-band { height: 20rem; }
+  .pr-band__art { right: -12rem; }
+
+  /* plans one under another */
+  .pr-plans__list { grid-template-columns: minmax(0, 1fr); }
+  .pr-plan { border-right: 0; border-bottom: 1px solid var(--line-soft); }
+  .pr-plan--featured { border-top: 1px solid var(--lime); }
+  .pr-plan--pro { border-bottom: 0; }
+  .pr-plan--pro .pr-plan__top { flex-direction: column; gap: 3.2rem; }
+  .pr-plan--pro .pr-plan__head { width: auto; }
+
+  /* the wide tables keep readable columns and scroll sideways in their frames, the first column pinned */
+  .pr-compare__wrap, .pr-sizes__content { overflow-x: auto; overscroll-behavior-x: contain; }
+  .pr-compare__table { width: 86rem; }
+  .pr-compare__table thead .pr-compare__corner { width: 16rem; }
+  .pr-compare__table tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--cream); }
+  .pr-compare__table thead tr > :first-child { background: #e5e6d9; }
+  .pr-compare__group th { position: static; }
+  .pr-sizes__table { width: 64rem; }
+  .pr-sizes__table tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--cream); }
+
+  /* the balance's facts one under another */
+  .pr-fact { flex: 0 0 100%; border-right: 0 !important; border-bottom: 1px solid var(--line-soft); }
+  .pr-fact:last-child { border-bottom: 0; }
+  .pr-fact__body .pr-text { min-height: 0 !important; }
+}
