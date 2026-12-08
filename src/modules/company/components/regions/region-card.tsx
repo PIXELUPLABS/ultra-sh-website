@@ -21,8 +21,9 @@ export function RegionCard({ region }: { region: Region }) {
           ))}
         </ul>
       </div>
-      <a className="co-region__deploy" href={route(REGIONS_COPY.deploy.href)}>
-        {REGIONS_COPY.deploy.label}
+      {/* the label scrambles on hover, like the site's buttons (lib/motion/scramble.ts) */}
+      <a className="co-region__deploy" href={route(REGIONS_COPY.deploy.href)} data-scramble-hover="">
+        <span data-scramble-hover-text="">{REGIONS_COPY.deploy.label}</span>
         <img src={img("icon-arrow-right-dark.svg")} alt="" width={16} height={16} />
       </a>
     </article>
