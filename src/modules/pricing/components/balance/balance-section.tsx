@@ -59,7 +59,6 @@ export function BalanceSection() {
           ))}
         </div>
       </div>
-      <div className="pr-balance__tail" aria-hidden="true"></div>
     </section>
   );
 }

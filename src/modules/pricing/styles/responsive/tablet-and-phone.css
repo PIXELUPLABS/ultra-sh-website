@@ -49,5 +49,4 @@
   .pr-balance__facts { flex: 0 0 100%; }
   .pr-fact { gap: 4rem; padding: 2.4rem 1.2rem; }
   .pr-fact__figure b { font-size: 3.2rem; letter-spacing: -0.128rem; }
-  .pr-balance__tail { height: 2.4rem; }
 }
