@@ -16,11 +16,11 @@ export function HeroSection() {
         {/* the fallback without WebGL2 */}
         <img
           src={img("home/hero-pattern.webp")}
-          srcSet={`${img("home/hero-pattern-800.webp")} 800w, ${img("home/hero-pattern.webp")} 2134w`}
-          sizes="(max-width: 900px) 100vw, 74vw"
+          srcSet={`${img("home/hero-pattern-800.webp")} 800w, ${img("home/hero-pattern.webp")} 2086w`}
+          sizes="(max-width: 900px) 100vw, 72.4vw"
           alt=""
-          width={1067}
-          height={459}
+          width={1043}
+          height={538}
           fetchPriority="high"
         />
         {/* glyph cells: 1.1rem on desktop, 1.6rem on tablets and phones */}
@@ -33,15 +33,15 @@ export function HeroSection() {
       </div>
       <span className="hp-hero__strip" aria-hidden="true"></span>
       <GridLine axis="h" style={{ top: "54.2rem" }} />
-      <GridLine axis="v" style={{ left: "2.4rem", top: "-0.2rem", height: "128.4rem" }} />
-      <GridLine axis="v" style={{ left: "141.6rem", top: "-0.2rem", height: "72.1rem" }} />
-      <GridLine axis="v" style={{ left: "106.8rem", top: "-0.2rem", height: "71.8rem" }} />
-      <GridLine axis="v" style={{ left: "22.4rem", top: "54.2rem", height: "54.1rem" }} />
+      <GridLine axis="v" style={{ left: "2.4rem", top: "-0.2rem", height: "118.9rem" }} />
+      <GridLine axis="v" style={{ left: "141.6rem", top: "-0.2rem", height: "104rem" }} />
+      <GridLine axis="v" style={{ left: "106.8rem", top: "-0.2rem", height: "70.5rem" }} />
+      <GridLine axis="v" style={{ left: "37.1rem", top: "54.2rem", height: "54.1rem" }} />
       <GridNode left="106.5rem" top="53.9rem" />
       {/* the "$0.0151 an hour" card's corners: centred on its rules (the previous card's right edge and this
           card's top edge; its own right and bottom edges) */}
-      <GridNode left="71.6rem" top="108.1rem" />
-      <GridNode left="106.4rem" top="128rem" />
+      <GridNode left="71.6rem" top="98.4rem" />
+      <GridNode left="106.4rem" top="118.3rem" />
 
       <div className="hp-hero__top">
         <div className="hp-hero__head">

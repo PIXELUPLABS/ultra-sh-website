@@ -10,7 +10,7 @@
   .hp-hero__title { font-size: 3rem; letter-spacing: -0.1rem; white-space: normal; }
   .hp-hero__start { width: auto; max-width: 56rem; }
   .hp-hero__intro { align-self: stretch; max-width: 48rem; padding: 0 1.2rem 3.2rem; }
-  .hp-hero__pattern { order: 2; position: relative; left: auto; top: auto; width: calc(100% + 3.2rem); height: auto; margin: 0 -1.6rem; aspect-ratio: 1067 / 459; }
+  .hp-hero__pattern { order: 2; position: relative; left: auto; top: auto; width: calc(100% + 3.2rem); height: auto; margin: 0 -1.6rem; aspect-ratio: 1043 / 538; }
   .hp-hero__mid { order: 3; height: auto; align-items: flex-end; }
   .hp-hero__mid::after { display: none; }
   .hp-hero__trust { width: auto; padding: 2.4rem 1.2rem; }

@@ -7,12 +7,18 @@
 .hp-title { text-box: trim-both cap alphabetic; }
 .hp-perf .split-head, .hp-light .split-head, .hp-pricing .split-head { min-height: 34rem; }
 .hp-perf .split-head__text, .hp-light .split-head__text, .hp-pricing .split-head__text { width: auto; }
+/* desktop: the home heads' lead column 2rem in from the top and bottom (the inner pages keep 4rem); the
+   pricing head's eyebrow sits 3.2rem down, as drawn */
+@media (min-width: 901px) {
+  .hp-perf .split-head__lead, .hp-light .split-head__lead, .hp-pricing .split-head__lead { padding-top: 2rem; padding-bottom: 2rem; }
+  .hp-pricing .split-head__lead { padding-top: 3.2rem; }
+}
 /* a body row under a head: a lead column beside the content, framed in lines */
 .hp-row { display: flex; border: 1px solid rgba(10, 10, 10, 0.12); border-top: 0; }
 .hp-row--dark { border-color: var(--line-soft); }
 .hp-lead {
   flex: none; width: 34.8rem; display: flex; flex-direction: column; justify-content: space-between; gap: 2.4rem;
-  padding: 4rem 1.2rem; border-right: 1px solid rgba(10, 10, 10, 0.12);
+  padding: 2rem 1.2rem; border-right: 1px solid rgba(10, 10, 10, 0.12);
 }
 .hp-row--dark .hp-lead { border-right-color: var(--line-soft); }
 .hp-lead--top { justify-content: flex-start; }

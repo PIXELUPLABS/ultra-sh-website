@@ -5,7 +5,7 @@
 .hp-why__body { display: flex; }
 .hp-why__lead {
   flex: none; width: 34.8rem; display: flex; flex-direction: column; justify-content: flex-end; gap: 3.2rem;
-  padding: 4rem 1.2rem; border: 1px solid rgba(10, 10, 10, 0.14); border-top: 0;
+  padding: 2rem 1.2rem; border: 1px solid rgba(10, 10, 10, 0.14); border-top: 0;
 }
 .hp-why__lead img { width: 4rem; height: 4rem; }
 /* the cards over the lime wave canvas (lib/effects/card-wave.ts: drawn only in the hovered card) */
@@ -18,7 +18,9 @@
 }
 .hp-why__icon { position: relative; width: 2.532rem; height: 2.532rem; }
 .hp-why__copy { position: relative; display: flex; flex-direction: column; gap: 1.6rem; }
-.hp-why__caption { display: flex; gap: 0.4rem; height: 3.2rem; font: 400 1.2rem/normal var(--f-sans); color: #0a0a0a; white-space: nowrap; }
+.hp-why__caption { display: flex; gap: 0.4rem; height: 3.7rem; font: 400 1.2rem/normal var(--f-sans); color: #0a0a0a; white-space: nowrap; }
+/* the caption's first line (and its slash) a size up: 1.6rem */
+.hp-why__caption > span:first-child, .hp-why__label { font-size: 1.6rem; }
 .hp-why__caption > span:last-child { display: flex; flex-direction: column; }
 .hp-why__sub { color: rgba(10, 10, 10, 0.5); }
 .hp-why__text {

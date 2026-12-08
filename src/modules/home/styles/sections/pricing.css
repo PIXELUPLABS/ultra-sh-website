@@ -1,10 +1,13 @@
 /* ---------- home: 06 pricing (black, between cream notches) ---------- */
 .hp-pricing { position: relative; padding: 8.4rem 2.4rem; background: #010101; overflow: hidden; }
 /* sandbox sizes */
-.hp-sizes { flex: 1; min-width: 0; padding: 4rem 1.2rem; background: #0d0d0d; }
+.hp-sizes { flex: 1; min-width: 0; padding: 2rem 1.2rem; background: #0d0d0d; }
 .hp-sizes__table { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .hp-sizes__table th, .hp-sizes__table td { padding: 0; text-align: left; font-weight: 400; white-space: nowrap; }
 .hp-sizes__table tr > :last-child { text-align: right; }
+/* the header row 3.3rem tall and the billing row 31.2rem, as drawn (their content alone comes a fraction short) */
+.hp-sizes__table thead tr { height: 3.3rem; }
+.hp-row:has(> .hp-example) { min-height: 31.2rem; }
 .hp-sizes__table thead th { padding-bottom: 1.6rem; border-bottom: 1px solid var(--line); font: 400 1.2rem/normal var(--f-sans); color: rgba(255, 255, 255, 0.6); }
 .hp-sizes__table thead th:not(:last-child) { width: 17.4rem; }
 .hp-sizes__table tbody tr { height: 6.4rem; border-bottom: 1px solid var(--line-soft); }
@@ -53,7 +56,7 @@
 .hp-billing li::before { content: ""; flex: none; width: 0.6rem; height: 0.6rem; margin: 0.8rem 0; background: var(--lime); }   /* in a 2.2rem box, as drawn */
 .hp-example {
   flex: none; width: 34.8rem; display: flex; flex-direction: column; justify-content: space-between; gap: 2.4rem;
-  padding: 4rem 1.2rem; background: #0d0d0d; border-left: 1px solid var(--line-soft);
+  padding: 2rem 1.2rem; background: #0d0d0d; border-left: 1px solid var(--line-soft);
 }
 .hp-example__top { display: flex; flex-direction: column; gap: 1.6rem; }
 .hp-example__label { font: 500 1.6rem/1.3 var(--f-sans); letter-spacing: -0.032rem; color: #fff; }

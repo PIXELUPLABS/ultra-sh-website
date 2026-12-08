@@ -8,7 +8,7 @@
 .hp-feat__wave { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
 .hp-feat__grid { position: relative; z-index: 1; width: 100%; display: grid; grid-template-columns: repeat(3, 34.8rem); list-style: none; }
 .hp-feat__card {
-  height: 38rem; display: flex; flex-direction: column; justify-content: space-between; padding: 2rem 1.2rem;
+  height: 35.4rem; display: flex; flex-direction: column; justify-content: space-between; padding: 2rem 1.2rem;
   border-right: 1px solid rgba(10, 10, 10, 0.12); border-bottom: 1px solid rgba(10, 10, 10, 0.12);
 }
 .hp-feat__card:nth-child(3n + 1) { border-left: 1px solid rgba(10, 10, 10, 0.12); }
