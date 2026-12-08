@@ -10,3 +10,10 @@
 .ve-pick__list li:hover img { transform: scale(1.2); }
 /* Figma sets these lines at 21px (16px × 1.3, rounded) */
 .ve-pick__list span { line-height: 2.1rem; }
+/* the two lists share their rows: each point is as tall as the taller of the pair, so the lines between them
+   run straight across both columns (the title and four points on one grid, through subgrid) */
+.ve-choose .ve-pair { display: grid; grid-template-columns: 52.1rem minmax(0, 1fr); grid-template-rows: repeat(5, auto); }
+.ve-choose .ve-pick { display: grid; grid-row: 1 / span 5; grid-template-rows: subgrid; gap: 0; }
+.ve-choose .ve-pick__title { padding-bottom: 2.4rem; }
+.ve-choose .ve-pick__list { display: contents; }
+.ve-choose .ve-pick__list li:last-child { border-bottom: 1px solid var(--line-soft); }

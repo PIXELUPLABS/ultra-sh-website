@@ -9,6 +9,12 @@
   .ve-out__card:not(:last-child) { border-bottom: 1px solid rgba(10, 10, 10, 0.12); }
   .ve-pair > :first-child { flex: none; border-right: 0; border-bottom: 1px solid var(--line-soft); }
   .ve-pair > :last-child { flex: none; }
+  /* our take: the lists one after the other again */
+  .ve-choose .ve-pair { display: flex; }
+  .ve-choose .ve-pick { display: flex; gap: 2.4rem; }
+  .ve-choose .ve-pick__title { padding-bottom: 0; }
+  .ve-choose .ve-pick__list { display: block; }
+  .ve-choose .ve-pick__list li:last-child { border-bottom: 0; }
   .ve-profile__row { flex-direction: row; gap: 1.2rem; }
   .ve-profile__row dt { flex: none; width: 11rem; }
 

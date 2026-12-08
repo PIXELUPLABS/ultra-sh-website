@@ -46,6 +46,8 @@
   .ve-run { gap: 4rem; }
   .ve-run__figure b { font-size: 4rem; letter-spacing: -0.16rem; }
 
+  .ve-choose .ve-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
   /* tables: they fit, the first column at 30% */
   .ve-table__first { width: 30%; }
   .ve-table__mid { width: 35%; }
