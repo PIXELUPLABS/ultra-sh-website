@@ -25,3 +25,7 @@
   .pr-fact:last-child { border-bottom: 0; }
   .pr-fact__body .pr-text { min-height: 0 !important; }
 }
+/* the pinned size cell takes its row's tint */
+@media (max-width: 600px) {
+  .pr-sizes__table tbody tr:hover > :first-child { background: #dbe0b9; }
+}

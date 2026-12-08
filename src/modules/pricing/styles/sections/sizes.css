@@ -17,3 +17,6 @@
 .pr-sizes__table tbody > tr > * { padding: 1.8rem 1.2rem; font-size: 1.6rem; color: rgba(10, 10, 10, 0.8); }
 .pr-sizes__table tbody th, .pr-sizes__table tbody td:last-child { color: #0a0a0a; }
 .pr-sizes__table tr > :nth-child(5), .pr-sizes__table tr > :nth-child(6) { text-align: right; }
+/* a size row tints as the compare page's plan rows do on hover (Figma 2497:2009) */
+.pr-sizes__table tbody tr { transition: background-color 0.35s var(--ease-out); }
+.pr-sizes__table tbody tr:hover { background: rgba(165, 186, 33, 0.25); }
