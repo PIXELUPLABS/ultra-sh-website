@@ -15,7 +15,7 @@
 .ve-table tbody th { font: 500 1.6rem/1.3 var(--f-sans); letter-spacing: -0.032rem; color: #fff; }
 .ve-table tbody td { font: 400 1.6rem/1.3 var(--f-sans); letter-spacing: -0.016rem; color: rgba(255, 255, 255, 0.75); }
 .ve-table tbody .ve-table__ours { background: rgba(208, 239, 14, 0.14); }
-/* rows tint on hover, as the pricing page's sizes rows do */
+/* the scenarios' rows tint on hover (the feature table's rows don't) */
 .ve-table tbody tr { transition: background-color 0.3s var(--ease-out); }
 
 /* on cream */
@@ -25,7 +25,6 @@
 .ve-table--features tbody th { color: #0a0a0a; }
 .ve-table--features tbody td { color: rgba(10, 10, 10, 0.75); }
 .ve-table--features tbody .ve-table__ours { color: #0a0a0a; }
-.ve-table--features tbody tr:hover { background-color: rgba(165, 186, 33, 0.25); }
 .ve-table--features thead th { height: 5.3rem; }
 .ve-table--features tbody th, .ve-table--features tbody td { height: 5.4rem; }
 
