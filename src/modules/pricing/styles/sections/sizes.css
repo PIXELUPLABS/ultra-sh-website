@@ -1,13 +1,16 @@
 /* ---------- pricing: 04 sandbox sizes (cream) ---------- */
-.pr-sizes { padding-bottom: 12rem; }
+/* 12rem under the body, and the frame's 1.2rem more below its rows (as drawn) */
+.pr-sizes { padding-bottom: 13.2rem; }
 .pr-sizes__body { display: flex; border: 1px solid rgba(10, 10, 10, 0.12); border-top: 0; }
 .pr-sizes__lead {
-  flex: none; width: 34.8rem; min-height: 35.8rem; display: flex; flex-direction: column; gap: 4rem;
-  padding: 4rem 1.2rem; border-right: 1px solid rgba(10, 10, 10, 0.12);
+  flex: none; width: 34.8rem; min-height: 31.8rem; display: flex; flex-direction: column; justify-content: space-between; gap: 4rem;
+  padding: 2rem 1.2rem; border-right: 1px solid rgba(10, 10, 10, 0.12);
 }
 .pr-sizes__facts { display: flex; flex-direction: column; font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: #676767; }
 .pr-sizes__foot { display: flex; flex-direction: column; gap: 2.4rem; }
-.pr-sizes__content { flex: 1; min-width: 0; padding: 4rem 2.4rem; }
+/* the note breaks as drawn (its last word on a third line) */
+.pr-sizes__foot .pr-text { max-width: 31rem; }
+.pr-sizes__content { flex: 1; min-width: 0; padding: 2rem 2.4rem; }
 .pr-sizes__table { width: 100%; border-collapse: collapse; table-layout: fixed; border-top: 1px solid rgba(10, 10, 10, 0.12); font-family: var(--f-mono); }
 .pr-sizes__table th, .pr-sizes__table td { text-align: left; font-weight: 400; line-height: normal; border-bottom: 1px solid rgba(10, 10, 10, 0.12); white-space: nowrap; }
 .pr-sizes__table thead th { padding: 1.4rem 1.2rem; font-size: 1.2rem; text-transform: uppercase; color: rgba(10, 10, 10, 0.5); }

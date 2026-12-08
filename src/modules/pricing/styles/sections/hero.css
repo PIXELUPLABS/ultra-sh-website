@@ -3,7 +3,7 @@
 /* the nav's bottom line is this frame's top edge */
 .pr-hero .split-head { min-height: 38.1rem; border-top: 0; }
 .pr-hero .split-head__lead { padding: 2rem 1.2rem; }
-.pr-hero .split-head__title { padding: 4rem; }
+.pr-hero .split-head__title { padding: 4rem 4rem 2rem; }
 .pr-hero__title { width: 100%; font-size: 6rem; line-height: 1.1; letter-spacing: -0.24rem; }
 /* the calls to action beside the glyph band, then a band of space framed at the sides */
 .pr-hero__row { display: flex; height: 24.1rem; border: 1px solid var(--line-soft); border-top: 0; }
