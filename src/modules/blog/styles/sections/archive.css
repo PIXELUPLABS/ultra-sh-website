@@ -57,18 +57,35 @@
 /* the illustration frame; its tag is placed and sized in units of the frame (322 × 204 in the design) */
 .post__media { position: relative; height: 20.4rem; overflow: hidden; background: #0a0a0a; container-type: inline-size; }
 .post__media img { position: absolute; inset: 0; width: 100%; height: 100%; }
-/* the illustration inline (effects/archive/card-art.ts), in the image's place; while its card is hovered
-   its object rises a few units (.pc-lift, by --lift, layered parts a beat apart) and settles back after,
-   and the laptop's screen lines retype one after another (.pc-type). Mouse / pen only */
+/* the illustration inline (effects/archive/card-art.ts), in the image's place. While its card is hovered
+   its object springs up (.pc-lift, by --lift; layered parts a beat apart by --d) and settles back after, and
+   one detail keeps moving: the callout's lime dot pulses (.pc-dot), Singapore's rings ripple out
+   (.pc-ripple), the DDoS attacks drift off and fade (.pc-drop), the changelog tag sways (.pc-sway), the
+   pause LED blinks (.pc-blink) and the laptop's screen lines keep retyping (.pc-type). Mouse / pen only */
 .post__art { position: absolute; inset: 0; }
-.post__art svg { display: block; width: 100%; height: 100%; }
-.pc-lift { transition: transform 0.7s var(--ease-out) var(--d, 0s); }
-.post:hover .pc-lift { transform: translateY(var(--lift)); }
-@keyframes pc-type { 0%, 30% { opacity: 0; } 100% { opacity: 1; } }
-.post:hover .pc-type > * { animation: pc-type 0.45s steps(3, end) both; }
-.post:hover .pc-type > :nth-child(2) { animation-delay: 0.12s; }
-.post:hover .pc-type > :nth-child(3) { animation-delay: 0.24s; }
-.post:hover .pc-type > :nth-child(4) { animation-delay: 0.36s; }
+.post__art svg { display: block; width: 100%; height: 100%; overflow: hidden; }
+.pc-art g, .pc-art path { transform-box: fill-box; }
+.pc-lift { transition: translate 0.55s var(--ease-out); }
+.post:hover .pc-lift { translate: 0 var(--lift); transition: translate 0.7s cubic-bezier(0.34, 1.5, 0.64, 1) var(--d, 0s); }
+.pc-drop { transition: translate 0.6s var(--ease-out), opacity 0.6s var(--ease-out); }
+.post:hover .pc-drop { translate: -0.6rem -0.4rem; opacity: 0.3; transition-duration: 0.9s; }
+.pc-sway { transform-origin: 80% 55%; }
+.post:hover .pc-sway { animation: pc-sway 2.6s ease-in-out 0.5s infinite; }
+.pc-dot { transform-origin: center; }
+.post:hover .pc-dot { animation: pc-dot 1.4s ease-in-out infinite; }
+.pc-ripple { transform-origin: center; }
+.post:hover .pc-ripple { animation: pc-ripple 1.8s var(--ease-out) var(--d, 0s) infinite; }
+.post:hover .pc-blink { animation: pc-blink 0.9s steps(1, end) infinite; }
+.post:hover .pc-type > * { animation: pc-type 2.4s steps(1, end) infinite; }
+.post:hover .pc-type > :nth-child(2) { animation-delay: 0.15s; }
+.post:hover .pc-type > :nth-child(3) { animation-delay: 0.3s; }
+.post:hover .pc-type > :nth-child(4) { animation-delay: 0.45s; }
+@keyframes pc-sway { 0%, 100% { rotate: 0deg; } 35% { rotate: -4deg; } 70% { rotate: 1.5deg; } }
+@keyframes pc-dot { 0%, 100% { scale: 1; opacity: 1; } 50% { scale: 1.7; opacity: 0.55; } }
+@keyframes pc-ripple { 0% { scale: 1; opacity: 1; } 60% { opacity: 0.25; } 100% { scale: 1.14; opacity: 0; } }
+@keyframes pc-blink { 50% { opacity: 0.15; } }
+/* a line is gone, then typed back in, then holds until the next round */
+@keyframes pc-type { 0%, 8% { opacity: 0; } 9%, 100% { opacity: 1; } }
 .post__tag {
   position: absolute; left: calc(var(--tx) * 100% / 322); top: calc(var(--ty) * 100% / 204);
   font: 400 calc(800cqw / 322)/normal var(--f-mono); letter-spacing: calc(32cqw / 322); text-transform: uppercase; color: #a1a1a6; white-space: nowrap;
