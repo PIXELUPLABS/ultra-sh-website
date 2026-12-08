@@ -17,6 +17,8 @@ interface TileRect {
   y0: number;
   y1: number;
   sx: number;
+  /** the card's own box in the row (css px), for clipping */
+  box: { l: number; t: number; r: number; b: number };
 }
 
 /** Every [data-wave-row] on the page (the Why cards, the feature cards) gets its own wave. */
@@ -32,7 +34,7 @@ function initRow(scope: EffectScope, row: HTMLElement): void {
   const level = tiles.map(() => 0);
   const target = tiles.map(() => 0);
   const m = { x: 0, y: 0, tx: 0, ty: 0, fresh: true };
-  let W = 0, H = 0, img: ImageData | null = null, rects: TileRect[] = [], raf = 0, last = 0;
+  let W = 0, H = 0, cssW = 0, cssH = 0, img: ImageData | null = null, rects: TileRect[] = [], raf = 0, last = 0;
 
   const paint = (time: number) => {
     if (!img) return;
@@ -71,10 +73,20 @@ function initRow(scope: EffectScope, row: HTMLElement): void {
       }
     });
     ctx.putImageData(img, 0, 0);
+    // each card's patch runs a canvas pixel past its edges (so the upscaled, softened edge falls outside the
+    // card); the canvas is clipped to the lit cards' own edges, so the colour reaches them, solid, and stops
+    let cl = Infinity, ct = Infinity, cr = -Infinity, cb = -Infinity;
+    rects.forEach((rc, k) => {
+      if (level[k] < 0.003) return;
+      cl = Math.min(cl, rc.box.l); ct = Math.min(ct, rc.box.t); cr = Math.max(cr, rc.box.r); cb = Math.max(cb, rc.box.b);
+    });
+    cv.style.clipPath = cl < cr ? `inset(${ct.toFixed(2)}px ${(cssW - cr).toFixed(2)}px ${(cssH - cb).toFixed(2)}px ${cl.toFixed(2)}px)` : "";
   };
 
   const size = () => {
     const cw = row.clientWidth, ch = row.clientHeight;
+    cssW = cw;
+    cssH = ch;
     W = Math.max(1, Math.round(cw * RES));
     H = Math.max(1, Math.round(ch * RES));
     cv.width = W;
@@ -84,7 +96,13 @@ function initRow(scope: EffectScope, row: HTMLElement): void {
     const o = row.getBoundingClientRect(), k = cw / (o.width || 1);
     rects = tiles.map((t) => {
       const r = t.getBoundingClientRect(), l = (r.left - o.left) * k, tp = (r.top - o.top) * k;
-      return { x0: Math.ceil(l * sx), x1: Math.floor((l + r.width * k) * sx), y0: Math.ceil(tp * sy), y1: Math.floor((tp + r.height * k) * sy), sx };
+      const w = r.width * k, h = r.height * k;
+      // rounded outward and a canvas pixel more each side (the clip trims it back to the card)
+      return {
+        x0: Math.max(0, Math.floor(l * sx) - 1), x1: Math.min(W, Math.ceil((l + w) * sx) + 1),
+        y0: Math.max(0, Math.floor(tp * sy) - 1), y1: Math.min(H, Math.ceil((tp + h) * sy) + 1),
+        sx, box: { l, t: tp, r: l + w, b: tp + h },
+      };
     });
     paint(last / 1000);
   };
@@ -109,7 +127,10 @@ function initRow(scope: EffectScope, row: HTMLElement): void {
       raf = requestAnimationFrame(tick);
     }
   };
-  scope.add(() => cancelAnimationFrame(raf));
+  scope.add(() => {
+    cancelAnimationFrame(raf);
+    cv.style.clipPath = "";
+  });
 
   const local = (e: PointerEvent) => {
     const r = row.getBoundingClientRect();
