@@ -2,8 +2,11 @@
    They assemble (the base and board first, then the parts drop onto it, the lime part last of them, the
    guide lines rise and the top part lowers into place), then play like the /home-2 problem cards
    (lib/effects/iso-live.ts: the top part lifts, a scan light sweeps the board, the callouts show on hover)
-   while signals run along the traces, lights blink and pulses run down the uplink cables and along the board's traces. Shared parts:
-   styles/components/iso-art.css. */
+   while signals run along the pads and traces, the CPU's fan turns and a pulse runs down the uplink cables.
+   Shared parts: styles/components/iso-art.css. */
+/* the fan turns in the plane of the lid: an isometric circle is an ellipse squashed to 0.571 of its width,
+   so the turn is squash · rotate · unsquash about its centre */
+.iso-fan { transform-box: fill-box; transform-origin: center; }
 
 @media (prefers-reduced-motion: no-preference) {
   /* assembling */
@@ -14,6 +17,7 @@
   .hp-diff .is-in .iso-ram--a { animation: iso-drop 0.8s var(--ease-back) 0.55s both; }
   .hp-diff .is-in .iso-ram--b { animation: iso-drop 0.8s var(--ease-back) 0.65s both; }
   .hp-diff .is-in .iso-ram--c { animation: iso-drop 0.8s var(--ease-back) 0.75s both; }
+  .hp-diff .is-in .iso-ram--d { animation: iso-drop 0.8s var(--ease-back) 0.85s both; }
   .hp-diff .is-in .iso-chip { animation: iso-drop 0.8s var(--ease-back) 0.7s both; }
   .hp-diff .is-in :is(.iso-chip--right, .iso-chip--b) { animation-delay: 0.8s; }
   .hp-diff .is-in .iso-chip--left { animation-delay: 0.9s; }
@@ -23,12 +27,15 @@
   .hp-diff .is-in .iso-lid { animation: iso-lower 1s var(--ease-out) 1.25s both; }
 
   /* idling */
-  .hp-diff .is-in.iso-wrap--cpu .iso-traces path, .hp-diff .is-in .iso-trail path { animation: iso-signal 3s ease-in-out calc(2.4s + var(--i, 0) * 0.15s) infinite; }
+  .hp-diff .is-in :is(.iso-traces, .iso-pins) path { animation: iso-signal 3s ease-in-out calc(2.4s + var(--i, 0) * 0.25s) infinite; }
+  .hp-diff .is-in .iso-fan { animation: iso-fan 2.6s linear 1.8s infinite; }
   .hp-diff .is-in .iso-led { animation: iso-blink 1.8s ease-in-out calc(2.4s + var(--i, 0) * 0.45s) infinite; }
   .hp-diff .is-in .iso-flow { animation: iso-flow 2.2s linear 2.2s infinite; }
   .hp-diff .is-in .iso-flow + .iso-flow { animation-delay: 2.5s; }
-  /* the board's traces (the three into the main chip, the two rails along it) shimmer like the cables:
-     shorter runs, a little quicker, one after another */
-  .hp-diff .is-in .iso-flows--board .iso-flow { animation: iso-flow 1.8s linear calc(2.4s + var(--i) * 0.3s) infinite; }
 }
 
+
+@keyframes iso-fan {
+  from { transform: scale(1, 0.571) rotate(0deg) scale(1, 1.751); }
+  to { transform: scale(1, 0.571) rotate(360deg) scale(1, 1.751); }
+}
