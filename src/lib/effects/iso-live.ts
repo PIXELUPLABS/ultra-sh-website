@@ -19,8 +19,8 @@ const ASSEMBLED = 2.3;
 const SCAN_MS = 2600;
 
 export interface IsoLive {
-  /** the art came into view for the first time (it starts assembling) */
-  entered(): void;
+  /** the art came into view for the first time; it plays once assembled (`assembly` s, 0 for none) */
+  entered(assembly?: number): void;
   /** the art is on screen or not */
   visible(on: boolean): void;
 }
@@ -193,11 +193,11 @@ export function initIsoLive(scope: EffectScope, wrap: HTMLElement, svg: SVGSVGEl
   });
 
   return {
-    entered() {
+    entered(assembly = ASSEMBLED) {
       readyTimer = window.setTimeout(() => {
         ready = true;
         play();
-      }, ASSEMBLED * 1000);
+      }, assembly * 1000);
     },
     visible(on) {
       onScreen = on;

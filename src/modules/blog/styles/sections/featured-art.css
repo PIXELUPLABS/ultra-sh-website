@@ -1,7 +1,7 @@
 /* ---------- blog: the featured post's isometric illustration (components/hero/featured-post.tsx) ----------
-   It assembles as the page opens: the rack's outline, then the three nodes settle onto it one above the
-   other, the top one lowering last. Then it plays like the /home-2 problem cards (lib/effects/iso-live.ts):
-   the top node lifts, a scan light sweeps the lowest node, the callouts show on hover; the status lights blink. Hovering a node shifts that node alone sideways (the top one and the
+   No reveal (data-iso-still): it is in place from the first frame and plays like the /home-2 problem cards
+   straight away (lib/effects/iso-live.ts): the top node lifts, a scan light sweeps the lowest node, the
+   status lights blink, and the callouts show on hover. Hovering a node also shifts that node alone sideways (the top one and the
    lowest to the left, the middle one to the right) until the pointer leaves it. The hover targets are fixed
    outlines of the nodes at rest (.iso-hit), so a node can't slide out from under the pointer.
    Shared parts: styles/components/iso-art.css. */
@@ -18,14 +18,8 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* assembling */
-  .is-in .iso-rack { animation: iso-fade 0.9s var(--ease-out) both; }
-  .is-in .iso-node--low { animation: iso-drop 0.9s var(--ease-back) 0.2s both; }
-  .is-in .iso-node--mid { animation: iso-drop 0.9s var(--ease-back) 0.4s both; }
-  .is-in .iso-node--top { animation: iso-lower 1.1s var(--ease-out) 0.6s both; }
-
-  /* idling */
-  .is-in .iso-art--featured .iso-led { animation: iso-blink 1.8s ease-in-out calc(2s + var(--i, 0) * 0.45s) infinite; }
+  /* the status lights */
+  .is-in .iso-art--featured .iso-led { animation: iso-blink 1.8s ease-in-out calc(0.3s + var(--i, 0) * 0.45s) infinite; }
   .is-in .iso-node--low .iso-led { animation-duration: 2.6s; }
   .is-in .iso-node--mid .iso-led { animation-duration: 1.2s; }
 }
