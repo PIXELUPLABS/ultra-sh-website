@@ -1,126 +1,118 @@
-/* ---------- contact: 02 where we are ---------- */
-.c-loc .split-head { min-height: 30rem; }
+/* ---------- contact: 02 where we are (Figma 2442:4693) ---------- */
+.c-loc .split-head { min-height: 34rem; }
+.c-loc .split-head__lead { padding-top: 2rem; padding-bottom: 2rem; }
+.c-loc .split-head__title { padding-bottom: 2rem; }
 .c-loc__title { width: 100%; font-size: 5.2rem; line-height: 1.2; letter-spacing: -0.208rem; }
 
-/* the map stage: the dotted map fills it edge to edge; zoom controls and readout at the left, the pager
-   and the selected city's card at the right */
-.loc__stage {
-  position: relative; display: flex; gap: 2.4rem; height: 64rem; padding: 2.4rem;
-  background: #080808; border: 1px solid var(--line-soft); border-top: 0; overflow: hidden;
+/* the stage: the five cities listed beside the map, framed in hairlines */
+.loc__stage { display: flex; border: 1px solid var(--line-soft); border-top: 0; }
+.loc__list { flex: none; width: 34.8rem; display: flex; flex-direction: column; list-style: none; border-right: 1px solid var(--line-soft); }
+.loc__list li { flex: 1 1 0; min-height: 0; display: flex; }
+.loc__list li + li { border-top: 1px solid var(--line-soft); }
+.loc__item {
+  position: relative; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 1.6rem;
+  padding: 2rem 1.2rem; background: none; border: 0; text-align: left; cursor: pointer; overflow: hidden;
 }
-/* map units → CSS: the frame is 1392 × 640 units; --vx / --vy / --vw / --vh choose the part shown */
-.loc__canvas {
-  --vx: 0; --vy: 0; --vw: 1392; --vh: 640;
-  position: absolute; left: -1px; right: -1px; top: 0; bottom: -1px; overflow: hidden;
+/* the selected row's lime glow, from its left edge */
+.loc__item::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.45s var(--ease-out);
+  background: radial-gradient(23rem circle at 0 50%, rgba(208, 239, 14, 0.18), rgba(208, 239, 14, 0.054) 50%, rgba(208, 239, 14, 0) 100%);
 }
-.loc__zoom {
-  --z: 1; --ox: 0; --oy: 0;
-  position: absolute; inset: 0;
-  transform: scale(var(--z));
-  transform-origin: calc((var(--ox) - var(--vx)) / var(--vw) * 100%) calc((var(--oy) - var(--vy)) / var(--vh) * 100%);
-  transition: transform 0.8s var(--ease-io), transform-origin 0.8s var(--ease-io);
+.loc__item.is-active::before { opacity: 1; }
+.loc__item-top {
+  position: relative; display: flex; justify-content: space-between; gap: 1.6rem;
+  font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.5); white-space: nowrap;
+}
+.loc__item-code { transition: color 0.3s var(--ease-out); }
+.loc__item.is-active .loc__item-code { color: var(--lime); }
+.loc__item-name {
+  position: relative; display: flex; align-items: center; gap: 1rem;
+  font: 500 2.4rem/1.1 var(--f-sans); letter-spacing: -0.072rem; color: rgba(255, 255, 255, 0.7); white-space: nowrap;
+  transition: color 0.3s var(--ease-out);
+}
+.loc__item-node { flex: none; width: 0.7rem; height: 0.7rem; background: rgba(255, 255, 255, 0.3); transition: background-color 0.3s var(--ease-out), transform 0.45s var(--ease-out); }
+.loc__item.is-active .loc__item-name { color: #fff; }
+.loc__item.is-active .loc__item-node { background: var(--lime); }
+.loc__item:hover .loc__item-name { color: #fff; }
+.loc__item:hover .loc__item-node { transform: rotate(90deg); }
+.loc__item:focus-visible { outline: 2px solid var(--lime); outline-offset: -2px; }
+
+/* the map panel, in the design's units (1042 × 579): --u is one unit (resolved in each child, where 100cqw is
+   the panel's width), so everything scales with the panel; the dots are the map's 1392 × 640 frame at 0.8916 */
+.loc__panel {
+  --u: calc(100cqw / 1042); --cx: 0; --cy: 0;
+  position: relative; flex: 1; min-width: 0; aspect-ratio: 1042 / 579; overflow: hidden; container-type: inline-size;
 }
 .loc__dots {
-  position: absolute; max-width: none;
-  left: calc(var(--vx) * -100% / var(--vw)); top: calc(var(--vy) * -100% / var(--vh));
-  width: calc(139200% / var(--vw)); height: calc(64000% / var(--vh));
+  position: absolute; max-width: none; pointer-events: none;
+  left: calc(38.395 * 100cqw / 1042); top: calc(27.0603 * 100cqw / 1042); width: calc(1241.06 * 100cqw / 1042); height: calc(570.60 * 100cqw / 1042);
 }
-/* a marker is a 4.4rem tap target centred on its city, kept at its size while the map zooms */
+/* the glow and hairlines follow the selected city (--cx / --cy, set by effects/locations/locations.ts) */
+.loc__glow, .loc__hair, .loc__lat, .loc__lon { transition-duration: 0.8s; transition-timing-function: var(--ease-io); }
+.loc__glow {
+  position: absolute; width: calc(300 * var(--u)); height: calc(300 * var(--u)); pointer-events: none;
+  left: calc((var(--cx) - 150) * var(--u)); top: calc((var(--cy) - 150) * var(--u));
+  background: radial-gradient(closest-side, rgba(208, 239, 14, 0.32), rgba(208, 239, 14, 0.096) 50%, rgba(208, 239, 14, 0) 100%);
+  transition-property: left, top;
+}
+.loc__hair { position: absolute; background: rgba(208, 239, 14, 0.25); pointer-events: none; }
+.loc__hair--h { left: 0; right: 0; height: 1px; top: calc(var(--cy) * var(--u) - 0.5px); transition-property: top; }
+.loc__hair--v { top: 0; width: 1px; height: calc(487 * var(--u)); left: calc(var(--cx) * var(--u) - 0.5px); transition-property: left; }
+.loc__lat, .loc__lon { position: absolute; font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: var(--lime); white-space: nowrap; pointer-events: none; }
+.loc__lat { right: calc(40 * var(--u)); top: calc(var(--cy) * var(--u) - 2.2rem); transition-property: top; }
+.loc__lon { top: calc(24 * var(--u)); left: calc(var(--cx) * var(--u) + 0.8rem); transition-property: left; }
+
+/* a marker is a 4.4rem tap target centred on its city */
 .loc__marker {
-  position: absolute; width: 4.4rem; height: 4.4rem; margin: -2.2rem 0 0 -2.2rem; padding: 0;
-  left: calc((var(--x) - var(--vx)) * 100% / var(--vw)); top: calc((var(--y) - var(--vy)) * 100% / var(--vh));
+  position: absolute; z-index: 1; width: 4.4rem; height: 4.4rem; margin: -2.2rem 0 0 -2.2rem; padding: 0;
+  left: calc(var(--px) * var(--u)); top: calc(var(--py) * var(--u));
   background: none; border: 0; cursor: pointer;
-  transform: scale(calc(1 / var(--z))); transition: transform 0.8s var(--ease-io);
 }
 .loc__dot { position: absolute; left: 50%; top: 50%; width: 0.7rem; height: 0.7rem; margin: -0.35rem 0 0 -0.35rem; background: var(--lime); transition: transform 0.3s var(--ease-out); }
 .loc__marker::before {
   content: ""; position: absolute; left: 50%; top: 50%; width: 2.8rem; height: 2.8rem; margin: -1.4rem 0 0 -1.4rem;
   border: 1px solid var(--lime); opacity: 0; transform: scale(0.6); transition: opacity 0.3s var(--ease-out), transform 0.45s var(--ease-out);
 }
+/* names beside their squares as drawn: 0.95rem right of the centre, or above it (Los Angeles); the selected
+   city's under the hairline, clear of its ring */
 .loc__name {
-  position: absolute; left: calc(50% + 1.2rem); top: calc(50% - 0.7rem);
+  position: absolute; left: calc(50% + 0.95rem); top: calc(50% - 0.75rem);
   font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.7); white-space: nowrap;
   transition: color 0.3s var(--ease-out), left 0.45s var(--ease-out), top 0.45s var(--ease-out);
 }
-.loc__marker--above .loc__name { left: calc(50% - 0.75rem); top: calc(50% - 2.15rem); }
+.loc__marker--above .loc__name { left: calc(50% - 0.35rem); top: calc(50% - 2.55rem); }
 .loc__marker:hover .loc__name, .loc__marker:focus-visible .loc__name { color: #fff; }
 .loc__marker:hover .loc__dot { transform: scale(1.3); }
 .loc__marker:focus-visible { outline: none; }
 .loc__marker:focus-visible::before { opacity: 1; transform: none; border-style: dashed; }
 .loc__marker.is-active .loc__dot { transform: scale(calc(10 / 7)); }
 .loc__marker.is-active::before { opacity: 1; transform: none; border-style: solid; }
-.loc__marker.is-active .loc__name { left: calc(50% + 2.2rem); color: #fff; }
-.loc__marker--above.is-active .loc__name { left: calc(50% - 0.75rem); top: calc(50% - 3.2rem); }
+.loc__marker.is-active .loc__name { left: calc(50% + 2.2rem); top: calc(50% + 0.6rem); color: #fff; }
+.loc__marker--above.is-active .loc__name { left: calc(50% - 0.35rem); top: calc(50% - 3.2rem); }
 
-.loc__lat {
-  position: absolute; left: calc((824 - var(--vx)) * 100% / var(--vw)); top: calc((var(--ay) - 16 - var(--vy)) * 100% / var(--vh));
-  font: 400 1rem/normal var(--f-mono); text-transform: uppercase; color: var(--lime); white-space: nowrap; pointer-events: none;
-  transition: top 0.8s var(--ease-io);
-}
+/* the readout (bottom left) and the legend (bottom right), 4rem in */
+.loc__readout, .loc__legend { position: absolute; z-index: 1; font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.5); white-space: nowrap; pointer-events: none; }
+.loc__readout { left: calc(40 * var(--u)); bottom: calc(40 * var(--u)); display: flex; flex-direction: column; gap: 0.4rem; }
+.loc__legend { right: calc(40 * var(--u)); bottom: calc(40 * var(--u)); display: flex; align-items: center; gap: 0.8rem; }
+.loc__legend i { width: 0.7rem; height: 0.7rem; background: var(--lime); }
 
-/* left column: controls at the top, the readout at the bottom; the map (positioned) is above this box,
-   so clicks between them reach the markers */
-.loc__map { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; padding-bottom: 2.8rem; }
-.loc__zoom-ctl, .loc__readout { position: relative; z-index: 1; }
-.loc__zoom-ctl { display: flex; flex-direction: column; }
-.loc__zbtn {
-  display: grid; place-items: center; width: 3.6rem; height: 3.6rem; padding: 0; cursor: pointer;
-  background: #010101; border: 1px solid var(--line);
-  transition: background-color 0.3s var(--ease-out);
-}
-.loc__zbtn + .loc__zbtn { border-top: 0; }
-.loc__zbtn img { width: 1.6rem; height: 1.6rem; transition: filter 0.3s var(--ease-out); }
-.loc__zbtn:hover:not(:disabled), .loc__zbtn:focus-visible { background: var(--lime); }
-.loc__zbtn:hover:not(:disabled) img, .loc__zbtn:focus-visible img { filter: invert(1); }
-.loc__zbtn:focus-visible { outline: none; }
-.loc__zbtn:disabled { cursor: default; }
-.loc__zbtn:disabled img { opacity: 0.35; }
-.loc__readout { display: flex; flex-direction: column; font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.6); white-space: nowrap; pointer-events: none; }
-
-/* the column is as tall as the map and lies over it (Singapore sits under it on desktop): only the pager
-   takes clicks, the rest lets them through to the markers */
-.loc__pager-col { position: relative; z-index: 1; flex: none; align-self: flex-start; height: 57.1rem; display: flex; flex-direction: column; justify-content: flex-end; pointer-events: none; }
-.loc__pager { pointer-events: auto; }
-.loc__pager { display: flex; align-items: center; justify-content: space-between; width: 16.6rem; padding: 0.6rem 1.4rem; background: var(--lime); }
-.loc__pbtn { display: grid; place-items: center; width: 2rem; height: 2rem; padding: 0; background: none; border: 0; cursor: pointer; position: relative; }
-/* a 4.4rem tap area around the 2rem arrow */
-.loc__pbtn::after { content: ""; position: absolute; inset: -1.2rem; }
-.loc__pbtn img { width: 2rem; height: 2rem; transition: transform 0.35s var(--ease-out); }
-.loc__pbtn--next img { transform: scaleX(-1); }
-.loc__pbtn:hover img { transform: translateX(-0.3rem); }
-.loc__pbtn--next:hover img { transform: scaleX(-1) translateX(-0.3rem); }
-.loc__pbtn:focus-visible { outline: 2px solid #0a0a0a; outline-offset: 2px; }
-.loc__pcount { font: 500 1.6rem/1.3 var(--f-sans); letter-spacing: -0.032rem; color: #0a0a0a; white-space: nowrap; }
-
-.loc__cards { position: relative; z-index: 1; flex: none; width: 48rem; }
-.loc__card:not([hidden]) {
-  display: flex; flex-direction: column; justify-content: space-between; gap: 4.8rem; height: 100%; padding: 2.4rem;
-  background: #0d0d0d; border: 1px solid rgba(255, 255, 255, 0.12);
-}
-.loc__card-top { display: flex; flex-direction: column; gap: 4.8rem; }
-.loc__card-intro { display: flex; flex-direction: column; gap: 1.6rem; }
-.loc__kicker { font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.55); }
-.loc__city { font: 500 3.2rem/1.05 var(--f-display); letter-spacing: -0.128rem; text-transform: uppercase; color: #fff; }
-.loc__about { font: 400 1.6rem/1.3 var(--f-sans); letter-spacing: -0.016rem; color: rgba(255, 255, 255, 0.65); }
-.loc__rows { display: flex; flex-direction: column; }
-.loc__row { display: flex; align-items: flex-start; justify-content: space-between; gap: 1.6rem; padding: 1.2rem 0; border-top: 1px solid rgba(255, 255, 255, 0.12); }
-.loc__row dt { font: 400 1.2rem/normal var(--f-sans); color: rgba(255, 255, 255, 0.55); white-space: nowrap; }
-.loc__row dd { font: 400 1.4rem/1.3 var(--f-sans); letter-spacing: -0.014rem; color: rgba(255, 255, 255, 0.9); text-align: right; }
-.loc__status { display: inline-flex; align-items: center; gap: 1rem; align-self: flex-start; font: 500 1.6rem/1.3 var(--f-sans); letter-spacing: -0.032rem; color: #fff; }
-.loc__status img { width: 2rem; height: 2rem; transition: transform 0.35s var(--ease-out); }
-.loc__status:hover img, .loc__status:focus-visible img { transform: translateX(0.4rem); }
-.loc__status:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+/* the network row under the stage: an empty lead cell, then three facts, label at the top, value at the bottom */
+.loc__facts { display: grid; grid-template-columns: 34.8rem repeat(3, minmax(0, 1fr)); border: 1px solid var(--line-soft); border-top: 0; }
+.loc__fact { display: flex; flex-direction: column; justify-content: space-between; gap: 2.4rem; min-height: 24rem; padding: 2rem 1.2rem; }
+.loc__fact + .loc__fact { border-left: 1px solid var(--line-soft); }
+.loc__fact dt { font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
+.loc__fact dd { font: 500 2.4rem/1.1 var(--f-sans); letter-spacing: -0.072rem; color: rgba(255, 255, 255, 0.9); }
 
 /* the map's aim (components/locations/map-aim.tsx, effects/locations/map-aim.ts), after the home hero's
    crosshair: hairlines through the pointer from edge to edge of the map, a 1.2rem gap and an 11px square at
    the centre, inverted over what lies beneath; the longitude on the bottom edge and the latitude on the right
-   in inverted tags, the nearest city's distance beside the pointer. Under the card, pager and buttons. */
+   in inverted tags, the nearest city's distance beside the pointer. */
 .loc__aim {
   --g: 1.2rem; --x0: 0px; --x1: 0px; --y0: 0px; --y1: 0px; --ax: 0px; --ay: 0px;
-  position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 0.2s var(--ease-out);
+  position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity 0.2s var(--ease-out);
 }
-.loc__stage.is-aiming .loc__aim { opacity: 1; }
-.loc__stage.is-aiming .loc__canvas, .loc__stage.is-aiming .loc__marker { cursor: none; }
+.loc__panel.is-aiming .loc__aim { opacity: 1; }
+.loc__panel.is-aiming, .loc__panel.is-aiming .loc__marker { cursor: none; }
 .loc__aim-line, .loc__aim-box { position: absolute; mix-blend-mode: difference; }
 .loc__aim-line { background: #fff; }
 .loc__aim-line--l { top: var(--ay); left: var(--x0); width: max(0px, calc(var(--ax) - var(--g) - var(--x0))); height: 1px; }

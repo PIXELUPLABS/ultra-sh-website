@@ -1,6 +1,5 @@
 import type { EffectScope } from "@/lib/effects/effect-scope";
 import { hasFinePointer } from "@/lib/dom/media";
-import { remPx } from "@/lib/dom/root-scale";
 import { CITIES, type City } from "../../data/cities";
 
 /** "32.78° N" → 32.78, "96.80° W" → −96.8 */
@@ -26,9 +25,9 @@ const fmtLon = (v: number) => `${pad(v, 3)}° ${v < 0 ? "W" : "E"}`;
 
 /**
  * The map's aim (components/locations/map-aim.tsx), after the home hero's crosshair: while a mouse is over
- * the map (not its buttons, pager or card) the OS cursor gives way to hairlines through the pointer, and the
- * tags read the pointer's real position. The map is equirectangular, so longitude and latitude are straight
- * lines through the cities' own coordinates; the reading follows the zoom.
+ * the map panel the OS cursor gives way to hairlines through the pointer, and the tags read the pointer's
+ * real position. The map is equirectangular, so longitude and latitude are straight lines through the
+ * cities' own coordinates.
  */
 export function initMapAim(scope: EffectScope): void {
   if (!hasFinePointer()) return;
@@ -36,7 +35,6 @@ export function initMapAim(scope: EffectScope): void {
   const aim = stage?.querySelector<HTMLElement>("[data-map-aim]");
   const canvas = stage?.querySelector<HTMLElement>("[data-map]");
   const dots = stage?.querySelector<HTMLElement>(".loc__dots");
-  const cards = stage?.querySelector<HTMLElement>(".loc__cards");
   if (!stage || !aim || !canvas || !dots) return;
   const lonTag = aim.querySelector<HTMLElement>("[data-aim-lon]")!;
   const latTag = aim.querySelector<HTMLElement>("[data-aim-lat]")!;
@@ -52,15 +50,14 @@ export function initMapAim(scope: EffectScope): void {
 
   const draw = () => {
     raf = 0;
-    const s = stage.getBoundingClientRect(), c = canvas.getBoundingClientRect(), k = cards?.getBoundingClientRect();
-    // the aim's frame: the visible map, so up to the card where the card sits on the map (desktop)
-    const right = k && k.top < c.bottom && k.left > c.left ? k.left - remPx() * 1.2 : c.right;
-    const x0 = c.left - s.left, x1 = right - s.left, y0 = c.top - s.top, y1 = c.bottom - s.top;
-    const x = px - s.left, y = py - s.top;
+    // the aim's frame: the map panel (the aim lies in it)
+    const c = canvas.getBoundingClientRect();
+    const x0 = 0, x1 = c.width, y0 = 0, y1 = c.height;
+    const x = px - c.left, y = py - c.top;
     const inside = x > x0 && x < x1 && y > y0 && y < y1;
     if (inside !== on) {
       on = inside;
-      stage.classList.toggle("is-aiming", on);
+      canvas.classList.toggle("is-aiming", on);
     }
     if (!on) return;
     set("--x0", x0); set("--x1", x1); set("--y0", y0); set("--y1", y1); set("--ax", x); set("--ay", y);
@@ -87,13 +84,13 @@ export function initMapAim(scope: EffectScope): void {
   };
   scope.add(() => {
     cancelAnimationFrame(raf);
-    stage.classList.remove("is-aiming");
+    canvas.classList.remove("is-aiming");
   });
 
   scope.on(stage, "pointermove", (e) => {
     if (e.pointerType === "touch") return;
-    // over the zoom buttons, the pager, the card or the readout: the normal cursor
-    if ((e.target as Element).closest(".loc__zoom-ctl, .loc__pager, .loc__cards, .loc__readout")) {
+    // over the list, the readout or the legend: the normal cursor
+    if (!(e.target as Element).closest("[data-map]") || (e.target as Element).closest(".loc__readout, .loc__legend")) {
       px = py = -1e5;
     } else {
       px = e.clientX;
@@ -105,7 +102,5 @@ export function initMapAim(scope: EffectScope): void {
     px = py = -1e5;
     queue();
   });
-  // the map zooms under a still pointer: keep the reading current
-  scope.on(stage, "transitionend", queue);
   scope.on(window, "scroll", () => on && queue(), { passive: true });
 }

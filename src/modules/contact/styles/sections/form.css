@@ -97,3 +97,8 @@
 .cform__back { width: 16rem; }
 .cform__next { width: 27.6rem; }
 .cform .btn[aria-busy] { cursor: progress; opacity: 0.7; }
+
+/* the updated frame (Figma 2442:4693): 4rem above and below the form (was 5.6rem) */
+@media (min-width: 901px) {
+  .cform { padding-top: 4rem; padding-bottom: 4rem; }
+}

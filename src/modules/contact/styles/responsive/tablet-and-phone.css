@@ -16,10 +16,20 @@
   .cform .cform__back { width: 16rem; }
   .cform .cform__next { width: 27.6rem; }
 
-  .loc__stage { flex-direction: column; height: auto; padding: 1.2rem; gap: 1.6rem; }
-  .loc__map { position: relative; margin: -1.2rem -1.2rem 0; padding: 1.2rem; aspect-ratio: 1090 / 520; }
-  .loc__canvas { --vy: 40; --vw: 1090; --vh: 520; left: 0; right: 0; bottom: 0; }
-  .loc__pager-col { height: auto; align-self: flex-end; }
-  .loc__cards { width: auto; }
-  .loc__card:not([hidden]) { height: auto; }
+  /* the cities: a row of cells that scrolls sideways above the map (the topic-filter rule), the map its own
+     full-width row; the network row drops its empty lead cell, three across */
+  .loc__stage { flex-direction: column; }
+  .loc__list { flex-direction: row; width: auto; overflow-x: auto; scrollbar-width: none; border-right: 0; border-bottom: 1px solid var(--line-soft); }
+  .loc__list::-webkit-scrollbar { display: none; }
+  .loc__list li { flex: 1 0 auto; }
+  .loc__list li + li { border-top: 0; border-left: 1px solid var(--line-soft); }
+  .loc__item { min-width: 16rem; min-height: 10.4rem; padding: 1.6rem 1.2rem; gap: 2.4rem; }
+  .loc__item-name { font-size: 2rem; letter-spacing: -0.06rem; }
+  .loc__panel { flex: none; width: 100%; }
+  .loc__facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .loc__fact--lead { display: none; }
+  .loc__fact + .loc__fact { border-left: 1px solid var(--line-soft); }
+  .loc__fact:nth-child(2) { border-left: 0; }
+  .loc__fact { min-height: 18rem; }
+  .loc__fact dd { font-size: 2rem; letter-spacing: -0.06rem; }
 }

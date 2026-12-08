@@ -1,15 +1,12 @@
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { SplitHeading } from "@/components/ui/split-heading";
-import { CITIES, LOCATIONS_COPY } from "../../data/cities";
 import { SplitHead } from "@/components/sections/split-head";
-import { CityCard } from "./city-card";
-import { MapAim } from "./map-aim";
-import { MapControls } from "./map-controls";
-import { MapPager } from "./map-pager";
-import { MapReadout } from "./map-readout";
+import { LOCATIONS_COPY } from "../../data/cities";
+import { CityList } from "./city-list";
+import { NetworkFacts } from "./network-facts";
 import { WorldMap } from "./world-map";
 
-/** 02 · Where we are: the five cities on a world map, one card at a time. */
+/** 02 · Where we are: the five cities listed beside a world map, then the network they share. */
 export function LocationsSection() {
   return (
     <section className="inner-section c-loc" id="locations" aria-labelledby="locations-title">
@@ -26,21 +23,10 @@ export function LocationsSection() {
         </SplitHeading>
       </SplitHead>
       <div className="loc__stage" data-locations="">
-        <div className="loc__map">
-          <WorldMap />
-          <MapControls />
-          <MapReadout />
-        </div>
-        <div className="loc__pager-col">
-          <MapPager />
-        </div>
-        <MapAim />
-        <div className="loc__cards">
-          {CITIES.map((c, i) => (
-            <CityCard key={c.id} city={c} index={i} active={i === 0} />
-          ))}
-        </div>
+        <CityList />
+        <WorldMap />
       </div>
+      <NetworkFacts />
     </section>
   );
 }

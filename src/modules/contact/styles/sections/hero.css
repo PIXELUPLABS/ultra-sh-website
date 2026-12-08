@@ -36,3 +36,12 @@
 .c-aside__link:hover, .c-aside__link:focus-visible { color: var(--lime); }
 .c-aside__link:hover .c-aside__node, .c-aside__link:focus-visible .c-aside__node { transform: rotate(90deg); }
 .c-aside__link:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+
+/* the updated frame (Figma 2442:4693): the head's lead and headline 2rem in from top and bottom, the form and
+   its aside 4rem (the form's own: styles/sections/form.css), and 12rem under the section (where the next one's head begins) */
+@media (min-width: 901px) {
+  .c-hero { padding-bottom: 12rem; }
+  .c-hero .split-head__lead { padding-top: 2rem; padding-bottom: 2rem; }
+  .c-hero .split-head__title { padding-bottom: 2rem; }
+  .c-hero__side { padding-top: 4rem; padding-bottom: 4rem; }
+}

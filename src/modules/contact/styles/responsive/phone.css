@@ -6,14 +6,17 @@
   .cform__foot { flex-direction: column-reverse; align-items: stretch; gap: 1.6rem; }
   .cform__btns { flex-direction: column-reverse; }
   .cform .cform__back, .cform .cform__next { width: 100%; }
-  /* the cities sit a few px apart at this size: only the selected one is named (the card names it too) */
+  /* the cities sit a few px apart at this size: only the selected one is named (the list names it too);
+     the readout and legend get a strip of their own under the dots, clear of them */
   .loc__marker:not(.is-active) .loc__name { display: none; }
-  .loc__lat { display: none; }
-  /* the US cities sit in the map's first few px here: the zoom buttons move to the top right, clear of them */
-  .loc__zoom-ctl { align-self: flex-end; }
-  .loc__pager-col { align-self: stretch; }
-  .loc__pager { width: 100%; }
-  .loc__row { flex-direction: column; gap: 0.4rem; }
-  .loc__row dd { text-align: left; }
-  .loc__city { font-size: 2.8rem; }
+  .loc__lat, .loc__lon { display: none; }
+  .loc__hair--v { height: calc(470 * var(--u)); }
+  .loc__panel { aspect-ratio: auto; }
+  .loc__panel::after { content: ""; display: block; padding-top: calc(510 / 1042 * 100%); height: 6.4rem; }
+  .loc__readout { left: 1.2rem; bottom: 1.2rem; }
+  .loc__legend { right: 1.2rem; bottom: 1.2rem; }
+  .loc__facts { grid-template-columns: minmax(0, 1fr); }
+  .loc__fact + .loc__fact { border-left: 0; border-top: 1px solid var(--line-soft); }
+  .loc__fact:nth-child(2) { border-top: 0; }
+  .loc__fact { min-height: 12rem; }
 }
