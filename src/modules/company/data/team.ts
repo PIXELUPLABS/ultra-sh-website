@@ -3,11 +3,19 @@
    names everyone "Founder name" / "Designation": placeholders, kept word for word until real names are in.
    No LinkedIn profiles are given. */
 
+/** A person's picture in layers (images in public/assets/img/company/team, 646 × 810 at 2x): the person cut
+ * out, over their lime block (whose glyph pattern comes alive on hover), over the shared pale grid. */
+export interface PersonArt {
+  person: string;
+  /** the lime block with its glyph pattern, on a transparent picture of the same size */
+  block: string;
+}
+
 export interface Person {
   name: string;
   role: string;
-  /** image in public/assets/img; without one, the plain placeholder */
-  photo?: string;
+  /** without one, the plain placeholder */
+  art?: PersonArt;
 }
 export const TEAM_COPY = {
   eyebrow: "Team",
@@ -17,7 +25,12 @@ export const TEAM_COPY = {
 } as const;
 
 /** null is an empty cell */
-const person = (n: number): Person => ({ name: "Founder name", role: "Designation", photo: `company/team/team-${n}.webp` });
+const art = (person: number, block: string): PersonArt => ({
+  person: `company/team/team-${person}-person.webp`, block: `company/team/team-block-${block}.webp`,
+});
+/** the seven pictures as drawn (the first and fifth are the same) */
+const ARTS = [art(1, "cd199"), art(2, "75ea2"), art(3, "89882"), art(4, "b970b"), art(1, "ec703"), art(6, "d213f"), art(7, "ec703")];
+const person = (n: number): Person => ({ name: "Founder name", role: "Designation", art: ARTS[n - 1] });
 export const TEAM_GRID: (Person | null)[] = [
   null, person(1), null,
   person(2), person(3), null,

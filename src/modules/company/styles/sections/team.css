@@ -13,7 +13,19 @@
 .co-team__cell:not(:nth-child(3n)) { border-right: 1px solid rgba(10, 10, 10, 0.12); }
 .co-person { display: flex; flex-direction: column; gap: 2rem; padding: 1.2rem 1.2rem 3.2rem; background: #e5e6d9; }
 .co-person__photo { height: 40.5rem; overflow: hidden; background: #dde2bc; }
-.co-person__photo img { width: 100%; height: 100%; object-fit: cover; }
+.co-person__photo { position: relative; }
+/* the picture in layers (components/team/team-card.tsx): the pale grid, the lime block, the person */
+.co-person__ground, .co-person__block, .co-person__block > img, .co-person__cut { position: absolute; inset: 0; width: 100%; height: 100%; }
+.co-person__cut { pointer-events: none; }
+/* the live block (effects/team-art.ts): flat lime cut to the block's outline, the field's glyphs multiplied
+   onto it (white on black, inverted: dark on white; at 19% they darken the lime to the drawn olive, #a8c20e,
+   and more where the field heats up). It fades in over the drawn pattern while the card is hovered */
+.co-person__live {
+  position: absolute; inset: 0; background: #d0ef0e; isolation: isolate; opacity: 0; transition: opacity 0.45s var(--ease-out);
+  -webkit-mask: var(--block) center / 100% 100% no-repeat; mask: var(--block) center / 100% 100% no-repeat;
+}
+.co-person__field { position: absolute; inset: 0; width: 100%; height: 100%; filter: invert(1); mix-blend-mode: multiply; opacity: 0.22; }
+[data-person-art].is-live .co-person__live { opacity: 1; }
 .co-person__foot { display: flex; align-items: flex-start; justify-content: space-between; gap: 1.2rem; }
 .co-person__who { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
 .co-person__name { font: 500 2rem/1.3 var(--f-sans); letter-spacing: -0.06rem; color: #0a0a0a; }

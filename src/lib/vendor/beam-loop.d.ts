@@ -19,6 +19,10 @@ export interface BeamLoopOptions {
   glyphTextPx?: number;
   glyphHover?: number;
   glyphFloor?: GlyphFloor | null;
+  /** rulers, labels, scanner readout, telemetry (default true) */
+  glyphHud?: boolean;
+  /** the cell's data beside the cursor (default true) */
+  glyphReadout?: boolean;
 }
 
 export interface BeamLoop {
