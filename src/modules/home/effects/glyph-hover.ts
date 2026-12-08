@@ -159,3 +159,27 @@ export function initWhyFigures(scope: EffectScope): void {
     onEnter: scope.safe(() => figures.forEach((el, i) => scrambleIn(scope, el, 0.1 + i * 0.15))),
   });
 }
+
+/**
+ * The price comparison's lead figure ($0.0151) decodes in, the site's text scramble, as its block comes into
+ * view: blank until then, held at its size meanwhile, so nothing around it moves.
+ */
+export function initPricesFigure(scope: EffectScope): void {
+  if (scope.reduceMotion) return;
+  const el = document.querySelector<HTMLElement>(".hp-prices__fig .hp-figure");
+  if (!el) return;
+  const text = originalText(el);
+  const r = el.getBoundingClientRect();
+  el.style.width = `${(r.width / remPx()).toFixed(3)}rem`;
+  el.style.height = `${(r.height / remPx()).toFixed(3)}rem`;
+  el.textContent = "\u00a0";
+  scope.add(() => {
+    el.textContent = text;
+    ["width", "height"].forEach((p) => el.style.removeProperty(p));
+    delete el.dataset.originalText;
+  });
+  ScrollTrigger.create({
+    trigger: el.closest(".hp-prices__fig") ?? el, start: "top 75%", once: true,
+    onEnter: scope.safe(() => scrambleIn(scope, el, 0.15)),
+  });
+}
