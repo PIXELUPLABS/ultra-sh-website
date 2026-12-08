@@ -54,7 +54,9 @@ export function ValuesSection() {
             <ScrambleButton variant="light" href={route(NETWORK.cta.href)} label={NETWORK.cta.label} className="co-btn" />
           </div>
           <div className="co-net__media">
-            <img src={img(NETWORK.image.src)} alt="" width={NETWORK.image.width} height={NETWORK.image.height} loading="lazy" />
+            <div className="iso-wrap iso-wrap--net" data-iso="">
+              <img src={img(NETWORK.image.src)} alt="" width={NETWORK.image.width} height={NETWORK.image.height} loading="lazy" />
+            </div>
           </div>
         </div>
       </div>
