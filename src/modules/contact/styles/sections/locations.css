@@ -98,5 +98,8 @@
 .loc__facts { display: grid; grid-template-columns: 34.8rem repeat(3, minmax(0, 1fr)); border: 1px solid var(--line-soft); border-top: 0; }
 .loc__fact { display: flex; flex-direction: column; justify-content: space-between; gap: 2.4rem; min-height: 24rem; padding: 2rem 1.2rem; }
 .loc__fact + .loc__fact { border-left: 1px solid var(--line-soft); }
-.loc__fact dt { font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
+.loc__fact dt { display: flex; align-items: center; gap: 0.6rem; font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.5); white-space: nowrap; }
+/* the node icon, as on the home page's cards: a quarter turn while the cell is hovered */
+.loc__fact dt img { flex: none; width: 2.532rem; height: 2.532rem; transition: transform 0.7s var(--ease-io); }
+.loc__fact:hover dt img { transform: rotate(90deg); }
 .loc__fact dd { font: 500 2.4rem/1.1 var(--f-sans); letter-spacing: -0.072rem; color: rgba(255, 255, 255, 0.9); }
