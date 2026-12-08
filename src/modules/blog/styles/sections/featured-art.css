@@ -3,8 +3,15 @@
    explodes (the top node rises, the middle one half as far, dashed guides lengthening from the rack), a
    light band sweeps the lowest node and the status lights blink; on hover the callouts come out. */
 .feat-art { position: relative; width: 100%; height: 100%; container-type: size; }
+/* the inlined drawing: the background grid flat behind; the parts as layers in a 3D wrapper that tilts
+   toward the cursor (/home-2's GPU tilt), each layer at its own depth */
+.feat__stage { position: absolute; inset: 0; perspective: 150rem; }
+.feat__stage > svg { position: absolute; inset: 0; }
+.feat__tilt { position: absolute; inset: 0; transform-style: preserve-3d; }
+.feat__layer { position: absolute; inset: 0; pointer-events: none; }
+.feat__layer .feat__svg { width: 100%; height: 100%; overflow: visible; }
 .feat-art > img, .feat__svg { display: block; width: 100%; height: 100%; object-fit: cover; }
-.feat__svg { overflow: hidden; }
+
 .feat__scan { opacity: 0; transition: opacity 0.3s ease; pointer-events: none; }
 .is-playing .feat__scan { opacity: 1; }
 /* lit at first (as in the still image), each starting its blink a beat after the last */

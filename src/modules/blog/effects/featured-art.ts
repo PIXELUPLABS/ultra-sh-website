@@ -16,6 +16,7 @@ import { scrambleOnce } from "@/lib/motion/scramble";
    - Callouts while the featured post is hovered or focused, anywhere on it (a tap on the picture toggles them
      on touch): /home-2's horizontal leaders. The near node
      pops on the part, the white line draws out, the end node pops and the label slides in, scrambling.
+   - /home-2's GPU tilt: near the drawing it turns toward the cursor in 3D, its parts parting in depth.
    The SVG is inlined so its parts can move; the picture stays as the fallback (and with reduced motion). */
 
 const NS = "http://www.w3.org/2000/svg";
@@ -109,13 +110,17 @@ export function initFeaturedArt(scope: EffectScope): void {
       svg.removeAttribute("class");
       svg.classList.add("feat__svg");
       svg.setAttribute("aria-hidden", "true");
-      pic.replaceWith(svg);
-      scope.add(() => svg.replaceWith(pic));
-      build(scope, media, holder, svg);
+      // a stage in the picture's place: the drawing, later split into layers for the tilt
+      const stage = document.createElement("div");
+      stage.className = "feat__stage";
+      stage.append(svg);
+      pic.replaceWith(stage);
+      scope.add(() => stage.replaceWith(pic));
+      build(scope, media, stage, svg);
     });
 }
 
-function build(scope: EffectScope, media: HTMLElement, holder: HTMLElement, svg: SVGSVGElement): void {
+function build(scope: EffectScope, media: HTMLElement, stage: HTMLElement, svg: SVGSVGElement): void {
   // the drawing's own callouts and hover targets give way to /home-2's
   svg.querySelectorAll(".iso-callout, .iso-hits").forEach((n) => n.remove());
   const top = svg.querySelector<SVGGElement>(".iso-node--top");
@@ -186,7 +191,8 @@ function build(scope: EffectScope, media: HTMLElement, holder: HTMLElement, svg:
     tag.style.top = `${(y / VB.h) * 100}%`;
     tag.textContent = c.text;
     co.append(tag);
-    holder.append(co);
+    co.dataset.depth = "callouts";
+    stage.append(co);
     return { co, tag, text: c.text, part: c.part, delay: (c.d + 520) / 1000 };
   });
   scope.add(() => tags.forEach(({ co, tag }) => {
@@ -228,8 +234,18 @@ function build(scope: EffectScope, media: HTMLElement, holder: HTMLElement, svg:
   scope.on(card, "pointerleave", (e) => e.pointerType !== "touch" && hide());
   scope.on(card, "focusin", show);
   scope.on(card, "focusout", (e) => !card.contains(e.relatedTarget as Node | null) && hide());
-  if (!matches("(hover: hover)")) scope.on(holder, "click", () => (card.classList.contains("is-hover") ? hide() : show()));
+  if (!matches("(hover: hover)")) scope.on(stage, "click", () => (card.classList.contains("is-hover") ? hide() : show()));
   scope.add(() => card.classList.remove("is-hover", "is-playing"));
+
+  // ---- the GPU tilt from /home-2: the parts become layers at different depths ----
+  layerUp(scope, stage, svg, [
+    [rack.closest(".iso-par")!, "rack"],
+    [guides, "guides"],
+    [low.closest(".iso-par")!, "low"],
+    [mid.closest(".iso-par")!, "mid"],
+    [top.closest(".iso-par")!, "top"],
+  ]);
+  initTilt(scope, card, stage);
 
   // ---- play while in view ----
   let raf = 0, playing = false, t0 = 0, hold = HOLD_FIRST;
@@ -261,5 +277,107 @@ function build(scope: EffectScope, media: HTMLElement, holder: HTMLElement, svg:
     .observe(
       new IntersectionObserver(([en]) => (en.intersectionRatio >= 0.4 ? play() : !en.isIntersecting && stop()), { threshold: [0, 0.4] }),
     )
-    .observe(holder);
+    .observe(stage);
+}
+
+/**
+ * Moves each part into its own <svg> layer (same viewBox and crop, so nothing shifts), stacked back to front
+ * in a 3D-preserving wrapper with the callouts; the original <svg> keeps the background grid and the shared
+ * gradients and masks (ids are document-wide, so the layers still use them). 3D depth can't work inside one
+ * SVG, hence the split.
+ */
+function layerUp(scope: EffectScope, stage: HTMLElement, svg: SVGSVGElement, parts: [Element, string][]): void {
+  const tilt = document.createElement("div");
+  tilt.className = "feat__tilt";
+  parts.forEach(([part, depth]) => {
+    const layer = document.createElement("div");
+    layer.className = "feat__layer";
+    layer.dataset.depth = depth;
+    const s = el("svg", { viewBox: svg.getAttribute("viewBox") ?? `0 0 ${VB.w} ${VB.h}`, preserveAspectRatio: "xMidYMid slice", fill: "none", class: "feat__svg", "aria-hidden": "true" });
+    s.append(part);
+    layer.append(s);
+    tilt.append(layer);
+  });
+  stage.querySelectorAll<HTMLElement>(".pco").forEach((co) => tilt.append(co));
+  stage.append(tilt);
+  scope.add(() => tilt.remove());
+}
+
+/** rem toward the viewer, per layer: the rack furthest, the top node nearest, the callouts in front */
+const DEPTH: Record<string, number> = { rack: -3, guides: -1.5, low: 0, mid: 1.8, top: 3.8, callouts: 2.6 };
+/** deg */
+const MAX_Y = 10, MAX_X = 7;
+
+/**
+ * /home-2's GPU hover tilt (modules/home-classic/effects/gpu/gpu-tilt.ts): near the drawing it turns a few
+ * degrees toward the cursor, as a 3D object would, and its layers part in depth, so they slide past one
+ * another as it turns. It eases in, follows the cursor with a soft lag, and settles flat when the cursor
+ * moves away. Hit-testing uses the drawing's own box (not the tilted parts), so it never jitters. Mouse /
+ * pen only.
+ */
+function initTilt(scope: EffectScope, host: HTMLElement, stage: HTMLElement): void {
+  const tiltEl = stage.querySelector<HTMLElement>(".feat__tilt");
+  if (!tiltEl || !matches("(hover: hover) and (pointer: fine)")) return;
+  const layers = [...tiltEl.querySelectorAll<HTMLElement>("[data-depth]")];
+  const cur = { x: 0, y: 0, s: 0 }, tgt = { x: 0, y: 0, s: 0 };
+  const clamp = (v: number) => Math.max(-1, Math.min(1, v));
+  let raf = 0, last = 0, px: number | null = null, py: number | null = null;
+
+  const apply = () => {
+    if (cur.s < 0.001 && Math.abs(cur.x) < 0.001 && Math.abs(cur.y) < 0.001) {
+      tiltEl.style.transform = ""; // at rest: flat, the art renders as drawn
+      layers.forEach((l) => (l.style.transform = ""));
+      return;
+    }
+    tiltEl.style.transform = `rotateX(${(-cur.y * MAX_X).toFixed(3)}deg) rotateY(${(cur.x * MAX_Y).toFixed(3)}deg)`;
+    layers.forEach((l) => (l.style.transform = `translateZ(${((DEPTH[l.dataset.depth!] || 0) * cur.s).toFixed(3)}rem)`));
+  };
+  const step = (now: number) => {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    const k = 1 - Math.exp(-dt * 5.5); // a soft follow: about a tenth of the way a frame at 60 Hz
+    let moving = false;
+    (["x", "y", "s"] as const).forEach((p) => {
+      cur[p] += (tgt[p] - cur[p]) * k;
+      if (Math.abs(tgt[p] - cur[p]) > 0.0005) moving = true;
+      else cur[p] = tgt[p];
+    });
+    apply();
+    raf = moving ? requestAnimationFrame(step) : 0;
+  };
+  const run = () => {
+    if (!raf) {
+      last = performance.now();
+      raf = requestAnimationFrame(step);
+    }
+  };
+  const aim = () => {
+    if (px === null || py === null) return;
+    const r = stage.getBoundingClientRect();
+    const padX = r.width * 0.2, padY = r.height * 0.15;
+    const near = px > r.left - padX && px < r.right + padX && py > r.top - padY && py < r.bottom + padY;
+    if (near) {
+      tgt.x = clamp((px - (r.left + r.width / 2)) / (r.width / 2 + padX));
+      tgt.y = clamp((py - (r.top + r.height / 2)) / (r.height / 2 + padY));
+      tgt.s = 1;
+    } else tgt.x = tgt.y = tgt.s = 0;
+    run();
+  };
+  scope.add(() => {
+    cancelAnimationFrame(raf);
+    tiltEl.style.transform = "";
+    layers.forEach((l) => (l.style.transform = ""));
+  });
+  scope.on(host, "pointermove", (e) => {
+    if (e.pointerType === "touch") return;
+    px = e.clientX;
+    py = e.clientY;
+    aim();
+  }, { passive: true });
+  scope.on(host, "pointerleave", () => {
+    px = py = null;
+    tgt.x = tgt.y = tgt.s = 0;
+    run();
+  });
+  scope.on(window, "scroll", aim, { passive: true });
 }
