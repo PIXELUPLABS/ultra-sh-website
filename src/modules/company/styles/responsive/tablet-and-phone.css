@@ -7,8 +7,8 @@
   .co-values { padding-top: 8.4rem; padding-bottom: 9.6rem; }
   .co-hero .split-head, .co-team .split-head, .co-values .split-head, .co-regions .split-head { min-height: 0; }
   .co-hero__title, .co-title { width: auto; }
-  .co-band { min-height: 30rem; padding: 2rem 1.6rem; }
-  .co-band__art { left: 0; top: -22rem; }
+  .co-band { --band-h: 30rem; padding: 2rem 1.6rem; }
+  .co-band__art { --art-top: -22rem; left: 0; }
   /* the values head's glyph pattern stays inside the headline row (it rose over the lead above it) */
   .co-values .split-head__title { overflow: hidden; min-height: 22rem; justify-content: flex-end; }
   .co-values .pattern-art__img { left: auto; right: -12rem; top: -6rem; width: 91.3rem; height: auto; }

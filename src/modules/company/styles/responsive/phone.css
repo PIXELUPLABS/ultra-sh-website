@@ -1,7 +1,7 @@
 /* company on phones: one column throughout */
 @media (max-width: 600px) {
-  .co-band { min-height: 26rem; }
-  .co-band__art { left: -20rem; top: -24rem; }
+  .co-band { --band-h: 26rem; }
+  .co-band__art { --art-top: -24rem; left: -20rem; }
   .co-values__cards, .co-regions__cards { grid-template-columns: minmax(0, 1fr); }
   /* people stay two to a row (a column of seven portraits ran over 3,000px) */
   .co-person { gap: 1.2rem; padding: 0.8rem 0.8rem 2rem; }
