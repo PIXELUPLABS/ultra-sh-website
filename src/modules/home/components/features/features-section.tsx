@@ -4,12 +4,15 @@ import { SplitHeading } from "@/components/ui/split-heading";
 import { cx } from "@/lib/utils/cx";
 import { img } from "@/lib/utils/asset";
 import { COMING_SOON, FEATURES, FEATURES_COPY } from "../../data/features";
-import { HoverGlow } from "../hover-glow";
 
-/** 04 · Features (cream): six features in a 3 × 2 grid (a hovered one glows lime), then three that are coming. */
+/** 04 · Features (cream): six features in a 3 × 2 grid (a lime wave rises in the hovered one, effects/card-wave.ts), then three that are coming. */
 export function FeaturesSection() {
   return (
-    <section className="inner-section hp-light hp-feat" id="features" aria-labelledby="feat-title">
+    <section
+      className="inner-section hp-light hp-feat"
+      id="features"
+      aria-labelledby="feat-title"
+    >
       <SplitHead
         light
         lead={
@@ -26,21 +29,44 @@ export function FeaturesSection() {
         </SplitHeading>
       </SplitHead>
       <div className="hp-feat__body">
-        <ul className="hp-feat__grid">
-          {FEATURES.map((f) => (
-            <li className="hp-feat__card hp-glow-host" key={f.label}>
-              <HoverGlow />
-              <p className={cx("hp-feat__label", f.strong && "hp-feat__label--strong")}>
-                <img src={img("home/node-light.svg")} alt="" width={25.32} height={25.32} />
-                {f.label}
-              </p>
-              <div className="hp-feat__copy">
-                <h3 className="hp-feat__title">{f.title}</h3>
-                <p className={cx("hp-feat__text", f.strong && "hp-feat__text--strong")}>{f.text}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <div className="hp-feat__wave-row" data-wave-row="">
+          <canvas
+            className="hp-feat__wave"
+            data-wave=""
+            aria-hidden="true"
+          ></canvas>
+          <ul className="hp-feat__grid">
+            {FEATURES.map((f) => (
+              <li className="hp-feat__card" key={f.label} data-wave-tile="">
+                <p
+                  className={cx(
+                    "hp-feat__label",
+                    f.strong && "hp-feat__label--strong",
+                  )}
+                >
+                  <img
+                    src={img("home/node-light.svg")}
+                    alt=""
+                    width={25.32}
+                    height={25.32}
+                  />
+                  {f.label}
+                </p>
+                <div className="hp-feat__copy">
+                  <h3 className="hp-feat__title">{f.title}</h3>
+                  <p
+                    className={cx(
+                      "hp-feat__text",
+                      f.strong && "hp-feat__text--strong",
+                    )}
+                  >
+                    {f.text}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
       <div className="hp-feat__body hp-feat__body--soon">
         <ul className="hp-feat__soon">

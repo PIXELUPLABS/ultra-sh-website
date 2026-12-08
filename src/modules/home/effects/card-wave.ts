@@ -1,7 +1,7 @@
 import type { EffectScope } from "@/lib/effects/effect-scope";
 import { clamp, smoothstep } from "@/lib/math/clamp";
 
-/* The first home page's partner-card hover, now on the Why cards: a liquid lime wave rises in the hovered card.
+/* The first home page's partner-card hover, now on the Why cards and the feature cards: a liquid lime wave rises in the hovered card.
    A small canvas under the tiles is filled pixel-by-pixel at 1/3 resolution and upscaled by the browser
    (bilinear), which keeps every edge soft. Per column the lime "surface" sits low in the card and swells
    into a crest under the cursor; layered sine ripples keep it moving like water, and soft vertical
@@ -18,11 +18,15 @@ interface TileRect {
   sx: number;
 }
 
+/** Every [data-wave-row] on the page (the Why cards, the feature cards) gets its own wave. */
 export function initCardWave(scope: EffectScope): void {
-  const row = document.querySelector<HTMLElement>("[data-wave-row]");
+  document.querySelectorAll<HTMLElement>("[data-wave-row]").forEach((row) => initRow(scope, row));
+}
+
+function initRow(scope: EffectScope, row: HTMLElement): void {
   const cv = row?.querySelector<HTMLCanvasElement>("[data-wave]");
   const ctx = cv?.getContext("2d");
-  if (!row || !cv || !ctx) return;
+  if (!cv || !ctx) return;
   const tiles = [...row.querySelectorAll<HTMLElement>("[data-wave-tile]")];
   const level = tiles.map(() => 0);
   const target = tiles.map(() => 0);

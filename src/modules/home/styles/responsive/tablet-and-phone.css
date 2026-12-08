@@ -61,7 +61,7 @@
   /* ---- features: the empty lead column goes; two cards to a row; lines follow the cards ---- */
   .hp-feat .split-head__title { border-left: 0; }
   .hp-feat__body { border-right: 1px solid rgba(10, 10, 10, 0.14); }
-  .hp-feat__grid, .hp-feat__soon { flex: 1; width: auto; }
+  .hp-feat__wave-row, .hp-feat__soon { flex: 1; width: auto; }
   .hp-feat__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hp-feat__card, .hp-feat__card:nth-child(3n + 1), .hp-feat__card:nth-child(n + 4) { height: auto; min-height: 26rem; gap: 4rem; border-left: 0; border-right: 0; border-bottom: 1px solid rgba(10, 10, 10, 0.12); }
   .hp-feat__card:nth-child(odd) { border-right: 1px solid rgba(10, 10, 10, 0.12); }
