@@ -20,8 +20,8 @@
 .is-playing .feat__svg .iso-node--mid .iso-led { animation-duration: 0.9s; }
 @keyframes feat-blink { 0% { opacity: 1; } 55% { opacity: 0.15; } }
 
-/* callouts, hover / focus only (/home-2's): a straight white 1px line to the left or right, 6px lime nodes at
-   both ends, the IBM Plex Mono label beyond the end node. The near node pops, the line draws out, the end
+/* callouts, hover / focus only (/home-2's): a straight white 1px line up or down, 6px lime nodes at
+   both ends, the IBM Plex Mono label beyond the end node, centred on the line. The near node pops, the line draws out, the end
    node pops, the label slides in; all reverse on hover-out */
 .feat-art .pco { position: absolute; inset: 0; pointer-events: none; }
 .feat-art .pco__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -36,14 +36,14 @@
   font: 400 calc(1200cqw / 696)/normal var(--f-plex); letter-spacing: 0.08em;
   opacity: 0; transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.feat-art .pco__tag--right { transform: translate(calc(-600cqw / 696), -50%); }
-.feat-art .pco__tag--left { transform: translate(calc(-100% + 600cqw / 696), -50%); }
+.feat-art .pco__tag--up { transform: translate(-50%, calc(-100% + 600cqw / 696)); }
+.feat-art .pco__tag--down { transform: translate(-50%, calc(-600cqw / 696)); }
 .is-hover .feat-art .pco__node--near { opacity: 1; transform: scale(1); transition-delay: var(--d); }
 .is-hover .feat-art .pco__line { stroke-dashoffset: 0; transition-delay: calc(var(--d) + 120ms); }
 .is-hover .feat-art .pco__node--far { opacity: 1; transform: scale(1); transition-delay: calc(var(--d) + 450ms); }
 .is-hover .feat-art .pco__tag { opacity: 0.75; transition-delay: calc(var(--d) + 520ms); }
-.is-hover .feat-art .pco__tag--right { transform: translate(0, -50%); }
-.is-hover .feat-art .pco__tag--left { transform: translate(-100%, -50%); }
+.is-hover .feat-art .pco__tag--up { transform: translate(-50%, -100%); }
+.is-hover .feat-art .pco__tag--down { transform: translate(-50%, 0); }
 @media (prefers-reduced-motion: reduce) {
   .feat-art .pco * { transition: none !important; }
 }

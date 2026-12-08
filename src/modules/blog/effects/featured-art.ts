@@ -14,7 +14,7 @@ import { scrambleOnce } from "@/lib/motion/scramble";
      dashes keep their places); a light band sweeps the lowest node and the status lights blink. It closes
      again unseen once fully off screen, so it opens again next time.
    - Callouts while the featured post is hovered or focused, anywhere on it (a tap on the picture toggles them
-     on touch): /home-2's horizontal leaders. The near node
+     on touch): vertical leaders, up or down to labels above and below the stack. The near node
      pops on the part, the white line draws out, the end node pops and the label slides in, scrambling.
    - /home-2's GPU tilt: near the drawing it turns toward the cursor in 3D, its parts parting in depth.
    The SVG is inlined so its parts can move; the picture stays as the fallback (and with reduced motion). */
@@ -31,21 +31,28 @@ const OPEN_MS = 950;
 /** the closed stack holds this long before it opens: longer the first time, as the page opens (ms) */
 const HOLD_FIRST = 550, HOLD = 120;
 
+/** how far the drawing's parts sit below where they were drawn (units; featured-servers.svg moves each part
+ * group by it): the open stack, as it shows in view, centred in the picture */
+const SHIFT = 20;
+
 interface Callout {
   text: string;
-  /** the node on the part, in drawing units */
+  /** the node on the part, in drawing units (as drawn, before SHIFT) */
   at: [number, number];
-  /** where the line ends (x) */
+  /** where the line ends (y): above the part (the label over it) or below (the label under it) */
   to: number;
   /** the part it rides with */
   part: "top" | "mid" | "low" | "rack";
   d: number;
 }
 
+/* vertical leaders: the lit node's up past the top node (behind it: the callouts' layer sits between the
+   two), its label above the stack; the lowest node's and the rack's down, their labels under it. Each line
+   ends 40 units from the picture's top or bottom once the stack is open */
 const CALLOUTS: Callout[] = [
-  { text: "Node_02 · Active", at: [470, 263], to: 528, part: "mid", d: 0 },
-  { text: "Node_01", at: [228, 300], to: 110, part: "low", d: 160 },
-  { text: "Rack · Dallas", at: [430, 392], to: 540, part: "rack", d: 320 },
+  { text: "Node_02 · Active", at: [470, 263], to: 40 - SHIFT + 11, part: "mid", d: 0 },
+  { text: "Node_01", at: [228, 300], to: 464 - SHIFT, part: "low", d: 160 },
+  { text: "Rack · Dallas", at: [430, 392], to: 464 - SHIFT, part: "rack", d: 320 },
 ];
 
 const el = <K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<string, string | number>, parent?: Element) => {
@@ -137,7 +144,7 @@ function build(scope: EffectScope, media: HTMLElement, stage: HTMLElement, svg: 
   const rackOutline = rack.querySelectorAll<SVGGeometryElement>("path")[1] ?? rack.querySelector<SVGGeometryElement>("path");
   if (!rackOutline) return;
   const rackEdges = edges(outline(rackOutline));
-  const guides = el("g", { class: "feat__guides", fill: "none", stroke: "#5A5A60", "stroke-width": 0.9, "stroke-dasharray": "3 3" });
+  const guides = el("g", { class: "feat__guides", transform: `translate(0 ${SHIFT})`, fill: "none", stroke: "#5A5A60", "stroke-width": 0.9, "stroke-dasharray": "3 3" });
   rack.closest(".iso-par")!.after(guides);
   const guideLines = topEdges
     .map((t, k) => (rackEdges[k] ? { x: t.x, from: rackEdges[k].top, to: t.bottom, p: el("path", {}, guides) } : null))
@@ -175,23 +182,23 @@ function build(scope: EffectScope, media: HTMLElement, stage: HTMLElement, svg: 
 
   // ---- callouts: an overlay in the drawing's units (percentages, so it scales with the picture) ----
   const tags = CALLOUTS.map((c) => {
-    const [x, y] = c.at, side = c.to > x ? "right" : "left";
+    const x = c.at[0], y = c.at[1] + SHIFT, end = c.to + SHIFT, side = end < y ? "up" : "down";
     const co = document.createElement("div");
     co.className = "pco";
     co.setAttribute("aria-hidden", "true");
     co.style.setProperty("--d", `${c.d}ms`);
     const s = el("svg", { class: "pco__svg", viewBox: `0 0 ${VB.w} ${VB.h}`, preserveAspectRatio: "xMidYMid slice", fill: "none" });
     co.append(s);
-    el("path", { class: "pco__line", d: `M${x} ${y}H${c.to}`, pathLength: 1 }, s);
+    el("path", { class: "pco__line", d: `M${x} ${y}V${end}`, pathLength: 1 }, s);
     el("rect", { class: "pco__node pco__node--near", x: x - 3, y: y - 3, width: 6, height: 6 }, s);
-    el("rect", { class: "pco__node pco__node--far", x: c.to - 3, y: y - 3, width: 6, height: 6 }, s);
+    el("rect", { class: "pco__node pco__node--far", x: x - 3, y: end - 3, width: 6, height: 6 }, s);
     const tag = document.createElement("span");
     tag.className = `pco__tag pco__tag--${side}`;
-    tag.style.left = `${((c.to + (side === "right" ? 12 : -12)) / VB.w) * 100}%`;
-    tag.style.top = `${(y / VB.h) * 100}%`;
+    tag.style.left = `${(x / VB.w) * 100}%`;
+    tag.style.top = `${((end + (side === "down" ? 10 : -10)) / VB.h) * 100}%`;
     tag.textContent = c.text;
     co.append(tag);
-    co.dataset.depth = "callouts";
+    co.dataset.depth = c.part === "mid" ? "under-top" : "callouts";
     stage.append(co);
     return { co, tag, text: c.text, part: c.part, delay: (c.d + 520) / 1000 };
   });
@@ -298,13 +305,19 @@ function layerUp(scope: EffectScope, stage: HTMLElement, svg: SVGSVGElement, par
     layer.append(s);
     tilt.append(layer);
   });
-  stage.querySelectorAll<HTMLElement>(".pco").forEach((co) => tilt.append(co));
+  // the callouts in front, except the lit node's, which rises behind the top node (just under its layer)
+  const topLayer = tilt.querySelector<HTMLElement>('[data-depth="top"]');
+  stage.querySelectorAll<HTMLElement>(".pco").forEach((co) => {
+    if (co.dataset.depth === "under-top" && topLayer) tilt.insertBefore(co, topLayer);
+    else tilt.append(co);
+  });
   stage.append(tilt);
   scope.add(() => tilt.remove());
 }
 
-/** rem toward the viewer, per layer: the rack furthest, the top node nearest, the callouts in front */
-const DEPTH: Record<string, number> = { rack: -3, guides: -1.5, low: 0, mid: 1.8, top: 3.8, callouts: 2.6 };
+/** rem toward the viewer, per layer: the rack furthest, the top node nearest, the callouts in front (the lit
+ * node's just behind the top node, which its line passes behind) */
+const DEPTH: Record<string, number> = { rack: -3, guides: -1.5, low: 0, mid: 1.8, top: 3.8, callouts: 2.6, "under-top": 2.6 };
 /** deg */
 const MAX_Y = 10, MAX_X = 7;
 
