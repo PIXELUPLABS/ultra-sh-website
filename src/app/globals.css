@@ -75,4 +75,17 @@
 @import "../modules/compare/styles/responsive/phone.css";
 @import "../modules/home/styles/responsive/tablet-and-phone.css";
 @import "../modules/home/styles/responsive/phone.css";
+/* the first home page (/home-2), scoped to .home-classic */
+@import "../modules/home-classic/styles/sections/hero.css";
+@import "../modules/home-classic/styles/sections/gpu.css";
+@import "../modules/home-classic/styles/sections/stats.css";
+@import "../modules/home-classic/styles/sections/problem.css";
+@import "../modules/home-classic/styles/sections/light-section.css";
+@import "../modules/home-classic/styles/sections/performance.css";
+@import "../modules/home-classic/styles/sections/calculator.css";
+@import "../modules/home-classic/styles/sections/why.css";
+@import "../modules/home-classic/styles/sections/partners.css";
+@import "../modules/home-classic/styles/responsive/tablet-and-phone.css";
+@import "../modules/home-classic/styles/responsive/tablet.css";
+@import "../modules/home-classic/styles/responsive/phone.css";
 @import "../styles/base/reduced-motion.css";

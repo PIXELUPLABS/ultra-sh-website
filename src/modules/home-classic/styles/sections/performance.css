@@ -1,0 +1,11 @@
+/* The first home page (route /home-2), as it was before the redesign: scoped to .home-classic so it
+   reaches no other page. */
+.home-classic {
+/* cpu performance: bars whose handle is a fan that rolls out to each score */
+.perf__foot { display: flex; flex-direction: column; gap: 2.4rem; }
+.perf__note { font: 400 1.6rem/1.34 var(--f-sans); letter-spacing: -0.016rem; color: rgba(10, 10, 10, 0.8); text-wrap: balance; }
+.perf__chart {
+  flex: 1; min-width: 0; list-style: none; background: #e5e6d9; padding: 4rem 0;
+  display: flex; flex-direction: column; align-items: center;
+}
+}

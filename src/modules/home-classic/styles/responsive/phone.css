@@ -1,0 +1,36 @@
+/* The first home page (route /home-2), as it was before the redesign: scoped to .home-classic so it
+   reaches no other page. */
+.home-classic {
+@media (max-width: 600px) {
+  .pcard__art { height: 26rem; }
+  .pill { zoom: 0.56; }   /* the drawing and its callouts fit a 375px card */
+  .plans__table thead th:nth-child(1) { width: 9.6rem; }   /* narrower size column: all five fit a phone's card */
+  /* chart rows stack: name and score on one line, the bar full width beneath with a smaller fan, so
+     the bar keeps a desktop-like length against its fan */
+  /* scaled with the drawing like everywhere else, but never under 8px on screen */
+  .pco__tag { font-size: max(1.2rem, calc(8px / 0.56)); }
+
+  /* ---- phone type scale and spacing: headings and figures a step down from the tablet sizes (they
+     ran 27–38px on a 375px screen), long paragraphs a touch smaller, section padding tightened ---- */
+  .gpu__title { font-size: 2.2rem; letter-spacing: -0.08rem; }
+  .pcard__title { font-size: 2.1rem; letter-spacing: -0.08rem; }
+  .stat { min-height: 15rem; }
+  .stat__value { font-size: 3rem; letter-spacing: -0.1rem; }
+  .saving__value b { font-size: 3.2rem; }
+  .pcard__text, .perf__note, .why__text, .incl li, .cta__text { font-size: 1.5rem; }
+  /* partner tiles: name and mark scaled to the half-width tile (SERVER ran past its edge) */
+  .tile__name { font-size: 1.8rem; }
+  .tile__brand { gap: 0.8rem; }
+  .tile:nth-child(2) .tile__brand img { width: 2.4rem; height: 2.351rem; }
+  .tile:nth-child(3) .tile__brand img { width: 7.226rem; height: 2.24rem; }
+  .tile:nth-child(4) .tile__brand img, .tile:nth-child(5) .tile__brand img { width: 2.4rem; height: 2.4rem; }
+
+  .problem { padding-bottom: 6rem; }
+  .pcard__copy { gap: 2.4rem; }
+  .lsec { padding: 3.2rem 1.6rem 4.8rem; }
+  .lsec__heading { padding: 1.6rem 1.2rem 3.2rem; }
+  .partners { padding: 3.2rem 1.6rem 6rem; }
+  /* phone: the notch under the CTA is one flat black band, full width with a straight bottom edge
+     (the two diagonal-ended pieces met in a step at the right) */
+}
+}

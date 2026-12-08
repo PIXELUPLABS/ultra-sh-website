@@ -1,0 +1,45 @@
+/* The first home page (route /home-2), as it was before the redesign: scoped to .home-classic so it
+   reaches no other page. */
+.home-classic {
+/* ---------- 02 by the numbers ---------- */
+.stats { position: relative; height: 91.9rem; background: #000; border-bottom: 1px solid var(--line); overflow: hidden; }
+.stats__wrap { position: absolute; left: 2.4rem; right: 2.4rem; top: 0; display: flex; align-items: flex-start; }
+.stats__lead { flex: 1; min-width: 0; padding: 4rem 1.2rem; }
+.stats__grid {
+  flex: none; width: 104.2rem; height: 77.6rem; padding: 4rem 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+.stat {
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 1.6rem; padding: 1.2rem;
+  border-right: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft);
+  transition: background-color 0.5s var(--ease-out);
+}
+.stat:nth-child(-n + 3) { border-top: 1px solid var(--line-soft); }
+.stat:hover { background-color: rgba(255, 255, 255, 0.025); }
+/* hover glow (Figma 2112:3178): a faint grey glyph field shows through a soft spot that follows the
+   cursor, heavy glyphs near its centre and light ones (dots, slashes) further out, over a whisper of
+   lime. The two glyph tiles are drawn by effects/stats/stats-glow.ts (--glyph-heavy / --glyph-light on the grid). */
+.stat__glow { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.6s ease; }
+.stat:hover .stat__glow { opacity: 1; }
+.stat__glow i { position: absolute; inset: 0; background-position: 0 0; }
+.stat__glow-tint { background: radial-gradient(circle 16rem at var(--mx, 75%) var(--my, 22%), rgba(208, 239, 14, 0.035), transparent 70%); }
+.stat__glow-light, .stat__glow-heavy { background-size: 11.7rem 11.7rem; }
+/* both tiles share one 1.3rem grid, so the heavy glyphs at the centre hand over to the light ones in place */
+.stat__glow-light {
+  background-image: var(--glyph-light); opacity: 0.16;
+  -webkit-mask-image: radial-gradient(circle 13rem at var(--mx, 75%) var(--my, 22%), transparent 0, transparent 16%, #000 42%, rgba(0, 0, 0, 0.45) 68%, transparent 100%);
+  mask-image: radial-gradient(circle 13rem at var(--mx, 75%) var(--my, 22%), transparent 0, transparent 16%, #000 42%, rgba(0, 0, 0, 0.45) 68%, transparent 100%);
+}
+.stat__glow-heavy {
+  background-image: var(--glyph-heavy); opacity: 0.2;
+  -webkit-mask-image: radial-gradient(circle 7rem at var(--mx, 75%) var(--my, 22%), #000 0, #000 30%, transparent 100%);
+  mask-image: radial-gradient(circle 7rem at var(--mx, 75%) var(--my, 22%), #000 0, #000 30%, transparent 100%);
+}
+@media (hover: none) { .stat__glow { display: none; } }
+.stat__icon { position: absolute; left: 1.15rem; top: 1.2rem; width: 2.53203rem; height: 2.53203rem; transition: transform 0.7s var(--ease-io); }
+.stat:hover .stat__icon { transform: rotate(90deg); }
+.stat__value { position: relative; font: 400 5.6rem/1.1 var(--f-sans); letter-spacing: -0.224rem; white-space: nowrap; }
+.stat__cap { position: relative; opacity: 0.8; font: 500 1.2rem/1.6rem var(--f-sans); text-transform: uppercase; }
+.stat__sub { opacity: 0.6; padding-left: 1rem; }
+}

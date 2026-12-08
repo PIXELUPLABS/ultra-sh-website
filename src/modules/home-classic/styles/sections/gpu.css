@@ -1,0 +1,78 @@
+/* The first home page (route /home-2), as it was before the redesign: scoped to .home-classic so it
+   reaches no other page. */
+.home-classic {
+/* ---------- gpu statement ---------- */
+/* z-index + visible overflow so the side pattern can run down to the "02" grid line below */
+.gpu { position: relative; z-index: 1; height: 90rem; background: #000; overflow: visible; }
+.gpu__side { position: absolute; left: 22.4rem; top: 17.1rem; width: 14.9rem; height: 76.9rem; background: #000; overflow: hidden; }
+.gs { position: absolute; display: flex; align-items: center; justify-content: center; transform: translate(-50%, -50%); }
+.gs--a { left: 5.689rem; top: 37.579rem; width: 28.1203rem; height: 124.0239rem; }
+.gs--a .rot { width: 124.0239rem; height: 28.1203rem; transform: rotate(-90deg); }
+.gs--b { left: 18.384rem; top: 42.568rem; width: 40.6738rem; height: 80.6672rem; }
+.gs--b .rot { width: 80.6672rem; height: 40.6738rem; transform: rotate(90deg); }
+/* top fade: the pattern rises out of the black. Solid for the first 9rem (the pillar starts a little
+   below the grid line), then a long eased fade (many stops, so no band shows where it ends) that has
+   let the pattern fully in by 50rem down */
+.gs--d {
+  left: 0; top: 0; width: 100%; height: 50rem; transform: none;
+  background: linear-gradient(to bottom,
+    #000 0, #000 9rem, rgba(0, 0, 0, 0.97) 26%, rgba(0, 0, 0, 0.91) 33%, rgba(0, 0, 0, 0.82) 40%, rgba(0, 0, 0, 0.71) 47%,
+    rgba(0, 0, 0, 0.58) 55%, rgba(0, 0, 0, 0.45) 63%, rgba(0, 0, 0, 0.32) 71%, rgba(0, 0, 0, 0.2) 79%,
+    rgba(0, 0, 0, 0.1) 87%, rgba(0, 0, 0, 0.03) 94%, rgba(0, 0, 0, 0) 100%);
+}
+/* live glyph field in place of the static pattern; the top fade stays above it, the cursor glow between */
+.gpu__side .gs, .gpu__side .side-glow { pointer-events: none; }
+.gpu__side .glyph-live { inset: 0; width: 100%; height: 100%; }
+.gpu__side.is-live .gs--b { visibility: hidden; }
+.side-glow { position: absolute; inset: 0; width: 100%; height: 100%; display: block; mix-blend-mode: screen; }
+.gpu__glow {
+  position: absolute; left: 14rem; top: 35.7rem; width: 26.8399rem; height: 32.9229rem;
+  display: flex; align-items: center; justify-content: center; mix-blend-mode: overlay; pointer-events: none;
+}
+.gpu__glow .rot { width: 28.5977rem; height: 19.735rem; transform: rotate(-74.03deg); }
+.gpu__spec {
+  position: absolute; left: 37.4rem; top: 11.3rem; padding: 1.2rem;
+  font: 400 1.2rem/1.4 var(--f-mono); letter-spacing: -0.036rem; text-transform: uppercase; white-space: nowrap;
+}
+.gpu__spec span { display: block; }
+.gpu__stage { position: absolute; left: 36.6rem; top: 17.4rem; width: 104.2rem; height: 72.6rem; }
+.gpu__title {
+  position: absolute; left: 6.6rem; top: 24.7rem; width: 91rem;
+  font-family: var(--f-display); font-weight: 500; font-size: 4.8rem; line-height: 1.2;
+  letter-spacing: -0.192rem; text-transform: uppercase; color: #fff;
+}
+.gpu__title .dim { color: rgba(255, 255, 255, 0.4); }
+.gpu__fig { position: absolute; left: 32rem; top: 9.8rem; width: 41.9rem; height: 54.4rem; perspective: 150rem; }
+/* hover tilt (effects/gpu/gpu-tilt.ts): the drawing turns toward the cursor in 3D, its layers spread apart in depth */
+.gpu__tilt { position: absolute; inset: 0; transform-style: preserve-3d; }
+.gpu__depth { position: absolute; inset: 0; }
+.gpu__layer { position: absolute; inset: 0; }
+/* GPU motion (effects/gpu): live fan blades in the shroud's plane, and a glow while on screen */
+.gpu__fanfx { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.gpu__fig.is-playing [data-layer="fins"] .pc { animation: gpu-fin 2.6s ease-in-out infinite; animation-delay: calc(var(--k) * 0.08s); }
+
+.gpu__fig.is-playing [data-layer="pipes"] .pc { animation: gpu-pipe 1.8s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) { .gpu__fig [data-layer] .pc { animation: none !important; } }
+.gpu__callouts { position: absolute; inset: 0; pointer-events: none; }
+.callout {
+  position: absolute; width: 0.8rem; transform-origin: center bottom;
+  background:
+    linear-gradient(var(--lime), var(--lime)) 0.1rem 0 / 0.6rem 0.6rem no-repeat,
+    linear-gradient(var(--lime), var(--lime)) 0.1rem 100% / 0.6rem 0.6rem no-repeat;
+}
+.callout::before { content: ""; position: absolute; left: 0.35rem; top: 0.6rem; bottom: 0.6rem; width: 1px; background: rgba(255, 255, 255, 0.3); }
+.gpu__lbl {
+  position: absolute; white-space: nowrap; opacity: 0.75;
+  font: 400 12px/normal var(--f-plex); letter-spacing: 0.08em;   /* callout labels: 12px on desktop */
+  transform: translateX(-50%);   /* each label is centred on its callout line (left = the line's x) */
+}
+/* a label above its line hangs from its bottom edge, so a bigger label grows away from the node */
+.gpu__lbl--up { transform: translate(-50%, -100%); }
+}
+
+@keyframes gpu-fin {
+  0%, 38%, 100% { filter: none; }
+  14% { filter: brightness(1.9) drop-shadow(0 0 0.5rem rgba(226, 246, 99, 0.55)); }
+}
+@keyframes gpu-pipe { 50% { filter: brightness(1.22) drop-shadow(0 0 0.9rem rgba(226, 246, 99, 0.45)); } }
