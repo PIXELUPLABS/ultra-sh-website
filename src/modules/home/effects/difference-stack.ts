@@ -2,6 +2,7 @@ import type { EffectScope } from "@/lib/effects/effect-scope";
 import { matches } from "@/lib/dom/media";
 import { DESKTOP_QUERY, remPx } from "@/lib/dom/root-scale";
 import { ScrollTrigger } from "@/lib/motion/gsap";
+import { originalText, scrambleIn } from "@/lib/motion/scramble";
 
 /** Each covered row's strip left in view (rem): its number and title. */
 const STRIP = 11.6;
@@ -47,6 +48,26 @@ export function initDifferenceStack(scope: EffectScope): void {
     ScrollTrigger.create({
       trigger: next, start: "top bottom", end: () => `top ${remPx() * STRIP * (i + 1)}px`,
       invalidateOnRefresh: true, onUpdate: paint, onRefresh: paint,
+    });
+  });
+}
+
+/**
+ * Each row's number (D/001…) decodes in, the site's text scramble, as its row comes into view: blank until
+ * then, then it cycles through the brand letters into its text.
+ */
+export function initDifferenceCodes(scope: EffectScope): void {
+  if (scope.reduceMotion) return;
+  document.querySelectorAll<HTMLElement>(".hp-diff__code").forEach((code) => {
+    const text = originalText(code);
+    code.textContent = "\u00a0";
+    scope.add(() => {
+      code.textContent = text;
+      delete code.dataset.originalText;
+    });
+    ScrollTrigger.create({
+      trigger: code.closest(".hp-diff__row") ?? code, start: "top 75%", once: true,
+      onEnter: scope.safe(() => scrambleIn(scope, code, 0.15)),
     });
   });
 }
