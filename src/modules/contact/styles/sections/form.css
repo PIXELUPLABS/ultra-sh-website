@@ -4,20 +4,26 @@
 .cform__head { display: flex; flex-direction: column; gap: 1.4rem; }
 .cform__meta { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
 .cform__count { font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.55); white-space: nowrap; }
+.cform__count--done { color: var(--lime); }
 .cform__bars { display: flex; gap: 0.4rem; }
 .cform__bars i { width: 6.4rem; height: 0.4rem; background: rgba(255, 255, 255, 0.15); transition: background-color 0.45s var(--ease-out); }
 .cform__bars i.is-on { background: var(--lime); }
 .cform__title { font: 500 2.4rem/1.1 var(--f-sans); letter-spacing: -0.072rem; color: #fff; }
 .cform__title:focus { outline: none; }
+/* steps 2–3, Sent and Submission error are drawn with a looser title than step 1 */
+.cform__panel:not([data-step="0"]) .cform__title { line-height: 1.2; letter-spacing: -0.096rem; }
 .cform__text { font: 400 1.6rem/1.3 var(--f-sans); letter-spacing: -0.016rem; color: rgba(255, 255, 255, 0.6); }
-.cform__email { color: #fff; }
+/* Sent and Submission error: the head at the top, the note and buttons at the bottom of a panel as tall as
+   drawn (460 with the form's padding) */
+.cform__panel--end:not([hidden]) { justify-content: space-between; min-height: 34.8rem; }
 
 .cform__fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.2rem 2.4rem; }
 .cfield { display: flex; flex-direction: column; gap: 0.8rem; min-width: 0; }
 .cfield--wide { grid-column: 1 / -1; }
-.cfield__label { display: flex; gap: 0.4rem; font: 400 1.2rem/normal var(--f-sans); white-space: nowrap; }
+/* inline, so a label that wraps (step 3's) keeps its * after the last word */
+.cfield__label { display: block; padding: 0; font: 400 1.2rem/normal var(--f-sans); }
 .cfield__label span:first-child { text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
-.cfield__req { color: var(--lime); }
+.cfield__req { margin-left: 0.4rem; color: var(--lime); }
 .cfield__box {
   position: relative; display: flex; align-items: center; height: 5.4rem; padding: 0 1.6rem;
   background: #0a0a0a; border: 1px solid rgba(255, 255, 255, 0.2);
@@ -31,35 +37,55 @@
   font: 400 1.6rem/1.3 var(--f-sans); letter-spacing: -0.016rem; color: #fff; caret-color: var(--lime);
 }
 .cfield__input::placeholder { color: rgba(255, 255, 255, 0.35); opacity: 1; }
-/* select: the native arrow replaced by a small chevron */
-.cfield__box--select::after {
-  content: ""; position: absolute; right: 1.8rem; top: 50%; width: 0.7rem; height: 0.7rem; margin-top: -0.55rem;
-  border-right: 1.5px solid rgba(255, 255, 255, 0.6); border-bottom: 1.5px solid rgba(255, 255, 255, 0.6);
-  transform: rotate(45deg); pointer-events: none;
-}
+/* select: the native arrow replaced by the drawn chevron; the placeholder in the placeholder grey */
 .cfield__box--select select { appearance: none; padding-right: 3rem; cursor: pointer; }
+.cfield__box--select select:invalid { color: rgba(255, 255, 255, 0.35); }
 .cfield__box--select option { background: #0a0a0a; color: #fff; }
-.cfield__box--area { height: auto; align-items: stretch; padding: 1.6rem; }
-.cfield__box--area textarea { min-height: 8.8rem; resize: vertical; }
+.cfield__chevron {
+  position: absolute; right: 1.6rem; top: 50%; width: 1.6rem; height: 1.6rem; margin-top: -0.8rem; pointer-events: none;
+  fill: none; stroke: #fff; stroke-opacity: 0.7; stroke-width: 1.4;
+}
+/* the message box: 180 tall as drawn, its text from the top */
+.cfield__box--area { height: auto; align-items: stretch; padding: 1.6rem 1.6rem 0; }
+.cfield__box--area textarea { height: 16.2rem; padding-bottom: 1.6rem; resize: none; }
 .cfield__help:not([hidden]) { display: flex; align-items: center; gap: 0.8rem; font: 400 1.2rem/normal var(--f-sans); color: rgba(255, 255, 255, 0.85); }
 .cfield__node { flex: none; width: 0.6rem; height: 0.6rem; background: var(--lime); }
+.cfield__hint { margin-top: 1.2rem; font: 400 1.2rem/normal var(--f-sans); color: rgba(255, 255, 255, 0.45); }
+.cfield--chips .cfield__help:not([hidden]) { margin-top: 1.2rem; }
+.cfield--chips.is-invalid .cfield__hint { display: none; }   /* the error says it instead */
 
-.cform__review { display: flex; flex-direction: column; }
-.cform__review-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 2.4rem; padding: 1.2rem 0; border-top: 1px solid rgba(255, 255, 255, 0.12); }
-.cform__review-row:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
-.cform__review dt { flex: none; font: 400 1.2rem/normal var(--f-sans); color: rgba(255, 255, 255, 0.55); }
-.cform__review dd { min-width: 0; font: 400 1.4rem/1.3 var(--f-sans); letter-spacing: -0.014rem; color: rgba(255, 255, 255, 0.9); text-align: right; white-space: pre-wrap; overflow-wrap: anywhere; }
+/* plans: chips to tick, one or more. The checkbox covers the chip (it is the click and focus target) */
+.cfield--chips { display: block; margin: 0; padding: 0; border: 0; min-width: 0; }
+.cfield--chips .cfield__label { float: left; width: 100%; margin-bottom: 1.2rem; }
+.cchips { clear: both; display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.cchip {
+  position: relative; display: inline-flex; align-items: center; gap: 1rem; padding: 1.1rem 1.6rem 1.1rem 1.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.2); cursor: pointer;
+  font: 400 1.4rem/normal var(--f-sans); letter-spacing: -0.014rem; color: rgba(255, 255, 255, 0.8); white-space: nowrap;
+  transition: border-color 0.3s var(--ease-out), background-color 0.3s var(--ease-out), color 0.3s var(--ease-out);
+}
+.cchip__input { position: absolute; inset: -0.2rem 0; width: 100%; height: calc(100% + 0.4rem); margin: 0; opacity: 0; cursor: pointer; }
+.cchip__box { flex: none; width: 1.2rem; height: 1.2rem; border: 1px solid rgba(255, 255, 255, 0.4); transition: background-color 0.25s var(--ease-out), border-color 0.25s var(--ease-out); }
+.cchip:hover { border-color: rgba(255, 255, 255, 0.4); }
+.cchip:has(:checked) { background: rgba(208, 239, 14, 0.06); border-color: var(--lime); color: #fff; }
+.cchip:has(:checked) .cchip__box { background: var(--lime); border-color: var(--lime); }
+.cchip:has(:focus-visible) { outline: 2px solid var(--lime); outline-offset: 2px; }
+.cfield--chips.is-invalid .cchip:not(:has(:checked)) { border-color: rgba(255, 255, 255, 0.75); }
+
+/* the terms checkbox: a 16 box, filled lime when ticked; the checkbox over it, 44 square for a finger */
+.cconsent { position: relative; display: flex; align-items: flex-start; gap: 1.2rem; cursor: pointer; }
+.cconsent__input { position: absolute; left: -1.4rem; top: -1.4rem; width: 4.4rem; height: 4.4rem; margin: 0; opacity: 0; cursor: pointer; }
+.cconsent__box { flex: none; width: 1.6rem; height: 1.6rem; border: 1px solid rgba(255, 255, 255, 0.4); transition: background-color 0.25s var(--ease-out), border-color 0.25s var(--ease-out); }
+.cconsent:hover .cconsent__box { border-color: rgba(255, 255, 255, 0.7); }
+.cconsent:has(:checked) .cconsent__box { background: var(--lime); border-color: var(--lime); }
+.cconsent:has(:focus-visible) .cconsent__box { outline: 2px solid var(--lime); outline-offset: 2px; }
+.cfield.is-invalid .cconsent__box { border-color: rgba(255, 255, 255, 0.75); }
+.cconsent__text { flex: 1; min-width: 0; font: 400 1.4rem/1.4 var(--f-sans); letter-spacing: -0.014rem; color: rgba(255, 255, 255, 0.75); }
+.cconsent__text u { color: #fff; text-decoration-thickness: from-font; text-underline-position: from-font; }
 
 .cform__foot { display: flex; align-items: center; justify-content: space-between; gap: 2.4rem; padding-top: 2.8rem; border-top: 1px solid var(--line-soft); }
-.cform__foot--end { justify-content: flex-end; }
-.cform__foot-start { display: flex; align-items: center; gap: 2.4rem; }
+.cform__btns { display: flex; gap: 0.8rem; }
 .cform__note { font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.45); }
-.cform__back {
-  display: inline-flex; align-items: center; min-height: 4.4rem; padding: 0; background: none; border: 0; cursor: pointer;
-  font: 500 1.2rem/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.65);
-  transition: color 0.3s var(--ease-out);
-}
-.cform__back::before { content: ""; width: 0.6rem; height: 0.6rem; margin-right: 0.8rem; background: currentColor; }
-.cform__back:hover, .cform__back:focus-visible { color: #fff; }
-.cform__back:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+.cform__back { width: 16rem; }
 .cform__next { width: 27.6rem; }
+.cform .btn[aria-busy] { cursor: progress; opacity: 0.7; }

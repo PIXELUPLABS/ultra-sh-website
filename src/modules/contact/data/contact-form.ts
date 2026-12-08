@@ -1,17 +1,20 @@
-/* The contact form's three steps. Step 1 is the Figma design word for word; steps 2 and 3 are not in
-   the design and follow it (same field, heading and button styles): see build-reports/contact.md. */
+/* The contact form's three steps and the two outcomes, word for word from the Figma design: step 1 is the
+   contact page's frame, steps 2–3, Sent and Submission error are the "State" frames (2435:774). */
 
 export interface FormField {
   name: string;
   label: string;
-  type: "text" | "email" | "tel" | "select" | "textarea";
+  /** chips: a row of options to tick (one or more); consent: the terms checkbox */
+  type: "text" | "email" | "tel" | "select" | "textarea" | "chips" | "consent";
   placeholder?: string;
   required?: boolean;
   autoComplete?: string;
-  /** select options; the first is the default */
+  /** select and chip options */
   options?: string[];
   /** spans both columns */
   wide?: boolean;
+  /** under the chips, always shown */
+  helper?: string;
   /** shown under the field when it's left empty or isn't valid */
   error?: string;
 }
@@ -37,28 +40,52 @@ export const FORM_STEPS: FormStep[] = [
     ],
   },
   {
-    title: "Your project",
-    text: "What you’re running and what you need from us.",
+    title: "Profile and plans",
+    text: "Who you are and which plans you are looking at.",
     next: "Next step",
     fields: [
-      { name: "topic", label: "Topic", type: "select", options: ["Plans and pricing", "Moving to Ultra.sh", "Sandboxes for AI agents", "Something else"] },
-      { name: "location", label: "Location", type: "select", options: ["Not sure yet", "Dallas", "Los Angeles", "New York", "Amsterdam", "Singapore"] },
-      { name: "message", label: "Message", type: "textarea", placeholder: "Tell us what you’re running", required: true, wide: true, error: "Write a short message" },
+      {
+        // the design shows the closed select only; these options are ours (see build-reports/contact.md)
+        name: "profile", label: "Profile", type: "select", placeholder: "Select an option", required: true, wide: true,
+        options: ["Solo developer", "Startup", "Company or enterprise", "Agency or consultancy", "Research or education"],
+        error: "Select your profile",
+      },
+      {
+        name: "plans", label: "Plans", type: "chips", required: true, wide: true, options: ["Starter", "Essentials", "Pro"],
+        helper: "Select at least one option", error: "Select at least one plan",
+      },
     ],
   },
   {
-    title: "Review and send",
-    text: "Check your details, then send them to a person on our team.",
+    title: "Your message",
+    text: "Anything that helps us answer properly.",
     next: "Send message",
-    fields: [],
+    fields: [
+      {
+        name: "message", label: "Tell us what your agents run, how many sandboxes you need at once and where you are moving from",
+        type: "textarea", placeholder: "Write a message", required: true, wide: true, error: "Write a short message",
+      },
+      { name: "consent", label: "Terms", type: "consent", required: true, wide: true, error: "Accept the terms to send your message" },
+    ],
   },
 ];
 
-/** Shown in place of the steps once the message is handed to the visitor's email app. */
+/** The two outcomes of sending, in place of the steps. */
 export const FORM_SENT = {
-  title: "Your message is ready",
-  text: "Your email app opened with everything filled in. Send it, and a person replies to",
-  again: "Start again",
+  status: "Sent",
+  title: "Message sent",
+  text: "Thanks for writing. Someone who runs the platform will reply to the email you gave us.",
+  note: "We will reply to the email you gave us",
+  home: "Back to home",
+} as const;
+
+export const FORM_ERROR = {
+  status: "Not sent",
+  title: "Submission error",
+  text: "Something went wrong and your message was not sent. Please try again in a moment.",
+  note: "Your message was not sent",
+  back: "Back",
+  retry: "Try again",
 } as const;
 
 export const FORM_ASIDE = {

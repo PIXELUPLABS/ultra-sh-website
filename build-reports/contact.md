@@ -23,6 +23,7 @@ Every section was measured in the page (element boxes and type) against the Figm
 | Nav (Pricing, Compare, Docs ↗, Sign in, Create a sandbox) | matching (cells 125 / 124 / 115 / 124 / 224px wide, 54px tall) |
 | Hero head: eyebrow, "Talk to a person, not a bot.", glyph art | matching (title box 405, 250, 950 × 144 as in Figma) |
 | Hero body: aside + step 1 of the form | matching (every field, label, bar and the Next button within 1px) |
+| Form states (frame `2435:774`): step 2 Profile and plans, step 3 Your message, Sent, Submission error | matching (panels 571 / 619 / 460 / 460 tall; heads, fields, chips, helper, consent, notes and buttons within 1px) |
 | Where we are: head | matching |
 | Map stage: map, markers, crosshair readout, zoom, pager, Dallas card | matching (markers and labels within 0.2px) |
 | Get started CTA | matching layout and copy; the background is the live glyph field, as on the home page (Figma shows its static fallback) |
@@ -80,12 +81,18 @@ New:
 
 ## Decisions (made without asking; please check)
 
-1. **Form steps 2 and 3 are not in the design.** Built in the same style: step 2 "Your project" (Topic and
-   Location selects, a required Message), step 3 "Review and send" (the answers listed), then a
-   confirmation. The copy for them is mine: see `src/modules/contact/data/contact-form.ts`.
-2. **Sending.** The site is static (GitHub Pages), with no server to post to, so Send opens the visitor's
-   email app with a message to hello@ultra.sh filled in, and the form says so. A form service or an API
-   route would be needed to send it directly.
+1. **Form steps 2–3 and the outcomes** follow the "State" frames (`2435:774`) word for word; step 1 is unchanged.
+   Not drawn, so chosen here: the Profile select's options (Solo developer, Startup, Company or enterprise,
+   Agency or consultancy, Research or education); no plan ticked at first (the design shows Starter ticked,
+   which reads as the selected state); the error lines ("Select your profile", "Select at least one plan",
+   "Accept the terms to send your message"); a ticked consent box filled lime like a ticked chip; Terms of
+   Service and Privacy Policy underlined but not links (no such pages yet); no resize grip on the message box.
+   The new panels' titles use the frames' 1.2 line height and −0.96px tracking (step 1's frame has 1.1).
+2. **Sending.** With `NEXT_PUBLIC_CONTACT_ENDPOINT` set at build time (a form service's URL), Send message
+   posts the answers there as JSON: Sent on success, Submission error otherwise (Back returns to the message
+   with everything kept, Try again resends). Without it (as now: the site is static, on GitHub Pages) Send
+   opens the visitor's email app with the message to hello@ultra.sh filled in and shows Sent, so Submission
+   error can't happen until an endpoint is set.
 3. **Cities other than Dallas.** The design has only Dallas's card. The others follow it: region from the
    Company page (USA, Europe, Asia), real coordinates, codes L/002–L/005 in the Company page's order, and
    lines in the same pattern ("Amsterdam is our city in Europe."). See `src/modules/contact/data/cities.ts`.
@@ -105,7 +112,8 @@ New:
 
 ## Open items
 
-- The copy for form steps 2–3, the four city cards and the placeholder links (Decisions 1, 3, 4).
+- The Profile options, the form's endpoint, Terms and Privacy pages; the four city cards and the placeholder
+  links (Decisions 1–4).
 - Motion: none is specified for this page. Built: hover states (lime wipes and scrambles, marker and arrow
   nudges), the map zoom and city transitions. Not built: headline word reveals or scroll animations like
   the home page's.

@@ -13,7 +13,8 @@
   .c-aside__text { width: auto; max-width: 48rem; }
   .c-aside__link { min-height: 4.4rem; }
   .cform { padding: 4rem 1.6rem; }
-  .cform .btn { width: 27.6rem; }
+  .cform .cform__back { width: 16rem; }
+  .cform .cform__next { width: 27.6rem; }
 
   .loc__stage { flex-direction: column; height: auto; padding: 1.2rem; gap: 1.6rem; }
   .loc__map { position: relative; margin: -1.2rem -1.2rem 0; padding: 1.2rem; aspect-ratio: 1090 / 520; }
