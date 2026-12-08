@@ -66,7 +66,8 @@
   .cta--wide .cta__grid { height: var(--h); }
   .cta--wide .cta__top, .cta--wide .cta__lead { height: 28rem; flex-shrink: 0; }
   .cta--wide .cta__bottom { flex: 1; height: auto; min-height: 0; }
-  .cta--wide .cta__lead { padding-top: 2rem; }
+  /* the label at the top of its column and the sentence at the bottom, 2rem in from each edge (Figma 2446:8488) */
+  .cta--wide .cta__lead { justify-content: space-between; padding-top: 2rem; padding-bottom: 2rem; }
   .cta--wide .cta__bottom { padding-left: 38.8rem; }
   .cta--wide .cta__action { justify-content: center; padding: 4rem 1.2rem; }
   .cta--wide .cta__title { font-size: 5.2rem; letter-spacing: -0.208rem; }
