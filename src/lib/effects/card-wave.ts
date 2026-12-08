@@ -66,6 +66,9 @@ function initRow(scope: EffectScope, row: HTMLElement): void {
           const a = (1 - edge) * sh * I; // runs flush to the card base, no gap
           if (a <= 0.002) continue;
           const i = (y * W + x) * 4;
+          // neighbouring cards' patches overlap by their padding: the stronger pixel wins (a card fading out
+          // must not paint its faint edge over the lit one beside it)
+          if (a * 242 <= data[i + 3]) continue;
           data[i] = 200 + 30 * edge;
           data[i + 1] = 244 + 4 * edge;
           data[i + 2] = 8 + 90 * edge;

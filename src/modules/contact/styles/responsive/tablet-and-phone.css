@@ -19,7 +19,10 @@
   /* the cities: a row of cells that scrolls sideways above the map (the topic-filter rule), the map its own
      full-width row; the network row drops its empty lead cell, three across */
   .loc__stage { flex-direction: column; }
-  .loc__list { flex-direction: row; width: auto; overflow-x: auto; scrollbar-width: none; border-right: 0; border-bottom: 1px solid var(--line-soft); }
+  .loc__list-wrap { width: auto; border-right: 0; border-bottom: 1px solid var(--line-soft); }
+  /* the row scrolls sideways here, which the wave's measured rows wouldn't follow: no wave */
+  .loc__wave { display: none; }
+  .loc__list { flex-direction: row; overflow-x: auto; scrollbar-width: none; }
   .loc__list::-webkit-scrollbar { display: none; }
   .loc__list li { flex: 1 0 auto; }
   .loc__list li + li { border-top: 0; border-left: 1px solid var(--line-soft); }

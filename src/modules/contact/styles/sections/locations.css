@@ -6,7 +6,10 @@
 
 /* the stage: the five cities listed beside the map, framed in hairlines */
 .loc__stage { display: flex; border: 1px solid var(--line-soft); border-top: 0; }
-.loc__list { flex: none; width: 34.8rem; display: flex; flex-direction: column; list-style: none; border-right: 1px solid var(--line-soft); }
+/* the list over the lime wave canvas (lib/effects/card-wave.ts: drawn only in the hovered row) */
+.loc__list-wrap { position: relative; flex: none; width: 34.8rem; display: flex; border-right: 1px solid var(--line-soft); }
+.loc__wave { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.loc__list { position: relative; z-index: 1; flex: 1; min-width: 0; display: flex; flex-direction: column; list-style: none; }
 .loc__list li { flex: 1 1 0; min-height: 0; display: flex; }
 .loc__list li + li { border-top: 1px solid var(--line-soft); }
 .loc__item {
@@ -33,8 +36,15 @@
 .loc__item-node { flex: none; width: 0.7rem; height: 0.7rem; background: rgba(255, 255, 255, 0.3); transition: background-color 0.3s var(--ease-out), transform 0.45s var(--ease-out); }
 .loc__item.is-active .loc__item-name { color: #fff; }
 .loc__item.is-active .loc__item-node { background: var(--lime); }
-.loc__item:hover .loc__item-name { color: #fff; }
+/* hovered (mouse), the wave fills the row's lower part under the name: the name and its square go dark
+   over it, as the home page's cards keep dark text on the lime */
 .loc__item:hover .loc__item-node { transform: rotate(90deg); }
+@media (hover: hover) and (pointer: fine) and (min-width: 901px) {
+  /* a beat after the pointer arrives, as the wave reaches the name */
+  .loc__item:hover .loc__item-name { color: #0a0a0a; transition: color 0.3s var(--ease-out) 0.12s; }
+  .loc__item:hover .loc__item-node { background: #0a0a0a; transition: background-color 0.3s var(--ease-out) 0.12s, transform 0.45s var(--ease-out); }
+  .loc__item:hover::before { opacity: 0; }
+}
 .loc__item:focus-visible { outline: 2px solid var(--lime); outline-offset: -2px; }
 
 /* the map panel, in the design's units (1042 × 579): --u is one unit (resolved in each child, where 100cqw is
