@@ -39,6 +39,10 @@
 
   /* idling */
   .hp-diff .is-in :is(.iso-traces, .iso-pins) path { animation: iso-signal 3s ease-in-out calc(2.4s + var(--i, 0) * 0.25s) infinite; }
+  /* the network's three pad outlines: no blink; a glow runs around each instead, like the cables' pulses */
+  .hp-diff .is-in.iso-wrap--network .iso-traces path { animation: none; }
+  .hp-diff .iso-flows--pads .iso-flow { stroke-dasharray: 0.16 0.84; }
+  .hp-diff .is-in .iso-flows--pads .iso-flow { opacity: 1; animation: iso-loop 2.4s linear calc(2.2s + var(--i) * -0.8s) infinite; }
   .hp-diff .is-in .iso-fan { animation: iso-fan 2.6s linear 1.8s infinite; }
   .hp-diff .is-in .iso-led { animation: iso-blink 1.8s ease-in-out calc(2.4s + var(--i, 0) * 0.45s) infinite; }
   .hp-diff .is-in .iso-flow { animation: iso-flow 2.2s linear 2.2s infinite; }
@@ -46,6 +50,8 @@
 }
 
 
+/* a glow segment travelling round a closed outline */
+@keyframes iso-loop { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes iso-fan {
   from { transform: scale(1, 0.571) rotate(0deg) scale(1, 1.751); }
   to { transform: scale(1, 0.571) rotate(360deg) scale(1, 1.751); }
