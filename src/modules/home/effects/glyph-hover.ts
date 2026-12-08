@@ -1,6 +1,9 @@
 import type { EffectScope } from "@/lib/effects/effect-scope";
 import { matches } from "@/lib/dom/media";
+import { remPx } from "@/lib/dom/root-scale";
 import { mulberry32 } from "@/lib/math/random";
+import { ScrollTrigger } from "@/lib/motion/gsap";
+import { originalText, scrambleIn } from "@/lib/motion/scramble";
 
 /* The first home page's card hover (its numbers grid, Figma 2112:3178), on the pricing plans: a faint glyph
    field shows through a soft spot that eases after the cursor, heavy glyphs (×, ▢, ◎, ⌘…) near its centre
@@ -76,5 +79,31 @@ export function initGlyphHover(scope: EffectScope): void {
       scope.on(cell, "pointerenter", (e) => aim(e, true));
       scope.on(cell, "pointermove", (e) => aim(e, false));
     });
+  });
+}
+
+/**
+ * The plan prices ($0, $20, $100) decode in, the site's text scramble, as the plans come into view: blank
+ * until then, then they cycle through the brand letters into their figures, one plan after another. Each
+ * keeps its width meanwhile, so "/ month" beside it doesn't shift.
+ */
+export function initPlanPrices(scope: EffectScope): void {
+  if (scope.reduceMotion) return;
+  const list = document.querySelector<HTMLElement>(".hp-plans__list");
+  const prices = [...document.querySelectorAll<HTMLElement>(".hp-plan__price b")];
+  if (!list || !prices.length) return;
+  prices.forEach((el) => {
+    const text = originalText(el);
+    el.style.minWidth = `${(el.getBoundingClientRect().width / remPx()).toFixed(3)}rem`;
+    el.textContent = " ";
+    scope.add(() => {
+      el.textContent = text;
+      el.style.removeProperty("min-width");
+      delete el.dataset.originalText;
+    });
+  });
+  ScrollTrigger.create({
+    trigger: list, start: "top 75%", once: true,
+    onEnter: scope.safe(() => prices.forEach((el, i) => scrambleIn(scope, el, 0.1 + i * 0.15))),
   });
 }
