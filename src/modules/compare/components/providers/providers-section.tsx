@@ -33,15 +33,10 @@ export function ProvidersSection() {
           </p>
           <p className="cp-text">{PROVIDERS_COPY.missing}</p>
         </div>
-        <div className="cp-prov__wave-row" data-wave-row="">
-          <canvas
-            className="cp-prov__wave"
-            data-wave=""
-            aria-hidden="true"
-          ></canvas>
+        <div className="cp-prov__wave-row">
           <ul className="cp-prov__grid">
             {PROVIDER_LINKS.map((p) => (
-              <li className="cp-prov__card" key={p.title} data-wave-tile="">
+              <li className="cp-prov__card" key={p.title}>
                 <div className="cp-prov__copy">
                   <h3 className="cp-prov__title">{p.title}</h3>
                   <p className="cp-prov__text">{p.text}</p>
