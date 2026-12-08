@@ -45,6 +45,12 @@
 .nav__arrow { position: relative; width: 1.2rem; height: 1.2rem; transition: transform 0.45s var(--ease-out), filter 0.45s var(--ease-out); }
 .nav__link:hover .nav__arrow, .nav__link:focus-visible .nav__arrow { transform: translate(0.2rem, -0.2rem); filter: invert(1); }
 .nav__link--action { border-left: 1px solid var(--line); border-right: 0; }
+/* desktop: "Sign in" is 12.4rem wide, so its left edge falls on the page's 106.8rem grid line (141.6 − the
+   22.4rem call to action − 12.4), in line with the vertical rules of the sections below; sized by its text it
+   sat a fraction of a pixel off them */
+@media (min-width: 901px) {
+  .nav--inner .nav__link--action { flex: none; width: 12.4rem; padding: 0; justify-content: center; }
+}
 .nav__cta {
   position: relative; flex: none; display: flex; align-items: center; justify-content: center; gap: 1.6rem;
   width: 22.4rem; height: 5.4rem; padding: 0 2.8rem; background: var(--lime); color: #0a0a0a;
