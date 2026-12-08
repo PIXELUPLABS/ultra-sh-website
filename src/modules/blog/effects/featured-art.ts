@@ -7,10 +7,12 @@ import { scrambleOnce } from "@/lib/motion/scramble";
 
 /* The blog's featured illustration (three server nodes on a rack), animated like the /home-2 problem cards
    (modules/home-classic/effects/problem): no reveal, in place from the first frame.
-   - Playing while it is in view: an exploded view, the top node springs up (ease-out-back) and the middle
-     one half as far, dashed guides rising from the rack's edges to the top node's and lengthening with it
-     (drawn from the rack up, so the dashes keep their places); a light band sweeps the lowest node and the
-     status lights blink. It drops back unseen once fully off screen, so it plays again.
+   - Stacked, then opening: at rest the three nodes sit closed, each on the one below and the lowest on the
+     rack (the still image shows this too). In view, the stack springs open (ease-out-back), the top node
+     first, each a beat after the one above, a little past the drawing into an exploded view, dashed guides
+     rising from the rack's edges to the top node's and lengthening with it (drawn from the rack up, so the
+     dashes keep their places); a light band sweeps the lowest node and the status lights blink. It closes
+     again unseen once fully off screen, so it opens again next time.
    - Callouts while the featured post is hovered or focused, anywhere on it (a tap on the picture toggles them
      on touch): /home-2's horizontal leaders. The near node
      pops on the part, the white line draws out, the end node pops and the label slides in, scrambling.
@@ -20,7 +22,13 @@ const NS = "http://www.w3.org/2000/svg";
 const LIME_TOP = "#E2F663";
 const VB = { w: 696, h: 504 };
 /** units the top node rises; the middle node rises half as far */
-const RISE = 44;
+/** beyond the drawing, how far each node opens (units): top, middle, lowest */
+const OPEN = { top: 22, mid: 11, low: 0 };
+/** each node starts opening this long after the one above it (ms), and takes OPEN_MS */
+const STAGGER = 90;
+const OPEN_MS = 950;
+/** the closed stack holds this long before it opens: longer the first time, as the page opens (ms) */
+const HOLD_FIRST = 550, HOLD = 120;
 
 interface Callout {
   text: string;
@@ -28,15 +36,15 @@ interface Callout {
   at: [number, number];
   /** where the line ends (x) */
   to: number;
-  /** how much of RISE the part it is on lifts (1 top, 0.5 middle, 0 rack / lowest) */
-  lift: number;
+  /** the part it rides with */
+  part: "top" | "mid" | "low" | "rack";
   d: number;
 }
 
 const CALLOUTS: Callout[] = [
-  { text: "Node_02 · Active", at: [470, 263], to: 528, lift: 0.5, d: 0 },
-  { text: "Node_01", at: [228, 300], to: 110, lift: 0, d: 160 },
-  { text: "Rack · Dallas", at: [430, 392], to: 540, lift: 0, d: 320 },
+  { text: "Node_02 · Active", at: [470, 263], to: 528, part: "mid", d: 0 },
+  { text: "Node_01", at: [228, 300], to: 110, part: "low", d: 160 },
+  { text: "Rack · Dallas", at: [430, 392], to: 540, part: "rack", d: 320 },
 ];
 
 const el = <K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<string, string | number>, parent?: Element) => {
@@ -62,6 +70,24 @@ function edges(pts: [number, number][]) {
   const front = pts.reduce((a, b) => (b[1] > a[1] ? b : a));
   const at = (x: number) => pts.filter((p) => Math.abs(p[0] - x) < 1.2).map((p) => p[1]);
   return [minX, front[0], maxX].map((x) => ({ x, top: Math.min(...at(x)), bottom: Math.max(...at(x)) }));
+}
+
+/** The lowest point of a shape's outline (its front corner, in an isometric drawing). */
+const frontY = (p: SVGGeometryElement) => Math.max(...outline(p).map((q) => q[1]));
+
+/**
+ * How far down each node moves to close the stack (units): each sits on the one below, the lowest on the
+ * rack. A node's side is its first path, its top face the second; a node rests where its side's front
+ * corner meets the front corner of the top face below it.
+ */
+export function closedOffsets(top: SVGGElement, mid: SVGGElement, low: SVGGElement, rack: SVGGElement) {
+  const side = (g: SVGGElement) => g.querySelectorAll<SVGGeometryElement>("path")[0];
+  const face = (g: SVGGElement) => g.querySelectorAll<SVGGeometryElement>("path")[1];
+  const rackTop = rack.querySelectorAll<SVGGeometryElement>("path")[1] ?? rack.querySelector<SVGGeometryElement>("path")!;
+  const lowD = frontY(rackTop) - frontY(side(low));
+  const midD = frontY(face(low)) + lowD - frontY(side(mid));
+  const topD = frontY(face(mid)) + midD - frontY(side(top));
+  return { top: topD, mid: midD, low: lowD };
 }
 
 export function initFeaturedArt(scope: EffectScope): void {
@@ -98,6 +124,7 @@ function build(scope: EffectScope, media: HTMLElement, holder: HTMLElement, svg:
   const rack = svg.querySelector<SVGGElement>(".iso-rack");
   if (!top || !mid || !low || !rack) return;
   const defs = svg.querySelector("defs") || svg.insertBefore(el("defs", {}), svg.firstChild);
+  const closed = closedOffsets(top, mid, low, rack);
 
   // ---- exploded view: guides from the rack's edges up to the top node's, drawn behind the nodes ----
   const topEdges = edges(outline(top.querySelector<SVGGeometryElement>("path")!));
@@ -148,7 +175,6 @@ function build(scope: EffectScope, media: HTMLElement, holder: HTMLElement, svg:
     co.className = "pco";
     co.setAttribute("aria-hidden", "true");
     co.style.setProperty("--d", `${c.d}ms`);
-    co.dataset.lift = String(c.lift);
     const s = el("svg", { class: "pco__svg", viewBox: `0 0 ${VB.w} ${VB.h}`, preserveAspectRatio: "xMidYMid slice", fill: "none" });
     co.append(s);
     el("path", { class: "pco__line", d: `M${x} ${y}H${c.to}`, pathLength: 1 }, s);
@@ -161,23 +187,28 @@ function build(scope: EffectScope, media: HTMLElement, holder: HTMLElement, svg:
     tag.textContent = c.text;
     co.append(tag);
     holder.append(co);
-    return { co, tag, text: c.text, lift: c.lift, delay: (c.d + 520) / 1000 };
+    return { co, tag, text: c.text, part: c.part, delay: (c.d + 520) / 1000 };
   });
   scope.add(() => tags.forEach(({ co, tag }) => {
     gsap.killTweensOf(tag);
     co.remove();
   }));
 
-  // ---- pose: e = 0 as drawn, 1 = exploded ----
-  const pose = (e: number) => {
-    const up = RISE * e;
-    top.setAttribute("transform", `translate(0 ${(-up).toFixed(2)})`);
-    mid.setAttribute("transform", `translate(0 ${(-up / 2).toFixed(2)})`);
+  // ---- pose: per node, e = 0 closed (stacked), 1 open (exploded); y offsets from the drawing ----
+  const offset = { top: 0, mid: 0, low: 0, rack: 0 };
+  const pose = (e: { top: number; mid: number; low: number }) => {
+    (["top", "mid", "low"] as const).forEach((k) => (offset[k] = closed[k] + (-OPEN[k] - closed[k]) * e[k]));
+    top.setAttribute("transform", `translate(0 ${offset.top.toFixed(2)})`);
+    mid.setAttribute("transform", `translate(0 ${offset.mid.toFixed(2)})`);
+    low.setAttribute("transform", `translate(0 ${offset.low.toFixed(2)})`);
     // each guide runs from the rack up to its edge of the top node, wherever that is now
-    guideLines.forEach((g) => g.p.setAttribute("d", `M${g.x.toFixed(2)} ${g.from.toFixed(2)}V${(g.to - up).toFixed(2)}`));
-    tags.forEach(({ co, lift }) => (co.style.translate = `0 ${((-up * lift) / VB.h) * 100}%`));
+    guideLines.forEach((g) => g.p.setAttribute("d", `M${g.x.toFixed(2)} ${g.from.toFixed(2)}V${(g.to + offset.top).toFixed(2)}`));
+    // the guides belong to the exploded view: they fade in as the stack opens (none on the closed stack)
+    guides.setAttribute("opacity", clamp01(e.top * 1.6).toFixed(3));
+    tags.forEach(({ co, part }) => (co.style.translate = `0 ${(offset[part] / VB.h) * 100}%`));
   };
-  pose(0);
+  const CLOSED = { top: 0, mid: 0, low: 0 };
+  pose(CLOSED);
 
   // ---- callouts on hover / focus: anywhere on the featured post, as on a /home-2 card ----
   const card = media.closest<HTMLElement>(".b-feat") ?? media;
@@ -201,10 +232,11 @@ function build(scope: EffectScope, media: HTMLElement, holder: HTMLElement, svg:
   scope.add(() => card.classList.remove("is-hover", "is-playing"));
 
   // ---- play while in view ----
-  let raf = 0, playing = false, t0 = 0;
+  let raf = 0, playing = false, t0 = 0, hold = HOLD_FIRST;
   const tick = (now: number) => {
     const t = now - t0;
-    pose(easeOutBack(clamp01((t - 60) / 750)));
+    const at = (k: number) => easeOutBack(clamp01((t - hold - k * STAGGER) / OPEN_MS));
+    pose({ top: at(0), mid: at(1), low: at(2) });
     scan((t % 2600) / 2600);
     raf = requestAnimationFrame(tick);
   };
@@ -220,8 +252,9 @@ function build(scope: EffectScope, media: HTMLElement, holder: HTMLElement, svg:
     playing = false;
     card.classList.remove("is-playing");
     cancelAnimationFrame(raf);
-    pose(0);
+    pose(CLOSED);
     scan(-1);
+    hold = HOLD;
   };
   scope.add(() => cancelAnimationFrame(raf));
   scope

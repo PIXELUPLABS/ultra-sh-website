@@ -7,7 +7,8 @@
 .feat__svg { overflow: hidden; }
 .feat__scan { opacity: 0; transition: opacity 0.3s ease; pointer-events: none; }
 .is-playing .feat__scan { opacity: 1; }
-.is-playing .feat__svg .iso-led { animation: feat-blink 1.2s steps(1, end) calc(var(--i, 0) * -0.4s) infinite; }
+/* lit at first (as in the still image), each starting its blink a beat after the last */
+.is-playing .feat__svg .iso-led { animation: feat-blink 1.2s steps(1, end) calc(0.8s + var(--i, 0) * 0.4s) infinite; }
 .is-playing .feat__svg .iso-node--low .iso-led { animation-duration: 1.7s; }
 .is-playing .feat__svg .iso-node--mid .iso-led { animation-duration: 0.9s; }
 @keyframes feat-blink { 0% { opacity: 1; } 55% { opacity: 0.15; } }
