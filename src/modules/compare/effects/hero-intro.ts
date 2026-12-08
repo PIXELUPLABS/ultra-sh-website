@@ -12,6 +12,6 @@ export function initCompareHeroIntro(scope: EffectScope): void {
   initHeroIntro(
     scope,
     { root: hero?.querySelector(".split-head") ?? null, rise: ".cp-hero__title", labels: ".eyebrow > span", fill: ".split-head__text" },
-    [{ root: hero?.querySelector(".cp-stats") ?? null, labels: ".cp-stat__label", fill: ".cp-stat__text" }],
+    [{ root: hero?.querySelector(".cp-stats") ?? null, labels: ".cp-stat__label span", fill: ".cp-stat__text" }],
   );
 }

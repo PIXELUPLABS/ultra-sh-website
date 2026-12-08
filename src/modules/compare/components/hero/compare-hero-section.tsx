@@ -1,6 +1,7 @@
 import { SplitHead } from "@/components/sections/split-head";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Notch } from "@/components/ui/notch";
+import { img } from "@/lib/utils/asset";
 import { SplitHeading } from "@/components/ui/split-heading";
 import { HERO, HERO_STATS } from "../../data/hero";
 import { HeroBand } from "./hero-band";
@@ -27,7 +28,10 @@ export function CompareHeroSection() {
         <dl className="cp-stats__list">
           {HERO_STATS.map((s) => (
             <div className="cp-stat" key={s.label}>
-              <dt className="cp-stat__label">{s.label}</dt>
+              <dt className="cp-stat__label">
+                <img src={img("home/node-dark.svg")} alt="" width={25.32} height={25.32} />
+                <span>{s.label}</span>
+              </dt>
               <dd className="cp-stat__body">
                 <span className="cp-stat__figure">{s.figure}</span>
                 <span className="cp-stat__text">{s.text}</span>
