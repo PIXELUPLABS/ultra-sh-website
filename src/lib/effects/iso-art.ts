@@ -23,7 +23,9 @@ export function initIsoArt(scope: EffectScope): void {
           if (!e.isIntersecting) return;
           e.target.classList.add("is-in");
           enter.unobserve(e.target);
-          lives.get(e.target)?.entered();
+          // data-iso-assembly: how long its assembly takes (s) before the live motion starts; 0 for none
+          const assembly = (e.target as HTMLElement).dataset.isoAssembly;
+          lives.get(e.target)?.entered(assembly === undefined ? undefined : Number(assembly));
         }),
       { threshold: 0.35 },
     ),

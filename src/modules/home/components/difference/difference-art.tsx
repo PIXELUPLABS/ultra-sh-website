@@ -10,9 +10,9 @@ export type DifferenceArtName = "cpu" | "network" | "hardware";
  */
 export function DifferenceArt({ name, alt }: { name: DifferenceArtName; alt: string }) {
   return (
-    // the CPU's fan plate and the network's switch lift into place as they assemble; no second lift after
-    // (lib/effects/iso-live.ts)
-    <div className={`iso-wrap iso-wrap--${name}`} data-iso="" data-iso-rise={name === "hardware" ? undefined : 0}>
+    // every part stays fixed where it's drawn: no assembly, no lift (lib/effects/iso-live.ts); the live
+    // effects start as soon as it's in view
+    <div className={`iso-wrap iso-wrap--${name}`} data-iso="" data-iso-rise={0} data-iso-assembly={0}>
       <img src={img(`home/difference-${name}.svg`)} alt={alt} width={695} height={540} loading="lazy" />
     </div>
   );
