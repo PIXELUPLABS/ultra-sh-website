@@ -66,7 +66,7 @@ export function PricesSection() {
                 </tr>
               </thead>
               <tbody>
-                {PRICE_ROWS.map((r) => (
+                {PRICE_ROWS.map((r, i) => (
                   <tr key={r.name} className={cx(r.ultra && "is-ultra")}>
                     <th scope="row">{r.name}</th>
                     <td>{r.hourly}</td>
@@ -74,7 +74,7 @@ export function PricesSection() {
                     <td aria-hidden="true">
                       <span
                         className="hp-prices__bar"
-                        style={cssVars({ "--b": r.bar / 194 })}
+                        style={cssVars({ "--b": r.bar / 194, "--i": i })}
                       ></span>
                     </td>
                     <td>{r.times}</td>

@@ -20,11 +20,18 @@
 .hp-prices__table tbody td { font: 400 1.6rem/normal var(--f-mono); color: rgba(10, 10, 10, 0.85); }
 .hp-prices__table tbody tr.is-ultra { background: #a5ba21; border-bottom: 0; }
 .hp-prices__table tbody tr.is-ultra > * { color: #0a0a0a; }
+/* --grow (0–1) scales each bar's fill: they grow from nothing as the table comes into view, one row after
+   another (effects/price-bars.ts arms them; without it, or with reduced motion, they stand full) */
+@property --grow { syntax: "<number>"; inherits: false; initial-value: 1; }
 .hp-prices__bar {
   display: block; width: 19.4rem; height: 0.6rem;
-  background: linear-gradient(90deg, rgba(10, 10, 10, 0.4) 0 calc(var(--b) * 100%), rgba(10, 10, 10, 0.07) 0);
+  background: linear-gradient(90deg, rgba(10, 10, 10, 0.4) 0 calc(var(--b) * var(--grow) * 100%), rgba(10, 10, 10, 0.07) 0);
 }
-.is-ultra .hp-prices__bar { background: linear-gradient(90deg, #0a0a0a 0 calc(var(--b) * 100%), rgba(10, 10, 10, 0.12) 0); }
+.is-ultra .hp-prices__bar { background: linear-gradient(90deg, #0a0a0a 0 calc(var(--b) * var(--grow) * 100%), rgba(10, 10, 10, 0.12) 0); }
+.hp-prices__table.is-armed .hp-prices__bar { --grow: 0; }
+.hp-prices__table.is-grown .hp-prices__bar {
+  --grow: 1; transition: --grow 1.2s cubic-bezier(0.22, 1, 0.36, 1) calc(0.1s + var(--i, 0) * 0.08s);
+}
 .hp-prices__notes { display: flex; flex-direction: column; gap: 2rem; }
 .hp-prices__pause { display: flex; align-items: center; gap: 1.2rem; font: 500 1.6rem/1.3 var(--f-sans); letter-spacing: -0.032rem; color: #0a0a0a; }
 .hp-prices__pause::before { content: ""; flex: none; width: 0.8rem; height: 0.8rem; background: #a5ba21; }
