@@ -8,7 +8,8 @@ import { initDifferenceCodes, initDifferenceStack } from "./effects/difference-s
 import { initCardWave } from "@/lib/effects/card-wave";
 import { initPriceBars } from "./effects/price-bars";
 import { initHeroIntro } from "./effects/hero-intro";
-import { initGlyphHover, initPlanPrices, initPricesFigure, initWhyFigures } from "./effects/glyph-hover";
+import { initGlyphHover } from "@/lib/effects/glyph-hover";
+import { initPlanPrices, initPricesFigure, initWhyFigures } from "./effects/glyph-hover";
 import { initProofTitles } from "./effects/proof-titles";
 import { initInstallBox } from "./effects/install-box";
 

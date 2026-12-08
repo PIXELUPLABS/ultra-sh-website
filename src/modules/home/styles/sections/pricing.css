@@ -64,24 +64,9 @@
 
 /* plans, hover (the first home page's numbers-grid hover): the card tints and a faint glyph field shows
    through a soft spot that follows the cursor, heavy glyphs at its centre and light ones around it, over a
-   whisper of lime (effects/glyph-hover.ts draws the tiles). Mouse / pen only */
+   whisper of lime (lib/effects/glyph-hover.ts draws the tiles, styles/components/glyph-hover.css lays them).
+   Mouse / pen only */
 .hp-plan { position: relative; overflow: hidden; transition: background-color 0.5s var(--ease-out); }
 .hp-plan > :not(.gglow) { position: relative; }
 .hp-plan:hover { background-color: rgba(255, 255, 255, 0.025); }
-.gglow { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.6s ease; }
 .hp-plan:hover .gglow { opacity: 1; }
-.gglow i { position: absolute; inset: 0; background-position: 0 0; }
-.gglow__tint { background: radial-gradient(circle 16rem at var(--mx, 75%) var(--my, 22%), rgba(208, 239, 14, 0.035), transparent 70%); }
-.gglow__light, .gglow__heavy { background-size: 11.7rem 11.7rem; }
-/* both tiles share one 1.3rem grid, so the heavy glyphs at the centre hand over to the light ones in place */
-.gglow__light {
-  background-image: var(--glyph-light); opacity: 0.16;
-  -webkit-mask-image: radial-gradient(circle 13rem at var(--mx, 75%) var(--my, 22%), transparent 0, transparent 16%, #000 42%, rgba(0, 0, 0, 0.45) 68%, transparent 100%);
-  mask-image: radial-gradient(circle 13rem at var(--mx, 75%) var(--my, 22%), transparent 0, transparent 16%, #000 42%, rgba(0, 0, 0, 0.45) 68%, transparent 100%);
-}
-.gglow__heavy {
-  background-image: var(--glyph-heavy); opacity: 0.2;
-  -webkit-mask-image: radial-gradient(circle 7rem at var(--mx, 75%) var(--my, 22%), #000 0, #000 30%, transparent 100%);
-  mask-image: radial-gradient(circle 7rem at var(--mx, 75%) var(--my, 22%), #000 0, #000 30%, transparent 100%);
-}
-@media (hover: none) { .gglow { display: none; } }
