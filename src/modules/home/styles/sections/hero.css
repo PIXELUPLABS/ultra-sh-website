@@ -14,6 +14,11 @@
 }
 .hp-hero__pattern.is-live .glyph-live { opacity: 0.8; }
 .hp-hero__pattern.is-live img { visibility: hidden; }
+/* desktop: the pattern stops at the hero's right rule (141.6rem), not the page's edge: clipped 2.4rem short,
+   so every glyph stays where it is */
+@media (min-width: 901px) {
+  .hp-hero__pattern { clip-path: inset(0 2.4rem 0 0); }
+}
 .hp-hero__glow {
   position: absolute; left: 25.724rem; top: 54.484rem; width: 154.804rem; height: 74.907rem;
   display: flex; align-items: center; justify-content: center; mix-blend-mode: overlay; pointer-events: none;
