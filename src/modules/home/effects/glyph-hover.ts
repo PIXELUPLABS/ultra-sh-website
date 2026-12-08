@@ -83,7 +83,7 @@ export function initGlyphHover(scope: EffectScope): void {
 }
 
 /**
- * The plan prices ($0, $20, $100) decode in, the site's text scramble, as the plans come into view: blank
+ * The plan prices ($0, $20, $100) and the billing example's figure ($0.76) decode in, the site's text scramble, as the plans come into view: blank
  * until then, then they cycle through the brand letters into their figures, one plan after another. Each
  * keeps its final width throughout, so nothing beside or below it moves.
  */
@@ -112,5 +112,23 @@ export function initPlanPrices(scope: EffectScope): void {
   ScrollTrigger.create({
     trigger: list, start: "top 75%", once: true,
     onEnter: scope.safe(() => prices.forEach((el, i) => scrambleIn(scope, el, 0.1 + i * 0.15))),
+  });
+
+  // the billing example's figure ($0.76), held the same way, decodes as its card comes into view
+  const example = document.querySelector<HTMLElement>(".hp-example .hp-figure");
+  if (!example) return;
+  const text = originalText(example);
+  const r = example.getBoundingClientRect();
+  example.style.width = `${(r.width / remPx()).toFixed(3)}rem`;
+  example.style.height = `${(r.height / remPx()).toFixed(3)}rem`;
+  example.textContent = "\u00a0";
+  scope.add(() => {
+    example.textContent = text;
+    ["width", "height"].forEach((p) => example.style.removeProperty(p));
+    delete example.dataset.originalText;
+  });
+  ScrollTrigger.create({
+    trigger: example.closest(".hp-example") ?? example, start: "top 75%", once: true,
+    onEnter: scope.safe(() => scrambleIn(scope, example, 0.15)),
   });
 }
