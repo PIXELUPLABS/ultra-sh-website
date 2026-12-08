@@ -1,7 +1,10 @@
 /* ---------- home: 01 hero ---------- */
 /* positions of the art and rules are from the top of the frame, under its 1px top line */
 /* its top line lies on the nav's bottom line (one line, as drawn) */
-.hp-hero { position: relative; margin-top: -1px; padding: 0 2.4rem; background: #000; border-top: 1px solid var(--line); overflow: hidden; }
+/* clipped to its box (the glow and pattern run past it), but for 0.5rem below its bottom edge, where the
+   "$0.0151 an hour" card's corner square sits half over the next section; overflow-x clip keeps the page
+   from widening */
+.hp-hero { position: relative; margin-top: -1px; padding: 0 2.4rem; background: #000; border-top: 1px solid var(--line); overflow-x: clip; clip-path: inset(0 0 -0.5rem 0); }
 .hp-hero__pattern { position: absolute; left: 37.3rem; top: 62.2rem; width: 106.7rem; height: 45.9rem; opacity: 0.7; }
 .hp-hero__pattern img { width: 100%; height: 100%; }
 /* the art's stepped silhouette: a block at the top-left, then the full width from 21.19% down */
@@ -93,6 +96,8 @@
 .hp-proof:hover .gglow { opacity: 1; }
 /* the glyphs a step smaller here than on the plans: 1rem cells (9 to a 9rem tile; the plans' are 1.3rem) */
 .hp-proof .gglow__light, .hp-proof .gglow__heavy { background-size: 9rem 9rem; }
+/* the hero's corner squares sit over the proof cards (whose black backgrounds otherwise cover them) */
+.hp-hero .node { z-index: 3; }
 /* closed on all four sides: its left edge drawn inside it (a border would widen it and shift the cells) */
 .hp-proof--empty { padding: 4rem 1.2rem; box-shadow: inset 1px 0 0 var(--line-soft); }
 .hp-proof__icon { position: absolute; left: 1.2rem; top: 1.5rem; width: 2.532rem; height: 2.532rem; }

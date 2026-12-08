@@ -38,7 +38,10 @@ export function HeroSection() {
       <GridLine axis="v" style={{ left: "106.8rem", top: "-0.2rem", height: "71.8rem" }} />
       <GridLine axis="v" style={{ left: "22.4rem", top: "54.2rem", height: "54.1rem" }} />
       <GridNode left="106.5rem" top="53.9rem" />
-      <GridNode left="71.6rem" top="107.9rem" />
+      {/* the "$0.0151 an hour" card's corners: centred on its rules (the previous card's right edge and this
+          card's top edge; its own right and bottom edges) */}
+      <GridNode left="71.6rem" top="108.1rem" />
+      <GridNode left="106.4rem" top="128rem" />
 
       <div className="hp-hero__top">
         <div className="hp-hero__head">
