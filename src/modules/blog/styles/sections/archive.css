@@ -114,3 +114,10 @@
 .arch__page { display: inline-flex; align-items: center; justify-content: center; width: 4rem; height: 3rem; font: 500 1.4rem/normal var(--f-mono); color: #0a0a0a; }
 .arch__page.is-current { background: #0a0a0a; color: var(--cream); }
 .arch__page--gap { color: rgba(10, 10, 10, 0.4); }
+
+/* the updated frame (Figma 2469:907): the sidebar's search 1.2rem under its top edge and the RSS link 2rem
+   above its bottom; the cards 2rem of padding under their date row (were 2.4rem), so 41.6rem tall */
+@media (min-width: 901px) {
+  .arch__side { padding-top: 1.2rem; padding-bottom: 2rem; }
+  .post { padding-bottom: 2rem; }
+}
