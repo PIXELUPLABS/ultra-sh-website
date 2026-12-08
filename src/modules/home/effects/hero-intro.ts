@@ -6,6 +6,8 @@ import { splitWords } from "@/lib/motion/split-words";
 
 /** How long the intro waits for the fonts before playing anyway (ms), as the page's own reveal does. */
 const FONT_WAIT = 1500;
+/** How long the install command takes to decode as the page opens (s). */
+const COMMAND_DECODE = 2.6;
 
 /**
  * The hero's intro as the page first opens, after /home-2's (modules/home-classic/effects/hero/hero-intro.ts):
@@ -43,7 +45,8 @@ export function initHeroIntro(scope: EffectScope): void {
   tl.fromTo(words, { yPercent: 115 }, { yPercent: 0, duration: 1.4, stagger: 0.04 }, 0.1);
   if (strip) tl.fromTo(strip, { scaleY: 0, transformOrigin: "50% 0%" }, { scaleY: 1, duration: 1.2, ease: "expo.inOut" }, 0.15);
   tl.add(scope.safe(() => labels.forEach((el, i) => scrambleIn(scope, el, i * 0.12))), 0.5);
-  if (command) tl.add(scope.safe(() => scrambleIn(scope, command)), 0.35);
+  // the command decodes slower than the labels (2.6s, not 1.2s), so it reads as it forms
+  if (command) tl.add(scope.safe(() => scrambleIn(scope, command, 0, COMMAND_DECODE)), 0.35);
   tl.progress(0).pause(); // render the start pose now
 
   let started = false;
