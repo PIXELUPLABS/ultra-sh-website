@@ -39,8 +39,9 @@ const first = (svg: SVGSVGElement, sels: string[]) => {
  *    stretching with it; it drops back unseen once the art is fully off screen, so it plays again;
  *  - a lime scan light sweeps along the board again and again (a lime copy of the board, masked by a
  *    moving gradient band); the art's own lights, signals and pulses keep running (its page's CSS);
- *  - the callouts show only while the card is hovered or focused (a tap toggles them on touch): the near
- *    node pops, the line draws out, the end node pops and the label scrambles in; all go on leaving.
+ *  - the callouts show only while the card is hovered or focused (a tap toggles them on touch), and only
+ *    once the art has assembled and lifted, so they always come last: the near node pops, the line draws
+ *    out, the end node pops and the label scrambles in; all go on leaving.
  */
 export function initIsoLive(scope: EffectScope, wrap: HTMLElement, svg: SVGSVGElement): IsoLive {
   const vb = svg.viewBox.baseVal;
@@ -137,12 +138,20 @@ export function initIsoLive(scope: EffectScope, wrap: HTMLElement, svg: SVGSVGEl
     t.style.setProperty("--c", String(i));
     labels.push({ el: t, text: t.textContent ?? "", delay: 0.5 + i * 0.15 });
   });
-  const show = scope.safe(() => {
-    if (wrap.classList.contains("is-callouts") || !wrap.classList.contains("is-in")) return;
+  // the callouts come last: only once the art has assembled and its top part has lifted into place. A
+  // hover before then is remembered, and they draw out the moment it's done
+  let wanted = false, settled = false;
+  const reveal = scope.safe(() => {
+    if (!wanted || !settled || wrap.classList.contains("is-callouts")) return;
     wrap.classList.add("is-callouts");
     labels.forEach(({ el, text, delay }) => scrambleOnce(el as HTMLElement, text, delay));
   });
+  const show = () => {
+    wanted = true;
+    reveal();
+  };
   const hide = () => {
+    wanted = false;
     wrap.classList.remove("is-callouts");
     labels.forEach(({ el, text }) => {
       gsap.killTweensOf(el);
@@ -164,7 +173,7 @@ export function initIsoLive(scope: EffectScope, wrap: HTMLElement, svg: SVGSVGEl
   }
 
   // ---- play: lift and scan while on screen, once assembled ----
-  let raf = 0, playing = false, onScreen = false, ready = false, t0 = 0, readyTimer = 0;
+  let raf = 0, playing = false, onScreen = false, ready = false, t0 = 0, readyTimer = 0, settleTimer = 0;
   const tick = (now: number) => {
     const t = now - t0;
     wrap.style.setProperty("--up", easeOutBack(clamp01((t - 60) / 750)).toFixed(4));
@@ -187,6 +196,7 @@ export function initIsoLive(scope: EffectScope, wrap: HTMLElement, svg: SVGSVGEl
   scope.add(() => {
     cancelAnimationFrame(raf);
     clearTimeout(readyTimer);
+    clearTimeout(settleTimer);
     hide();
     wrap.style.removeProperty("--up");
     wrap.style.removeProperty("--rise");
@@ -197,6 +207,11 @@ export function initIsoLive(scope: EffectScope, wrap: HTMLElement, svg: SVGSVGEl
       readyTimer = window.setTimeout(() => {
         ready = true;
         play();
+        // the lift takes 0.06 + 0.75 s (ease-out-back, with its overshoot): the callouts follow it
+        settleTimer = window.setTimeout(() => {
+          settled = true;
+          reveal();
+        }, 850);
       }, assembly * 1000);
     },
     visible(on) {
