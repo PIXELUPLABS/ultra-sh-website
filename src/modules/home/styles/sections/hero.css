@@ -16,6 +16,11 @@
   display: flex; align-items: center; justify-content: center; mix-blend-mode: overlay; pointer-events: none;
 }
 .hp-hero__glow .rot { width: 34.6854rem; height: 151.0914rem; transform: rotate(-74.03deg); }
+/* the intro (effects/hero-intro.ts): while the fonts load these wait hidden, so they don't show and then jump
+   into their start pose; the rest of the hero shows at once */
+@media (prefers-reduced-motion: no-preference) {
+  html.is-loading :is(.hp-hero__title, .hp-hero__strip, .hp-hero__trust .hp-mono-lines, .hp-hero__status) { visibility: hidden; }
+}
 .hp-hero__strip { position: absolute; left: 141.6rem; top: -0.2rem; width: 2.4rem; height: 54.4rem; background: #dcff00; }
 
 /* top row: headline, install box and calls to action | the intro */
