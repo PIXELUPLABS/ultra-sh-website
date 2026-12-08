@@ -1,7 +1,7 @@
 /* ---------- home: the difference rows' illustrations (components/difference/difference-art.tsx) ----------
    They assemble (the base and board first, then the parts drop onto it, the lime part last of them, the
    guide lines rise and the top part lowers into place, and the callouts draw out to their labels), then
-   idle: the top part floats (its guide lines and callout with it), the lime part's glow breathes, signals
+   idle: the top part floats (its guide lines and callout with it), signals
    run along the traces, lights blink and a pulse runs down the uplink cables. Shared parts:
    styles/components/iso-art.css. */
 .iso-wrap--cpu { --g: 1.078; }       /* the guide lines' stretch as the top part floats 8 units: (length + 8) / length */
@@ -21,7 +21,6 @@
   .hp-diff .is-in :is(.iso-chip--right, .iso-chip--b) { animation-delay: 0.8s; }
   .hp-diff .is-in .iso-chip--left { animation-delay: 0.9s; }
   .hp-diff .is-in .iso-core { animation: iso-drop-high 0.95s var(--ease-back) 1s both; }
-  .hp-diff .is-in .iso-glow { animation: iso-breathe 2.8s ease-in-out 1.9s infinite; }
   .hp-diff .is-in .iso-cables { animation: iso-fade 0.6s ease 1.35s both; }
   .hp-diff .is-in .iso-guides { animation: iso-grow 0.6s var(--ease-out) 1.35s both, iso-stretch 5s ease-in-out 2.6s infinite; }
   .hp-diff .is-in .iso-lid { animation: iso-lower 1s var(--ease-out) 1.25s both, iso-float 5s ease-in-out 2.6s infinite; }

@@ -1,7 +1,7 @@
 /* ---------- company: the values' isometric illustrations (components/values/value-card.tsx) ----------
    Each assembles once well into view, then idles (shared parts: styles/components/iso-art.css):
    01 dedicated resources: the plate rises, the memory and the lime socket drop in, the CPU cap lowers onto
-      them and then floats, the socket's glow breathing.
+      them and then floats.
    02 predictable pricing: the plate rises, the three usage bars grow up under the lime "flat monthly" lid
       as it lowers, and keep rising and falling beneath it, never through it.
    03 human support: the device rises, the lime chat bubble pops up and its lines type out, again and again;
@@ -30,7 +30,6 @@
   /* 01 dedicated resources */
   .co-value .is-in .iso-ram { animation: iso-drop 0.8s var(--ease-back) 0.4s both; }
   .co-value .is-in .iso-core { animation: iso-drop-high 0.95s var(--ease-back) 0.6s both; }
-  .co-value .is-in .iso-glow { animation: iso-breathe 2.8s ease-in-out 1.6s infinite; }
   .co-value .is-in .iso-lid { animation: iso-lower 1s var(--ease-out) 0.85s both, iso-float-sm 5s ease-in-out 2.2s infinite; }
 
   /* 02 predictable pricing: the lime lid is this art's iso-core; the bars below it */
@@ -38,9 +37,8 @@
   .co-value .is-in .iso-chip { animation: iso-drop 0.8s var(--ease-back) 0.7s both; }
   .co-value .is-in .iso-guides { animation: iso-grow 0.6s var(--ease-out) 0.85s both; }
 
-  /* 03 human support: the bubble floats with its glow; its lines type and retype */
+  /* 03 human support: the bubble floats; its lines type and retype */
   .co-value .is-in .iso-core--bubble { animation: iso-pop-up 0.9s var(--ease-back) 0.55s both, iso-float-sm 4.6s ease-in-out 2s infinite; }
-  .co-value .is-in .iso-glow:has(+ .iso-core--bubble) { animation: iso-breathe 2.8s ease-in-out 1.6s infinite, iso-float-sm 4.6s ease-in-out 2s infinite; }
   .co-value .is-in .iso-type { animation: iso-type 5.2s var(--ease-out) calc(1.05s + var(--i) * 0.3s) infinite both; }
 }
 
@@ -64,7 +62,6 @@
   .co-net .is-in .iso-board { animation: iso-rise 0.9s var(--ease-out) 0.1s both; }
   .co-net .is-in .iso-ports { animation: iso-fade 0.7s ease 0.45s both; }
   .co-net .is-in .iso-core { animation: iso-drop-high 0.95s var(--ease-back) 0.6s both; }
-  .co-net .is-in .iso-glow { animation: iso-breathe 2.8s ease-in-out 1.6s infinite; }
   .co-net .is-in .iso-lid { animation: iso-lower 1s var(--ease-out) 0.85s both, iso-float-sm 5s ease-in-out 2.2s infinite; }
   .co-net .is-in .iso-callout__line { animation: iso-draw 0.7s var(--ease-out) 1.35s both; }
   .co-net .is-in .iso-callout__dot { animation: iso-pop 0.4s var(--ease-back) 1.3s both; }
