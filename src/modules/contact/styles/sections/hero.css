@@ -6,6 +6,10 @@
 .c-hero__art img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.7; }
 /* the live field: the picture's stepped outline (a block at the top left, full width from 21% down) */
 .c-hero__live { position: absolute; inset: 0; opacity: 0.7; }
+/* the field takes the pointer, as the home hero's does (its frame and fades don't); the headline over it
+   lets the pointer through to it */
+.c-hero__live { pointer-events: auto; }
+.c-hero__title { pointer-events: none; }
 .c-hero__live .glyph-live {
   inset: 0; width: 100%; height: 100%;
   clip-path: polygon(0 0, 21.53% 0, 21.53% 21.05%, 100% 21.05%, 100% 100%, 0 100%);
