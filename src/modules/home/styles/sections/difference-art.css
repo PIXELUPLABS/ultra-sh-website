@@ -26,7 +26,7 @@
   .hp-diff .is-in .iso-guides { animation: iso-grow 0.6s var(--ease-out) 1.35s both; }
   .hp-diff .is-in .iso-lid { animation: iso-lower 1s var(--ease-out) 1.25s both; }
 
-  /* the CPU: its fan plate starts low over the board (56 units down, the three chips showing beneath it),
+  /* the CPU: its fan plate starts low over the board (66 units down, the three chips showing beneath it),
      rises in with the board, holds, then lifts up into place as its guides grow; the three chips and the
      lime core don't move: they come in with the board, as part of it */
   .hp-diff .is-in.iso-wrap--cpu .iso-lid { animation: iso-lid-open 2s linear 0.1s both; }
@@ -49,8 +49,8 @@
 
 /* low over the board (rising in with it), holding, then lifting up into place */
 @keyframes iso-lid-open {
-  0% { opacity: 0; translate: 0 70px; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
-  20% { opacity: 1; translate: 0 56px; }
-  45% { translate: 0 56px; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  0% { opacity: 0; translate: 0 80px; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  20% { opacity: 1; translate: 0 66px; }
+  45% { translate: 0 66px; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
   100% { translate: 0 0; }
 }
