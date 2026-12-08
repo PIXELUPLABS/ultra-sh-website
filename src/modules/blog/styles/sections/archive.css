@@ -123,12 +123,13 @@
 }
 
 /* the callout (its leader, lime dot and label) shows only while its card is hovered: the leader draws out
-   from the object, the dot comes in at its end, then the label decodes (effects/archive/card-art.ts). Only
-   once the art is inline, i.e. with a mouse or pen and motion on; elsewhere the picture keeps its callout */
+   from the object, the dot comes in at its end, then the label decodes (effects/archive/card-art.ts). The
+   SVG files hide the leader and dot themselves (attributes, which these rules override), so the pictures
+   show no callout before they are inlined either */
 .pc-leader { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.25s var(--ease-out); }
 .pc-callout__dot { opacity: 0; transition: opacity 0.2s var(--ease-out); }
 .post__tag { transition: opacity 0.2s var(--ease-out); }
-.post__media:has(.post__art) .post__tag { opacity: 0; }
+.post__tag { opacity: 0; }
 .post:hover .pc-leader { stroke-dashoffset: 0; transition: stroke-dashoffset 0.45s var(--ease-out) 0.15s; }
 .post:hover .pc-callout__dot { opacity: 1; transition: opacity 0.25s var(--ease-out) 0.5s; }
-.post:hover .post__media:has(.post__art) .post__tag { opacity: 1; transition: opacity 0.2s var(--ease-out) 0.6s; }
+.post:hover .post__tag { opacity: 1; transition: opacity 0.2s var(--ease-out) 0.6s; }

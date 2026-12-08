@@ -1,16 +1,14 @@
 import type { EffectScope } from "@/lib/effects/effect-scope";
-import { matches } from "@/lib/dom/media";
 import { originalText, scrambleOnce } from "@/lib/motion/scramble";
 
 /**
  * The archive cards' illustrations move a little while their card is hovered (styles/sections/archive.css):
  * each SVG has its moving parts grouped (.pc-lift: rises by its --lift; .pc-type: its lines retype). A card's
  * <img> is swapped for the same SVG inline once it comes within a screen of the viewport (hover can't reach
- * inside an <img>); it looks identical, except that its callout (leader, dot and label) then shows only while
- * the card is hovered, its label decoding in after the leader has drawn. Mouse / pen only, and not with reduced motion: there the images stay.
+ * inside an <img>); it looks identical. Its callout (leader, dot and label) shows only while the card is
+ * hovered (or tapped, on a touch screen), its label decoding in after the leader has drawn.
  */
 export function initCardArt(scope: EffectScope): void {
-  if (scope.reduceMotion || !matches("(hover: hover) and (pointer: fine)")) return;
   const medias = [...document.querySelectorAll<HTMLElement>(".post__media")];
   if (!medias.length) return;
   const cache = new Map<string, Promise<string | null>>();
@@ -56,7 +54,7 @@ export function initCardArt(scope: EffectScope): void {
       delete tag.dataset.originalText;
     });
     scope.on(card, "mouseenter", scope.safe(() => {
-      if (media.querySelector(".post__art")) scrambleOnce(tag, text, 0.6);
+      if (!scope.reduceMotion) scrambleOnce(tag, text, 0.6);
     }));
   });
 }

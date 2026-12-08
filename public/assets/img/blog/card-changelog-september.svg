@@ -24,6 +24,6 @@
 <path id="Vector_22" d="M153.6 50.3L179.3 65.1" stroke-width="1.8" stroke-linecap="round" stroke="#D0EF0E"/>
 <path id="Vector_23" d="M141.7 57.1L159.5 67.4" stroke-width="3.4" stroke-linecap="round" stroke="#7F960A"/>
 <path id="Vector_24" d="M141.7 57.1L159.5 67.4" stroke-width="1.8" stroke-linecap="round" stroke="#D0EF0E"/></g>
-<g class="pc-callout"><path class="pc-leader" pathLength="1" id="Vector_25" d="M86.3 102.8V172" stroke-width="0.7" stroke="#6A6A70"/><g class="pc-callout__dot"><g class="pc-dot" style="--lift:0px;--d:0s"><path id="Vector_26" d="M88.9999 167.101H83.6016V172.499H88.9999V167.101Z" fill="#D1F00D"/></g></g></g>
+<g class="pc-callout"><path class="pc-leader" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" id="Vector_25" d="M86.3 102.8V172" stroke-width="0.7" stroke="#6A6A70"/><g class="pc-callout__dot" opacity="0"><g class="pc-dot" style="--lift:0px;--d:0s"><path id="Vector_26" d="M88.9999 167.101H83.6016V172.499H88.9999V167.101Z" fill="#D1F00D"/></g></g></g>
 </g>
 </svg>
