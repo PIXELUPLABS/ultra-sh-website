@@ -2,7 +2,7 @@
    They assemble (the base and board first, then the parts drop onto it, the lime part last of them, the
    guide lines rise and the top part lowers into place), then play like the /home-2 problem cards
    (lib/effects/iso-live.ts: the top part lifts, a scan light sweeps the board, the callouts show on hover)
-   while signals run along the traces, lights blink and a pulse runs down the uplink cables. Shared parts:
+   while signals run along the traces, lights blink and pulses run down the uplink cables and along the board's traces. Shared parts:
    styles/components/iso-art.css. */
 
 @media (prefers-reduced-motion: no-preference) {
@@ -27,5 +27,8 @@
   .hp-diff .is-in .iso-led { animation: iso-blink 1.8s ease-in-out calc(2.4s + var(--i, 0) * 0.45s) infinite; }
   .hp-diff .is-in .iso-flow { animation: iso-flow 2.2s linear 2.2s infinite; }
   .hp-diff .is-in .iso-flow + .iso-flow { animation-delay: 2.5s; }
+  /* the board's traces (the three into the main chip, the two rails along it) shimmer like the cables:
+     shorter runs, a little quicker, one after another */
+  .hp-diff .is-in .iso-flows--board .iso-flow { animation: iso-flow 1.8s linear calc(2.4s + var(--i) * 0.3s) infinite; }
 }
 
