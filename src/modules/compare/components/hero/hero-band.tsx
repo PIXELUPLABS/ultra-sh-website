@@ -1,11 +1,13 @@
 import { preload } from "react-dom";
 import { BleedImage } from "@/components/ui/bleed-image";
+import { GlyphField } from "@/components/ui/glyph-field";
 import { img } from "@/lib/utils/asset";
 
 /**
  * The band under the headline: the CTA's glyph artwork (its images, shade, fade and glow), drawn wider and
  * faded in from the left. The two pictures are stretched to their boxes, as drawn, so they are backgrounds
- * rather than <img>s (preloaded: they are in the first screen).
+ * rather than <img>s (preloaded: they are in the first screen). Once the page runs, a live glyph field takes
+ * their place, moving like the one behind the home page's CTA.
  */
 export function HeroBand() {
   preload(img("cta-bg-3.webp"), { as: "image", fetchPriority: "high" });
@@ -19,6 +21,11 @@ export function HeroBand() {
         </div>
         <div className="cta__layer">
           <span className="cp-band__img cp-band__img-b" style={{ backgroundImage: `url(${img("cta-bg-contact.webp")})` }}></span>
+        </div>
+        {/* the live glyph field, as behind the home page's CTA: over the band's visible part of the art, under
+            its shade, fade and glow; the pictures above are its fallback (no WebGL2) and hide once it runs */}
+        <div className="cp-band__field" data-glyph-host="">
+          <GlyphField cell={1.1} cellTablet={1} cellPhone={1.6} color="#D8E808" interactive={false} />
         </div>
         <img className="cp-band__shade" src={img("cta-overlay.svg")} alt="" />
         <span className="cp-band__fade">

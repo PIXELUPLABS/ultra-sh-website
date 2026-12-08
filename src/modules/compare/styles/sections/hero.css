@@ -6,12 +6,15 @@
 
 /* the glyph band: the CTA's artwork in a wider frame (1229 × 1072), faded in from the left; the lead
    column's line runs down through it */
-.cp-band { position: relative; height: 35.4rem; background: #010101; border: 1px solid var(--line-soft); border-top: 0; overflow: hidden; }
+.cp-band { --band-h: 35.4rem; position: relative; height: var(--band-h); background: #010101; border: 1px solid var(--line-soft); border-top: 0; overflow: hidden; }
 .cp-band::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 34.8rem; border-right: 1px solid var(--line-soft); }
-.cp-band__art { position: absolute; left: 34.9rem; top: -28.3rem; width: 122.9rem; height: 107.2rem; overflow: hidden; pointer-events: none; }
+.cp-band__art { --art-top: -28.3rem; position: absolute; left: 34.9rem; top: var(--art-top); width: 122.9rem; height: 107.2rem; overflow: hidden; pointer-events: none; }
 .cp-band__img { position: absolute; background-size: 100% 100%; background-repeat: no-repeat; }
 .cp-band__img-a { left: -17.71%; top: 0; width: 133.17%; height: 100%; }
 .cp-band__img-b { left: -11.71%; top: 12.83%; width: 119.69%; height: 69.96%; }
+.cp-band__field { position: absolute; left: 0; top: calc(-1 * var(--art-top)); width: 100%; height: var(--band-h); }
+.cp-band__field .glyph-live { left: 0; top: 0; width: 100%; height: 100%; }
+.cp-band__art:has(.cp-band__field.is-live) .cp-band__img { visibility: hidden; }
 .cp-band__shade { position: absolute; left: -28.57%; top: 0; width: 128.58%; height: 100%; }
 .cp-band__fade { position: absolute; left: -31.8rem; bottom: 0; width: 134.883rem; height: 107.2rem; display: flex; align-items: center; justify-content: center; }
 .cp-band__fade span {

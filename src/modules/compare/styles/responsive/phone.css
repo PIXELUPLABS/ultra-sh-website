@@ -1,7 +1,7 @@
 /* compare on phones */
 @media (max-width: 600px) {
-  .cp-band { height: 24rem; }
-  .cp-band__art { left: -48rem; top: -34rem; }
+  .cp-band { --band-h: 24rem; }
+  .cp-band__art { --art-top: -34rem; left: -48rem; }
   /* figures one under another */
   .cp-stats__list { flex-direction: column; }
   .cp-stat, .cp-stat:nth-child(2) { gap: 1.6rem; padding: 2rem 1.2rem; border-right: 0; border-bottom: 1px solid var(--line-soft); }
