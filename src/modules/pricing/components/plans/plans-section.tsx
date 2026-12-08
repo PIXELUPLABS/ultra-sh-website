@@ -17,7 +17,7 @@ export function PlansSection() {
         </div>
         <div className="pr-plans__list">
           {PLANS.map((p) => (
-            <article className={cx("pr-plan", p.featured && "pr-plan--featured")} key={p.name} data-plan="">
+            <article className="pr-plan" key={p.name} data-plan="">
               <div className="pr-plan__top">
                 <div className="pr-plan__head">
                   <h2 className="pr-plan__name">{p.name}</h2>
@@ -35,7 +35,7 @@ export function PlansSection() {
                   ))}
                 </dl>
               </div>
-              <ScrambleButton variant={p.button.primary ? "lime" : "light"} href={href} label={p.button.label} className="pr-btn" />
+              <ScrambleButton variant="light" href={href} label={p.button.label} className="pr-btn" />
             </article>
           ))}
           <article className="pr-plan pr-plan--pro" data-plan="">

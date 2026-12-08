@@ -7,13 +7,24 @@
 }
 /* Starter and Essentials share what Pro's tier table leaves (33.867rem + its padding) */
 .pr-plans__list { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 36.267rem; }
-.pr-plan { display: flex; flex-direction: column; gap: 4rem; padding: 2rem 1.2rem; border-right: 1px solid var(--line-soft); }
+.pr-plan { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 4rem; padding: 2rem 1.2rem; border-right: 1px solid var(--line-soft); }
+/* hovered, a card takes the lime the design gives Starter: its top line draws across, its name turns lime and
+   its button fills (the button's own hover wipe) */
+.pr-plan::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--lime);
+  transform: scaleX(0); transform-origin: right center; transition: transform 0.6s var(--ease-io); pointer-events: none;
+}
+.pr-plan:hover::before { transform: scaleX(1); transform-origin: left center; }
+.pr-plan__name { transition: color 0.4s var(--ease-out); }
+.pr-plan:hover .pr-plan__name { color: var(--lime); }
+.pr-plan:hover .btn { color: #000; border-color: var(--lime); }
+.pr-plan:hover .btn__fill { transform: scaleX(1); transform-origin: left center; }
+.pr-plan:hover .btn__icon i:nth-child(1) { transform: translateX(260%); }
+.pr-plan:hover .btn__icon i:nth-child(2) { transform: translateX(0); transition-delay: 0.08s; }
 .pr-plan--pro { border-right: 0; }
-.pr-plan--featured { justify-content: space-between; gap: 3.9rem; border-top: 1px solid var(--lime); }
 .pr-plan__top { display: flex; flex-direction: column; gap: 3.2rem; }
 .pr-plan__head { display: flex; flex-direction: column; gap: 1.2rem; }
 .pr-plan__name { font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: #fff; }
-.pr-plan--featured .pr-plan__name { color: var(--lime); }
 .pr-plan__price { display: flex; align-items: baseline; gap: 0.8rem; white-space: nowrap; }
 .pr-plan__price b { font: 400 5.2rem/5.7rem var(--f-sans); letter-spacing: -0.208rem; color: #fff; }
 .pr-plan__price span { font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }

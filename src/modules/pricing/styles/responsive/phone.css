@@ -6,7 +6,6 @@
   /* plans one under another */
   .pr-plans__list { grid-template-columns: minmax(0, 1fr); }
   .pr-plan { border-right: 0; border-bottom: 1px solid var(--line-soft); }
-  .pr-plan--featured { border-top: 1px solid var(--lime); }
   .pr-plan--pro { border-bottom: 0; }
   .pr-plan--pro .pr-plan__top { flex-direction: column; gap: 3.2rem; }
   .pr-plan--pro .pr-plan__head { width: auto; }
