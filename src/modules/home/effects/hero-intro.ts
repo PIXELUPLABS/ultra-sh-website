@@ -10,7 +10,7 @@ const FONT_WAIT = 1500;
 /**
  * The hero's intro as the page first opens, after /home-2's (modules/home-classic/effects/hero/hero-intro.ts):
  * the headline rises out of its mask word by word, the lime strip at the right draws down, and the mono
- * labels (the trust and status lines) decode. Until the fonts are in these wait hidden (html.is-loading,
+ * labels (the trust and status lines) and the install command decode. Until the fonts are in these wait hidden (html.is-loading,
  * styles/sections/hero.css), so nothing shows and then jumps. With reduced motion the hero shows as it is.
  */
 export function initHeroIntro(scope: EffectScope): void {
@@ -24,11 +24,18 @@ export function initHeroIntro(scope: EffectScope): void {
   const { words, revert } = splitWords(title);
   scope.add(revert);
   const labels = [...hero.querySelectorAll<HTMLElement>(".hp-hero__trust .hp-mono-lines span, .hp-hero__status span")];
+  const command = hero.querySelector<HTMLElement>("[data-install-command]");
   labels.forEach((el) => {
     el.dataset.originalText ??= el.textContent ?? "";
     el.textContent = " ";
   });
-  scope.add(() => labels.forEach((el) => {
+  // the install command keeps its line (a no-break space) until it morphs in
+  const decoded = command ? [command, ...labels] : labels;
+  if (command) {
+    command.dataset.originalText ??= command.textContent ?? "";
+    command.textContent = "\u00a0";
+  }
+  scope.add(() => decoded.forEach((el) => {
     el.textContent = el.dataset.originalText ?? el.textContent;
     delete el.dataset.originalText;
   }));
@@ -36,6 +43,7 @@ export function initHeroIntro(scope: EffectScope): void {
   tl.fromTo(words, { yPercent: 115 }, { yPercent: 0, duration: 1.4, stagger: 0.04 }, 0.1);
   if (strip) tl.fromTo(strip, { scaleY: 0, transformOrigin: "50% 0%" }, { scaleY: 1, duration: 1.2, ease: "expo.inOut" }, 0.15);
   tl.add(scope.safe(() => labels.forEach((el, i) => scrambleIn(scope, el, i * 0.12))), 0.5);
+  if (command) tl.add(scope.safe(() => scrambleIn(scope, command)), 0.35);
   tl.progress(0).pause(); // render the start pose now
 
   let started = false;

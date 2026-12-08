@@ -22,7 +22,7 @@
 /* the intro (effects/hero-intro.ts): while the fonts load these wait hidden, so they don't show and then jump
    into their start pose; the rest of the hero shows at once */
 @media (prefers-reduced-motion: no-preference) {
-  html.is-loading :is(.hp-hero__title, .hp-hero__strip, .hp-hero__trust .hp-mono-lines, .hp-hero__status) { visibility: hidden; }
+  html.is-loading :is(.hp-hero__title, .hp-hero__strip, .hp-hero__trust .hp-mono-lines, .hp-hero__status, [data-install-command]) { visibility: hidden; }
 }
 .hp-hero__strip { position: absolute; left: 141.6rem; top: -0.2rem; width: 2.4rem; height: 54.4rem; background: #dcff00; }
 
