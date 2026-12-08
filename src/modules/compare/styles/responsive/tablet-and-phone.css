@@ -13,6 +13,7 @@
   .cp-band::after { display: none; }
   .cp-band__art { --art-top: -30rem; left: -36rem; }
   .cp-band__grad { left: 0; width: 100%; background: linear-gradient(to right, #010101 0%, rgba(1, 1, 1, 0) 60%); }
+  .cp-band__status { left: 1.2rem; }
   /* figures: the empty lead column (spacing) goes; three across */
   .cp-stats__lead { display: none; }
   .cp-stat, .cp-stat:nth-child(2) { flex: 1; width: auto; min-width: 0; gap: 3.2rem; }

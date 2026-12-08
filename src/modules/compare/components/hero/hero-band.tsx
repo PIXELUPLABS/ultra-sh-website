@@ -2,12 +2,14 @@ import { preload } from "react-dom";
 import { BleedImage } from "@/components/ui/bleed-image";
 import { GlyphField } from "@/components/ui/glyph-field";
 import { img } from "@/lib/utils/asset";
+import { HERO } from "../../data/hero";
 
 /**
  * The band under the headline: the CTA's glyph artwork (its images, shade, fade and glow), drawn wider and
  * faded in from the left. The two pictures are stretched to their boxes, as drawn, so they are backgrounds
  * rather than <img>s (preloaded: they are in the first screen). Once the page runs, a live glyph field takes
- * their place, moving like the one behind the home page's CTA, with the home hero's hover.
+ * their place, moving like the one behind the home page's CTA, with the home hero's hover. A sandbox
+ * readout sits at its top left.
  */
 export function HeroBand() {
   preload(img("cta-bg-3.webp"), { as: "image", fetchPriority: "high" });
@@ -38,6 +40,13 @@ export function HeroBand() {
         </span>
       </div>
       <span className="cp-band__grad"></span>
+      {/* the sandbox's readout at the band's top left, as the home hero's status: decodes in with the hero
+          and morphs again when the pointer comes onto the band (effects/hero-intro.ts) */}
+      <p className="cp-band__status">
+        {HERO.status.map((l) => (
+          <span key={l}>{l}</span>
+        ))}
+      </p>
     </div>
   );
 }
