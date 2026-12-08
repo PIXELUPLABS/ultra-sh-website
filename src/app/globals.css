@@ -69,6 +69,15 @@
 @import "../modules/pricing/styles/sections/compare.css";
 @import "../modules/pricing/styles/sections/sizes.css";
 @import "../modules/pricing/styles/sections/balance.css";
+/* ultra vs e2b sections, top to bottom */
+@import "../modules/compare-e2b/styles/sections/shared.css";
+@import "../modules/compare-e2b/styles/sections/hero.css";
+@import "../modules/compare-e2b/styles/sections/out.css";
+@import "../modules/compare-e2b/styles/sections/companies.css";
+@import "../modules/compare-e2b/styles/sections/tables.css";
+@import "../modules/compare-e2b/styles/sections/performance.css";
+@import "../modules/compare-e2b/styles/sections/choose.css";
+@import "../modules/compare-e2b/styles/sections/questions.css";
 
 /* breakpoints */
 @import "../styles/responsive.css";
@@ -83,6 +92,8 @@
 @import "../modules/compare/styles/responsive/phone.css";
 @import "../modules/pricing/styles/responsive/tablet-and-phone.css";
 @import "../modules/pricing/styles/responsive/phone.css";
+@import "../modules/compare-e2b/styles/responsive/tablet-and-phone.css";
+@import "../modules/compare-e2b/styles/responsive/phone.css";
 @import "../modules/home/styles/responsive/tablet-and-phone.css";
 @import "../modules/home/styles/responsive/phone.css";
 /* the first home page (/home-2), scoped to .home-classic */

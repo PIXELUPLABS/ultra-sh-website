@@ -11,3 +11,8 @@
 /* hovered, only the arrow moves: it turns from up-right to pointing straight right */
 .cp-prov__card img { flex: none; width: 2rem; height: 2rem; transition: transform 0.45s var(--ease-io); }
 .cp-prov__card:hover img { transform: rotate(45deg); }
+/* a provider with its own comparison page: the whole card is its link */
+.cp-prov__card { position: relative; }
+.cp-prov__link::after { content: ""; position: absolute; inset: 0; }
+.cp-prov__link:focus-visible { outline: none; }
+.cp-prov__card:has(.cp-prov__link:focus-visible) { outline: 2px solid #0a0a0a; outline-offset: -2px; }

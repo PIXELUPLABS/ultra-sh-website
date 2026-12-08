@@ -1,0 +1,43 @@
+/* ---------- ultra vs e2b: 08 questions (cream) ---------- */
+.ve-questions { padding-bottom: 8.4rem; }
+.ve-faq { list-style: none; border: 1px solid rgba(10, 10, 10, 0.12); border-top: 0; border-bottom: 0; }
+.ve-faq__item { display: flex; border-bottom: 1px solid rgba(10, 10, 10, 0.12); }
+.ve-faq__num { flex: none; width: 34.8rem; padding: 3.2rem 1.2rem; border-right: 1px solid rgba(10, 10, 10, 0.12); font: 400 1.2rem/normal var(--f-mono); color: rgba(10, 10, 10, 0.5); }
+.ve-faq__body { flex: 1; min-width: 0; padding: 2.8rem 1.2rem 3.2rem; }
+.ve-faq__q button {
+  position: relative; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 2.4rem;
+  padding: 0; border: 0; background: none; cursor: pointer; text-align: left;
+  font: 500 2rem/1.3 var(--f-sans); letter-spacing: -0.06rem; color: #0a0a0a;
+}
+/* the whole row's height answers the tap (44px or more) */
+.ve-faq__q button::after { content: ""; position: absolute; inset: -2.8rem -1.2rem -3.2rem; }
+.ve-faq__q button:focus-visible { outline: 2px solid #0a0a0a; outline-offset: 4px; }
+/* plus / minus: the upright bar turns flat as the answer opens */
+.ve-faq__icon { position: relative; flex: none; width: 2rem; height: 2rem; }
+.ve-faq__icon::before, .ve-faq__icon::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 1.167rem; height: 0.167rem; margin: -0.0835rem 0 0 -0.5835rem;
+  background: #0a0a0a; transition: transform 0.45s var(--ease-io);
+}
+.ve-faq__icon::after { transform: rotate(90deg); }
+.is-open .ve-faq__icon::after { transform: rotate(0deg); }
+/* the answer slides open (its row's height eases between 0 and its own) */
+.ve-faq__a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.5s var(--ease-io); }
+.ve-faq__a > div { overflow: hidden; }
+.is-open .ve-faq__a { grid-template-rows: 1fr; }
+.ve-faq__a p {
+  max-width: 64rem; padding-top: 1.2rem; font: 400 1.6rem/1.3 var(--f-sans); letter-spacing: -0.016rem; color: rgba(10, 10, 10, 0.65);
+  opacity: 0; transition: opacity 0.4s var(--ease-out);
+}
+.is-open .ve-faq__a p { opacity: 1; transition-delay: 0.1s; }
+.ve-faq__q button:hover { color: #3a3a3a; }
+
+/* more comparisons: three to a row, the arrow turning on hover (as /compare's providers) */
+.ve-more { flex: 1; min-width: 0; display: grid; grid-template-columns: 34.7rem 34.8rem minmax(0, 1fr); list-style: none; }
+.ve-more__card { display: flex; align-items: flex-start; justify-content: space-between; gap: 1.2rem; padding: 2.8rem 1.2rem; border-bottom: 1px solid rgba(10, 10, 10, 0.12); }
+.ve-more__card:not(:nth-child(3n)) { border-right: 1px solid rgba(10, 10, 10, 0.12); }
+.ve-more__card:nth-last-child(-n + 3) { border-bottom: 0; }
+.ve-more__copy { display: flex; flex-direction: column; gap: 0.6rem; min-width: 0; }
+.ve-more__title { font: 500 2rem/1.3 var(--f-sans); letter-spacing: -0.06rem; color: #0a0a0a; }
+.ve-more__text { font: 400 1.4rem/1.3 var(--f-sans); letter-spacing: -0.014rem; color: rgba(10, 10, 10, 0.6); }
+.ve-more__card img { flex: none; width: 2rem; height: 2rem; transition: transform 0.45s var(--ease-io); }
+.ve-more__card:hover img { transform: rotate(45deg); }

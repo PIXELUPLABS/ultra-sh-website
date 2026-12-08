@@ -1,0 +1,42 @@
+/* ---------- ultra vs e2b: 04 key features (cream) and 06 the four scenarios (black): side-by-side tables ---------- */
+.ve-breakdown { padding-bottom: 8.4rem; }
+.ve-scen { padding-bottom: 0; }
+.ve-table-frame { border: 1px solid var(--line-soft); border-top: 0; }
+.ve-table-frame--light { border-color: rgba(10, 10, 10, 0.12); }
+.ve-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.ve-table__first { width: 34.7rem; }
+.ve-table__mid { width: 52.1rem; }
+.ve-table th, .ve-table td { padding: 1.6rem 1.2rem; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--line-soft); }
+.ve-table th:not(:last-child), .ve-table td:not(:last-child) { border-right: 1px solid var(--line-soft); }
+.ve-table tbody tr:last-child > * { border-bottom: 0; }
+.ve-table thead th { font: 500 1.6rem/1.3 var(--f-sans); letter-spacing: -0.032rem; color: #fff; }
+.ve-table thead th.ve-mono { font: 400 1.2rem/normal var(--f-mono); letter-spacing: 0; color: rgba(255, 255, 255, 0.5); }
+.ve-table thead .ve-table__ours { background: var(--lime); color: #0a0a0a; }
+.ve-table tbody th { font: 500 1.6rem/1.3 var(--f-sans); letter-spacing: -0.032rem; color: #fff; }
+.ve-table tbody td { font: 400 1.6rem/1.3 var(--f-sans); letter-spacing: -0.016rem; color: rgba(255, 255, 255, 0.75); }
+.ve-table tbody .ve-table__ours { background: rgba(208, 239, 14, 0.14); }
+/* rows tint on hover, as the pricing page's sizes rows do */
+.ve-table tbody tr { transition: background-color 0.3s var(--ease-out); }
+
+/* on cream */
+.ve-table--features th, .ve-table--features td { border-color: rgba(10, 10, 10, 0.12); }
+.ve-table--features thead th { color: #0a0a0a; }
+.ve-table--features thead th.ve-mono { color: rgba(10, 10, 10, 0.5); }
+.ve-table--features tbody th { color: #0a0a0a; }
+.ve-table--features tbody td { color: rgba(10, 10, 10, 0.75); }
+.ve-table--features tbody .ve-table__ours { color: #0a0a0a; }
+.ve-table--features tbody tr:hover { background-color: rgba(165, 186, 33, 0.25); }
+.ve-table--features thead th { height: 5.3rem; }
+.ve-table--features tbody th, .ve-table--features tbody td { height: 5.4rem; }
+
+/* the scenarios: each bill in large figures */
+.ve-table--scen tbody th, .ve-table--scen tbody td { padding-top: 2.4rem; padding-bottom: 2.4rem; }
+.ve-table--scen td b { display: block; font: 500 3.2rem/1.2 var(--f-sans); letter-spacing: -0.16rem; color: rgba(255, 255, 255, 0.75); white-space: nowrap; }
+.ve-table--scen td.ve-table__ours b { color: #fff; }
+.ve-table--scen td .ve-mono { display: block; margin-top: 0.4rem; }
+.ve-table--scen thead th { height: 5.3rem; }
+.ve-table--scen tbody tr:hover { background-color: rgba(255, 255, 255, 0.04); }
+/* Figma's line boxes: the bills 38px, their notes 16px */
+.ve-table--scen td b { line-height: 3.8rem; }
+.ve-table--scen td .ve-mono { line-height: 1.6rem; }
+.ve-table thead th.ve-mono { vertical-align: top; }

@@ -1,0 +1,29 @@
+/* ultra vs e2b on phones: everything one column; the feature table scrolls sideways with its first column pinned */
+@media (max-width: 600px) {
+  .ve-glance__col, .ve-glance__col:nth-child(3), .ve-glance__col:last-child { flex: 0 0 100%; border-right: 0; }
+  .ve-glance__col:not(:last-child) { border-bottom: 1px solid var(--line-soft); }
+  .ve-glance__row { flex-direction: row; align-items: center; gap: 1.2rem; }
+
+  .ve-out__cards, .ve-pair { flex-direction: column; }
+  .ve-out__card, .ve-out__card:nth-child(2), .ve-out__card:last-child { flex: none; min-height: 0; gap: 4rem; border-right: 0; }
+  .ve-out__card:not(:last-child) { border-bottom: 1px solid rgba(10, 10, 10, 0.12); }
+  .ve-pair > :first-child { flex: none; border-right: 0; border-bottom: 1px solid var(--line-soft); }
+  .ve-pair > :last-child { flex: none; }
+  .ve-profile__row { flex-direction: row; gap: 1.2rem; }
+  .ve-profile__row dt { flex: none; width: 11rem; }
+
+  .ve-table-frame--light { overflow-x: auto; }
+  .ve-table--features { width: 60rem; }
+  .ve-table--features th:first-child { position: sticky; left: 0; z-index: 1; background: var(--cream); }
+  .ve-table--features thead th:first-child { background: var(--cream); }
+  .ve-table--scen td b { font-size: 2rem; letter-spacing: -0.08rem; }
+  .ve-table--scen td .ve-mono { font-size: 1rem; }
+
+  .ve-faq__num { width: 4.4rem; padding: 2.4rem 0.8rem; }
+  .ve-faq__q button { font-size: 1.6rem; gap: 1.2rem; }
+  .ve-faq__a p { font-size: 1.4rem; }
+
+  .ve-more { grid-template-columns: minmax(0, 1fr); }
+  .ve-more__card, .ve-more__card:nth-child(odd), .ve-more__card:nth-last-child(-n + 2) { border-right: 0; border-bottom: 1px solid rgba(10, 10, 10, 0.12); }
+  .ve-more__card:last-child { border-bottom: 0; }
+}

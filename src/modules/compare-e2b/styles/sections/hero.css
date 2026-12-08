@@ -1,0 +1,34 @@
+/* ---------- ultra vs e2b: 01 hero ---------- */
+.ve-hero { position: relative; padding-bottom: 12rem; }
+/* the nav's bottom line is this frame's top edge */
+main .ve-hero .split-head { border-top: 0; min-height: 34rem; }
+.ve-hero__title { font-size: 6rem; line-height: 1.2; letter-spacing: -0.24rem; white-space: nowrap; pointer-events: none; }
+/* the contact hero's glyph pattern (modules/contact/components/hero/hero-art.tsx), as placed here */
+.ve-hero .c-hero__art { left: 42rem; top: 11.043rem; }
+
+/* at a glance: the lead, then three columns of Ultra over E2B */
+.ve-glance { display: flex; border: 1px solid var(--line-soft); border-top: 0; }
+.ve-glance__lead {
+  flex: none; width: 34.8rem; display: flex; flex-direction: column; justify-content: space-between; gap: 2.4rem;
+  padding: 2rem 1.2rem; border-right: 1px solid var(--line-soft);
+}
+.ve-glance__note { font: 400 1.4rem/1.3 var(--f-sans); letter-spacing: -0.014rem; color: rgba(255, 255, 255, 0.6); }
+.ve-glance__col { flex: none; width: 34.7rem; min-width: 0; display: flex; flex-direction: column; gap: 4rem; padding: 2rem 1.2rem; border-right: 1px solid var(--line-soft); }
+.ve-glance__col:nth-child(3) { width: 34.8rem; }
+.ve-glance__col:last-child { flex: 1; width: auto; border-right: 0; }
+.ve-glance__rows { display: flex; flex-direction: column; margin: 0; }
+.ve-glance__row { display: flex; align-items: center; gap: 1.2rem; padding: 1.2rem 0; line-height: 1.3; }
+.ve-glance__row + .ve-glance__row { border-top: 1px solid var(--line-soft); }
+.ve-glance__row dt { flex: none; width: 4.4rem; font: 400 1.4rem/1.3 var(--f-sans); letter-spacing: -0.014rem; color: rgba(255, 255, 255, 0.8); }
+.ve-glance__row dd { flex: 1; min-width: 0; margin: 0; font: 500 2rem/1.3 var(--f-sans); letter-spacing: -0.06rem; color: rgba(255, 255, 255, 0.6); }
+.ve-glance__row--ours dt { color: var(--lime); }
+.ve-glance__row--ours dd { color: #fff; }
+.ve-glance__col { transition: background-color 0.5s var(--ease-out); }
+.ve-glance__col:hover { background-color: rgba(255, 255, 255, 0.025); }
+
+/* the intro (effects/hero-intro.ts): while the fonts load these wait hidden, so they don't show and then jump
+   into their start pose */
+@media (prefers-reduced-motion: no-preference) {
+  html.is-loading .ve-hero :is(.ve-hero__title, .eyebrow > span, [data-glance-label], .ve-glance__note, [data-figure]) { visibility: hidden; }
+}
+.ve-hero__title { width: 100%; }

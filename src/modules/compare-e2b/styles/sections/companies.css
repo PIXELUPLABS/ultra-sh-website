@@ -1,0 +1,16 @@
+/* ---------- ultra vs e2b: 03 the companies (black, between cream notches) ---------- */
+.ve-companies { padding-top: 8.4rem; padding-bottom: 12rem; }
+.ve-profile { display: flex; flex-direction: column; gap: 3.2rem; padding: 4rem 1.2rem; }
+.ve-profile__head { display: flex; flex-direction: column; gap: 1.2rem; }
+.ve-profile__name { display: flex; align-items: center; gap: 1.2rem; font: 500 3.2rem/1.2 var(--f-sans); letter-spacing: -0.16rem; color: #fff; }
+.ve-profile--ours .ve-profile__name::before { content: ""; flex: none; width: 0.8rem; height: 0.8rem; background: var(--lime); transition: transform 0.7s var(--ease-io); }
+.ve-profile--ours:hover .ve-profile__name::before { transform: rotate(90deg); }
+.ve-profile__text { font: 400 1.6rem/1.3 var(--f-sans); letter-spacing: -0.016rem; color: rgba(255, 255, 255, 0.6); }
+.ve-profile__list { margin: 0; border-bottom: 1px solid var(--line-soft); }
+.ve-profile__row { display: flex; align-items: flex-start; gap: 1.6rem; padding: 1.6rem 0; border-top: 1px solid var(--line-soft); }
+.ve-profile__row dt { flex: none; width: 15rem; }
+.ve-profile__row dd { flex: 1; min-width: 0; margin: 0; font: 400 1.6rem/1.3 var(--f-sans); letter-spacing: -0.016rem; color: #fff; }
+.ve-profile__row dt { transition: color 0.3s var(--ease-out); }
+.ve-profile__row:hover dt { color: var(--lime); }
+/* Figma sets these lines at 21px (16px × 1.3, rounded) */
+.ve-profile__row dd { line-height: 2.1rem; }

@@ -1,0 +1,35 @@
+/* ---------- ultra vs e2b: pieces shared by its sections (Figma 2503:1140) ---------- */
+.ve-light { position: relative; background: var(--cream); color: #0a0a0a; }
+.ve-dark { position: relative; }
+.ve-title { width: 100%; font-size: 5.2rem; line-height: 1.2; letter-spacing: -0.208rem; }
+/* every head: 34rem with its lines, the lead and headline 2rem in from top and bottom */
+.ve-hero .split-head, .ve-out .split-head, .ve-companies .split-head, .ve-breakdown .split-head,
+.ve-perf .split-head, .ve-scen .split-head, .ve-choose .split-head, .ve-questions .split-head { min-height: 34rem; }
+main .ve-hero .split-head__lead, main .ve-out .split-head__lead, main .ve-companies .split-head__lead, main .ve-breakdown .split-head__lead,
+main .ve-perf .split-head__lead, main .ve-scen .split-head__lead, main .ve-choose .split-head__lead, main .ve-questions .split-head__lead { padding: 2rem 1.2rem; }
+main .ve-hero .split-head__title, main .ve-out .split-head__title, main .ve-companies .split-head__title, main .ve-breakdown .split-head__title,
+main .ve-perf .split-head__title, main .ve-scen .split-head__title, main .ve-choose .split-head__title, main .ve-questions .split-head__title { padding: 2rem 6rem 2rem 4rem; }
+.ve-hero .split-head__text, .ve-out .split-head__text, .ve-companies .split-head__text, .ve-breakdown .split-head__text,
+.ve-perf .split-head__text, .ve-scen .split-head__text, .ve-choose .split-head__text, .ve-questions .split-head__text { width: auto; }
+
+.ve-mono { font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
+.ve-light .ve-mono { color: rgba(10, 10, 10, 0.5); }
+/* a mono label after the home cards' node icon (overhanging its line, so nothing moves), a quarter turn while its card is hovered */
+.ve-icon-label { display: flex; align-items: center; gap: 0.8rem; white-space: nowrap; }
+.ve-icon-label img, .ve-node { flex: none; width: 2.532rem; height: 2.532rem; transition: transform 0.7s var(--ease-io); }
+[data-card]:hover .ve-icon-label img { transform: rotate(90deg); }
+
+/* a body row under a head: a lead column beside the content, framed in lines */
+.ve-row { display: flex; border: 1px solid var(--line-soft); border-top: 0; }
+.ve-row--light { border-color: rgba(10, 10, 10, 0.12); }
+.ve-lead {
+  flex: none; width: 34.8rem; display: flex; flex-direction: column; justify-content: space-between; gap: 2.4rem;
+  padding: 2rem 1.2rem; border-right: 1px solid var(--line-soft);
+}
+.ve-row--light .ve-lead { border-right-color: rgba(10, 10, 10, 0.12); }
+.ve-lead--deep { justify-content: flex-start; padding-top: 4rem; padding-bottom: 4rem; }
+/* two columns after the lead: Ultra's 52.1rem, the other's the rest */
+.ve-pair { flex: 1; min-width: 0; display: flex; }
+.ve-pair > * { min-width: 0; }
+.ve-pair > :first-child { flex: none; width: 52.1rem; border-right: 1px solid var(--line-soft); }
+.ve-pair > :last-child { flex: 1; }

@@ -1,0 +1,68 @@
+/* ultra vs e2b below 900px (no tablet or phone design: derived by the rules in CLAUDE.md). Heads and lead
+   columns stack; the at-a-glance columns, the three reasons and the pairs stay side by side on tablet; the
+   tables fit with their first column at 30% */
+@media (max-width: 900px) {
+  .ve-hero .split-head, .ve-out .split-head, .ve-companies .split-head, .ve-breakdown .split-head,
+  .ve-perf .split-head, .ve-scen .split-head, .ve-choose .split-head, .ve-questions .split-head { min-height: 0; }
+  main .ve-hero .split-head { min-height: 0; }
+  main .ve-hero .split-head__lead, main .ve-out .split-head__lead, main .ve-companies .split-head__lead, main .ve-breakdown .split-head__lead,
+  main .ve-perf .split-head__lead, main .ve-scen .split-head__lead, main .ve-choose .split-head__lead, main .ve-questions .split-head__lead { padding: 4rem 1.2rem 1.2rem; }
+  main .ve-hero .split-head__title, main .ve-out .split-head__title, main .ve-companies .split-head__title, main .ve-breakdown .split-head__title,
+  main .ve-perf .split-head__title, main .ve-scen .split-head__title, main .ve-choose .split-head__title, main .ve-questions .split-head__title { padding: 1.2rem 1.2rem 4rem; }
+  .ve-title { width: auto; }
+  .ve-hero__title { white-space: normal; }
+  .ve-hero .split-head__title { min-height: 16rem; }
+  .ve-hero .c-hero__art { left: auto; right: -6rem; top: -4rem; }
+  .ve-hero, .ve-companies, .ve-perf, .ve-choose { padding-bottom: 9.6rem; }
+  .ve-companies, .ve-perf, .ve-choose { padding-top: 6rem; }
+  .ve-out, .ve-breakdown, .ve-questions { padding-bottom: 6rem; }
+  .ve-perf .split-head__title { overflow: hidden; }
+
+  /* rows: the lead above its content */
+  .ve-row, .ve-glance { flex-wrap: wrap; }
+  .ve-lead, .ve-glance__lead { flex: 0 0 100%; width: auto; padding: 2.4rem 1.2rem; border-right: 0; border-bottom: 1px solid var(--line-soft); }
+  .ve-row--light .ve-lead { border-bottom-color: rgba(10, 10, 10, 0.12); }
+  .ve-lead:has(> :only-child) { padding-bottom: 1.6rem; }
+  .ve-lead--deep { padding-top: 2.4rem; padding-bottom: 1.6rem; }
+  .ve-pair, .ve-out__cards, .ve-more { flex: 0 0 100%; }
+
+  /* at a glance: three across */
+  .ve-glance__col, .ve-glance__col:nth-child(3), .ve-glance__col:last-child { flex: 1 1 0; width: auto; gap: 2.4rem; }
+  .ve-glance__col:last-child { border-right: 0; }
+  .ve-glance__row { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+  .ve-glance__row dd { font-size: 1.8rem; }
+
+  /* the three reasons: three across */
+  .ve-out__card, .ve-out__card:nth-child(2), .ve-out__card:last-child { flex: 1 1 0; width: auto; min-height: 24rem; }
+  .ve-out__text { font-size: 1.4rem; }
+
+  /* pairs: side by side, halves */
+  .ve-pair > :first-child { flex: 1 1 0; width: auto; }
+  .ve-pair > :last-child { flex: 1 1 0; }
+  .ve-profile, .ve-pick { gap: 2.4rem; padding: 2.4rem 1.2rem; }
+  .ve-profile__name, .ve-pick__title { font-size: 2.6rem; letter-spacing: -0.13rem; }
+  .ve-profile__row { flex-direction: column; gap: 0.6rem; padding: 1.2rem 0; }
+  .ve-profile__row dt { width: auto; }
+  .ve-run { gap: 4rem; }
+  .ve-run__figure b { font-size: 4rem; letter-spacing: -0.16rem; }
+
+  /* tables: they fit, the first column at 30% */
+  .ve-table__first { width: 30%; }
+  .ve-table__mid { width: 35%; }
+  .ve-table th, .ve-table td { padding: 1.2rem; font-size: 1.4rem; }
+  .ve-table--features thead th, .ve-table--features tbody th, .ve-table--features tbody td, .ve-table--scen thead th { height: auto; }
+  .ve-table--scen tbody th, .ve-table--scen tbody td { padding-top: 1.6rem; padding-bottom: 1.6rem; }
+  .ve-table--scen td b { font-size: 2.6rem; letter-spacing: -0.13rem; line-height: 1.2; }
+
+  /* questions: the number stays a narrow column beside its question */
+  .ve-faq__num { width: 6rem; padding: 2.4rem 1.2rem; }
+  .ve-faq__body { padding: 2rem 1.2rem 2.4rem; }
+  .ve-faq__q button { font-size: 1.8rem; }
+  .ve-faq__q button::after { inset: -2rem -1.2rem -2.4rem; }
+
+  /* more comparisons: two to a row */
+  .ve-more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ve-more__card, .ve-more__card:nth-last-child(-n + 3) { border-bottom: 1px solid rgba(10, 10, 10, 0.12); border-right: 0; }
+  .ve-more__card:nth-child(odd) { border-right: 1px solid rgba(10, 10, 10, 0.12); }
+  .ve-more__card:nth-last-child(-n + 2) { border-bottom: 0; }
+}
