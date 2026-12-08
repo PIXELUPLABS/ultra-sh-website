@@ -36,7 +36,7 @@ export function DifferenceSection() {
               <span>{row.dim}</span>
             </h3>
             <div className="hp-diff__foot">
-              <p className="hp-diff__text">{row.text}</p>
+              <p className="hp-diff__text" data-fill-until=".hp-diff__row">{row.text}</p>
               <ScrambleButton variant="light" size="sm" href={route(row.learnMore.href)} label="Learn more" srContext={row.learnMore.context} className="hp-diff__btn" />
             </div>
           </div>

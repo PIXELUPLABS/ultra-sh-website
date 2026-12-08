@@ -24,6 +24,26 @@ const APPEAR_TEXT = ".eyebrow > span, [data-scramble-text]";
 /** How faint a letter starts (opacity of its own colour). */
 const FAINT = 0.2;
 
+/**
+ * Where a paragraph's fill runs. By default from its top at 70% of the screen to its bottom at 30%. A
+ * paragraph inside a card that sticks and is then covered ([data-fill-until] names the card) fills from
+ * when it comes into view to when its card reaches its sticking point, so it is complete before the next
+ * card slides over it; when the card isn't sticking (small screens), it ends at the card's bottom at 30%.
+ */
+function fillRange(el: HTMLElement): ScrollTrigger.Vars {
+  const card = el.dataset.fillUntil ? el.closest<HTMLElement>(el.dataset.fillUntil) : null;
+  if (!card) return { trigger: el, start: "top 70%", end: "clamp(bottom 30%)", scrub: true };
+  const sticky = () => getComputedStyle(card).position === "sticky";
+  return {
+    trigger: el,
+    endTrigger: card,
+    start: () => (sticky() ? "top bottom" : "top 70%"),
+    end: () => (sticky() ? `top ${parseFloat(getComputedStyle(card).top) || 0}px` : "clamp(bottom 30%)"),
+    scrub: true,
+    invalidateOnRefresh: true,
+  };
+}
+
 const inHero = (el: Element) => !!el.closest("main > section:first-of-type");
 
 export function initTextReveals(scope: EffectScope): void {
@@ -34,16 +54,9 @@ export function initTextReveals(scope: EffectScope): void {
     // words keep their letters together, so the text wraps exactly as before
     const split = SplitText.create(el, { type: "words, chars", wordsClass: "fill-w", charsClass: "fill-c" });
     scope.add(() => split.revert());
-    gsap.fromTo(
-      split.chars,
-      { opacity: FAINT },
-      {
-        opacity: 1,
-        ease: "none",
-        stagger: 0.02,
-        scrollTrigger: { trigger: el, start: "top 70%", end: "clamp(bottom 30%)", scrub: true },
-      },
-    );
+    // the faint start set first (a fromTo whose range is computed doesn't render its start until it begins)
+    gsap.set(split.chars, { opacity: FAINT });
+    gsap.to(split.chars, { opacity: 1, ease: "none", stagger: 0.02, scrollTrigger: fillRange(el) });
   });
 
   document.querySelectorAll<HTMLElement>(APPEAR_TEXT).forEach((el) => {
