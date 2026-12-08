@@ -1,12 +1,9 @@
 /* ---------- home: the difference rows' illustrations (components/difference/difference-art.tsx) ----------
    They assemble (the base and board first, then the parts drop onto it, the lime part last of them, the
-   guide lines rise and the top part lowers into place, and the callouts draw out to their labels), then
-   idle: the top part floats (its guide lines and callout with it), signals
-   run along the traces, lights blink and a pulse runs down the uplink cables. Shared parts:
+   guide lines rise and the top part lowers into place), then play like the /home-2 problem cards
+   (lib/effects/iso-live.ts: the top part lifts, a scan light sweeps the board, the callouts show on hover)
+   while signals run along the traces, lights blink and a pulse runs down the uplink cables. Shared parts:
    styles/components/iso-art.css. */
-.iso-wrap--cpu { --g: 1.078; }       /* the guide lines' stretch as the top part floats 8 units: (length + 8) / length */
-.iso-wrap--network { --g: 1.154; }
-.iso-wrap--hardware { --g: 1.066; }
 
 @media (prefers-reduced-motion: no-preference) {
   /* assembling */
@@ -22,15 +19,8 @@
   .hp-diff .is-in .iso-chip--left { animation-delay: 0.9s; }
   .hp-diff .is-in .iso-core { animation: iso-drop-high 0.95s var(--ease-back) 1s both; }
   .hp-diff .is-in .iso-cables { animation: iso-fade 0.6s ease 1.35s both; }
-  .hp-diff .is-in .iso-guides { animation: iso-grow 0.6s var(--ease-out) 1.35s both, iso-stretch 5s ease-in-out 2.6s infinite; }
-  .hp-diff .is-in .iso-lid { animation: iso-lower 1s var(--ease-out) 1.25s both, iso-float 5s ease-in-out 2.6s infinite; }
-  .hp-diff .is-in .iso-callout--lid { animation: iso-float 5s ease-in-out 2.6s infinite; }
-  .hp-diff .is-in .iso-callout__line { animation: iso-draw 0.7s var(--ease-out) 1.9s both; }
-  .hp-diff .is-in .iso-callout__dot { animation: iso-pop 0.4s var(--ease-back) 1.85s both; }
-  .hp-diff .is-in .iso-callout__dot + .iso-callout__dot { animation-delay: 2.45s; }
-  .hp-diff .is-in .iso-callout__label { animation: iso-fade 0.5s ease 2.5s both; }
-  .hp-diff .is-in .iso-callout + .iso-callout :is(.iso-callout__line, .iso-callout__dot, .iso-callout__label) { animation-delay: 2.15s; }
-  .hp-diff .is-in .iso-callout + .iso-callout .iso-callout__dot + .iso-callout__dot, .hp-diff .is-in .iso-callout + .iso-callout .iso-callout__label { animation-delay: 2.75s; }
+  .hp-diff .is-in .iso-guides { animation: iso-grow 0.6s var(--ease-out) 1.35s both; }
+  .hp-diff .is-in .iso-lid { animation: iso-lower 1s var(--ease-out) 1.25s both; }
 
   /* idling */
   .hp-diff .is-in.iso-wrap--cpu .iso-traces path, .hp-diff .is-in .iso-trail path { animation: iso-signal 3s ease-in-out calc(2.4s + var(--i, 0) * 0.15s) infinite; }

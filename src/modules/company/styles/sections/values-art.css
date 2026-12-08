@@ -1,50 +1,45 @@
 /* ---------- company: the values' isometric illustrations (components/values/value-card.tsx) ----------
    Each assembles once well into view, then idles (shared parts: styles/components/iso-art.css):
    01 dedicated resources: the plate rises, the memory and the lime socket drop in, the CPU cap lowers onto
-      them and then floats, the socket's glow breathing.
+      them, the socket's glow breathing.
    02 predictable pricing: the plate rises, the three usage bars grow up under the lime "flat monthly" lid
       as it lowers, and keep rising and falling beneath it, never through it.
    03 human support: the device rises, the lime chat bubble pops up and its lines type out, again and again;
-      the bubble floats, the person's puck beside it.
-   The callout lines then draw out to their labels, which fade in. */
+      the person's puck beside it.
+   Then each plays like the /home-2 problem cards (lib/effects/iso-live.ts): the top part lifts, a scan
+   light sweeps the plate, and the callouts and their labels show on hover. */
 .co-value__media .iso-wrap { position: absolute; inset: 0; }
 .iso-bar { transform-origin: center bottom; }
 .iso-core--bubble { transform-origin: left bottom; }
 
 @media (prefers-reduced-motion: no-preference) {
   .co-value .iso-wrap.is-armed .iso-type { stroke-dasharray: 1; stroke-dashoffset: 1; }
-  /* the labels wait with the art */
-  .co-value__media:has(.iso-wrap.is-armed:not(.is-in)) .co-value__tag { opacity: 0; }
-  .co-value__media:has(.iso-wrap.is-in) .co-value__tag { animation: iso-fade 0.5s ease 1.75s both; }
-  .co-value__media:has(.iso-wrap.is-in) .co-value__tag:last-child { animation-delay: 2s; }
+  /* the labels (HTML tags beside the art) show with their callouts, on hover */
+  .co-value__media:has(.iso-wrap.is-armed) .co-value__tag { opacity: 0; transition: opacity 0.2s ease; }
+  .co-value__media:has(.iso-wrap.is-callouts) .co-value__tag { opacity: 1; transition: opacity 0.3s ease calc(0.45s + var(--c, 0) * 0.15s); }
 
   /* assembling: all three */
   .co-value .is-in .iso-base { animation: iso-fade 0.8s var(--ease-out) both; }
   .co-value .is-in .iso-board { animation: iso-rise 0.9s var(--ease-out) 0.1s both; }
   .co-value .is-in :is(.iso-trace, .iso-traces) { animation: iso-fade 0.7s ease 0.45s both; }
-  .co-value .is-in .iso-callout__line { animation: iso-draw 0.7s var(--ease-out) 1.35s both; }
-  .co-value .is-in .iso-callout__dot { animation: iso-pop 0.4s var(--ease-back) 1.3s both; }
-  .co-value .is-in .iso-callout + .iso-callout .iso-callout__line { animation-delay: 1.55s; }
-  .co-value .is-in .iso-callout + .iso-callout .iso-callout__dot { animation-delay: 1.5s; }
 
   /* 01 dedicated resources */
   .co-value .is-in .iso-ram { animation: iso-drop 0.8s var(--ease-back) 0.4s both; }
   .co-value .is-in .iso-core { animation: iso-drop-high 0.95s var(--ease-back) 0.6s both; }
   .co-value .is-in .iso-glow { animation: iso-breathe 2.8s ease-in-out 1.6s infinite; }
-  .co-value .is-in .iso-lid { animation: iso-lower 1s var(--ease-out) 0.85s both, iso-float-sm 5s ease-in-out 2.2s infinite; }
+  .co-value .is-in .iso-lid { animation: iso-lower 1s var(--ease-out) 0.85s both; }
 
   /* 02 predictable pricing: the lime lid is this art's iso-core; the bars below it */
   .co-value .is-in .iso-bar { animation: iso-grow 0.8s var(--ease-out) calc(0.35s + var(--i) * 0.12s) both, iso-usage 3.4s ease-in-out calc(2.2s + var(--i) * 0.45s) infinite; }
   .co-value .is-in .iso-chip { animation: iso-drop 0.8s var(--ease-back) 0.7s both; }
   .co-value .is-in .iso-guides { animation: iso-grow 0.6s var(--ease-out) 0.85s both; }
 
-  /* 03 human support: the bubble floats with its glow; its lines type and retype */
-  .co-value .is-in .iso-core--bubble { animation: iso-pop-up 0.9s var(--ease-back) 0.55s both, iso-float-sm 4.6s ease-in-out 2s infinite; }
-  .co-value .is-in .iso-glow:has(+ .iso-core--bubble) { animation: iso-breathe 2.8s ease-in-out 1.6s infinite, iso-float-sm 4.6s ease-in-out 2s infinite; }
+  /* 03 human support: the bubble pops up with its glow; its lines type and retype */
+  .co-value .is-in .iso-core--bubble { animation: iso-pop-up 0.9s var(--ease-back) 0.55s both; }
+  .co-value .is-in .iso-glow:has(+ .iso-core--bubble) { animation: iso-breathe 2.8s ease-in-out 1.6s infinite; }
   .co-value .is-in .iso-type { animation: iso-type 5.2s var(--ease-out) calc(1.05s + var(--i) * 0.3s) infinite both; }
 }
 
-@keyframes iso-float-sm { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
 @keyframes iso-usage { 0%, 100% { scale: 1 1; } 50% { scale: 1 0.8; } }
 @keyframes iso-pop-up { from { opacity: 0; scale: 0.7; translate: 0 10px; } 45% { opacity: 1; } }
 @keyframes iso-type {
@@ -57,7 +52,8 @@
 /* ---------- the network row's illustration: our own network, with DDoS mitigation in line ----------
    The router rises, the lime filter drops onto it and the vented cover lowers over them; the callouts draw
    out to their labels. Then attack traffic (the dashed cubes) keeps drifting into the stack and is dropped
-   there, waves of light run across the filter's cells, the router's ports blink and the cover floats. */
+   there, waves of light run across the filter's cells, the router's ports blink, and it plays like the
+   /home-2 problem cards (lib/effects/iso-live.ts: the cover lifts, a scan light sweeps, callouts on hover). */
 .iso-wrap--net .iso-packet { transform-origin: center; }
 @media (prefers-reduced-motion: no-preference) {
   .co-net .is-in .iso-base { animation: iso-fade 0.8s var(--ease-out) both; }
@@ -65,13 +61,7 @@
   .co-net .is-in .iso-ports { animation: iso-fade 0.7s ease 0.45s both; }
   .co-net .is-in .iso-core { animation: iso-drop-high 0.95s var(--ease-back) 0.6s both; }
   .co-net .is-in .iso-glow { animation: iso-breathe 2.8s ease-in-out 1.6s infinite; }
-  .co-net .is-in .iso-lid { animation: iso-lower 1s var(--ease-out) 0.85s both, iso-float-sm 5s ease-in-out 2.2s infinite; }
-  .co-net .is-in .iso-callout__line { animation: iso-draw 0.7s var(--ease-out) 1.35s both; }
-  .co-net .is-in .iso-callout__dot { animation: iso-pop 0.4s var(--ease-back) 1.3s both; }
-  .co-net .is-in .iso-callout__label { animation: iso-fade 0.5s ease 1.75s both; }
-  .co-net .is-in .iso-callout + .iso-callout .iso-callout__line { animation-delay: 1.55s; }
-  .co-net .is-in .iso-callout + .iso-callout .iso-callout__dot { animation-delay: 1.5s; }
-  .co-net .is-in .iso-callout + .iso-callout .iso-callout__label { animation-delay: 1.95s; }
+  .co-net .is-in .iso-lid { animation: iso-lower 1s var(--ease-out) 0.85s both; }
   /* idling */
   .co-net .is-in .iso-packets { animation: iso-fade 0.6s ease 1s both; }
   .co-net .is-in .iso-packet { animation: iso-attack 3.6s ease-in-out calc(1.6s + var(--i) * 1.2s) infinite both; }
