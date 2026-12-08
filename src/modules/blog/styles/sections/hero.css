@@ -33,3 +33,9 @@
   .b-hero .split-head__title { padding-bottom: 2rem; }
   .b-feat__lead, .b-feat__body { padding-top: 2rem; padding-bottom: 2rem; }
 }
+
+/* the intro (effects/hero-intro.ts): while the fonts load these wait hidden, so they don't show and then jump
+   into their start pose; the rest of the page shows at once */
+@media (prefers-reduced-motion: no-preference) {
+  html.is-loading .b-hero :is(.b-hero__title, .split-head__text, .eyebrow > span, .b-feat__title, .b-feat__text, .b-feat__row dt) { visibility: hidden; }
+}
