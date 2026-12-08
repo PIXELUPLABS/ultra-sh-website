@@ -1,20 +1,11 @@
 import type { ComponentProps } from "react";
 import type { CtaSection } from "./cta-section";
 
-/** The closing call to action on the inner pages (contact, blog): Figma copy; the home page's artwork but one layer. */
+/**
+ * The closing call to action on every page: the Figma "07 CTA" frame (2274:1959), word for word: the
+ * section's own copy and layout (two 400px rows, the headline at the foot of the art column), its artwork
+ * and a "Choose your plan" button to the home page's pricing.
+ */
 export const INNER_PAGE_CTA: ComponentProps<typeof CtaSection> = {
-  eyebrow: "Get started",
-  eyebrowPlain: true,
-  text: "Start on Starter for $0 a month. Top up from $5 and pay per second.",
-  title: (
-    <>
-      Dedicated Sandbox
-      <br />
-      <span className="cta__dim">for Every AI Agent</span>
-    </>
-  ),
-  titleIndent: true,
-  button: { label: "Connect a sandbox", href: "/#pricing" },
-  layout: "wide",
-  art: [{}, { src: "cta-bg-3.webp", className: "cta__img3" }, { src: "cta-bg-contact.webp", className: "cta__img2" }],
+  button: { label: "Choose your plan", href: "/#pricing" },
 };
