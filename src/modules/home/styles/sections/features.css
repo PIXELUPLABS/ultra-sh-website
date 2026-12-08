@@ -33,29 +33,7 @@
   width: 102rem; margin: 2.4rem 1.2rem 0 auto;
   font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: rgba(10, 10, 10, 0.4);
 }
-/* hover, as on the first home page's numbers grid: the card tints, its icon turns a quarter, and a faint
-   glyph field shows through a soft spot that follows the cursor (effects/glyph-hover.ts draws the tiles; on
-   cream the glyphs are dark). Mouse / pen only */
-.hp-feat__card { position: relative; overflow: hidden; transition: background-color 0.5s var(--ease-out); }
-.hp-feat__card > :not(.gglow) { position: relative; }
-.hp-feat__card:hover { background-color: rgba(10, 10, 10, 0.025); }
-.hp-feat__label img { transition: transform 0.7s var(--ease-io); }
-.hp-feat__card:hover .hp-feat__label img { transform: rotate(90deg); }
-.gglow { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.6s ease; }
-.hp-feat__card:hover .gglow { opacity: 1; }
-.gglow i { position: absolute; inset: 0; background-position: 0 0; }
-.gglow__tint { background: radial-gradient(circle 16rem at var(--mx, 75%) var(--my, 22%), rgba(165, 186, 33, 0.07), transparent 70%); }
-.gglow__light, .gglow__heavy { background-size: 11.7rem 11.7rem; }
-/* both tiles share one 1.3rem grid, so the heavy glyphs at the centre hand over to the light ones in place */
-.gglow__light {
-  background-image: var(--glyph-light); opacity: 0.14;
-  -webkit-mask-image: radial-gradient(circle 13rem at var(--mx, 75%) var(--my, 22%), transparent 0, transparent 16%, #000 42%, rgba(0, 0, 0, 0.45) 68%, transparent 100%);
-  mask-image: radial-gradient(circle 13rem at var(--mx, 75%) var(--my, 22%), transparent 0, transparent 16%, #000 42%, rgba(0, 0, 0, 0.45) 68%, transparent 100%);
-}
-.gglow__heavy {
-  background-image: var(--glyph-heavy); opacity: 0.18;
-  -webkit-mask-image: radial-gradient(circle 7rem at var(--mx, 75%) var(--my, 22%), #000 0, #000 30%, transparent 100%);
-  mask-image: radial-gradient(circle 7rem at var(--mx, 75%) var(--my, 22%), #000 0, #000 30%, transparent 100%);
-}
-@media (hover: none) { .gglow { display: none; } }
-@media (prefers-reduced-motion: reduce) { .hp-feat__label img { transition: none; } }
+/* hover (with the lime glow): the text a step darker, as on the why cards */
+.hp-feat__text { transition: color 0.5s var(--ease-out); }
+.hp-feat__card:hover .hp-feat__text { color: rgba(10, 10, 10, 0.75); }
+@media (prefers-reduced-motion: reduce) { .hp-feat__text { transition: none; } }

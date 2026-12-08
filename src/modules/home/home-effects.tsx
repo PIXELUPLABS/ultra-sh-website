@@ -5,11 +5,10 @@ import { initBenchmarkCharts } from "@/lib/effects/benchmark-chart";
 import { initInnerPage } from "@/lib/effects/init-inner-page";
 import { initIsoArt } from "@/lib/effects/iso-art";
 import { initDifferenceCodes, initDifferenceStack } from "./effects/difference-stack";
-import { initGlyphHover } from "./effects/glyph-hover";
 import { initInstallBox } from "./effects/install-box";
 
 /** The home page's behaviour: the shared page start-up, the install box, the chart, the illustrations and the stacking rows (the headline reveals are shared). */
 export function HomeEffects() {
-  useEffect(() => initInnerPage(initInstallBox, initBenchmarkCharts, initIsoArt, initDifferenceStack, initDifferenceCodes, initGlyphHover), []);
+  useEffect(() => initInnerPage(initInstallBox, initBenchmarkCharts, initIsoArt, initDifferenceStack, initDifferenceCodes), []);
   return null;
 }
