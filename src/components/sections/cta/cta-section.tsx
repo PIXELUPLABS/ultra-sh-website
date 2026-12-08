@@ -88,7 +88,8 @@ export function CtaSection({
       {/* live glyph field: covers the CTA's art area and runs on through the black notch below it,
           clipped to that combined outline; the shade / fade / glow overlays travel with it */}
       <div className="cta__field" aria-hidden="true" data-glyph-host="">
-        <GlyphField cell={1.1} cellTablet={1} cellPhone={1.6} color="#D8E808" interactive={false} />
+        {/* the design's glyph size: 3rem cells (30px at 1440), a little smaller on tablets and phones */}
+        <GlyphField cell={3} cellTablet={2.4} cellPhone={2.2} exactCell color="#D8E808" interactive={false} />
         <CtaOverlays />
       </div>
       {/* the footer's top notch rides on the bottom edge of this black sheet */}
