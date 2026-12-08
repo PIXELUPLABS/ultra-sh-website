@@ -3,6 +3,7 @@ import { SplitHeading } from "@/components/ui/split-heading";
 import { CITIES, LOCATIONS_COPY } from "../../data/cities";
 import { SplitHead } from "@/components/sections/split-head";
 import { CityCard } from "./city-card";
+import { MapAim } from "./map-aim";
 import { MapControls } from "./map-controls";
 import { MapPager } from "./map-pager";
 import { MapReadout } from "./map-readout";
@@ -33,6 +34,7 @@ export function LocationsSection() {
         <div className="loc__pager-col">
           <MapPager />
         </div>
+        <MapAim />
         <div className="loc__cards">
           {CITIES.map((c, i) => (
             <CityCard key={c.id} city={c} index={i} active={i === 0} />

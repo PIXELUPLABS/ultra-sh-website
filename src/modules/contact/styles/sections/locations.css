@@ -107,3 +107,31 @@
 .loc__status img { width: 2rem; height: 2rem; transition: transform 0.35s var(--ease-out); }
 .loc__status:hover img, .loc__status:focus-visible img { transform: translateX(0.4rem); }
 .loc__status:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+
+/* the map's aim (components/locations/map-aim.tsx, effects/locations/map-aim.ts), after the home hero's
+   crosshair: hairlines through the pointer from edge to edge of the map, a 1.2rem gap and an 11px square at
+   the centre, inverted over what lies beneath; the longitude on the bottom edge and the latitude on the right
+   in inverted tags, the nearest city's distance beside the pointer. Under the card, pager and buttons. */
+.loc__aim {
+  --g: 1.2rem; --x0: 0px; --x1: 0px; --y0: 0px; --y1: 0px; --ax: 0px; --ay: 0px;
+  position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 0.2s var(--ease-out);
+}
+.loc__stage.is-aiming .loc__aim { opacity: 1; }
+.loc__stage.is-aiming .loc__canvas, .loc__stage.is-aiming .loc__marker { cursor: none; }
+.loc__aim-line, .loc__aim-box { position: absolute; mix-blend-mode: difference; }
+.loc__aim-line { background: #fff; }
+.loc__aim-line--l { top: var(--ay); left: var(--x0); width: max(0px, calc(var(--ax) - var(--g) - var(--x0))); height: 1px; }
+.loc__aim-line--r { top: var(--ay); left: calc(var(--ax) + var(--g)); width: max(0px, calc(var(--x1) - var(--ax) - var(--g))); height: 1px; }
+.loc__aim-line--t { left: var(--ax); top: var(--y0); height: max(0px, calc(var(--ay) - var(--g) - var(--y0))); width: 1px; }
+.loc__aim-line--b { left: var(--ax); top: calc(var(--ay) + var(--g)); height: max(0px, calc(var(--y1) - var(--ay) - var(--g))); width: 1px; }
+.loc__aim-box { left: calc(var(--ax) - 5px); top: calc(var(--ay) - 5px); width: 11px; height: 11px; border: 1.5px solid #fff; }
+.loc__aim-tag {
+  position: absolute; padding: 0.2rem 0.5rem; white-space: nowrap;
+  font: 500 1rem/1.4rem var(--f-mono); text-transform: uppercase; background: #080808; color: #fff;
+}
+.loc__aim-tag--lon, .loc__aim-tag--lat { background: #fff; color: #000; }
+/* the longitude rides the bottom edge, centred on the pointer; the latitude the right edge */
+.loc__aim-tag--lon { left: var(--ax); top: calc(var(--y1) - 3rem); transform: translate(-50%, -50%); }
+.loc__aim-tag--lat { left: calc(var(--x1) - 1.2rem); top: var(--ay); transform: translate(-100%, -50%); }
+.loc__aim-tag--near { left: calc(var(--ax) + 1.6rem); top: calc(var(--ay) - 1.6rem); transform: translateY(-50%); }
+.loc__aim.is-flip .loc__aim-tag--near { left: calc(var(--ax) - 1.6rem); transform: translate(-100%, -50%); }
