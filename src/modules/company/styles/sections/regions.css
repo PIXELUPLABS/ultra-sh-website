@@ -20,6 +20,13 @@
 .co-map__marker.is-main::before { content: ""; position: absolute; inset: -0.7rem; border: 1px solid var(--lime); }
 .co-map__code { position: absolute; padding: 0.4rem; background: #0d0d0d; font: 400 1rem/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.7); }
 .co-map__code.is-main { color: #fff; }
+/* the coordinates under the pointer (effects/map-coords.ts), at the bottom right while the map is hovered */
+.co-map__coords {
+  position: absolute; right: 0.8rem; bottom: 0.8rem; padding: 0.4rem; background: #0d0d0d; pointer-events: none;
+  font: 400 1rem/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.85); white-space: nowrap;
+  font-variant-numeric: tabular-nums; opacity: 0; transition: opacity 0.2s ease;
+}
+.co-map.is-reading .co-map__coords { opacity: 1; }
 
 .co-region__name { font: 500 2rem/1.3 var(--f-sans); letter-spacing: -0.06rem; color: #0a0a0a; }
 .co-region__cities { list-style: none; border-bottom: 1px solid rgba(10, 10, 10, 0.12); }

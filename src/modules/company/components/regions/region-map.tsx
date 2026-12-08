@@ -5,10 +5,14 @@ import type { Region } from "../../data/regions";
 
 const px = (v: number) => `${v / 10}rem`;
 
-/** The region's piece of the dotted world map, crosshairs on its main city, and each city's marker and code. */
+/**
+ * The region's piece of the dotted world map, crosshairs on its main city, and each city's marker and code.
+ * Hovering the map reads out the latitude and longitude under the pointer at its bottom right
+ * (effects/map-coords.ts).
+ */
 export function RegionMap({ region }: { region: Region }) {
   return (
-    <div className="co-map" aria-hidden="true">
+    <div className="co-map" aria-hidden="true" data-map-x={region.map.x} data-map-y={region.map.y}>
       <img className="co-map__dots" src={img("company/region-map.svg")} alt="" width={863.36} height={373.44} style={{ left: px(region.map.x), top: px(region.map.y) }} loading="lazy" />
       <span className="co-map__line co-map__line--h" style={{ top: px(region.cross.y) }}></span>
       <span className="co-map__line co-map__line--v" style={{ left: px(region.cross.x) }}></span>
@@ -20,6 +24,7 @@ export function RegionMap({ region }: { region: Region }) {
           {m.code}
         </span>
       ))}
+      <span className="co-map__coords" data-map-coords=""></span>
     </div>
   );
 }
