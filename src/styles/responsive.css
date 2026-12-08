@@ -9,7 +9,8 @@
 
   .ln, .node { display: none; }
 
-  .nav__inner { padding: 0 1.2rem; }
+  /* the logo starts on the sections' 1.6rem gutter, in line with their left edge */
+  .nav__inner { padding: 0 1.2rem 0 1.6rem; }
   .nav__link { padding: 0 1.4rem; font-size: 1.3rem; }
   /* five section links are wider than a phone: the row scrolls sideways beside the logo (no scrollbar) */
   .nav__links { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
