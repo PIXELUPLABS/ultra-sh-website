@@ -6,7 +6,8 @@ import { SplitHeading } from "@/components/ui/split-heading";
 import { route } from "@/lib/utils/route";
 import { BILLING, PLANS, PRICING_COPY, SIZES } from "../../data/pricing";
 
-/** 06 · Pricing (black, between cream notches): sandbox sizes, plans, and how billing works. */
+/** 06 · Pricing (black, between cream notches): sandbox sizes, plans (a glyph glow follows the cursor over each,
+ * effects/glyph-hover.ts), and how billing works. */
 export function PricingSection() {
   const { example } = PRICING_COPY;
   return (
@@ -61,7 +62,7 @@ export function PricingSection() {
           <h3 className="hp-row-title">{PRICING_COPY.plans}</h3>
         </div>
         <div className="hp-plans">
-          <ul className="hp-plans__list">
+          <ul className="hp-plans__list" data-glyph-hover="#ffffff">
             {PLANS.map((p) => (
               <li className="hp-plan" key={p.name}>
                 <div className="hp-plan__top">
