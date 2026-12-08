@@ -52,7 +52,9 @@
 }
 .hp-install__tab:hover { color: rgba(255, 255, 255, 0.8); }
 .hp-install__tab.is-on { color: #fff; }
-.hp-install__tab.is-on::before { content: ""; flex: none; width: 0.6rem; height: 0.6rem; background: var(--lime); }
+/* every tab keeps room for the lime square, shown on the chosen one only, so switching tabs moves nothing */
+.hp-install__tab::before { content: ""; flex: none; width: 0.6rem; height: 0.6rem; background: transparent; }
+.hp-install__tab.is-on::before { background: var(--lime); }
 .hp-install__tab:focus-visible, .hp-install__copy:focus-visible { outline: 2px solid var(--lime); outline-offset: -2px; }
 .hp-install__cmd { display: flex; height: 5.4rem; }
 .hp-install__line {
@@ -61,8 +63,10 @@
 }
 .hp-install__prompt { color: var(--lime); white-space: pre; }
 .hp-install__line code { font: inherit; }
+/* as wide as "Copied" (six characters of its monospace font, the padding and the rule), the label centred,
+   so the button doesn't grow when it says so */
 .hp-install__copy {
-  flex: none; padding: 0 1.6rem; border: 0; border-left: 1px solid var(--line); background: none; cursor: pointer;
+  flex: none; width: calc(6ch + 3.2rem + 1px); padding: 0 1.6rem; text-align: center; border: 0; border-left: 1px solid var(--line); background: none; cursor: pointer;
   font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.7); transition: color 0.2s ease;
 }
 .hp-install__copy:hover { color: #fff; }
