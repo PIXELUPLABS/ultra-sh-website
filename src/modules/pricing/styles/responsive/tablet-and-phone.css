@@ -46,7 +46,8 @@
   .pr-balance { padding-bottom: 9.6rem; }
   .pr-balance__row { flex-wrap: wrap; min-height: 0; }
   .pr-balance__lead { flex: 0 0 100%; width: auto; gap: 2.4rem; border-right: 0; border-bottom: 1px solid var(--line-soft); }
-  .pr-fact, .pr-fact:last-child { gap: 4rem; padding: 2.4rem 1.2rem; }
+  .pr-balance__facts { flex: 0 0 100%; }
+  .pr-fact { gap: 4rem; padding: 2.4rem 1.2rem; }
   .pr-fact__figure b { font-size: 3.2rem; letter-spacing: -0.128rem; }
   .pr-balance__tail { height: 2.4rem; }
 }

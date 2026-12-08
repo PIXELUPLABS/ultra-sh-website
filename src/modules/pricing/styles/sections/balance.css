@@ -3,13 +3,22 @@
 .pr-balance__row { display: flex; min-height: 35.7rem; border: 1px solid var(--line-soft); border-top: 0; }
 .pr-balance__lead, .pr-fact { display: flex; flex-direction: column; justify-content: space-between; gap: 3.2rem; padding: 2.4rem 1.2rem; }
 .pr-balance__lead { flex: none; width: 34.8rem; border-right: 1px solid var(--line-soft); }
-.pr-fact { flex: 1 1 0; min-width: 0; }
+.pr-balance__facts { flex: 1; min-width: 0; display: flex; }
+/* the three cards alike: the same padding, and three lines' room under each figure, so labels, figures and
+   texts line up across them */
+.pr-fact { position: relative; overflow: hidden; flex: 1 1 0; min-width: 0; transition: background-color 0.5s var(--ease-out); }
 .pr-fact:not(:last-child) { border-right: 1px solid var(--line-soft); }
-.pr-fact:last-child { padding-top: 4rem; padding-bottom: 4rem; }
+.pr-fact > :not(.gglow) { position: relative; }
+/* the label with the home cards' node icon (overhanging its line, so nothing moves), a quarter turn on hover */
+.pr-fact__label { display: flex; align-items: center; gap: 0.6rem; }
+.pr-fact__label img { flex: none; width: 2.532rem; height: 2.532rem; margin: -0.466rem 0; transition: transform 0.7s var(--ease-io); }
+.pr-fact:hover .pr-fact__label img { transform: rotate(90deg); }
+/* hovered, as the home page's pricing plans: the card tints and the glyph glow follows the pointer
+   (lib/effects/glyph-hover.ts, styles/components/glyph-hover.css) */
+.pr-fact:hover { background-color: rgba(255, 255, 255, 0.025); }
+.pr-fact:hover .gglow { opacity: 1; }
 .pr-fact__body { display: flex; flex-direction: column; gap: 2.8rem; }
-/* three lines' room under the first two figures, so they line up (as drawn; the running one's text is two
-   lines and a break) */
-.pr-fact:not(:last-child) .pr-fact__body .pr-text { min-height: 6.24rem; }
+.pr-fact__body .pr-text { min-height: 6.24rem; }
 .pr-fact__figure { display: flex; flex-direction: column; gap: 0.8rem; white-space: nowrap; }
 .pr-fact__figure b { font: 400 4rem/1.1 var(--f-sans); letter-spacing: -0.16rem; color: #fff; }
 .pr-fact__figure span { font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }

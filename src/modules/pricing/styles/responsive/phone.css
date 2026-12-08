@@ -21,7 +21,8 @@
   .pr-sizes__table tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--cream); }
 
   /* the balance's facts one under another */
-  .pr-fact { flex: 0 0 100%; border-right: 0 !important; border-bottom: 1px solid var(--line-soft); }
+  .pr-balance__facts { flex-direction: column; }
+  .pr-fact { flex: none; border-right: 0 !important; border-bottom: 1px solid var(--line-soft); }
   .pr-fact:last-child { border-bottom: 0; }
   .pr-fact__body .pr-text { min-height: 0 !important; }
 }
