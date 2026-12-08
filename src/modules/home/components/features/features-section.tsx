@@ -4,9 +4,8 @@ import { SplitHeading } from "@/components/ui/split-heading";
 import { cx } from "@/lib/utils/cx";
 import { img } from "@/lib/utils/asset";
 import { COMING_SOON, FEATURES, FEATURES_COPY } from "../../data/features";
-import { HoverGlow } from "../hover-glow";
 
-/** 04 · Features (cream): six features in a 3 × 2 grid (a hovered one glows lime), then three that are coming. */
+/** 04 · Features (cream): six features in a 3 × 2 grid (a glyph glow follows the cursor over a card, effects/glyph-hover.ts), then three that are coming. */
 export function FeaturesSection() {
   return (
     <section className="inner-section hp-light hp-feat" id="features" aria-labelledby="feat-title">
@@ -26,10 +25,9 @@ export function FeaturesSection() {
         </SplitHeading>
       </SplitHead>
       <div className="hp-feat__body">
-        <ul className="hp-feat__grid">
+        <ul className="hp-feat__grid" data-glyph-hover="">
           {FEATURES.map((f) => (
-            <li className="hp-feat__card hp-glow-host" key={f.label}>
-              <HoverGlow />
+            <li className="hp-feat__card" key={f.label}>
               <p className={cx("hp-feat__label", f.strong && "hp-feat__label--strong")}>
                 <img src={img("home/node-light.svg")} alt="" width={25.32} height={25.32} />
                 {f.label}
