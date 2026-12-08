@@ -31,7 +31,8 @@ export function initGlyphFields(scope: EffectScope): void {
         // the field; following it keeps the glyphs pin-sharp instead of upscaling a 2× canvas
         pattern: "glyph", maxPixels: 3000, maxDpr: 3, reduceMotion: scope.reduceMotion, interactive,
         color: cv.dataset.glyphColor || null, // glyph colour sampled from the original artwork
-        glyphScale: Math.max(1, (rows * 40) / 1080),
+        // at least the library's 27 rows, unless the field asks for its exact cell (data-glyph-cell-exact)
+        glyphScale: Math.max("glyphCellExact" in cv.dataset ? 0.2 : 1, (rows * 40) / 1080),
         glyphGlow: true, // bloom where the field is heated (cursor, idle sweep, scanner)
         glyphGlowRad: 14, glyphGlowAmt: 0.72, // a tighter, softer bloom than the tool's default (26 / 1.2)
         glyphGlowNear: 0.12, // almost none of the tight halo that blurred glyph edges; the wide glow stays

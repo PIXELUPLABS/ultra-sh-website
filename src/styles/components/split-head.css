@@ -32,6 +32,9 @@ html.is-loading body:has(> main.inner-page) { opacity: 1; transition: none; }
 /* glyph pattern behind a headline (components/sections/pattern-art.tsx) */
 .pattern-art { position: absolute; inset: 0; pointer-events: none; }
 .pattern-art__img { position: absolute; left: 24.9rem; top: calc(-13.9rem - var(--raise)); width: 91.3rem; height: 30.9543rem; opacity: 0.55; }
+.pattern-art__live { position: absolute; left: 24.9rem; top: calc(-13.9rem - var(--raise)); width: 91.3rem; height: 30.9543rem; opacity: 0.35; }
+.pattern-art__live .glyph-live { left: 0; top: 0; width: 100%; height: 100%; }
+.pattern-art:has(.pattern-art__live.is-live) .pattern-art__img { visibility: hidden; }
 .pattern-art__fade { position: absolute; }
 .pattern-art__fade--y { left: 0; top: calc(-9.9rem - var(--raise)); width: 116.2rem; height: 27.9rem; background: linear-gradient(to top, #010101 0%, rgba(1, 1, 1, 0) 50%); }
 .pattern-art__fade--x { left: 20.8rem; top: calc(2rem - var(--raise)); width: 95.4rem; height: 29.5rem; background: linear-gradient(to right, #010101 0%, rgba(1, 1, 1, 0) 60%); }
