@@ -14,6 +14,9 @@
 .cp-band__img-b { left: -11.71%; top: 12.83%; width: 119.69%; height: 69.96%; }
 .cp-band__field { position: absolute; left: 0; top: calc(-1 * var(--art-top)); width: 100%; height: var(--band-h); }
 .cp-band__field .glyph-live { left: 0; top: 0; width: 100%; height: 100%; }
+/* the field takes the pointer, with the home hero's hover (its frame and the layers over it don't) */
+.cp-band__field { pointer-events: auto; }
+.cp-band__grad, .cp-band::after { pointer-events: none; }
 .cp-band__art:has(.cp-band__field.is-live) .cp-band__img { visibility: hidden; }
 .cp-band__shade { position: absolute; left: -28.57%; top: 0; width: 128.58%; height: 100%; }
 .cp-band__fade { position: absolute; left: -31.8rem; bottom: 0; width: 134.883rem; height: 107.2rem; display: flex; align-items: center; justify-content: center; }
