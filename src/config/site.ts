@@ -53,7 +53,6 @@ export const ANNOUNCEMENT = {
 } as const;
 
 export const SITE_NAV_LINKS: SiteLink[] = [
-  { label: "Home 2", href: "/home-2" },
   { label: "Pricing", href: "/pricing" },
   { label: "Compare", href: "/compare" },
   { label: "Docs", href: "/#why", external: true },
