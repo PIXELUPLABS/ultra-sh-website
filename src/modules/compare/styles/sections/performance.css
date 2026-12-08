@@ -14,3 +14,9 @@
   .cp-perf .prow--ultra .prow__bar { width: 59.4rem; }
   .cp-perf .prow__val { padding-left: 2rem; font-weight: 500; line-height: 1.3; }
 }
+
+/* the updated frame: the chart's rows run the column's full width, 2rem in from its sides */
+@media (min-width: 901px) {
+  .cp-perf__chart { padding: 4rem 2rem; align-items: stretch; }
+  .cp-perf .prow { width: auto; }
+}

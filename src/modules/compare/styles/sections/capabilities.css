@@ -19,3 +19,10 @@
 .cp-cap__note { font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
 .is-ultra .cp-cap__note { font-size: 1rem; }
 .cp-cap__note-line { padding: 1.6rem 1.2rem 0; font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.4); }
+
+/* the updated frame: rows of 5.4rem (the last 5.3rem, no rule under it) under a 6.2rem head, as drawn */
+@media (min-width: 901px) {
+  .cp-cap__table thead tr { height: 6.2rem; }
+  .cp-cap__table tbody tr { height: 5.4rem; }
+  .cp-cap__table tbody tr:last-child { height: 5.3rem; }
+}

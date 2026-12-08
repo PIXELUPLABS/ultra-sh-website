@@ -63,3 +63,18 @@
   font: 400 1.6rem/1.3 var(--f-sans); letter-spacing: -0.016rem; text-transform: uppercase; color: rgba(10, 10, 10, 0.85);
 }
 .cp-saving__mo { font: 400 1.6rem/normal var(--f-mono); letter-spacing: 0; text-transform: none; color: #0a0a0a; }
+
+/* the updated frame: the sliders and the costs card, the plans and the saving card, 2rem in on every side
+   (the costs card no longer runs to the column's right edge) */
+@media (min-width: 901px) {
+  /* the sliders (53.3rem) and the card (45.2rem) at either side of the 100.2rem between the padding */
+  .cp-calc__content { padding: 2rem; gap: 0; }
+  /* the head row as drawn: 6.4rem (its "$/month" on two lines there), the labels centred in it */
+  .cp-plans__table thead th { height: 6.4rem; }
+  .cp-plans__th-price { white-space: normal; }
+  /* the readouts and multipliers start at their column's left edge, as drawn */
+  .cp-calc .slider__out { justify-content: flex-start; }
+  .cp-cost__x { text-align: left; }
+  .cp-costs { border-right: 1px solid rgba(10, 10, 10, 0.1); }
+  .cp-plans { padding: 2rem; }
+}

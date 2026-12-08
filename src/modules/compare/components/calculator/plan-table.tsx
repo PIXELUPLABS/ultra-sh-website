@@ -11,7 +11,10 @@ export function PlanTable({ selected }: { selected: number }) {
             <th scope="col">vCPU</th>
             <th scope="col">RAM</th>
             <th scope="col">disk</th>
-            <th scope="col">$/month</th>
+            <th scope="col" className="cp-plans__th-price">
+              $/<wbr />
+              month
+            </th>
           </tr>
         </thead>
         <tbody>

@@ -16,3 +16,10 @@
 .cp-mono { display: flex; flex-direction: column; font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: #676767; }
 .cp-text { font: 400 1.6rem/1.3 var(--f-sans); letter-spacing: -0.016rem; color: rgba(10, 10, 10, 0.8); }
 .cp-btn { padding: 0.6rem 1.4rem; font-family: var(--f-mono); }
+
+/* the updated frame (Figma 2497:1130): the heads' leads, the body rows and the chart 2rem in where it was 4rem */
+@media (min-width: 901px) {
+  .cp-perf .split-head__lead, .cp-cap .split-head__lead, .cp-prov .split-head__lead { padding-top: 2rem; }
+  .cp-cap .split-head__lead, .cp-prov .split-head__lead { padding-bottom: 2rem; }
+  .cp-lead { padding-top: 2rem; padding-bottom: 2rem; }
+}
