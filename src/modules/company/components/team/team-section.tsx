@@ -33,7 +33,18 @@ export function TeamSection() {
         <ul className="co-team__grid">
           {TEAM_GRID.map((p, i) => (
             <li key={i} className={cx("co-team__cell", !p && "co-team__cell--empty")} aria-hidden={p ? undefined : true}>
-              {p && <TeamCard person={p} />}
+              {p ? (
+                <TeamCard person={p} />
+              ) : (
+                // an empty cell: a crosshair follows the pointer here, reading its position (effects/team-cross.ts)
+                <div className="co-cross" data-cross="">
+                  <i className="co-cross__line co-cross__line--v"></i>
+                  <i className="co-cross__line co-cross__line--h"></i>
+                  <span className="co-cross__x"></span>
+                  <span className="co-cross__y"></span>
+                  <i className="co-cross__point"></i>
+                </div>
+              )}
             </li>
           ))}
         </ul>

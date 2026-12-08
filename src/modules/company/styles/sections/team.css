@@ -20,3 +20,21 @@
 .co-person__role { font: 400 1.6rem/1.3 var(--f-sans); letter-spacing: -0.016rem; color: rgba(10, 10, 10, 0.6); }
 .co-person__in { flex: none; display: grid; place-items: center; width: 3.6rem; height: 3.6rem; background: #0a0a0a; }
 .co-person__in img { width: 2.894rem; height: 2.898rem; }
+
+/* the empty cells' crosshair (effects/team-cross.ts), after enerblock.net's company page: hairlines across the
+   cell through the pointer, a 5px dot at the crossing, its position read beside it ("X: …" up and right,
+   "Y: …" down and left). Hidden until the pointer comes in; the parts are moved by transforms */
+.co-team__cell--empty { position: relative; }
+.co-cross { position: absolute; inset: 0; overflow: hidden; opacity: 0; pointer-events: none; }
+.co-cross__line { position: absolute; left: 0; top: 0; background: rgba(10, 10, 10, 0.32); }
+.co-cross__line--v { width: 1px; height: 100%; }
+.co-cross__line--h { width: 100%; height: 1px; }
+.co-cross__x, .co-cross__y {
+  position: absolute; top: 0; left: 0; line-height: 0; white-space: nowrap;
+  font: 400 1.6rem/0 var(--f-sans); letter-spacing: -0.024rem; color: rgba(10, 10, 10, 0.82);
+  font-variant-numeric: tabular-nums;
+}
+.co-cross__x { margin: -2.4rem 0 0 1.6rem; }
+.co-cross__y { margin: 1.6rem 0 0 -4.8rem; }
+.co-cross__point { position: absolute; left: -0.2rem; top: -0.2rem; width: 0.5rem; height: 0.5rem; background: #0a0a0a; }
+@media (hover: none) { .co-cross { display: none; } }
