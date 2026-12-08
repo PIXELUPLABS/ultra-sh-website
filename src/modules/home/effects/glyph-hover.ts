@@ -85,7 +85,7 @@ export function initGlyphHover(scope: EffectScope): void {
 /**
  * The plan prices ($0, $20, $100) decode in, the site's text scramble, as the plans come into view: blank
  * until then, then they cycle through the brand letters into their figures, one plan after another. Each
- * keeps its width meanwhile, so "/ month" beside it doesn't shift.
+ * keeps its final width throughout, so nothing beside or below it moves.
  */
 export function initPlanPrices(scope: EffectScope): void {
   if (scope.reduceMotion) return;
@@ -94,11 +94,18 @@ export function initPlanPrices(scope: EffectScope): void {
   if (!list || !prices.length) return;
   prices.forEach((el) => {
     const text = originalText(el);
-    el.style.minWidth = `${(el.getBoundingClientRect().width / remPx()).toFixed(3)}rem`;
+    // a fixed width (not a minimum): a scrambled frame can be wider than the figure ("$10H"); it spills into
+    // the gap beside it instead of pushing "/ month" along
+    // and a fixed height: a scramble frame can be empty for an instant, which collapsed the row
+    const r = el.getBoundingClientRect();
+    el.style.width = `${(r.width / remPx()).toFixed(3)}rem`;
+    el.style.height = `${(r.height / remPx()).toFixed(3)}rem`;
+    el.style.flex = "none";
+    el.style.whiteSpace = "nowrap";
     el.textContent = " ";
     scope.add(() => {
       el.textContent = text;
-      el.style.removeProperty("min-width");
+      ["width", "height", "flex", "white-space"].forEach((p) => el.style.removeProperty(p));
       delete el.dataset.originalText;
     });
   });

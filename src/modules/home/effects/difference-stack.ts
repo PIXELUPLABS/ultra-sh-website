@@ -60,9 +60,12 @@ export function initDifferenceCodes(scope: EffectScope): void {
   if (scope.reduceMotion) return;
   document.querySelectorAll<HTMLElement>(".hp-diff__code").forEach((code) => {
     const text = originalText(code);
+    // its height held: a scramble frame can be empty for an instant (on phones the illustration below moved)
+    code.style.minHeight = `${(code.getBoundingClientRect().height / remPx()).toFixed(3)}rem`;
     code.textContent = "\u00a0";
     scope.add(() => {
       code.textContent = text;
+      code.style.removeProperty("min-height");
       delete code.dataset.originalText;
     });
     ScrollTrigger.create({
