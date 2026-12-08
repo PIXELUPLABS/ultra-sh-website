@@ -11,7 +11,8 @@ import { scrambleOnce } from "@/lib/motion/scramble";
      one half as far, dashed guides rising from the rack's edges to the top node's and lengthening with it
      (drawn from the rack up, so the dashes keep their places); a light band sweeps the lowest node and the
      status lights blink. It drops back unseen once fully off screen, so it plays again.
-   - Callouts on hover / focus (a tap toggles them on touch): /home-2's horizontal leaders. The near node
+   - Callouts while the featured post is hovered or focused, anywhere on it (a tap on the picture toggles them
+     on touch): /home-2's horizontal leaders. The near node
      pops on the part, the white line draws out, the end node pops and the label slides in, scrambling.
    The SVG is inlined so its parts can move; the picture stays as the fallback (and with reduced motion). */
 
@@ -178,8 +179,8 @@ function build(scope: EffectScope, media: HTMLElement, holder: HTMLElement, svg:
   };
   pose(0);
 
-  // ---- callouts on hover / focus ----
-  const card = media;
+  // ---- callouts on hover / focus: anywhere on the featured post, as on a /home-2 card ----
+  const card = media.closest<HTMLElement>(".b-feat") ?? media;
   const show = scope.safe(() => {
     if (card.classList.contains("is-hover")) return;
     card.classList.add("is-hover");
