@@ -9,5 +9,5 @@ export const FEATURED = {
     { label: "Read time", value: "8 min" },
   ],
   cta: "Read article",
-  image: { src: "blog/featured-servers.webp", src1x: "blog/featured-servers-1x.webp", width: 1392, height: 1008 },
+  image: { svg: "blog/featured-servers.svg", src: "blog/featured-servers.webp", src1x: "blog/featured-servers-1x.webp", width: 1392, height: 1008 },
 } as const;

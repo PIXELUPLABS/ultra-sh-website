@@ -22,16 +22,20 @@ export function FeaturedPost() {
         </dl>
       </div>
       <div className="b-feat__media">
-        {/* the largest image on first view: fetched first; 1x screens get the 1x export */}
-        <img
-          src={img(FEATURED.image.src)}
-          srcSet={`${img(FEATURED.image.src1x)} 696w, ${img(FEATURED.image.src)} 1392w`}
-          sizes="(max-width: 900px) 100vw, 48.33vw"
-          alt=""
-          width={FEATURED.image.width}
-          height={FEATURED.image.height}
-          fetchPriority="high"
-        />
+        {/* the largest image on first view: fetched first; 1x screens get the 1x export. The same art as an
+            SVG in named parts replaces it to assemble, idle and lean with the pointer (lib/effects/iso-art.ts,
+            effects/featured-art.ts) */}
+        <div className="iso-wrap iso-wrap--featured" data-iso="" data-iso-src={img(FEATURED.image.svg)}>
+          <img
+            src={img(FEATURED.image.src)}
+            srcSet={`${img(FEATURED.image.src1x)} 696w, ${img(FEATURED.image.src)} 1392w`}
+            sizes="(max-width: 900px) 100vw, 48.33vw"
+            alt=""
+            width={FEATURED.image.width}
+            height={FEATURED.image.height}
+            fetchPriority="high"
+          />
+        </div>
       </div>
       <div className="b-feat__body">
         <div className="b-feat__copy">

@@ -6,6 +6,8 @@ import type { EffectScope } from "@/lib/effects/effect-scope";
  * within a screen of the viewport its SVG is fetched and put inline, then it assembles once well into view
  * (.is-in), and its idle motion runs only while it is on screen (.is-visible). The motion itself is CSS
  * (styles/components/iso-art.css and each page's choreography). With reduced motion the images stay.
+ * A wrap may name its SVG in data-iso-src when its image is a raster of the same art (the blog's featured
+ * illustration, the first view's largest image).
  */
 export function initIsoArt(scope: EffectScope): void {
   if (scope.reduceMotion) return;
@@ -32,7 +34,7 @@ export function initIsoArt(scope: EffectScope): void {
     if (!pic) return;
     let svg: string;
     try {
-      const res = await fetch(pic.getAttribute("src")!);
+      const res = await fetch(wrap.dataset.isoSrc ?? pic.getAttribute("src")!);
       if (!res.ok) return;
       svg = await res.text();
     } catch {
@@ -41,13 +43,17 @@ export function initIsoArt(scope: EffectScope): void {
     if (scope.disposed || !svg.includes("<svg")) return;
     const original = wrap.innerHTML;
     wrap.innerHTML = svg;
-    wrap.setAttribute("role", "img");
-    wrap.setAttribute("aria-label", pic.alt);
+    // decorative art (empty alt) stays out of the accessibility tree, as its image was
+    if (pic.alt) {
+      wrap.setAttribute("role", "img");
+      wrap.setAttribute("aria-label", pic.alt);
+    } else wrap.setAttribute("aria-hidden", "true");
     wrap.classList.add("is-armed");
     scope.add(() => {
       wrap.classList.remove("is-armed", "is-in", "is-visible");
       wrap.removeAttribute("role");
       wrap.removeAttribute("aria-label");
+      wrap.removeAttribute("aria-hidden");
       wrap.innerHTML = original;
     });
     enter.observe(wrap);

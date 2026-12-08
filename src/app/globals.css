@@ -43,6 +43,7 @@
 
 /* blog sections, top to bottom */
 @import "../modules/blog/styles/sections/hero.css";
+@import "../modules/blog/styles/sections/featured-art.css";
 @import "../modules/blog/styles/sections/archive.css";
 
 /* company sections, top to bottom */
