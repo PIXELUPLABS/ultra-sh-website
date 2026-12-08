@@ -4,7 +4,7 @@ import { SplitHeading } from "@/components/ui/split-heading";
 import { img } from "@/lib/utils/asset";
 import { WHY_COPY, WHY_STATS } from "../../data/why";
 
-/** 07 · Why Ultra.sh (cream): three figures; a lime wave rises in the hovered card (effects/card-wave.ts). */
+/** 07 · Why Ultra.sh (cream): three figures; a lime wave rises in the hovered card (lib/effects/card-wave.ts). */
 export function WhySection() {
   return (
     <section

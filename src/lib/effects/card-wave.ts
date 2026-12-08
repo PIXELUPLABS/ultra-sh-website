@@ -1,7 +1,8 @@
 import type { EffectScope } from "@/lib/effects/effect-scope";
 import { clamp, smoothstep } from "@/lib/math/clamp";
 
-/* The first home page's partner-card hover, now on the Why cards and the feature cards: a liquid lime wave rises in the hovered card.
+/* The first home page's partner-card hover, now on the home page's Why and feature cards and the compare page's
+   provider cards: a liquid lime wave rises in the hovered card.
    A small canvas under the tiles is filled pixel-by-pixel at 1/3 resolution and upscaled by the browser
    (bilinear), which keeps every edge soft. Per column the lime "surface" sits low in the card and swells
    into a crest under the cursor; layered sine ripples keep it moving like water, and soft vertical

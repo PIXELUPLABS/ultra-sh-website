@@ -4,10 +4,13 @@ import { SplitHeading } from "@/components/ui/split-heading";
 import { img } from "@/lib/utils/asset";
 import { PROVIDER_LINKS, PROVIDERS_COPY } from "../../data/providers";
 
-/** 05 · One by one (cream): the providers with a detailed comparison, three to a row. */
+/** 05 · One by one (cream): the providers with a detailed comparison, three to a row; a lime wave rises in the hovered card (lib/effects/card-wave.ts). */
 export function ProvidersSection() {
   return (
-    <section className="inner-section cp-light cp-prov" aria-labelledby="prov-title">
+    <section
+      className="inner-section cp-light cp-prov"
+      aria-labelledby="prov-title"
+    >
       <SplitHead
         light
         lead={
@@ -18,7 +21,8 @@ export function ProvidersSection() {
         }
       >
         <SplitHeading id="prov-title" className="split-display cp-title" indent>
-          Pick a provider, <span className="split-dim">see the difference.</span>
+          Pick a provider,{" "}
+          <span className="split-dim">see the difference.</span>
         </SplitHeading>
       </SplitHead>
       <div className="cp-row">
@@ -29,17 +33,30 @@ export function ProvidersSection() {
           </p>
           <p className="cp-text">{PROVIDERS_COPY.missing}</p>
         </div>
-        <ul className="cp-prov__grid">
-          {PROVIDER_LINKS.map((p) => (
-            <li className="cp-prov__card" key={p.title}>
-              <div className="cp-prov__copy">
-                <h3 className="cp-prov__title">{p.title}</h3>
-                <p className="cp-prov__text">{p.text}</p>
-              </div>
-              <img src={img("icon-arrow-up-right-dark.svg")} alt="" width={20} height={20} loading="lazy" />
-            </li>
-          ))}
-        </ul>
+        <div className="cp-prov__wave-row" data-wave-row="">
+          <canvas
+            className="cp-prov__wave"
+            data-wave=""
+            aria-hidden="true"
+          ></canvas>
+          <ul className="cp-prov__grid">
+            {PROVIDER_LINKS.map((p) => (
+              <li className="cp-prov__card" key={p.title} data-wave-tile="">
+                <div className="cp-prov__copy">
+                  <h3 className="cp-prov__title">{p.title}</h3>
+                  <p className="cp-prov__text">{p.text}</p>
+                </div>
+                <img
+                  src={img("icon-arrow-up-right-dark.svg")}
+                  alt=""
+                  width={20}
+                  height={20}
+                  loading="lazy"
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

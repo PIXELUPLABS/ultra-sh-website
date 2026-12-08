@@ -8,7 +8,7 @@
   padding: 4rem 1.2rem; border: 1px solid rgba(10, 10, 10, 0.14); border-top: 0;
 }
 .hp-why__lead img { width: 4rem; height: 4rem; }
-/* the cards over the lime wave canvas (effects/card-wave.ts: drawn only in the hovered card) */
+/* the cards over the lime wave canvas (lib/effects/card-wave.ts: drawn only in the hovered card) */
 .hp-why__wave-row { position: relative; flex: 1; min-width: 0; display: flex; }
 .hp-why__wave { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
 .hp-why__cards { position: relative; z-index: 1; flex: 1; min-width: 0; display: flex; list-style: none; }

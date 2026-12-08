@@ -5,7 +5,7 @@ import { initBenchmarkCharts } from "@/lib/effects/benchmark-chart";
 import { initInnerPage } from "@/lib/effects/init-inner-page";
 import { initIsoArt } from "@/lib/effects/iso-art";
 import { initDifferenceCodes, initDifferenceStack } from "./effects/difference-stack";
-import { initCardWave } from "./effects/card-wave";
+import { initCardWave } from "@/lib/effects/card-wave";
 import { initGlyphHover, initPlanPrices, initPricesFigure, initWhyFigures } from "./effects/glyph-hover";
 import { initInstallBox } from "./effects/install-box";
 

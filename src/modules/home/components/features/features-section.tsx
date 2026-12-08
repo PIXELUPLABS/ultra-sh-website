@@ -5,7 +5,7 @@ import { cx } from "@/lib/utils/cx";
 import { img } from "@/lib/utils/asset";
 import { COMING_SOON, FEATURES, FEATURES_COPY } from "../../data/features";
 
-/** 04 · Features (cream): six features in a 3 × 2 grid (a lime wave rises in the hovered one, effects/card-wave.ts), then three that are coming. */
+/** 04 · Features (cream): six features in a 3 × 2 grid (a lime wave rises in the hovered one, lib/effects/card-wave.ts), then three that are coming. */
 export function FeaturesSection() {
   return (
     <section
