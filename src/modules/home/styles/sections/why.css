@@ -16,7 +16,9 @@
   position: relative; flex: 1 1 0; min-width: 0; height: 44rem; display: flex; flex-direction: column; justify-content: space-between;
   padding: 2rem 1.2rem; border-right: 1px solid rgba(10, 10, 10, 0.12); border-bottom: 1px solid rgba(10, 10, 10, 0.12); overflow: hidden;
 }
-.hp-why__icon { position: relative; width: 2.532rem; height: 2.532rem; }
+.hp-why__icon { position: relative; width: 2.532rem; height: 2.532rem; transition: transform 0.7s var(--ease-io); }
+/* on hover the icon makes a quarter turn, as the first home page's stat cards' did (/home-2) */
+.hp-why__card:hover .hp-why__icon { transform: rotate(90deg); }
 .hp-why__copy { position: relative; display: flex; flex-direction: column; gap: 1.6rem; }
 .hp-why__caption { display: flex; gap: 0.4rem; height: 3.7rem; font: 400 1.2rem/normal var(--f-sans); color: #0a0a0a; white-space: nowrap; }
 /* the caption's first line (and its slash) a size up: 1.6rem */
