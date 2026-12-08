@@ -46,7 +46,6 @@
 <path id="Vector_44" d="M154.6 66.9L194.6 90V87.8L154.6 64.7V66.9Z" fill="#141414" stroke-width="0.4" stroke="#141414"/>
 <path id="Vector_45" d="M154.6 72.9L174 84.1V81.8L154.6 70.6V72.9Z" fill="#141414" stroke-width="0.4" stroke="#141414"/>
 <path id="Vector_46" d="M154.6 81.8L158.5 84.1V78.8L154.6 76.6V81.8Z" fill="#141414" stroke-width="0.4" stroke="#141414"/></g>
-<path id="Vector_47" d="M183 83.3V23" stroke-width="0.7" stroke="#6A6A70"/>
-<g class="pc-dot" style="--lift:0px;--d:0s"><path id="Vector_48" d="M185.703 22.6011H180.305V27.9994H185.703V22.6011Z" fill="#D1F00D"/></g>
+<g class="pc-callout"><path class="pc-leader" pathLength="1" id="Vector_47" d="M183 83.3V23" stroke-width="0.7" stroke="#6A6A70"/><g class="pc-callout__dot"><g class="pc-dot" style="--lift:0px;--d:0s"><path id="Vector_48" d="M185.703 22.6011H180.305V27.9994H185.703V22.6011Z" fill="#D1F00D"/></g></g></g>
 </g>
 </svg>

@@ -22,7 +22,6 @@
 <path id="Vector_20" d="M216 94.1V96.1M216 102.1V100.1" stroke-width="0.9" stroke="#5A5A60"/></g>
 <g class="pc-lift" style="--lift:-9px;--d:0s"><path id="Vector_21" d="M201.6 50.9L201.4 51.6L200.9 52.3L200.2 52.9L186.3 60.9L185.2 61.3L184.1 61.6L182.8 61.7L181.5 61.6L180.3 61.3L179.3 60.9L165.4 52.9L164.7 52.3L164.2 51.6L164 50.9V74.9L164.2 75.6L164.7 76.3L165.4 76.9L179.3 84.9L180.3 85.4L181.5 85.7L182.8 85.8L184.1 85.7L185.2 85.4L186.3 84.9L200.2 76.9L200.9 76.3L201.4 75.6L201.6 74.9V50.9Z" fill="#A3BD0A" stroke-width="0.9" stroke-linejoin="round" stroke="#E6FF5C"/>
 <path id="Vector_22" d="M200.2 48.8L200.9 49.4L201.4 50.1L201.6 50.9L201.4 51.6L200.9 52.3L200.2 52.9L186.3 60.9L185.2 61.3L184.1 61.6L182.8 61.7L181.5 61.6L180.3 61.3L179.3 60.9L165.4 52.9L164.7 52.3L164.2 51.6L164 50.9L164.2 50.1L164.7 49.4L165.4 48.8L179.3 40.8L180.3 40.4L181.5 40.1L182.8 40L184.1 40.1L185.2 40.4L186.3 40.8L200.2 48.8Z" fill="#D0EF0E" stroke-width="0.9" stroke-linejoin="round" stroke="#E6FF5C"/></g>
-<path id="Vector_23" d="M108.1 64.9V159.5" stroke-width="0.7" stroke="#6A6A70"/>
-<g class="pc-dot" style="--lift:0px;--d:0s"><path id="Vector_24" d="M110.796 62.2009H105.398V67.5993H110.796V62.2009Z" fill="#D1F00D"/></g>
+<g class="pc-callout"><path class="pc-leader" pathLength="1" id="Vector_23" d="M108.1 64.9V159.5" stroke-width="0.7" stroke="#6A6A70"/><g class="pc-callout__dot"><g class="pc-dot" style="--lift:0px;--d:0s"><path id="Vector_24" d="M110.796 62.2009H105.398V67.5993H110.796V62.2009Z" fill="#D1F00D"/></g></g></g>
 </g>
 </svg>
