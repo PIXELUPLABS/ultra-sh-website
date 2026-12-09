@@ -70,9 +70,9 @@
    so the button doesn't grow when it says so */
 .hp-install__copy {
   flex: none; width: calc(6ch + 3.2rem + 1px); padding: 0 1.6rem; text-align: center; border: 0; border-left: 1px solid var(--line); background: none; cursor: pointer;
-  font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.7); transition: color 0.2s ease;
+  font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.7); transition: color 0.2s ease, background-color 0.2s ease;
 }
-.hp-install__copy:hover { color: #fff; }
+.hp-install__copy:hover { color: #fff; background: rgba(255, 255, 255, 0.06); }
 
 /* middle row: the trust line | the sandbox's status, over the glyph field */
 .hp-hero__mid { position: relative; display: flex; height: 48.8rem; }
