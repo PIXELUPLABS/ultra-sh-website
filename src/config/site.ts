@@ -67,7 +67,7 @@ export const SITE_NAV_ACTIONS = {
 export const SITE_FOOTER_COLUMNS: SiteLink[][] = [
   [
     { label: "Pricing/", href: "/pricing" },
-    { label: "Regions/", href: "/contact#locations" },
+    { label: "Company/", href: "/company" },
     { label: "Docs/", href: "/#why" },
   ],
   [
