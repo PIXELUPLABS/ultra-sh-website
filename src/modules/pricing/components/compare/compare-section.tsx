@@ -39,7 +39,13 @@ export function CompareSection() {
               {COMPARE_PLANS.map((p) => (
                 <th scope="col" key={p.name}>
                   <span className="pr-compare__plan">{p.name}</span>
-                  <span className="pr-compare__price">{p.price}</span>
+                  <span className="pr-compare__price">
+                    {p.price.split(" / ")[0]}
+                    <span className="pr-compare__per">
+                      {" / "}
+                      {p.price.split(" / ")[1]}
+                    </span>
+                  </span>
                 </th>
               ))}
             </tr>

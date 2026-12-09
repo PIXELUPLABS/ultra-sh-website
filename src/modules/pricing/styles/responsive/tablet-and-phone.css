@@ -38,6 +38,10 @@
   /* compare: the whole table fits, the feature column at 30% and its text wrapping */
   .pr-compare__table thead .pr-compare__corner { width: 30%; }
   .pr-compare__table thead th { padding: 1.6rem 0.6rem; white-space: normal; }
+  /* head: the name in a two-line slot (sitting on its floor), the amount and "/ month" on their own lines, so every column's lines match */
+  .pr-compare__table thead th:not(.pr-compare__corner) { vertical-align: bottom; }
+  .pr-compare__plan { display: flex; flex-direction: column; justify-content: flex-end; min-height: 2.6em; font-size: 1.4rem; }
+  .pr-compare__per { display: block; }
   .pr-compare__table tbody td { padding: 1.4rem 0.6rem; font-size: 1.4rem; }
   .pr-compare__table tbody th[scope="row"] { padding: 1.4rem 1.2rem; font-size: 1.4rem; }
   .pr-compare__table thead tr, .pr-compare__table tbody tr, .pr-compare__table tbody tr.pr-compare__group,
