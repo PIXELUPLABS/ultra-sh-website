@@ -67,7 +67,7 @@
   .hp-feat__card:nth-child(odd) { border-right: 1px solid rgba(10, 10, 10, 0.12); }
   .hp-feat__card:nth-last-child(-n + 2) { border-bottom: 0; }
   .hp-feat__text { min-height: 0; }
-  .hp-feat__soon-item { flex: 1 1 0; min-width: 0; width: auto; }
+  .hp-feat__soon-item { flex: 1 1 0; min-width: 0; width: auto; justify-content: flex-start; }
   .hp-feat__soon-item:first-child { border-left: 0; }
   .hp-feat__soon-item:last-child { border-right: 0; }
   .hp-feat__soon-text { white-space: normal; }
