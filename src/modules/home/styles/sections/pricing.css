@@ -66,7 +66,9 @@
    through a soft spot that follows the cursor, heavy glyphs at its centre and light ones around it, over a
    whisper of lime (lib/effects/glyph-hover.ts draws the tiles, styles/components/glyph-hover.css lays them).
    Mouse / pen only */
-.hp-plan { position: relative; overflow: hidden; transition: background-color 0.5s var(--ease-out); }
+.hp-plan { position: relative; overflow: hidden; transition: background-color 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
 .hp-plan > :not(.gglow) { position: relative; }
-.hp-plan:hover { background-color: rgba(255, 255, 255, 0.025); }
-.hp-plan:hover .gglow { opacity: 1; }
+/* kept quiet here: a fainter tint and glyph field, fading in and out slowly */
+.hp-plan .gglow { transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+.hp-plan:hover { background-color: rgba(255, 255, 255, 0.015); }
+.hp-plan:hover .gglow { opacity: 0.55; }

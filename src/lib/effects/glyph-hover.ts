@@ -40,6 +40,8 @@ export function initGlyphHover(scope: EffectScope): void {
   if (!matches("(hover: hover)")) return;
   document.querySelectorAll<HTMLElement>("[data-glyph-hover]").forEach((grid) => {
     const ink = grid.dataset.glyphHover || "#ffffff";
+    // how far the spot moves toward the cursor each frame (data-glyph-follow; lower glides more slowly)
+    const follow = Number(grid.dataset.glyphFollow) || 0.16;
     const rnd = mulberry32(7);
     grid.style.setProperty("--glyph-heavy", glyphTile(rnd, ["cross", "square", "ring", "target", "quad", "plus"], 0.12, ink));
     grid.style.setProperty("--glyph-light", glyphTile(rnd, ["dot", "dot", "slash", "slash", "plus"], 0.25, ink));
@@ -55,8 +57,8 @@ export function initGlyphHover(scope: EffectScope): void {
       scope.add(() => glow.remove());
       let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
       const step = () => {
-        x += (tx - x) * 0.16;
-        y += (ty - y) * 0.16;
+        x += (tx - x) * follow;
+        y += (ty - y) * follow;
         glow.style.setProperty("--mx", `${x.toFixed(1)}px`);
         glow.style.setProperty("--my", `${y.toFixed(1)}px`);
         raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.3 ? requestAnimationFrame(step) : 0;

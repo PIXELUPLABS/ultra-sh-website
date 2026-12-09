@@ -62,7 +62,7 @@ export function PricingSection() {
           <h3 className="hp-row-title">{PRICING_COPY.plans}</h3>
         </div>
         <div className="hp-plans">
-          <ul className="hp-plans__list" data-glyph-hover="#ffffff">
+          <ul className="hp-plans__list" data-glyph-hover="#ffffff" data-glyph-follow="0.08">
             {PLANS.map((p) => (
               <li className="hp-plan" key={p.name}>
                 <div className="hp-plan__top">
