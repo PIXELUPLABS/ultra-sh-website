@@ -15,7 +15,8 @@
   .pr-band { flex: none; height: 24rem; }
   .pr-band__art { left: auto; right: -2rem; }
   .pr-band__grad { left: 0; width: 100%; height: 100%; background: linear-gradient(to right, #010101 0%, rgba(1, 1, 1, 0) 60%); }
-  .pr-hero__tail { height: 4rem; }
+  /* the next section starts lower here (on desktop its frame closes this strip): a rule of its own closes it */
+  .pr-hero__tail { height: 4rem; border-bottom: 1px solid var(--line-soft); }
 
   /* plans: the note above; Starter and Essentials side by side, Pro across both on its side */
   .pr-plans { padding-bottom: 9.6rem; }
