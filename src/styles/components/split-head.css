@@ -17,6 +17,8 @@
 .split-dim--grey { color: #737373; }
 
 /* on cream: dark text and lines */
+/* the lead column on the right (SplitHead leadEnd): its rule on its left */
+.split-head--lead-end .split-head__lead { border-right: 0; border-left: 1px solid var(--line-soft); }
 .split-head--light { border-color: rgba(10, 10, 10, 0.12); }
 .split-head--light .split-head__lead { border-right-color: rgba(10, 10, 10, 0.12); }
 .split-head--light .split-head__text { color: rgba(10, 10, 10, 0.8); }

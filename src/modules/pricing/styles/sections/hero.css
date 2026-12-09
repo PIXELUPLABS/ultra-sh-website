@@ -1,26 +1,28 @@
 /* ---------- pricing: 01 hero ---------- */
 .pr-hero { position: relative; padding-bottom: 0; }
 /* the nav's bottom line is this frame's top edge */
-.pr-hero .split-head { min-height: 38.1rem; border-top: 0; }
-.pr-hero .split-head__lead { padding: 2rem 1.2rem; }
-.pr-hero .split-head__title { padding: 4rem 4rem 2rem; }
+.pr-hero .split-head { height: 33.8rem; border-top: 0; }
+/* the headline on the left, from the top; the label and intro in the column on its right */
+.pr-hero .split-head__title { flex: none; width: 104.4rem; align-items: flex-start; justify-content: flex-start; padding: 8rem 1.2rem 4rem; }
+.pr-hero .split-head__lead { flex: 1; width: auto; padding: 1.6rem 1.2rem; }
+.pr-hero .split-head__text { width: auto; }
 .pr-hero__title { width: 100%; font-size: 6rem; line-height: 1.1; letter-spacing: -0.24rem; }
 /* the calls to action beside the glyph band, then a band of space framed at the sides */
-.pr-hero__row { display: flex; height: 24.1rem; border: 1px solid var(--line-soft); border-top: 0; }
+.pr-hero__row { display: flex; height: 28.6rem; border: 1px solid var(--line-soft); border-top: 0; }
 .pr-hero__actions {
   flex: none; width: 34.8rem; display: flex; flex-direction: column; justify-content: flex-end; gap: 1.2rem;
   padding: 4rem 1.2rem 2rem; border-right: 1px solid var(--line-soft);
 }
 .pr-hero__tail { height: 10.3rem; border: 1px solid var(--line-soft); border-top: 0; border-bottom: 0; }
 
-/* the glyph band: the CTA's artwork in a 659.5 × 494 frame, 40rem into the band, faded in from the row's left */
+/* the glyph band: the CTA's artwork in a 659.5 × 494 frame, 38.3rem into the band, faded in from the row's left */
 .pr-band { position: relative; flex: 1; min-width: 0; overflow: hidden; }
-.pr-band__art { position: absolute; left: 40rem; top: -0.7rem; width: 65.949rem; height: 49.4rem; overflow: hidden; pointer-events: none; }
+.pr-band__art { position: absolute; left: 38.3rem; top: -1.3rem; width: 65.949rem; height: 49.4rem; overflow: hidden; pointer-events: none; }
 .pr-band__img { position: absolute; background-size: 100% 100%; background-repeat: no-repeat; }
 .pr-band__img-a { left: -17.71%; top: 0; width: 133.17%; height: 100%; }
 .pr-band__img-b { left: -1.25%; top: 4.89%; width: 99.67%; height: 74.85%; }
 /* the live field covers the band's visible part of the frame; it takes the pointer (the heroes' hover) */
-.pr-band__field { position: absolute; left: 0; top: 0.7rem; width: 100%; height: 24rem; pointer-events: auto; }
+.pr-band__field { position: absolute; left: 0; top: 1.3rem; width: 100%; height: 28.5rem; pointer-events: auto; }
 .pr-band__field .glyph-live { left: 0; top: 0; width: 100%; height: 100%; }
 .pr-band__art:has(.pr-band__field.is-live) .pr-band__img { visibility: hidden; }
 .pr-band__shade { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -31,7 +33,7 @@
 }
 .pr-band__glow { position: absolute; inset: -28% -29.09% -0.73% 40.49%; display: flex; align-items: center; justify-content: center; mix-blend-mode: overlay; pointer-events: none; }
 .pr-band__rot { position: relative; flex: none; width: 21.42rem; height: 65.17rem; transform: rotate(-139.78deg); }
-.pr-band__grad { position: absolute; left: 0; top: 0; width: 139.1rem; height: 52rem; pointer-events: none; background: linear-gradient(to right, #010101 0%, rgba(1, 1, 1, 0) 45%); }
+.pr-band__grad { position: absolute; left: -21rem; top: 0; width: 104.2rem; height: 28.5rem; pointer-events: none; background: linear-gradient(to right, #010101 0%, rgba(1, 1, 1, 0) 45%); }
 
 /* the intro (effects/hero-intro.ts): while the fonts load these wait hidden, so they don't show and then jump
    into their start pose; the rest of the page shows at once */

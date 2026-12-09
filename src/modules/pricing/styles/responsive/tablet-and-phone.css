@@ -2,6 +2,8 @@
    stack; the calls to action above the glyph band; plan cards two to a row with Pro across both on its side;
    the comparison table fits with its feature column at 30%; the balance's lead above its three facts */
 @media (max-width: 900px) {
+  .pr-hero .split-head { height: auto; }
+  .pr-hero .split-head__title { width: auto; }
   .pr-hero .split-head, .pr-compare .split-head, .pr-sizes .split-head, .pr-balance .split-head { min-height: 0; }
   .pr-hero .split-head__lead, .pr-compare .split-head__lead, .pr-sizes .split-head__lead, .pr-balance .split-head__lead { padding: 4rem 1.2rem 1.2rem; }
   .pr-hero .split-head__title, .pr-compare .split-head__title, .pr-sizes .split-head__title, .pr-balance .split-head__title { padding: 1.2rem 1.2rem 4rem; }
@@ -12,7 +14,7 @@
   .pr-hero__actions { width: auto; padding: 2.4rem 1.2rem; border-right: 0; border-bottom: 1px solid var(--line-soft); }
   .pr-band { flex: none; height: 24rem; }
   .pr-band__art { left: auto; right: -2rem; }
-  .pr-band__grad { width: 100%; background: linear-gradient(to right, #010101 0%, rgba(1, 1, 1, 0) 60%); }
+  .pr-band__grad { left: 0; width: 100%; height: 100%; background: linear-gradient(to right, #010101 0%, rgba(1, 1, 1, 0) 60%); }
   .pr-hero__tail { height: 4rem; }
 
   /* plans: the note above; Starter and Essentials side by side, Pro across both on its side */

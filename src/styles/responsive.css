@@ -37,6 +37,7 @@
   .inner-section { padding: 0 1.6rem 6rem; }
   .split-head { flex-direction: column; }
   .split-head__lead { width: auto; padding: 4rem 1.2rem 1.2rem; border-right: 0; }
+  .split-head--lead-end .split-head__lead { order: -1; border-left: 0; }   /* stacked, the lead still comes first */
   .split-head__text { width: auto; max-width: 48rem; }
   .split-head__title { align-items: flex-start; padding: 1.2rem 1.2rem 4rem; }
   .split-display { font-size: 3rem; letter-spacing: -0.1rem; }
