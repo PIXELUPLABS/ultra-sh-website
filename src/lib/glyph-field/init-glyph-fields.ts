@@ -83,27 +83,47 @@ export function initGlyphFields(scope: EffectScope): void {
     return r.top < vh * 2 && r.bottom > -vh;
   };
 
-  // touch screens (no hover, so the field is idle motion only): a field already near the viewport starts on
-  // the visitor's first scroll, touch or key rather than during load, which kept the main thread busy
-  // while the page was starting; its static art shows until then and the live field fades in over it
-  const afterFirstInput = (start: () => void) => {
+  // touch screens (no hover, so the field is idle motion only): a field already near the viewport starts once
+  // the page has loaded and the browser is idle (setting it up during load kept the main thread busy while
+  // the page was starting), or on the visitor's first scroll, touch or key if that comes sooner. It used to
+  // wait for that input alone, so the field stood still after a reload until the screen was touched. Its
+  // static art shows until then and the live field fades in over it.
+  const afterLoad = (start: () => void) => {
     let done = false;
+    let idle = 0;
+    let timer = 0;
     const go = () => {
       if (done) return;
       done = true;
       events.forEach((t) => window.removeEventListener(t, go));
+      window.removeEventListener("load", whenIdle);
+      if (idle) window.cancelIdleCallback?.(idle);
+      window.clearTimeout(timer);
       start();
+    };
+    const whenIdle = () => {
+      // Safari has no requestIdleCallback: a short pause after load stands in for it
+      if (typeof window.requestIdleCallback === "function") idle = window.requestIdleCallback(go, { timeout: 1200 });
+      else timer = window.setTimeout(go, 300);
     };
     const events = ["scroll", "touchstart", "pointerdown", "keydown", "wheel"] as const;
     events.forEach((t) => window.addEventListener(t, go, { passive: true, once: true }));
-    scope.add(() => events.forEach((t) => window.removeEventListener(t, go)));
+    if (document.readyState === "complete") whenIdle();
+    else window.addEventListener("load", whenIdle, { once: true });
+    scope.add(() => {
+      done = true;
+      events.forEach((t) => window.removeEventListener(t, go));
+      window.removeEventListener("load", whenIdle);
+      if (idle) window.cancelIdleCallback?.(idle);
+      window.clearTimeout(timer);
+    });
   };
 
   document.querySelectorAll<HTMLCanvasElement>("[data-glyph-field]").forEach((cv) => {
     if (cv.offsetWidth && cv.offsetHeight) {
       if (isNear(cv)) {
         if (finePointer) startField(cv);
-        else afterFirstInput(() => startField(cv));
+        else afterLoad(() => startField(cv));
       } else startWhenNear(cv);
       return;
     }
