@@ -6,8 +6,9 @@ import { cx } from "@/lib/utils/cx";
 import { COMPARE_COPY, COMPARE_GROUPS, COMPARE_PLANS, type CompareCell } from "../../data/pricing";
 
 function Cell({ cell }: { cell: CompareCell }) {
-  if (cell === true) return <img src={img("pricing/check-dark.svg")} alt="Included" width={20} height={20} loading="lazy" />;
-  if (cell === null) return <span className="is-none" aria-label="None">—</span>;
+  // Figma's boxed marks (icon/check and icon/dash, light tone): included, and none
+  if (cell === true) return <img src={img("pricing/check-box-light.svg")} alt="Included" width={20} height={20} loading="lazy" />;
+  if (cell === null) return <img src={img("pricing/dash-box-light.svg")} alt="None" width={20} height={20} loading="lazy" />;
   return <>{cell}</>;
 }
 
