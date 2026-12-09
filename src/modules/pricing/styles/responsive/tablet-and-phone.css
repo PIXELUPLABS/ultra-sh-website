@@ -3,6 +3,10 @@
    the comparison table fits with its feature column at 30%; the balance's lead above its three facts */
 @media (max-width: 900px) {
   .pr-hero .split-head { height: auto; }
+  /* the cream heads under a notch: the notch above no longer meets their top edge here, so they draw it */
+  .pr-compare .split-head, .pr-sizes .split-head { border-top: 1px solid rgba(10, 10, 10, 0.12); }
+  /* …and the comparison's note closes its frame (on desktop the sizes head runs straight on from it) */
+  .pr-compare__note { border-bottom: 1px solid rgba(10, 10, 10, 0.12); }
   .pr-hero .split-head__title { width: auto; }
   .pr-hero .split-head, .pr-compare .split-head, .pr-sizes .split-head, .pr-balance .split-head { min-height: 0; }
   .pr-hero .split-head__lead, .pr-compare .split-head__lead, .pr-sizes .split-head__lead, .pr-balance .split-head__lead { padding: 4rem 1.2rem 1.2rem; }
