@@ -16,7 +16,7 @@
   .b-feat { flex-direction: column; min-height: 0; }
   .b-feat__lead { display: contents; }
   .b-feat__lead .eyebrow { order: 1; padding: 3.2rem 1.2rem 1.6rem; }
-  .b-feat__media { order: 2; width: auto; aspect-ratio: 696 / 504; border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); }
+  .b-feat__media { order: 2; width: auto; aspect-ratio: 696 / 504; border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); border-right: 0; }
   .b-feat__body { order: 3; padding: 2.4rem 1.2rem; gap: 3.2rem; }
   .b-feat__meta { order: 4; padding: 0 1.2rem 1.2rem; }
   .b-feat__cta { width: 100%; }
