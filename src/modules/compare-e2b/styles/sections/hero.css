@@ -3,8 +3,15 @@
 /* the nav's bottom line is this frame's top edge */
 main .ve-hero .split-head { border-top: 0; min-height: 34rem; }
 .ve-hero__title { font-size: 6rem; line-height: 1.2; letter-spacing: -0.24rem; white-space: nowrap; pointer-events: none; }
-/* the contact hero's glyph pattern (modules/contact/components/hero/hero-art.tsx), as placed here */
-.ve-hero .c-hero__art { left: 42rem; top: 11.043rem; }
+/* the contact hero's glyph pattern (modules/contact/components/hero/hero-art.tsx), as drawn here (Figma
+   2503:1176-1178): a full 661.5 × 258 rectangle at 60%, darkened from the left (black to clear at 60%) and from
+   the top (black to clear halfway), each fade placed as drawn; the column's bottom edge cuts it */
+.ve-hero .c-hero__art { left: 42rem; top: 11.043rem; height: 25.815rem; }
+.ve-hero .c-hero__art img { opacity: 0.6; object-fit: cover; object-position: 0 51%; }   /* Figma's crop of the picture */
+.ve-hero .c-hero__live { opacity: 0.5; }
+.ve-hero .c-hero__live .glyph-live { clip-path: none; }
+.ve-hero .c-hero__fade--x { inset: auto; left: 0; top: -2.743rem; width: 66.2rem; height: 31rem; background: linear-gradient(to right, #010101 0%, rgba(1, 1, 1, 0) 60%); }
+.ve-hero .c-hero__fade--y { inset: auto; left: -4rem; top: -0.943rem; width: 66.2rem; height: 37.8rem; background: linear-gradient(to bottom, #010101 0%, rgba(1, 1, 1, 0) 50%); }
 
 /* at a glance: the lead, then three columns of Ultra over E2B */
 .ve-glance { display: flex; border: 1px solid var(--line-soft); border-top: 0; }
