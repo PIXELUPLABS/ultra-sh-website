@@ -3,6 +3,8 @@
 /* the glyph pattern rises out of the headline's column, into the band above the head (as the company page's values) */
 .ve-perf .split-head__title { overflow: visible; }
 .ve-perf .split-head__lead { position: relative; z-index: 1; background: #000; }
+/* no rule along the head's top: the pattern covers its right half, which left a half line */
+.ve-perf .split-head { border-top: 0; }
 .ve-perf__row { min-height: 36rem; }
 .ve-perf__note { color: rgba(255, 255, 255, 0.6); }
 .ve-run { display: flex; flex-direction: column; justify-content: space-between; gap: 4rem; padding: 2rem 1.2rem; }
