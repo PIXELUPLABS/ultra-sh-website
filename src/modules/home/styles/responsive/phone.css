@@ -35,7 +35,13 @@
   .hp-feat__soon-item:last-child { border-bottom: 0; }
 
   .hp-prices__scroll { overflow-x: auto; overscroll-behavior-x: contain; }
-  .hp-prices__table { width: 64.4rem; }
+  /* each heading on one line ("Running 24/7 for a month" broke over two in a narrow column): the columns sized
+     to their headings, the table wider to hold them (it scrolls sideways) */
+  .hp-prices__table { width: 74rem; }
+  .hp-prices__table thead th { white-space: nowrap; }
+  .hp-prices__table thead th:nth-child(2) { width: 11rem; }
+  .hp-prices__table thead th:nth-child(3) { width: 17rem; }
+  .hp-prices__table thead th:nth-child(4) { width: 12rem; }
   .hp-prices__table thead th:nth-child(1) { width: 18.4rem; }
   .hp-prices__table tr > :first-child { position: sticky; left: 0; z-index: 1; background: #e5e6d9; }
   .hp-prices__table tbody tr.is-ultra > :first-child { background: #c4e304; }
