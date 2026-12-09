@@ -73,7 +73,7 @@ export const SITE_FOOTER_COLUMNS: SiteLink[][] = [
   [
     { label: "Company/", href: "/company" },
     { label: "Blog/", href: "/blog" },
-    { label: "Careers/", href: "/" },
+    { label: "Careers/", href: "/company" },
   ],
   [{ label: "Contact/", href: "/contact" }],
 ];
