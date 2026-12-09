@@ -7,7 +7,9 @@
   .co-person { gap: 1.2rem; padding: 0.8rem 0.8rem 2rem; }
   .co-person__name { font-size: 1.7rem; }
   .co-person__role { font-size: 1.4rem; }
-  .co-person__in { width: 2.2rem; height: 2.2rem; }
+  /* the mark scales with its smaller box (it kept its 2.9rem desktop size and was cut off) */
+  .co-person__in { width: 2.8rem; height: 2.8rem; }
+  .co-person__in img { width: 2.25rem; height: 2.25rem; }
   .co-value, .co-value:nth-child(2) { border-right: 0; }
   .co-value:not(:first-child) { border-top: 1px solid var(--line-soft); }
   .co-region, .co-region:nth-child(2) { border-right: 0; }
