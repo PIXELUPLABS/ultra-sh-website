@@ -1,5 +1,6 @@
 import type { EffectScope } from "@/lib/effects/effect-scope";
 import { hasFinePointer } from "@/lib/dom/media";
+import { gsap } from "@/lib/motion/gsap";
 import { originalText, scrambleOnce } from "@/lib/motion/scramble";
 import { HERO } from "../data/hero";
 
@@ -40,7 +41,14 @@ export function initInstallBox(scope: EffectScope): void {
   if (line && hasFinePointer()) scope.on(line, "mouseenter", morph);
 
   const copy = box.querySelector<HTMLButtonElement>("[data-install-copy]");
-  if (!copy || !command) return;
+  // the label inside it (the button also holds the hover's lime fill)
+  const label = copy?.querySelector<HTMLElement>("[data-install-copy-label]");
+  if (!copy || !label || !command) return;
+  const say = (text: string) => {
+    gsap.killTweensOf(label); // a hover scramble still running would write "Copy" back over it
+    label.textContent = text;
+    label.dataset.originalText = text;
+  };
   let timer = 0;
   scope.add(() => window.clearTimeout(timer));
   scope.on(copy, "click", async () => {
@@ -56,8 +64,8 @@ export function initInstallBox(scope: EffectScope): void {
       sel?.addRange(range);
       return;
     }
-    copy.textContent = HERO.install.copied;
+    say(HERO.install.copied);
     window.clearTimeout(timer);
-    timer = window.setTimeout(() => (copy.textContent = HERO.install.copy), 1600);
+    timer = window.setTimeout(() => say(HERO.install.copy), 1600);
   });
 }

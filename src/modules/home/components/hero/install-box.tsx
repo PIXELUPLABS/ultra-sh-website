@@ -31,8 +31,17 @@ export function InstallBox() {
           </span>
           <code data-install-command="">{command}</code>
         </p>
-        <button type="button" className="hp-install__copy" data-install-copy="" aria-label={`${copy} the install command`}>
-          {copy}
+        <button
+          type="button"
+          className="hp-install__copy"
+          data-install-copy=""
+          data-scramble-hover=""
+          aria-label={`${copy} the install command`}
+        >
+          <span className="hp-install__copy-fill" aria-hidden="true"></span>
+          <span className="hp-install__copy-txt" data-install-copy-label="" data-scramble-hover-text="">
+            {copy}
+          </span>
         </button>
       </div>
     </div>
