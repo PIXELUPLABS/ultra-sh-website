@@ -31,8 +31,25 @@ export function NavMenu({ signIn, cta }: { signIn: SiteLink; cta: SiteLink }) {
       sheet.current?.focus();
     }
     if (!open && d.open) d.close();
-    document.documentElement.classList.toggle("is-menu-open", open);
-    return () => document.documentElement.classList.remove("is-menu-open");
+  }, [open]);
+
+  // the page behind doesn't scroll while the menu is open. Its gestures are stopped on the menu itself (it
+  // covers the screen), rather than by hiding the page's overflow: that flashed a scrollbar down the edge
+  // and, where the bar takes room, moved the page. The sheet still scrolls if it is taller than the screen.
+  useEffect(() => {
+    const d = dialog.current;
+    const s = sheet.current;
+    if (!open || !d || !s) return;
+    const block = (e: Event) => {
+      const canScroll = s.scrollHeight > s.clientHeight;
+      if (!canScroll || !s.contains(e.target as Node)) e.preventDefault();
+    };
+    d.addEventListener("wheel", block, { passive: false });
+    d.addEventListener("touchmove", block, { passive: false });
+    return () => {
+      d.removeEventListener("wheel", block);
+      d.removeEventListener("touchmove", block);
+    };
   }, [open]);
 
   // past the phone layout the menu has no button: close it if the window widens while it is open

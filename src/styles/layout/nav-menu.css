@@ -49,7 +49,8 @@
   @starting-style { .nav-m__panel[open]::backdrop { background: rgba(1, 1, 1, 0); -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); } }
 
   .nav-m__sheet {
-    display: flex; flex-direction: column; height: 100%; overflow-y: auto; background: var(--cream);
+    display: flex; flex-direction: column; height: 100%; overflow-y: auto; overscroll-behavior: contain; background: var(--cream);
+    scrollbar-width: none;   /* a short screen can scroll it; no bar flashing down the edge as it opens */
     transform: translateY(-1.6rem); transition: transform 0.5s var(--ease-out);
   }
   .nav-m__panel[open] .nav-m__sheet { transform: none; }
@@ -65,7 +66,8 @@
   .nav-m__close:hover span:first-child { transform: rotate(135deg); }
   .nav-m__close:hover span:last-child { transform: rotate(45deg); }
 
-  .nav-m__pages { flex: 1; display: flex; flex-direction: column; padding-top: 8rem; }
+  /* clipped, so the rows sliding up into place never make the sheet scrollable */
+  .nav-m__pages { flex: 1; display: flex; flex-direction: column; padding-top: 8rem; overflow: clip; }
   .nav-m__row + .nav-m__row { border-top: 1px solid rgba(10, 10, 10, 0.85); }
   .nav-m__page {
     display: block; padding: 1.8rem 1.6rem;
@@ -88,16 +90,18 @@
   .nav-m__panel :focus-visible { outline: 2px solid #0a0a0a; outline-offset: -2px; }
   .nav-m__panel .nav-m__sheet:focus { outline: none; }
 
-  /* the rows come in one after another */
-  .nav-m__row, .nav-m__foot { opacity: 0; transform: translateY(1.2rem); transition: opacity 0.4s ease, transform 0.5s var(--ease-out); }
+  /* the rows come in one after another; the bottom block, at the sheet's edge, only fades (sliding, it
+     would stick out past the sheet for a moment) */
+  .nav-m__row { opacity: 0; transform: translateY(1.2rem); transition: opacity 0.4s ease, transform 0.5s var(--ease-out); }
+  .nav-m__foot { opacity: 0; transition: opacity 0.4s ease; }
   .nav-m__panel[open] :is(.nav-m__row, .nav-m__foot) { opacity: 1; transform: none; }
-  @starting-style { .nav-m__panel[open] :is(.nav-m__row, .nav-m__foot) { opacity: 0; transform: translateY(1.2rem); } }
+  @starting-style { .nav-m__panel[open] .nav-m__row { opacity: 0; transform: translateY(1.2rem); } }
+  @starting-style { .nav-m__panel[open] .nav-m__foot { opacity: 0; } }
   .nav-m__row:nth-child(2) { transition-delay: 0.04s; }
   .nav-m__row:nth-child(3) { transition-delay: 0.08s; }
   .nav-m__row:nth-child(4) { transition-delay: 0.12s; }
   .nav-m__row:nth-child(5) { transition-delay: 0.16s; }
   .nav-m__foot { transition-delay: 0.2s; }
 
-  /* the page stays put behind the open menu */
-  html.is-menu-open, html.is-menu-open body { overflow: hidden; }
+  .nav-m__sheet::-webkit-scrollbar { display: none; }
 }
