@@ -14,8 +14,11 @@ export function initSmoothScroll(scope: EffectScope, nav: HTMLElement | null): v
   let lastY = 0;
   const onScrollNav = (y: number) => {
     nav?.classList.toggle("is-hidden", y > lastY && y > NAV_HIDE_AFTER);
-    // off the top of the page: on phones the bar turns clear over the content (styles/layout/nav-menu.css)
-    nav?.classList.toggle("is-scrolled", y > 8);
+    // on phones the bar turns clear over the content (styles/layout/nav-menu.css), but only once the page's
+    // content has slid fully under it: before that, the space behind it is the lime footer pinned under the
+    // page, which showed through as a lime band near the top
+    const main = document.querySelector<HTMLElement>("main");
+    nav?.classList.toggle("is-scrolled", y > 8 && (!main || y >= main.offsetTop));
     lastY = y;
   };
   if (nav) scope.add(() => nav.classList.remove("is-hidden", "is-scrolled"));

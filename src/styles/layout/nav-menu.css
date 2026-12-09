@@ -6,8 +6,8 @@
 
 @media (max-width: 600px) {
   /* black at the top of the page (over the black heroes), clear once the page scrolls under it */
-  .nav { transition: transform 0.6s var(--ease-io), background-color 0.35s ease; }
-  .nav.is-scrolled { background: transparent; }
+  .nav.is-scrolled { background: transparent; transition: transform 0.6s var(--ease-io), background-color 0.35s ease; }
+  /* back to black at once on the way up (a fade showed what lies behind the bar for a moment) */
   .nav .nav__inner, .nav--inner .nav__inner { height: auto; padding: 1.2rem 1.6rem; border: 0; }
   .nav--inner .nav__row, .nav--inner .nav__cta { display: none; }
   .nav--inner .nav__logo { width: 3.9rem; height: 3.9rem; }
