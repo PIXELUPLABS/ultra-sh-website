@@ -54,7 +54,8 @@
   .pr-sizes__content { padding: 2rem 1.2rem; }
 
   /* balance: the lead across the top, the three facts in a row under it */
-  .pr-balance { padding-bottom: 9.6rem; }
+  /* room under the cream notch (the shared section padding would drop it) */
+  .pr-balance { padding-top: 8.4rem; padding-bottom: 9.6rem; }
   .pr-balance__row { flex-wrap: wrap; min-height: 0; }
   .pr-balance__lead { flex: 0 0 100%; width: auto; gap: 2.4rem; border-right: 0; border-bottom: 1px solid var(--line-soft); }
   .pr-balance__facts { flex: 0 0 100%; }
@@ -68,4 +69,7 @@
   .pr-sizes__table thead th:last-child { width: 13.2rem; }
   .pr-sizes__table thead th, .pr-sizes__table tbody > tr > * { padding-left: 0.8rem; padding-right: 0.8rem; }
   .pr-sizes__table tbody > tr > * { font-size: 1.4rem; }
+  /* balance cards: figures and texts on the same lines (body at a fixed depth under the label, not pushed to the bottom) */
+  .pr-fact { justify-content: flex-start; gap: 0; }
+  .pr-fact__body { margin-top: 4.8rem; }
 }
