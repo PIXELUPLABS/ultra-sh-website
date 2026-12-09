@@ -21,6 +21,12 @@
   .cp-cap__table { width: 64rem; }
   .cp-cap__table thead th:nth-child(1) { width: 16rem; }
   .cp-cap__table tr > :first-child { position: sticky; left: 0; z-index: 1; background: #010101; }
+  /* its rule opaque (the same grey as the others' 15% white over black): see-through, it let the lime Ultra
+     column flicker through as it scrolled under */
+  .cp-cap__table tr > :first-child { border-right-color: #272727; transition: box-shadow 0.25s ease; }
+  /* scrolled (effects/cap-scroll.ts): a short shade off the pinned column's edge, so the columns passing
+     under it fade there (the lime Ultra one showed as a flickering sliver) */
+  .cp-cap__wrap.is-scrolled .cp-cap__table tr > :first-child { box-shadow: 1.2rem 0 1.2rem -0.6rem #010101; }
 
   /* providers: one column */
   .cp-prov__grid { grid-template-columns: minmax(0, 1fr); }
