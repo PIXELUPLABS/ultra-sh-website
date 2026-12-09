@@ -32,7 +32,9 @@ export function ProvidersSection() {
             <span>{PROVIDERS_COPY.label}</span>
             <span>{String(PROVIDER_LINKS.length).padStart(2, "0")}</span>
           </p>
-          <p className="cp-text">{PROVIDERS_COPY.missing}</p>
+          <p className="cp-text" data-fill-with=".cp-row">
+            {PROVIDERS_COPY.missing}
+          </p>
         </div>
         <div className="cp-prov__wave-row">
           <ul className="cp-prov__grid">

@@ -31,6 +31,18 @@ const FAINT = 0.2;
  * card slides over it; when the card isn't sticking (small screens), it ends at the card's bottom at 30%.
  */
 function fillRange(el: HTMLElement): ScrollTrigger.Vars {
+  // [data-fill-with] names an ancestor whose top starts the fill (a paragraph pinned low in a tall column
+  // fills as its row comes in, not once it reaches 70% itself); it runs as long as its own range would
+  const row = el.dataset.fillWith ? el.closest<HTMLElement>(el.dataset.fillWith) : null;
+  if (row) {
+    return {
+      trigger: row,
+      start: "top 70%",
+      end: () => `+=${el.offsetHeight + window.innerHeight * 0.4}`,
+      scrub: true,
+      invalidateOnRefresh: true,
+    };
+  }
   const card = el.dataset.fillUntil ? el.closest<HTMLElement>(el.dataset.fillUntil) : null;
   if (!card) return { trigger: el, start: "top 70%", end: "clamp(bottom 30%)", scrub: true };
   const sticky = () => getComputedStyle(card).position === "sticky";
