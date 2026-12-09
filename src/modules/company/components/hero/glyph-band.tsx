@@ -23,7 +23,7 @@ export function GlyphBand() {
             at the page's scale, not the art's 1.34×, so it stays sharp), under the shade, fade and glow; the
             pictures above are its fallback (no WebGL2) and hide once it runs */}
         <div className="co-band__field" data-glyph-host="">
-          <GlyphField cell={1.1} cellTablet={1} cellPhone={1.6} color="#D8E808" />
+          <GlyphField cell={1.1} cellTablet={1} cellPhone={1.6} color="#D0EF0E" />
         </div>
         <CtaOverlays />
       </div>

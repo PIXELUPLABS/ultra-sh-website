@@ -27,7 +27,7 @@ export function HeroBand() {
         {/* the live glyph field, as behind the home page's CTA: over the band's visible part of the art, under
             its shade, fade and glow; the pictures above are its fallback (no WebGL2) and hide once it runs */}
         <div className="cp-band__field" data-glyph-host="">
-          <GlyphField cell={1.1} cellTablet={1} cellPhone={1.6} color="#D8E808" />
+          <GlyphField cell={1.1} cellTablet={1} cellPhone={1.6} color="#D0EF0E" />
         </div>
         <img className="cp-band__shade" src={img("cta-overlay.svg")} alt="" />
         <span className="cp-band__fade">

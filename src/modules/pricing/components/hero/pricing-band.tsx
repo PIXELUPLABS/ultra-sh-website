@@ -19,7 +19,7 @@ export function PricingBand() {
           <span className="pr-band__img pr-band__img-b" style={{ backgroundImage: `url(${img("cta-bg-1.webp")})` }}></span>
         </div>
         <div className="pr-band__field" data-glyph-host="">
-          <GlyphField cell={1.1} cellTablet={1} cellPhone={1.4} color="#D8E808" />
+          <GlyphField cell={1.1} cellTablet={1} cellPhone={1.4} color="#D0EF0E" />
         </div>
         <img className="pr-band__shade" src={img("cta-overlay.svg")} alt="" />
         <span className="pr-band__fade">

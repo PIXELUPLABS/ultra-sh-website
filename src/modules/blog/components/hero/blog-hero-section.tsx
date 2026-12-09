@@ -11,7 +11,7 @@ export function BlogHeroSection() {
   return (
     <section className="inner-section b-hero" aria-labelledby="blog-title">
       <SplitHead
-        art={<PatternArt live />}
+        art={<PatternArt live color="#D0EF0E" />}
         lead={
           <>
             <Eyebrow label={HERO_COPY.eyebrow} bracket="lime" />

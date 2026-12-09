@@ -12,7 +12,7 @@ export function HeroArt() {
       {/* the first big image on screen: fetched ahead of the rest */}
       <img src={img("contact-hero-pattern.webp")} alt="" width={1324} height={570} fetchPriority="high" />
       <div className="c-hero__live" data-glyph-host="">
-        <GlyphField cell={1.375} cellTablet={1.2} cellPhone={1} exactCell outline color="#C6FF00" />
+        <GlyphField cell={1.375} cellTablet={1.2} cellPhone={1} exactCell outline color="#D0EF0E" />
       </div>
       <span className="c-hero__fade c-hero__fade--x"></span>
       <span className="c-hero__fade c-hero__fade--y"></span>

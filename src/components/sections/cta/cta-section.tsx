@@ -89,7 +89,7 @@ export function CtaSection({
           clipped to that combined outline; the shade / fade / glow overlays travel with it */}
       <div className="cta__field" aria-hidden="true" data-glyph-host="">
         {/* glyph cells 2.2rem (22px at 1440), a little smaller on tablets and phones */}
-        <GlyphField cell={2.2} cellTablet={1.8} cellPhone={1.6} exactCell color="#D8E808" interactive={false} />
+        <GlyphField cell={2.2} cellTablet={1.8} cellPhone={1.6} exactCell color="#D0EF0E" interactive={false} />
         <CtaOverlays />
       </div>
       {/* the footer's top notch rides on the bottom edge of this black sheet */}

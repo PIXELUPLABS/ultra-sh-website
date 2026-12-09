@@ -24,7 +24,7 @@ export function HeroSection() {
           fetchPriority="high"
         />
         {/* glyph cells: 1.1rem on desktop, 1.6rem on tablets and phones */}
-        <GlyphField cell={1.1} cellTablet={1.6} cellPhone={1.6} outline color="#C8F808" hidden />
+        <GlyphField cell={1.1} cellTablet={1.6} cellPhone={1.6} outline color="#D0EF0E" hidden />
       </div>
       <div className="hp-hero__glow" aria-hidden="true">
         <span className="rot">
