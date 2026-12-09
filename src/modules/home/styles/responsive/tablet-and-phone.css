@@ -113,4 +113,7 @@
   .hp-plan:last-child { flex-direction: row; gap: 2.4rem; }
   .hp-plan:last-child .hp-plan__top { flex: none; width: calc(50% - 1.2rem); }
   .hp-plan:last-child .hp-plan__tiers { flex: 1; align-self: flex-start; }
+  /* feature cards: every title on the same line (copy at a fixed depth, not pushed up by a longer text) */
+  .hp-feat__card, .hp-feat__card:nth-child(3n + 1), .hp-feat__card:nth-child(n + 4) { justify-content: flex-start; gap: 0; }
+  .hp-feat__copy { margin-top: 10rem; }
 }
