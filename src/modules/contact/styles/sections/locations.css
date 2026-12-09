@@ -103,3 +103,5 @@
 .loc__fact dt img { flex: none; width: 2.532rem; height: 2.532rem; transition: transform 0.7s var(--ease-io); }
 .loc__fact:hover dt img { transform: rotate(90deg); }
 .loc__fact dd { font: 500 2.4rem/1.1 var(--f-sans); letter-spacing: -0.072rem; color: rgba(255, 255, 255, 0.9); }
+/* held at its text's height while it morphs (effects/locations/network-facts.ts): a longer frame is clipped */
+.loc__fact dd { overflow: clip; overflow-clip-margin: 0.3rem; }

@@ -12,17 +12,28 @@ export function initNetworkFacts(scope: EffectScope): void {
   if (scope.reduceMotion) return;
   const values = [...document.querySelectorAll<HTMLElement>(".loc__fact dd")];
   if (!values.length) return;
+  // each value held at the height of its own text, at the current width: a scramble frame is wider than the
+  // text and would wrap onto another line, moving the text above it (the overflow is clipped:
+  // styles/sections/locations.css). Measured again before every morph and on resize, as the wrap can change.
+  const lock = (el: HTMLElement) => {
+    const shown = el.textContent;
+    el.style.removeProperty("height");
+    el.textContent = originalText(el);
+    const h = el.getBoundingClientRect().height;
+    el.textContent = shown;
+    el.style.height = `${h}px`;
+  };
   values.forEach((el) => {
     const text = originalText(el);
-    // its height held, so a scramble frame that wraps differently doesn't move the row
-    el.style.minHeight = `${el.getBoundingClientRect().height}px`;
-    el.textContent = " ";
+    lock(el);
+    el.textContent = " ";
     scope.add(() => {
       el.textContent = text;
-      el.style.removeProperty("min-height");
+      el.style.removeProperty("height");
       delete el.dataset.originalText;
     });
   });
+  scope.on(window, "resize", () => values.forEach(lock));
   ScrollTrigger.create({
     trigger: values[0].closest(".loc__facts") ?? values[0],
     start: "clamp(top 85%)",
@@ -32,6 +43,11 @@ export function initNetworkFacts(scope: EffectScope): void {
   if (!hasFinePointer()) return;
   values.forEach((el) => {
     const cell = el.closest<HTMLElement>(".loc__fact");
-    if (cell) scope.on(cell, "mouseenter", scope.safe(() => scrambleOnce(el, originalText(el))));
+    if (cell) {
+      scope.on(cell, "mouseenter", scope.safe(() => {
+        lock(el);
+        scrambleOnce(el, originalText(el));
+      }));
+    }
   });
 }
