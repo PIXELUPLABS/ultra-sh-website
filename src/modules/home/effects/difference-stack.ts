@@ -13,7 +13,7 @@ const ROW = 54;
  * The difference rows stack as they scroll, like the first home page's problem cards: each sticks under
  * the strips of the ones before it and the next slides over it. As a row is covered, its illustration
  * and copy fade (its number and title stay), and its animation pauses once it is covered. Desktop only,
- * and only when the window is tall enough for a row and the two strips above it.
+ * and only when the window is tall enough for each row that sticks and the strips above it.
  */
 export function initDifferenceStack(scope: EffectScope): void {
   const stack = document.querySelector<HTMLElement>("[data-diff-stack]");
@@ -21,7 +21,10 @@ export function initDifferenceStack(scope: EffectScope): void {
   const rows = [...stack.querySelectorAll<HTMLElement>(".hp-diff__row")];
   const isStacking = () => stack.classList.contains("is-stacking");
   const setStacking = () => {
-    const fits = matches(DESKTOP_QUERY) && window.innerHeight >= remPx() * (ROW + STRIP * (rows.length - 1));
+    // the rows that stick must fit under the strips above them; the last one never sticks (the stack ends
+    // as it arrives, so it scrolls on up), so it needn't fit at its stuck place. Counting it as well turned
+    // the stack off on wide screens (1029px of window needed at 1920 wide)
+    const fits = matches(DESKTOP_QUERY) && window.innerHeight >= remPx() * (ROW + STRIP * Math.max(0, rows.length - 2));
     if (fits !== isStacking()) {
       stack.classList.toggle("is-stacking", fits);
       ScrollTrigger.refresh();
