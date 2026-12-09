@@ -32,6 +32,6 @@
 .hp-figure--light { color: #fff; }
 .hp-btn-full { width: 100%; padding: 0.6rem 1.4rem; }
 .hp-tag {
-  flex: none; padding: 0.4rem 0.8rem; border: 1px dashed rgba(120, 140, 0, 0.85); background: rgba(196, 230, 0, 0.28);
-  font: 500 1rem/normal var(--f-mono); text-transform: uppercase; color: #4d5c00; letter-spacing: 0.02rem;
+  flex: none; padding: 0.4rem 0.8rem; border: 1px dashed #9fb70f; background: rgba(208, 239, 14, 0.49);
+  font: 400 1rem/normal var(--f-mono); text-transform: uppercase; color: #363636; letter-spacing: 0;
 }
