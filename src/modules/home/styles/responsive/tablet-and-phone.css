@@ -116,4 +116,7 @@
   /* feature cards: every title on the same line (copy at a fixed depth, not pushed up by a longer text) */
   .hp-feat__card, .hp-feat__card:nth-child(3n + 1), .hp-feat__card:nth-child(n + 4) { justify-content: flex-start; gap: 0; }
   .hp-feat__copy { margin-top: 10rem; }
+  /* why cards: the same */
+  .hp-why__card { justify-content: flex-start; gap: 0; }
+  .hp-why__copy { margin-top: 6.4rem; }
 }
