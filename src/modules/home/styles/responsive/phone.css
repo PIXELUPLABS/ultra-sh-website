@@ -3,6 +3,18 @@
 @media (max-width: 600px) {
   .hp-hero__title { font-size: 2.4rem; letter-spacing: -0.08rem; }
   .hp-hero__ctas { flex-direction: column; }
+  /* the install box: the three OS tabs share the row equally, each label centred in its cell (a tab that
+     isn't chosen keeps the lime square's room on its right, so its label is centred too) */
+  .hp-install__tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hp-install__tab { min-width: 0; justify-content: center; padding: 0 0.4rem; }
+  .hp-install__tab:not(.is-on) { padding-left: 0.4rem; padding-right: 1.8rem; }
+  .hp-install__tab:last-child { border-right: 0; }
+  /* the command scrolls sideways: it fades out at the right edge, over the line's own padding, so the
+     cut reads as "more", and the end shows in full once scrolled */
+  .hp-install__line {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1.6rem), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 1.6rem), transparent);
+  }
   .hp-hero__btn { width: 100%; }
   .hp-hero__mid { flex-direction: column; align-items: stretch; }
   .hp-hero__status { order: -1; padding-bottom: 0; }
