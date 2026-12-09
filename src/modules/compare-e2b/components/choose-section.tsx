@@ -37,7 +37,7 @@ export function ChooseSection() {
               <ul className="ve-pick__list">
                 {p.points.map((t) => (
                   <li key={t}>
-                    <img src={img(p.ours ? "compare/check-lime.svg" : "compare/check-white.svg")} alt="" width={20} height={20} loading="lazy" />
+                    <img src={img(p.ours ? "compare/check-box-lime.svg" : "compare/check-box-dark.svg")} alt="" width={20} height={20} loading="lazy" />
                     <span>{t}</span>
                   </li>
                 ))}
