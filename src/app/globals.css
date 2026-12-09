@@ -81,6 +81,7 @@
 
 /* breakpoints */
 @import "../styles/responsive.css";
+@import "../styles/layout/nav-menu.css";   /* phones: after the tablet rules it overrides */
 @import "../styles/shared-small-screens.css";
 @import "../modules/contact/styles/responsive/tablet-and-phone.css";
 @import "../modules/contact/styles/responsive/phone.css";

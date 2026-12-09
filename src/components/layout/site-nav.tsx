@@ -3,6 +3,7 @@ import { img } from "@/lib/utils/asset";
 import { cx } from "@/lib/utils/cx";
 import { route } from "@/lib/utils/route";
 import { NavLink } from "./nav-link";
+import { NavMenu } from "./nav-menu";
 
 interface SiteNavProps {
   /** the links beside the logo (default: the home page's sections) */
@@ -46,6 +47,8 @@ export function SiteNav({ links = NAV_LINKS, actions, logoHref = "#top" }: SiteN
               </span>
               <span className="nav__cta-dot"></span>
             </a>
+            {/* phones: "Sign in" and the menu button in place of the row and the call to action */}
+            <NavMenu signIn={actions.secondary} cta={actions.primary} />
           </>
         ) : (
           linkRow

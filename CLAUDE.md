@@ -16,8 +16,12 @@ every page (worked out on the home page and the contact page):
 - **Section gutters**: 2.4rem on desktop, 1.6rem below 900px.
 - **Buttons**: full width below 900px, except a button sharing a row with other content on tablet keeps its
   design width; full width on phones.
-- **Nav**: the links scroll sideways beside the logo (no scrollbar); on inner pages the lime call to action
-  stays pinned at the right and "Sign in" scrolls with the links.
+- **Nav**: on tablet the links scroll sideways beside the logo (no scrollbar), the lime call to action pinned
+  at the right and "Sign in" scrolling with the links. On phones (600px and below) the bar is black at the top
+  of the page and clear once it scrolls; the logo sits beside an outlined, frosted "Sign in | menu" box, and the
+  menu button opens a cream sheet inset from the screen's edges: the pages in large display rows (the current
+  one dimmed), then Docs and Careers beside Sign in and the lime call to action (components/layout/nav-menu.tsx,
+  styles/layout/nav-menu.css).
 - **Forms**: two columns of fields on tablet, one on phones; the button row stacks on phones (button first).
 - **Asides pinned to the bottom of a desktop column** move below the main content when stacked.
 - **Maps and wide illustrations**: their own full-width row, cropped to the content; labels that would

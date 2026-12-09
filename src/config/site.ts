@@ -58,6 +58,21 @@ export const SITE_NAV_LINKS: SiteLink[] = [
   { label: "Docs", href: "/#hero", external: true },
 ];
 
+/** The phone menu (opened from the nav's menu button): the site's pages, then smaller links. */
+export const SITE_MENU = {
+  pages: [
+    { label: "Pricing", href: "/pricing" },
+    { label: "Compare", href: "/compare" },
+    { label: "Company", href: "/company" },
+    { label: "Blog", href: "/blog" },
+    { label: "Contact", href: "/contact" },
+  ] satisfies SiteLink[],
+  more: [
+    { label: "Docs", href: "/#hero", external: true },
+    { label: "Careers", href: "/company" },
+  ] satisfies SiteLink[],
+} as const;
+
 /** Right side of the nav: a plain link, then the lime call to action. */
 export const SITE_NAV_ACTIONS = {
   secondary: { label: "Sign in", href: "/#hero" },

@@ -14,9 +14,11 @@ export function initSmoothScroll(scope: EffectScope, nav: HTMLElement | null): v
   let lastY = 0;
   const onScrollNav = (y: number) => {
     nav?.classList.toggle("is-hidden", y > lastY && y > NAV_HIDE_AFTER);
+    // off the top of the page: on phones the bar turns clear over the content (styles/layout/nav-menu.css)
+    nav?.classList.toggle("is-scrolled", y > 8);
     lastY = y;
   };
-  if (nav) scope.add(() => nav.classList.remove("is-hidden"));
+  if (nav) scope.add(() => nav.classList.remove("is-hidden", "is-scrolled"));
 
   if (scope.motion) {
     const instance = new Lenis({ duration: 1.15, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });

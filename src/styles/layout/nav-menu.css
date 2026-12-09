@@ -1,0 +1,103 @@
+/* ---------- nav, phones (600px and below): a transparent bar, the logo beside a "Sign in | menu" box, and
+   the menu it opens (components/layout/nav-menu.tsx). After enerblock.net's: the box is outlined and
+   frosted, so it reads over black and cream sections alike; the menu is a cream sheet inset from the screen's
+   edges, its pages in large rows. Imported after responsive.css, whose tablet rules it overrides. ---------- */
+.nav-m { display: none; }
+
+@media (max-width: 600px) {
+  /* black at the top of the page (over the black heroes), clear once the page scrolls under it */
+  .nav { transition: transform 0.6s var(--ease-io), background-color 0.35s ease; }
+  .nav.is-scrolled { background: transparent; }
+  .nav .nav__inner, .nav--inner .nav__inner { height: auto; padding: 1.2rem 1.6rem; border: 0; }
+  .nav--inner .nav__row, .nav--inner .nav__cta { display: none; }
+  .nav--inner .nav__logo { width: 3.9rem; height: 3.9rem; }
+  .nav--inner .nav__logo img { width: 2.1rem; height: 2.1rem; }
+
+  .nav-m { display: block; margin-left: auto; }
+  .nav-m__box {
+    display: flex; height: 3.9rem; border: 1px solid rgba(255, 255, 255, 0.85);
+    background: rgba(1, 1, 1, 0.45); -webkit-backdrop-filter: blur(1.2rem); backdrop-filter: blur(1.2rem);
+  }
+  .nav-m__sign {
+    display: flex; align-items: center; min-width: 10rem; padding: 0 1.2rem;
+    font: 500 1.3rem/1 var(--f-mono); text-transform: uppercase; color: #fff; white-space: nowrap;
+  }
+  /* the menu button: two hairlines in a cell of its own, ruled off from the label; a 44px tap area */
+  .nav-m__toggle {
+    position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem;
+    width: 6.3rem; padding: 0; border: 0; border-left: 1px solid rgba(255, 255, 255, 0.85); background: none; cursor: pointer;
+  }
+  .nav-m__toggle::after { content: ""; position: absolute; inset: -0.4rem 0; }
+  .nav-m__toggle span { display: block; width: 2.7rem; height: 1px; background: #fff; transition: transform 0.45s var(--ease-io); }
+  .nav-m__toggle:hover span:first-child { transform: translateY(-0.15rem); }
+  .nav-m__toggle:hover span:last-child { transform: translateY(0.15rem); }
+  .nav-m__sign:focus-visible, .nav-m__toggle:focus-visible { outline: 2px solid var(--lime); outline-offset: -2px; }
+
+  /* the menu: a modal sheet, inset 1.2rem, fading and settling in; its rows follow one after another */
+  .nav-m__panel {
+    position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0;
+    padding: 1.2rem; border: 0; background: transparent; color: #0a0a0a; overflow: hidden;
+    opacity: 0; transition: opacity 0.35s ease, overlay 0.35s allow-discrete, display 0.35s allow-discrete;
+  }
+  .nav-m__panel[open] { opacity: 1; }
+  @starting-style { .nav-m__panel[open] { opacity: 0; } }
+  .nav-m__panel::backdrop {
+    background: rgba(1, 1, 1, 0); -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0);
+    transition: background-color 0.35s ease, backdrop-filter 0.35s ease, overlay 0.35s allow-discrete, display 0.35s allow-discrete;
+  }
+  .nav-m__panel[open]::backdrop { background: rgba(1, 1, 1, 0.6); -webkit-backdrop-filter: blur(0.6rem); backdrop-filter: blur(0.6rem); }
+  @starting-style { .nav-m__panel[open]::backdrop { background: rgba(1, 1, 1, 0); -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); } }
+
+  .nav-m__sheet {
+    display: flex; flex-direction: column; height: 100%; overflow-y: auto; background: var(--cream);
+    transform: translateY(-1.6rem); transition: transform 0.5s var(--ease-out);
+  }
+  .nav-m__panel[open] .nav-m__sheet { transform: none; }
+  @starting-style { .nav-m__panel[open] .nav-m__sheet { transform: translateY(-1.6rem); } }
+
+  .nav-m__top { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 1.6rem; }
+  .nav-m__logo { display: grid; place-items: center; width: 3.9rem; height: 3.9rem; background: var(--lime); }
+  .nav-m__logo img { width: 2.1rem; height: 2.1rem; }
+  .nav-m__close { position: relative; width: 4.4rem; height: 4.4rem; margin-right: -0.8rem; padding: 0; border: 0; background: none; cursor: pointer; }
+  .nav-m__close span { position: absolute; left: 50%; top: 50%; width: 3.2rem; height: 1.5px; margin: -0.75px 0 0 -1.6rem; background: #0a0a0a; transition: transform 0.45s var(--ease-io); }
+  .nav-m__close span:first-child { transform: rotate(45deg); }
+  .nav-m__close span:last-child { transform: rotate(-45deg); }
+  .nav-m__close:hover span:first-child { transform: rotate(135deg); }
+  .nav-m__close:hover span:last-child { transform: rotate(45deg); }
+
+  .nav-m__pages { flex: 1; display: flex; flex-direction: column; padding-top: 8rem; }
+  .nav-m__row + .nav-m__row { border-top: 1px solid rgba(10, 10, 10, 0.85); }
+  .nav-m__page {
+    display: block; padding: 1.8rem 1.6rem;
+    font: 500 2.6rem/1.1 var(--f-display); letter-spacing: -0.08rem; text-transform: uppercase; color: #0a0a0a;
+    transition: color 0.3s ease;
+  }
+  .nav-m__page.is-current { color: rgba(10, 10, 10, 0.3); }
+  .nav-m__page:hover { color: rgba(10, 10, 10, 0.55); }
+
+  .nav-m__foot { flex: none; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid rgba(10, 10, 10, 0.85); }
+  .nav-m__more, .nav-m__act { display: flex; flex-direction: column; gap: 0.8rem; padding: 2rem 1.6rem; }
+  .nav-m__act { justify-content: space-between; gap: 2.4rem; border-left: 1px solid rgba(10, 10, 10, 0.85); }
+  .nav-m__small { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 3.2rem; font: 400 1.6rem/1.3 var(--f-sans); letter-spacing: -0.016rem; color: #0a0a0a; }
+  .nav-m__small img { width: 1.2rem; height: 1.2rem; filter: invert(1); }
+  .nav-m__cta {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.4rem; padding: 0 1.2rem;
+    background: var(--lime); font: 500 1.2rem/1 var(--f-mono); text-transform: uppercase; color: #0a0a0a; white-space: nowrap;
+  }
+  .nav-m__dot { flex: none; width: 0.8rem; height: 0.8rem; background: #0a0a0a; }
+  .nav-m__panel :focus-visible { outline: 2px solid #0a0a0a; outline-offset: -2px; }
+  .nav-m__panel .nav-m__sheet:focus { outline: none; }
+
+  /* the rows come in one after another */
+  .nav-m__row, .nav-m__foot { opacity: 0; transform: translateY(1.2rem); transition: opacity 0.4s ease, transform 0.5s var(--ease-out); }
+  .nav-m__panel[open] :is(.nav-m__row, .nav-m__foot) { opacity: 1; transform: none; }
+  @starting-style { .nav-m__panel[open] :is(.nav-m__row, .nav-m__foot) { opacity: 0; transform: translateY(1.2rem); } }
+  .nav-m__row:nth-child(2) { transition-delay: 0.04s; }
+  .nav-m__row:nth-child(3) { transition-delay: 0.08s; }
+  .nav-m__row:nth-child(4) { transition-delay: 0.12s; }
+  .nav-m__row:nth-child(5) { transition-delay: 0.16s; }
+  .nav-m__foot { transition-delay: 0.2s; }
+
+  /* the page stays put behind the open menu */
+  html.is-menu-open, html.is-menu-open body { overflow: hidden; }
+}
