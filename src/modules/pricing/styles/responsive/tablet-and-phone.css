@@ -61,3 +61,11 @@
   .pr-fact { gap: 4rem; padding: 2.4rem 1.2rem; }
   .pr-fact__figure b { font-size: 3.2rem; letter-spacing: -0.128rem; }
 }
+
+@media (min-width: 601px) and (max-width: 900px) {
+  /* sizes table: room for "24/7 for a month" on one line (taken from the short vCPU column), the figures a size down */
+  .pr-sizes__table thead th:nth-child(2) { width: 8rem; }
+  .pr-sizes__table thead th:last-child { width: 13.2rem; }
+  .pr-sizes__table thead th, .pr-sizes__table tbody > tr > * { padding-left: 0.8rem; padding-right: 0.8rem; }
+  .pr-sizes__table tbody > tr > * { font-size: 1.4rem; }
+}

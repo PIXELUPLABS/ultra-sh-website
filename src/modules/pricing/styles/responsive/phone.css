@@ -21,6 +21,7 @@
   .pr-compare__table thead tr > :first-child { background: #e5e6d9; }
   .pr-compare__group th { position: static; }
   .pr-sizes__table { width: 64rem; }
+  .pr-sizes__table thead th:last-child { width: 15rem; }
   .pr-sizes__table tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--cream); }
 
   /* the balance's facts one under another */
