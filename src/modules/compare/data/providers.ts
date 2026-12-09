@@ -8,19 +8,20 @@ export const PROVIDERS_COPY = {
 export interface ProviderLink {
   title: string;
   text: string;
-  /** its comparison page, where there is one */
-  href?: string;
+  /** its comparison page */
+  href: string;
 }
 
-/* Only E2B has a comparison page so far; the others aren't links yet (see the build report). */
+/* Only E2B has a comparison page so far: until the others have theirs, every card opens it (swap each href
+   when its page exists). */
 export const PROVIDER_LINKS: ProviderLink[] = [
-  { title: "Ultra vs boat", text: "Agent VMs from $0.018 an hour" },
+  { title: "Ultra vs boat", text: "Agent VMs from $0.018 an hour", href: "/compare/e2b" },
   { title: "Ultra vs E2B", text: "MicroVM sandboxes for AI agents", href: "/compare/e2b" },
-  { title: "Ultra vs Daytona", text: "Sandboxes on a shared kernel" },
-  { title: "Ultra vs Modal", text: "Serverless sandboxes on gVisor" },
-  { title: "Ultra vs Vercel Sandbox", text: "MicroVMs billed for active CPU" },
-  { title: "Ultra vs Blaxel", text: "MicroVMs billed for active time" },
-  { title: "Ultra vs Runloop", text: "Devboxes for coding agents" },
-  { title: "Ultra vs Cloudflare Containers", text: "Containers billed for active CPU" },
-  { title: "Ultra vs Fly.io Sprites", text: "VMs billed for active CPU and RAM" },
+  { title: "Ultra vs Daytona", text: "Sandboxes on a shared kernel", href: "/compare/e2b" },
+  { title: "Ultra vs Modal", text: "Serverless sandboxes on gVisor", href: "/compare/e2b" },
+  { title: "Ultra vs Vercel Sandbox", text: "MicroVMs billed for active CPU", href: "/compare/e2b" },
+  { title: "Ultra vs Blaxel", text: "MicroVMs billed for active time", href: "/compare/e2b" },
+  { title: "Ultra vs Runloop", text: "Devboxes for coding agents", href: "/compare/e2b" },
+  { title: "Ultra vs Cloudflare Containers", text: "Containers billed for active CPU", href: "/compare/e2b" },
+  { title: "Ultra vs Fly.io Sprites", text: "VMs billed for active CPU and RAM", href: "/compare/e2b" },
 ];

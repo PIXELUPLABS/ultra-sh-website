@@ -42,13 +42,9 @@ export function ProvidersSection() {
               <li className="cp-prov__card" key={p.title}>
                 <div className="cp-prov__copy">
                   <h3 className="cp-prov__title">
-                    {p.href ? (
-                      <a className="cp-prov__link" href={route(p.href)}>
-                        {p.title}
-                      </a>
-                    ) : (
-                      p.title
-                    )}
+                    <a className="cp-prov__link" href={route(p.href)}>
+                      {p.title}
+                    </a>
                   </h3>
                   <p className="cp-prov__text">{p.text}</p>
                 </div>
