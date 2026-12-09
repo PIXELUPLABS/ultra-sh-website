@@ -39,7 +39,7 @@ export function WhySection() {
               <span key={l}>{l}</span>
             ))}
           </p>
-          <img src={img("home/icon-stack.svg")} alt="" width={40} height={40} />
+          <img src={img("home/icon-layers.svg")} alt="" width={39} height={44} />
         </div>
         <div className="hp-why__wave-row" data-wave-row="">
           <canvas
