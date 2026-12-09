@@ -64,6 +64,9 @@ export const SITE_NAV_ACTIONS = {
   primary: { label: "Create a sandbox", href: "/#hero" },
 } as const;
 
+/** The footer's button: the home page's hero, on every page. */
+export const SITE_FOOTER_CTA: SiteLink = { label: "Talk to us", href: "/#hero" };
+
 export const SITE_FOOTER_COLUMNS: SiteLink[][] = [
   [
     { label: "Pricing/", href: "/pricing" },
