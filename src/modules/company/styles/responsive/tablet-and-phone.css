@@ -9,11 +9,6 @@
   .co-hero__title, .co-title { width: auto; }
   .co-band { --band-h: 30rem; padding: 2rem 1.6rem; }
   .co-band__art { --art-top: -22rem; left: 0; }
-  /* the values head's glyph pattern stays inside the headline row (it rose over the lead above it) */
-  .co-values .split-head__title { overflow: hidden; min-height: 22rem; justify-content: flex-end; }
-  .co-values .pattern-art__img { left: auto; right: -12rem; top: -6rem; width: 91.3rem; height: auto; }
-  .co-values .pattern-art__fade--y { left: 0; right: 0; width: auto; top: auto; bottom: 0; height: 60%; background: linear-gradient(to top, #010101 0%, rgba(1, 1, 1, 0) 100%); }
-  .co-values .pattern-art__fade--x { left: 0; width: 70%; top: 0; height: 100%; }
 
   /* lead columns (team, values, network, locations) sit above their content */
   .co-team__body, .co-regions__body, .co-values__row { flex-direction: column; }

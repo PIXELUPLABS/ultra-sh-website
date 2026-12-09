@@ -1,7 +1,5 @@
 /* ---------- company: 03 values (black, between cream notches) ---------- */
 .co-values { position: relative; padding-top: 8.4rem; padding-bottom: 12rem; overflow: hidden; }
-/* the glyph pattern rises out of the headline's column, into the band above the head */
-.co-values .split-head__title { overflow: visible; }
 .co-values__body { border: 1px solid var(--line-soft); border-top: 0; }
 .co-values__row { display: flex; border-bottom: 1px solid var(--line-soft); }
 .co-values__lead {

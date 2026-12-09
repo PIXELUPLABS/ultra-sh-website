@@ -1,4 +1,3 @@
-import { PatternArt } from "@/components/sections/pattern-art";
 import { SplitHead } from "@/components/sections/split-head";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Notch } from "@/components/ui/notch";
@@ -16,7 +15,6 @@ export function ValuesSection() {
       <Notch src="notch-problem.svg" position="tl" />
       <Notch src="notch-problem.svg" position="bl" />
       <SplitHead
-        art={<PatternArt raise={8.4} />}
         lead={
           <>
             <Eyebrow label={VALUES_COPY.eyebrow} bracket="lime" />
