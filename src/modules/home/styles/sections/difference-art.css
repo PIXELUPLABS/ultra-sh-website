@@ -32,3 +32,9 @@
   from { transform: scale(1, 0.571) rotate(0deg) scale(1, 1.751); }
   to { transform: scale(1, 0.571) rotate(360deg) scale(1, 1.751); }
 }
+
+/* tier-1 network: the lime top moves from port to port at random (effects/port-lights.ts), fading out on
+   one as it fades in on the next */
+.hp-diff .iso-wrap--network .iso-port { transition: fill-opacity 0.9s cubic-bezier(0.45, 0, 0.55, 1); }
+.hp-diff .iso-wrap--network.is-ports .iso-port { fill-opacity: 0; }
+.hp-diff .iso-wrap--network.is-ports .iso-port.is-lit { fill-opacity: 1; }
