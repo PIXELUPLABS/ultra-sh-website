@@ -21,11 +21,11 @@
   .hp-feat__soon-item { border-right: 0; border-bottom: 1px dashed rgba(10, 10, 10, 0.2); padding: 2.4rem 1.2rem; }
   .hp-feat__soon-item:last-child { border-bottom: 0; }
 
-  .hp-prices__scroll { overflow-x: auto; overscroll-behavior-x: contain; margin: 0 -1.2rem; padding: 0 1.2rem; }
-  .hp-prices__table { width: 62rem; }
-  .hp-prices__table thead th:nth-child(1) { width: 16rem; }
-  .hp-prices__table tr > :first-child { position: sticky; left: -1.2rem; z-index: 1; background: #e5e6d9; }
-  .hp-prices__table tbody tr.is-ultra > :first-child { background: #a5ba21; }
+  .hp-prices__scroll { overflow-x: auto; overscroll-behavior-x: contain; }
+  .hp-prices__table { width: 64.4rem; }
+  .hp-prices__table thead th:nth-child(1) { width: 18.4rem; }
+  .hp-prices__table tr > :first-child { position: sticky; left: 0; z-index: 1; background: #e5e6d9; }
+  .hp-prices__table tbody tr.is-ultra > :first-child { background: #c4e304; }
   .hp-sizes { overflow-x: auto; overscroll-behavior-x: contain; }
   .hp-sizes__table { width: 52rem; }
   .hp-sizes__table tr > :first-child { position: sticky; left: -1.2rem; z-index: 1; background: #0d0d0d; }

@@ -74,13 +74,15 @@
   .hp-feat__note { width: auto; margin: 2.4rem 1.2rem 0; }
 
   /* ---- compare prices: the table fits (the provider column 30%, its names wrapping) ---- */
-  .hp-prices__panel { padding: 2.4rem 1.2rem; }
+  .hp-prices__panel { --pad: 1.2rem; padding: 2.4rem var(--pad); }
   .hp-prices__table thead th { white-space: normal; vertical-align: bottom; }
-  .hp-prices__table thead th:nth-child(1) { width: 30%; }
+  .hp-prices__table thead th:nth-child(1) { width: 32%; }
   .hp-prices__table thead th:nth-child(2), .hp-prices__table thead th:nth-child(3) { width: auto; }
   .hp-prices__table thead th:nth-child(4) { width: 18%; }
   .hp-prices__table tbody th { white-space: normal; padding-right: 0.8rem; }
   .hp-prices__table tbody td, .hp-prices__table tbody th { font-size: 1.4rem; }
+  .hp-prices__table tbody tr > :last-child, .hp-prices__table tbody tr.is-ultra > :nth-child(2) { font-size: 1.8rem; }
+  .hp-prices__table tbody tr.is-ultra > :last-child { font-size: 1.4rem; }
   .hp-prices__bar { width: calc(100% - 1.6rem); }
   .hp-prices__pause { align-items: flex-start; }
   .hp-prices__pause::before { margin-top: 0.65rem; }

@@ -3,23 +3,29 @@
 .hp-prices__per { font: 400 1.2rem/normal var(--f-sans); color: rgba(10, 10, 10, 0.85); }
 .hp-prices__foot { display: flex; flex-direction: column; gap: 2.4rem; }
 .hp-prices .btn--black { background: #0a0a0a; border-color: #0a0a0a; }
-.hp-prices__panel { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2.8rem; padding: 2rem; background: #e5e6d9; }
+.hp-prices__panel { --pad: 2rem; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2.8rem; padding: 2rem var(--pad); background: #e5e6d9; }
+/* the table runs out to the panel's edges (the lime Ultra.sh row and the rules edge to edge); its first and
+   last columns take the panel's padding, so the text stays where it was */
+.hp-prices__scroll { margin: 0 calc(var(--pad) * -1); }
 .hp-prices__table { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .hp-prices__table th, .hp-prices__table td { padding: 0; text-align: left; font-weight: 400; white-space: nowrap; }
-.hp-prices__table tr > :first-child { padding-left: 1.2rem; }
-.hp-prices__table tr > :last-child { padding-right: 1.2rem; text-align: right; }
+.hp-prices__table tr > :first-child { padding-left: calc(var(--pad) + 1.2rem); }
+.hp-prices__table tr > :last-child { padding-right: calc(var(--pad) + 1.2rem); text-align: right; }
 /* positioned, so the screen-reader label in the bar column stays inside the table's scroll box on phones */
 .hp-prices__table thead th:not(:first-child) { position: relative; }
 .hp-prices__table thead th { padding-bottom: 1.2rem; border-bottom: 1px solid rgba(10, 10, 10, 0.2); font: 400 1.2rem/normal var(--f-sans); color: rgba(10, 10, 10, 0.6); }
-.hp-prices__table thead th:nth-child(1) { width: 25rem; }
+.hp-prices__table thead th:nth-child(1) { width: 27rem; }
 .hp-prices__table thead th:nth-child(2) { width: 14rem; }
 .hp-prices__table thead th:nth-child(3) { width: 21rem; }
 .hp-prices__table thead th:nth-child(4) { width: 19.4rem; }
 .hp-prices__table tbody tr { height: 5.2rem; border-bottom: 1px solid rgba(10, 10, 10, 0.12); }
 .hp-prices__table tbody th { font: 500 1.6rem/1.3 var(--f-sans); letter-spacing: -0.032rem; color: rgba(10, 10, 10, 0.8); }
 .hp-prices__table tbody td { font: 400 1.6rem/normal var(--f-mono); color: rgba(10, 10, 10, 0.85); }
-.hp-prices__table tbody tr.is-ultra { background: #a5ba21; border-bottom: 0; }
+.hp-prices__table tbody tr > :last-child { font: 500 2rem/1.3 var(--f-sans); letter-spacing: -0.06rem; }
+.hp-prices__table tbody tr.is-ultra { background: #c4e304; border-bottom: 0; }
 .hp-prices__table tbody tr.is-ultra > * { color: #0a0a0a; }
+.hp-prices__table tbody tr.is-ultra > :nth-child(2) { font: 500 2rem/1.3 var(--f-sans); letter-spacing: -0.06rem; }
+.hp-prices__table tbody tr.is-ultra > :last-child { font: 400 1.6rem/normal var(--f-mono); letter-spacing: 0; }
 /* --grow (0–1) scales each bar's fill: they grow from nothing as the table comes into view, one row after
    another (effects/price-bars.ts arms them; without it, or with reduced motion, they stand full) */
 @property --grow { syntax: "<number>"; inherits: false; initial-value: 1; }
