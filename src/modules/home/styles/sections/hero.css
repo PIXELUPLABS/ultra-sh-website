@@ -4,6 +4,9 @@
 /* clipped to its box (the glow and pattern run past it), but for 0.5rem below its bottom edge, where the
    "$0.0151 an hour" card's corner square sits half over the next section; overflow-x clip keeps the page
    from widening */
+/* the nav's Docs, Sign in and Create a sandbox go to /#hero: it is the page's first section, so the jump lands
+   at the very top (announcement bar and nav in view), not under the sticky nav */
+.hp-hero { scroll-margin-top: 20rem; }
 .hp-hero { position: relative; margin-top: -1px; padding: 0 2.4rem; background: #000; border-top: 1px solid var(--line); overflow-x: clip; clip-path: inset(0 0 -0.5rem 0); }
 .hp-hero__pattern { position: absolute; left: 37.3rem; top: 54.3rem; width: 104.3rem; height: 53.8rem; opacity: 0.7; }
 .hp-hero__pattern img { width: 100%; height: 100%; }

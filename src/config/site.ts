@@ -55,13 +55,13 @@ export const ANNOUNCEMENT = {
 export const SITE_NAV_LINKS: SiteLink[] = [
   { label: "Pricing", href: "/pricing" },
   { label: "Compare", href: "/compare" },
-  { label: "Docs", href: "/#why", external: true },
+  { label: "Docs", href: "/#hero", external: true },
 ];
 
 /** Right side of the nav: a plain link, then the lime call to action. */
 export const SITE_NAV_ACTIONS = {
-  secondary: { label: "Sign in", href: "/#pricing" },
-  primary: { label: "Create a sandbox", href: "/#pricing" },
+  secondary: { label: "Sign in", href: "/#hero" },
+  primary: { label: "Create a sandbox", href: "/#hero" },
 } as const;
 
 export const SITE_FOOTER_COLUMNS: SiteLink[][] = [

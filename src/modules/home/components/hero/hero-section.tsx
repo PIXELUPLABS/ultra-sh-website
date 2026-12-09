@@ -11,7 +11,7 @@ import { InstallBox } from "./install-box";
 /** 01 · The headline, install command and calls to action over a live glyph field, then three proofs. */
 export function HeroSection() {
   return (
-    <section className="hp-hero" aria-labelledby="hero-title">
+    <section className="hp-hero" id="hero" aria-labelledby="hero-title">
       <div className="hp-hero__pattern" data-glyph-host="" aria-hidden="true">
         {/* the fallback without WebGL2 */}
         <img
