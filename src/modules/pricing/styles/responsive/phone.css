@@ -12,6 +12,9 @@
 
   /* the wide tables keep readable columns and scroll sideways in their frames, the first column pinned */
   .pr-compare__wrap, .pr-sizes__content { overflow-x: auto; overscroll-behavior-x: contain; }
+  /* the sizes table scrolls inside the frame's 1.2rem gutter, not under it: scrolled-off text is cut at the
+     table's edge instead of showing in the gutter (its padding moved outside the scroll box) */
+  .pr-sizes__content { margin: 0 1.2rem; padding-left: 0; padding-right: 0; }
   .pr-compare__table { width: 86rem; }
   .pr-compare__table thead .pr-compare__corner { width: 16rem; }
   .pr-compare__table tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--cream); }
