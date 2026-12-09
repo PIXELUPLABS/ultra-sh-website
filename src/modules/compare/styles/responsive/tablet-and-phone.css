@@ -35,6 +35,11 @@
   .cp-costs { width: auto; border-right: 1px solid rgba(10, 10, 10, 0.1); }
   .cp-cost { min-height: 0; }
   .cp-cost__bar { width: 58%; }
+  /* 1.2rem between each bar and its figure, as on desktop; the figures in one right-aligned column wide
+     enough for the longest ("$39,840/mo"), so every bar ends at the same place */
+  .cp-cost__line { gap: 1.2rem; }
+  .cp-cost__x { margin-left: 0; }
+  .cp-cost__fig { min-width: 5.7em; text-align: right; }
   .cp-plans { height: auto; flex-direction: column; align-items: stretch; padding: 2rem 1.2rem; }
   .cp-plans__card { overflow-x: auto; }
   .cp-plans__table { min-width: 30rem; }
