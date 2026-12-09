@@ -27,7 +27,8 @@
   .hp-diff__title-sm { font-size: 2.2rem; letter-spacing: -0.08rem; }
 
   .hp-feat__grid { grid-template-columns: minmax(0, 1fr); }
-  .hp-feat__card, .hp-feat__card:nth-child(odd), .hp-feat__card:nth-last-child(-n + 2) { min-height: 0; border-right: 0; border-bottom: 1px solid rgba(10, 10, 10, 0.12); }
+  /* every card sized by its content: the tablet rules give some 26rem (:nth-child(n + 4) among them), so each of their selectors is matched here */
+  .hp-feat__card, .hp-feat__card:nth-child(odd), .hp-feat__card:nth-child(n + 4), .hp-feat__card:nth-last-child(-n + 2) { min-height: 0; border-right: 0; border-bottom: 1px solid rgba(10, 10, 10, 0.12); }
   .hp-feat__card:last-child { border-bottom: 0; }
   .hp-feat__soon { flex-direction: column; }
   .hp-feat__soon-item { border-right: 0; border-bottom: 1px dashed rgba(10, 10, 10, 0.2); padding: 2.4rem 1.2rem; }
