@@ -33,13 +33,13 @@
 .hp-hero__top { position: relative; display: flex; height: 49.9rem; }
 .hp-hero__head { flex: none; width: 104.4rem; display: flex; flex-direction: column; gap: 5.2rem; padding: 8rem 1.2rem 4rem; }
 .hp-hero__title {
-  font: 500 6rem/1.2 var(--f-display); letter-spacing: -0.24rem; text-transform: uppercase; color: #fff; white-space: nowrap;
+  font: 500 6.4rem/1.2 var(--f-display); letter-spacing: -0.256rem; text-transform: uppercase; color: #fff; white-space: nowrap;
 }
 .hp-hero__start { width: 56rem; display: flex; flex-direction: column; gap: 2.4rem; }
 .hp-hero__ctas { display: flex; gap: 0.8rem; margin-top: -1.2rem; }
 .hp-hero__btn { width: 27.6rem; padding: 0.6rem 1.4rem; }
 .hp-hero__btn--outline { background: #000; }
-.hp-hero__note { font: 400 1.2rem/normal var(--f-sans); color: rgba(255, 255, 255, 0.6); }
+.hp-hero__note { font: 400 1.2rem/normal var(--f-sans); text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
 .hp-hero__intro {
   flex: 1; min-width: 0; align-self: flex-end; padding: 1.6rem 1.1rem 1.6rem 1.2rem;   /* 1px more line: the first line is 0.4px wider here than in Figma */
   font: 400 1.6rem/1.3 var(--f-sans); letter-spacing: -0.016rem; color: rgba(255, 255, 255, 0.85);

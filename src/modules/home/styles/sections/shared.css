@@ -1,7 +1,7 @@
 /* ---------- home: pieces shared by its sections ---------- */
 /* cream sections are positioned, so they paint over the black notches' 2px overhang above them */
 .hp-light { position: relative; background: var(--cream); color: #0a0a0a; }
-.hp-title { width: 100%; font-size: 5.2rem; line-height: 1.2; letter-spacing: -0.208rem; }
+.hp-title { width: 100%; font-size: 5.6rem; line-height: 1.2; letter-spacing: -0.224rem; }
 /* the design trims the headline's box to its capitals and baseline, so its last line sits on the frame's
    40px bottom padding */
 .hp-title { text-box: trim-both cap alphabetic; }
