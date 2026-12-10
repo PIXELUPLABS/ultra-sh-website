@@ -23,7 +23,7 @@ export function BalanceSection() {
       >
         <SplitHeading
           id="balance-title"
-          className="split-display pr-title"
+          className="split-display split-display--long pr-title"
           indent
         >
           One powerful sandbox,{" "}

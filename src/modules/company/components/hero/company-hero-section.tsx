@@ -17,7 +17,7 @@ export function CompanyHeroSection() {
           </>
         }
       >
-        <SplitHeading as="h1" id="company-title" className="split-display co-hero__title" indent>
+        <SplitHeading as="h1" id="company-title" className="split-display split-display--long co-hero__title" indent>
           High-performance servers <span className="split-dim">at lesser price</span>
         </SplitHeading>
       </SplitHead>

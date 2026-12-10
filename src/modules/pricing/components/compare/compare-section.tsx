@@ -25,7 +25,7 @@ export function CompareSection() {
           </>
         }
       >
-        <SplitHeading id="compare-title" className="split-display pr-title" indent>
+        <SplitHeading id="compare-title" className="split-display split-display--long pr-title" indent>
           One powerful sandbox <span className="split-dim pr-dim">with six flexible plans</span>
         </SplitHeading>
       </SplitHead>

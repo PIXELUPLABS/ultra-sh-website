@@ -59,3 +59,14 @@ html.is-loading body:has(> main.inner-page) { opacity: 1; transition: none; }
 /* side texts hidden for now: each section head's text beside the heading, the home hero's intro and the
    call to action's text (the copy stays in the page data). Delete this rule to bring them back */
 .split-head__text, .hp-hero__intro, .cta__text { display: none !important; }
+
+/* desktop, every page: the hero headings 64px and the section headings (the call to action's too) 56px, never
+   larger on wider screens; below 1440px they scale with the layout so they keep their lines */
+@media (min-width: 901px) {
+  main h1.split-display { font-size: min(6.4rem, 64px); letter-spacing: max(-0.256rem, -2.56px); }
+  main h2.split-display, main .cta .cta__title { font-size: min(5.6rem, 56px); letter-spacing: max(-0.224rem, -2.24px); }
+  /* headings too long for two lines at that size (pricing's two "One powerful sandbox", E2B's "Two clouds" and
+     "Same test conditions", the company hero): their designed 60px and 52px, likewise never larger */
+  main h1.split-display--long { font-size: min(6rem, 60px); letter-spacing: max(-0.24rem, -2.4px); }
+  main h2.split-display--long { font-size: min(5.2rem, 52px); letter-spacing: max(-0.208rem, -2.08px); }
+}

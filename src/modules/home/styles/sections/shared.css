@@ -2,11 +2,6 @@
 /* cream sections are positioned, so they paint over the black notches' 2px overhang above them */
 .hp-light { position: relative; background: var(--cream); color: #0a0a0a; }
 .hp-title { width: 100%; font-size: min(5.6rem, 56px); line-height: 1.2; letter-spacing: max(-0.224rem, -2.24px); }
-/* the headings: the hero's 64px and the sections' 56px, never larger on wider screens; below 1440px they
-   scale with the layout so they keep their two lines */
-@media (min-width: 901px) {
-  .hp-hero ~ .cta .cta__title { font-size: min(5.6rem, 56px); letter-spacing: max(-0.224rem, -2.24px); }
-}
 /* the design trims the headline's box to its capitals and baseline, so its last line sits on the frame's
    40px bottom padding */
 .hp-title { text-box: trim-both cap alphabetic; }
