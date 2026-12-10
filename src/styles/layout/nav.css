@@ -50,6 +50,11 @@
    sat a fraction of a pixel off them */
 @media (min-width: 901px) {
   .nav--inner .nav__link--action { flex: none; width: 12.4rem; padding: 0; justify-content: center; }
+  /* desktop: the links at Figma's widths (14.8, 14.6, 14.8rem), so Compare's right edge falls on the page's
+     37.2rem grid line, in line with the vertical rule below it (the hero's, the section heads') */
+  .nav__links .nav__link { flex: none; padding: 0; justify-content: center; }
+  .nav__links .nav__link:nth-child(1), .nav__links .nav__link:nth-child(3) { width: 14.8rem; }
+  .nav__links .nav__link:nth-child(2) { width: 14.6rem; }
 }
 .nav__cta {
   position: relative; flex: none; display: flex; align-items: center; justify-content: center; gap: 1.6rem;
