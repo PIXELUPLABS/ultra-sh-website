@@ -32,6 +32,28 @@ export function HeroSection() {
         </span>
       </div>
       <span className="hp-hero__strip" aria-hidden="true"></span>
+      {/* the top-left panel beside the headline (Figma 2936:1578): the glyph pattern on its side under a lime
+          glow, fading out towards the top */}
+      <div className="hp-hero__side" data-glyph-host="" aria-hidden="true">
+        <span className="hp-hero__side-glow">
+          <BleedImage src={img("home/hero-side-glow.svg")} inset="-12.45% -2.82%" />
+        </span>
+        <div className="hp-hero__side-pattern">
+          <img
+            src={img("home/hero-side-pattern.webp")}
+            srcSet={`${img("home/hero-side-pattern-800.webp")} 807w, ${img("home/hero-side-pattern.webp")} 1614w`}
+            sizes="56vw"
+            alt=""
+            width={807}
+            height={407}
+          />
+        </div>
+        {/* live: upright, over the whole panel (turning the canvas would lay its glyphs and labels on their side),
+            in cells the size of the drawn pattern's */}
+        <GlyphField cell={1.65} exactCell color="#D0EF0E" hidden />
+        <span className="hp-hero__side-fade hp-hero__side-fade--low"></span>
+        <span className="hp-hero__side-fade hp-hero__side-fade--top"></span>
+      </div>
       <GridLine axis="h" style={{ top: "54.2rem" }} />
       <GridLine axis="v" style={{ left: "2.4rem", top: "-0.2rem", height: "118.9rem" }} />
       <GridLine axis="v" style={{ left: "141.6rem", top: "-0.2rem", height: "104rem" }} />

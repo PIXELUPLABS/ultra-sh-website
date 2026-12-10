@@ -27,6 +27,18 @@
 @media (prefers-reduced-motion: no-preference) {
   html.is-loading :is(.hp-hero__title, .hp-hero__strip, .hp-hero__trust .hp-mono-lines, .hp-hero__status, [data-install-command]) { visibility: hidden; }
 }
+/* the top-left panel (Figma 2936:1578, 346 × 727 from 18.7rem above the hero; drawn here from the hero's top
+   down to its first rule): the glyph pattern on its side, a lime glow, and two black fades towards the top */
+.hp-hero__side { position: absolute; left: 2.5rem; top: 0; width: 34.6rem; height: 54rem; overflow: hidden; background: #000; pointer-events: none; }
+.hp-hero__side-glow { position: absolute; left: -56.323rem; top: 4.819rem; width: 124.0239rem; height: 28.1203rem; transform: rotate(-90deg); }
+.hp-hero__side-pattern { position: absolute; left: -21.95rem; top: 3.531rem; width: 80.6672rem; height: 40.6738rem; transform: rotate(90deg); }
+.hp-hero__side-pattern img { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* the live field (when WebGL runs) replaces the still pattern; it takes the pointer (the heroes' hover) */
+.hp-hero__side > .glyph-live { left: 0; top: 0; width: 100%; height: 100%; pointer-events: auto; }
+.hp-hero__side.is-live .hp-hero__side-pattern img { visibility: hidden; }
+.hp-hero__side-fade { position: absolute; width: 24.6rem; filter: blur(2.2rem); pointer-events: none; }
+.hp-hero__side-fade--low { left: -4.9rem; top: 37.2rem; height: 19rem; transform: scaleY(-1); background: linear-gradient(179.077deg, #000 15.65%, rgba(0, 0, 0, 0) 98.978%); }
+.hp-hero__side-fade--top { left: -4.8rem; top: -21rem; height: 62.4rem; background: linear-gradient(to bottom, #000 50.154%, rgba(0, 0, 0, 0) 100%); }
 .hp-hero__strip { position: absolute; left: 141.6rem; top: -0.2rem; width: 2.4rem; height: 54.4rem; background: #dcff00; }
 
 /* top row: headline, install box and calls to action | the intro */
