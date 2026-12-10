@@ -19,8 +19,6 @@ export interface CtaArtLayer {
 
 interface CtaSectionProps {
   eyebrow?: string;
-  /** eyebrow in sentence case instead of capitals */
-  eyebrowPlain?: boolean;
   text?: string;
   title?: ReactNode;
   /** leading indent on the headline's first line */
@@ -42,7 +40,6 @@ const HOME_ART: CtaArtLayer[] = [
 /** Closing call to action, its black sheet sliding up off the footer. */
 export function CtaSection({
   eyebrow = "Get started",
-  eyebrowPlain,
   text = "Tell us what you’re running and we’ll point you to the right plan.",
   title = (
     <>
@@ -70,7 +67,7 @@ export function CtaSection({
         </div>
         <div className="cta__top">
           <div className="cta__lead">
-            <Eyebrow label={eyebrow} bracket="lime" plain={eyebrowPlain} />
+            <Eyebrow label={eyebrow} bracket="lime" />
             <p className="cta__text" data-reveal="">
               {text}
             </p>

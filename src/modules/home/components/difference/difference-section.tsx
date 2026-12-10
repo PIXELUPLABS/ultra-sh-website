@@ -14,7 +14,7 @@ export function DifferenceSection() {
     <section className="inner-section hp-diff" id="difference" aria-labelledby="diff-title">
       <div className="hp-diff__head">
         <div className="hp-diff__lead">
-          <Eyebrow label={DIFFERENCE_COPY.eyebrow} bracket="lime" plain />
+          <Eyebrow label={DIFFERENCE_COPY.eyebrow} bracket="lime" />
         </div>
         <div className="hp-diff__title-col">
           <SplitHeading id="diff-title" className="split-display hp-title hp-diff__title" indent="2.7em">

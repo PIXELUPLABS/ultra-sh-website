@@ -16,7 +16,7 @@ export function SizesSection() {
         light
         lead={
           <>
-            <Eyebrow label={SIZES_COPY.eyebrow} bracket="olive" dark plain />
+            <Eyebrow label={SIZES_COPY.eyebrow} bracket="olive" dark />
             <p className="split-head__text">{SIZES_COPY.text}</p>
           </>
         }

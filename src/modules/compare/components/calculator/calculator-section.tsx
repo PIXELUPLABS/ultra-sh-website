@@ -17,7 +17,7 @@ export function CalculatorSection() {
   const quote = fleetQuote(INITIAL_FLEET);
   return (
     <section className="inner-section cp-light cp-calc" aria-labelledby="calc-title" data-fleet="">
-      <SplitHead light lead={<Eyebrow label={CALC_COPY.eyebrow} bracket="olive" dark plain />}>
+      <SplitHead light lead={<Eyebrow label={CALC_COPY.eyebrow} bracket="olive" dark />}>
         <SplitHeading id="calc-title" className="split-display cp-title" indent="2.7em">
           Your Annual Fleet
           <br />

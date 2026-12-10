@@ -20,7 +20,7 @@ export function CompareSection() {
         light
         lead={
           <>
-            <Eyebrow label={COMPARE_COPY.eyebrow} bracket="olive" dark plain />
+            <Eyebrow label={COMPARE_COPY.eyebrow} bracket="olive" dark />
             <p className="split-head__text">{COMPARE_COPY.text}</p>
           </>
         }
