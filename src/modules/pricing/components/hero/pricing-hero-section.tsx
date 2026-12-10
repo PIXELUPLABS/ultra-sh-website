@@ -5,13 +5,12 @@ import { SplitHeading } from "@/components/ui/split-heading";
 import { HERO } from "../../data/pricing";
 import { PricingBand } from "./pricing-band";
 
-/** 01 · Pricing: the headline with the label and intro on its right, then the two calls to action beside the
- * glyph band, then a band of space. */
+/** 01 · Pricing: the label and intro on the left, the headline at the foot of the wide column (Figma 2728:1343),
+ * then the two calls to action beside the glyph band, then a band of space. */
 export function PricingHeroSection() {
   return (
     <section className="inner-section pr-hero" aria-labelledby="pricing-title">
       <SplitHead
-        leadEnd
         lead={
           <>
             <Eyebrow label={HERO.eyebrow} bracket="lime" />
@@ -19,7 +18,7 @@ export function PricingHeroSection() {
           </>
         }
       >
-        <SplitHeading as="h1" id="pricing-title" className="split-display pr-hero__title" indent="2.38em">
+        <SplitHeading as="h1" id="pricing-title" className="split-display pr-hero__title" indent>
           Every plan fee
           <br />
           <span className="split-dim">comes back as usage</span>
