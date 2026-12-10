@@ -81,7 +81,7 @@
   .hp-prices__table thead th:nth-child(4) { width: 18%; }
   .hp-prices__table tbody th { white-space: normal; padding-right: 0.8rem; }
   .hp-prices__table tbody td, .hp-prices__table tbody th { font-size: 1.4rem; }
-  .hp-prices__table tbody tr > :last-child, .hp-prices__table tbody tr.is-ultra > :nth-child(2) { font-size: 1.8rem; }
+  .hp-prices__table tbody tr > :last-child { font-size: 1.8rem; }
   .hp-prices__table tbody tr.is-ultra > :last-child { font-size: 1.4rem; }
   .hp-prices__bar { width: calc(100% - 1.6rem); }
   .hp-prices__pause { align-items: flex-start; }
