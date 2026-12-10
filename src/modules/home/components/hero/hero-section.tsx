@@ -49,8 +49,8 @@ export function HeroSection() {
           />
         </div>
         {/* live: upright, over the whole panel (turning the canvas would lay its glyphs and labels on their side),
-            in cells the size of the drawn pattern's */}
-        <GlyphField cell={1.65} exactCell color="#D0EF0E" hidden />
+            in the same 1.1rem cells as the field below */}
+        <GlyphField cell={1.1} color="#D0EF0E" hidden />
         <span className="hp-hero__side-fade hp-hero__side-fade--low"></span>
         <span className="hp-hero__side-fade hp-hero__side-fade--top"></span>
       </div>
