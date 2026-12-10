@@ -22,7 +22,6 @@
 }
 .hp-row--dark .hp-lead { border-right-color: var(--line-soft); }
 .hp-lead--top { justify-content: flex-start; }
-.hp-row-title { font: 500 2rem/1.3 var(--f-sans); letter-spacing: -0.06rem; color: #fff; white-space: nowrap; }
 .hp-mono-lines { display: flex; flex-direction: column; font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: #fff; white-space: nowrap; }
 .hp-mono-lines--dim { color: rgba(255, 255, 255, 0.45); }
 .hp-mono-lines--ink { color: rgba(10, 10, 10, 0.7); }

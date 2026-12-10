@@ -1,11 +1,11 @@
 export const PRICING_COPY = {
   eyebrow: "Pricing",
   text: "One price per sandbox size covers CPU, memory and disk. Billing is per second, with a 60-second minimum each time a sandbox starts.",
-  sizes: "Sandbox sizes",
+  sizes: "Sandbox sizing",
   sizeColumns: ["vCPU", "Memory", "Disk", "Per hour", "Running 24/7 for a month"],
   plans: "Plans",
   plansNote: "Included usage resets each month and does not roll over. Usage beyond it is paid from your balance at the rates above.",
-  billing: "How billing works",
+  billing: "How it works",
   example: {
     label: "Example",
     figure: "$0.76",

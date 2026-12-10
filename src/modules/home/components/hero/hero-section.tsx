@@ -35,8 +35,8 @@ export function HeroSection() {
       <GridLine axis="h" style={{ top: "54.2rem" }} />
       <GridLine axis="v" style={{ left: "2.4rem", top: "-0.2rem", height: "118.9rem" }} />
       <GridLine axis="v" style={{ left: "141.6rem", top: "-0.2rem", height: "104rem" }} />
-      <GridLine axis="v" style={{ left: "106.8rem", top: "-0.2rem", height: "70.5rem" }} />
-      <GridLine axis="v" style={{ left: "37.1rem", top: "54.2rem", height: "54.1rem" }} />
+      <GridLine axis="v" style={{ left: "106.8rem", top: "54.6rem", height: "15.8rem" }} />
+      <GridLine axis="v" style={{ left: "37.1rem", top: "-0.2rem", height: "108.6rem" }} />
       <GridNode left="106.5rem" top="53.9rem" />
       {/* the "$0.0151 an hour" card's corners: centred on its rules (the previous card's right edge and this
           card's top edge; its own right and bottom edges) */}

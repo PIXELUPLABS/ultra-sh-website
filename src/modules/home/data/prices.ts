@@ -7,9 +7,6 @@ export const PRICES_COPY = {
   median: "The median of the other eight providers is $0.173 an hour, about 11 times more.",
   cta: { label: "Create a sandbox", href: "/#pricing" },
   columns: ["Provider", "Per hour", "Running 24/7 for a month", "Compared with Ultra.sh"],
-  pause: "That is before pausing. A paused Ultra.sh sandbox stops compute billing and costs only its disk.",
-  footnote:
-    "Public list prices in USD for 2 vCPU and 4 GB of memory, checked on 23 November 2026 on each provider’s pricing page. Plan fees, credits and taxes are excluded. Cloudflare and Vercel bill CPU only while it is busy and are shown at full CPU use. Blaxel prices by memory alone. Some providers sell memory in GiB; Ultra.sh sizes use 1 GB = 1,024 MB. Ultra.sh includes 40 GB of disk; disk is priced differently elsewhere. Monthly figures assume 730 hours.",
 } as const;
 
 export interface PriceRow {

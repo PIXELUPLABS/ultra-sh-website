@@ -81,7 +81,6 @@ export function FeaturesSection() {
           ))}
         </ul>
       </div>
-      <p className="hp-feat__note">{FEATURES_COPY.note}</p>
     </section>
   );
 }

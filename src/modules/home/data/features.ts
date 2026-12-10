@@ -1,7 +1,6 @@
 export const FEATURES_COPY = {
   eyebrow: "Features",
   text: "Agents spend most of their time waiting: for a model, a review or the next task. On Ultra.sh an idle sandbox pauses with everything in memory, and costs only its disk until the agent needs it again.",
-  note: "Not supported yet: managed secrets, webhooks, file access to volumes without a running sandbox, and the MCP gateway. Model and API costs stay with your model provider.",
   coming: "Coming",
 } as const;
 

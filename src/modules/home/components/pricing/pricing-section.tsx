@@ -3,6 +3,7 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 import { Notch } from "@/components/ui/notch";
 import { ScrambleButton } from "@/components/ui/scramble-button";
 import { SplitHeading } from "@/components/ui/split-heading";
+import { img } from "@/lib/utils/asset";
 import { route } from "@/lib/utils/route";
 import { BILLING, PLANS, PRICING_COPY, SIZES } from "../../data/pricing";
 
@@ -29,7 +30,7 @@ export function PricingSection() {
 
       <div className="hp-row hp-row--dark">
         <div className="hp-lead hp-lead--top">
-          <h3 className="hp-row-title">{PRICING_COPY.sizes}</h3>
+          <Eyebrow label={PRICING_COPY.sizes} bracket="lime" />
         </div>
         <div className="hp-sizes">
           <table className="hp-sizes__table">
@@ -59,7 +60,7 @@ export function PricingSection() {
 
       <div className="hp-row hp-row--dark">
         <div className="hp-lead hp-lead--top">
-          <h3 className="hp-row-title">{PRICING_COPY.plans}</h3>
+          <Eyebrow label={PRICING_COPY.plans} bracket="lime" />
         </div>
         <div className="hp-plans">
           <ul className="hp-plans__list" data-glyph-hover="#ffffff" data-glyph-follow="0.08">
@@ -114,11 +115,14 @@ export function PricingSection() {
 
       <div className="hp-row hp-row--dark">
         <div className="hp-lead hp-lead--top">
-          <h3 className="hp-row-title">{PRICING_COPY.billing}</h3>
+          <Eyebrow label={PRICING_COPY.billing} bracket="lime" />
         </div>
         <ul className="hp-billing">
           {BILLING.map((b) => (
-            <li key={b}>{b}</li>
+            <li key={b}>
+              <img className="hp-billing__icon" src={img("home/bullet-layers.svg")} alt="" width={11.69} height={13.07} />
+              {b}
+            </li>
           ))}
         </ul>
         <div className="hp-example">

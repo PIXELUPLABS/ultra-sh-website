@@ -83,10 +83,6 @@ export function PricesSection() {
               </tbody>
             </table>
           </div>
-          <div className="hp-prices__notes">
-            <p className="hp-prices__pause">{PRICES_COPY.pause}</p>
-            <p className="hp-prices__foot-note">{PRICES_COPY.footnote}</p>
-          </div>
         </div>
       </div>
     </section>
