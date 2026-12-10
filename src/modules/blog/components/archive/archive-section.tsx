@@ -24,7 +24,7 @@ export function ArchiveSection() {
         <SplitHeading id="archive-title" className="split-display arch__title" indent="2.7em">
           Everything we ship,
           <br />
-          <span className="split-dim">written down.</span>
+          <span className="split-dim">written down</span>
         </SplitHeading>
       </SplitHead>
       <div className="arch__body">

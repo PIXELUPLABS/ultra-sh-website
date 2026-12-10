@@ -20,7 +20,7 @@ export function RegionsSection() {
         }
       >
         <SplitHeading id="regions-title" className="split-display co-title" indent>
-          Spread across Five cities, <span className="split-dim">in three regions.</span>
+          Spread across Five cities, <span className="split-dim">in three regions</span>
         </SplitHeading>
       </SplitHead>
       <div className="co-regions__body">

@@ -21,7 +21,7 @@ export function QuestionsSection() {
         <SplitHeading id="ve-questions-title" className="split-display ve-title" indent>
           general Questions
           <br />
-          <span className="split-dim">people ask.</span>
+          <span className="split-dim">people ask</span>
         </SplitHeading>
       </SplitHead>
       <FaqList items={QUESTIONS.items} />

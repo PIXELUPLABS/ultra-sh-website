@@ -12,7 +12,7 @@ export function HeroSection() {
     <section className="inner-section ve-hero" aria-labelledby="ve-title">
       <SplitHead lead={<Eyebrow label={HERO.eyebrow} bracket="lime" />} art={<HeroArt />}>
         <SplitHeading as="h1" id="ve-title" className="split-display ve-hero__title">
-          Ultra vs <span className="split-dim">E2B.</span>
+          Ultra vs <span className="split-dim">E2B</span>
         </SplitHeading>
       </SplitHead>
       <div className="ve-glance">

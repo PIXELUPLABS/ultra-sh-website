@@ -13,7 +13,7 @@ export function ContactHeroSection() {
         <SplitHeading as="h1" id="contact-title" className="split-display c-hero__title" indent>
           Talk to a person,
           <br />
-          <span className="split-dim">not a bot.</span>
+          <span className="split-dim">not a bot</span>
         </SplitHeading>
       </SplitHead>
       <div className="c-hero__body">

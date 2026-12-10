@@ -23,7 +23,7 @@ export function ProvidersSection() {
       >
         <SplitHeading id="prov-title" className="split-display cp-title" indent>
           Pick a provider,{" "}
-          <span className="split-dim">see the difference.</span>
+          <span className="split-dim">see the difference</span>
         </SplitHeading>
       </SplitHead>
       <div className="cp-row">

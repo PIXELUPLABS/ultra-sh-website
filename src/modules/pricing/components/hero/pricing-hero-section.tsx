@@ -22,7 +22,7 @@ export function PricingHeroSection() {
         <SplitHeading as="h1" id="pricing-title" className="split-display pr-hero__title" indent="2.38em">
           Every plan fee
           <br />
-          <span className="split-dim">comes back as usage.</span>
+          <span className="split-dim">comes back as usage</span>
         </SplitHeading>
       </SplitHead>
       <div className="pr-hero__row">

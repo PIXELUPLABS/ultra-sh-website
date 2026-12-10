@@ -22,7 +22,7 @@ export function SizesSection() {
         }
       >
         <SplitHeading id="sizes-title" className="split-display pr-title" indent>
-          Four sandbox sizes, <span className="split-dim pr-dim">each with clear pricing.</span>
+          Four sandbox sizes, <span className="split-dim pr-dim">each with clear pricing</span>
         </SplitHeading>
       </SplitHead>
       <div className="pr-sizes__body">

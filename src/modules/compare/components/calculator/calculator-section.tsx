@@ -21,7 +21,7 @@ export function CalculatorSection() {
         <SplitHeading id="calc-title" className="split-display cp-title" indent="2.7em">
           Your Annual Fleet
           <br />
-          <span className="cp-dim cp-dim--calc">Savings.</span>
+          <span className="cp-dim cp-dim--calc">Savings</span>
         </SplitHeading>
       </SplitHead>
       <div className="cp-row">

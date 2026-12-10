@@ -25,7 +25,7 @@ export function PerformanceSection() {
         <SplitHeading id="ve-perf-title" className="split-display ve-title" indent>
           Same Test Conditions,
           <br />
-          <span className="split-dim">With same Sizing.</span>
+          <span className="split-dim">With same Sizing</span>
         </SplitHeading>
       </SplitHead>
       <div className="ve-row ve-perf__row">

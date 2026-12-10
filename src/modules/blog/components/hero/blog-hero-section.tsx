@@ -22,7 +22,7 @@ export function BlogHeroSection() {
         <SplitHeading as="h1" id="blog-title" className="split-display b-hero__title" indent>
           Field notes from
           <br />
-          <span className="split-dim">the fastest cloud.</span>
+          <span className="split-dim">the fastest cloud</span>
         </SplitHeading>
       </SplitHead>
       <FeaturedPost />

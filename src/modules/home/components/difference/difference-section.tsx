@@ -18,7 +18,7 @@ export function DifferenceSection() {
         </div>
         <div className="hp-diff__title-col">
           <SplitHeading id="diff-title" className="split-display hp-title hp-diff__title" indent="2.7em">
-            Fastest. <span className="split-dim">And a tenth of the price.</span>
+            Fastest. <span className="split-dim">And a tenth of the price</span>
           </SplitHeading>
         </div>
       </div>

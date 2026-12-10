@@ -20,7 +20,7 @@ export function ScenariosSection() {
         <SplitHeading id="ve-scen-title" className="split-display ve-title" indent>
           What you pay across
           <br />
-          <span className="split-dim">in four scenarios.</span>
+          <span className="split-dim">in four scenarios</span>
         </SplitHeading>
       </SplitHead>
       <div className="ve-table-frame">

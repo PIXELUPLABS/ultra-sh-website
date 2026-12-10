@@ -17,7 +17,7 @@ export function PerformanceSection() {
         }
       >
         <SplitHeading id="perf-title" className="split-display hp-title" indent="2.6em">
-          The fastest sandboxes <span className="split-dim">for AI agents.</span>
+          The fastest sandboxes <span className="split-dim">for AI agents</span>
         </SplitHeading>
       </SplitHead>
       <div className="hp-row hp-row--dark">

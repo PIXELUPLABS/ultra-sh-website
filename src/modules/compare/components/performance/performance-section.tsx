@@ -12,7 +12,7 @@ export function PerformanceSection() {
     <section className="inner-section cp-light cp-perf" aria-labelledby="perf-title" data-perf="">
       <SplitHead light lead={<Eyebrow label={PERF_COPY.eyebrow} bracket="olive" dark plain />}>
         <SplitHeading id="perf-title" className="split-display cp-title" indent="2.7em">
-          Cheap VMs do what they’re Told. <span className="cp-dim cp-dim--perf">NOT more.</span>
+          Cheap VMs do what they’re Told. <span className="cp-dim cp-dim--perf">NOT more</span>
         </SplitHeading>
       </SplitHead>
       <div className="cp-row">

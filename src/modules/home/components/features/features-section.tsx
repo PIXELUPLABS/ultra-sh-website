@@ -25,7 +25,7 @@ export function FeaturesSection() {
         <SplitHeading id="feat-title" className="split-display hp-title" indent>
           Everything an <span className="split-dim">agent</span>
           <br />
-          <span className="split-dim">needs to do real work.</span>
+          <span className="split-dim">needs to do real work</span>
         </SplitHeading>
       </SplitHead>
       <div className="hp-feat__body">

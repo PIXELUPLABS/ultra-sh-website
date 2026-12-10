@@ -28,7 +28,7 @@ export function WhySection() {
         >
           We built the cloud
           <br />
-          <span className="split-dim hp-why__dim">we wanted.</span>
+          <span className="split-dim hp-why__dim">we wanted</span>
         </SplitHeading>
       </SplitHead>
       <span className="hp-why__node" aria-hidden="true"></span>

@@ -30,7 +30,7 @@ export function CapabilitiesSection() {
         <SplitHeading id="cap-title" className="split-display cp-title" indent>
           Everything You Get
           <br />
-          <span className="split-dim">Inside the Box.</span>
+          <span className="split-dim">Inside the Box</span>
         </SplitHeading>
       </SplitHead>
       <div className="cp-cap__wrap">

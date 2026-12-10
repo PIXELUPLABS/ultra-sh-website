@@ -19,7 +19,7 @@ export function LocationsSection() {
         }
       >
         <SplitHeading id="locations-title" className="split-display c-loc__title" indent>
-          Five Cities. One Vision. <span className="split-dim split-dim--grey">A Growing Network.</span>
+          Five Cities. One Vision. <span className="split-dim split-dim--grey">A Growing Network</span>
         </SplitHeading>
       </SplitHead>
       <div className="loc__stage" data-locations="">

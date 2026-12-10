@@ -31,7 +31,7 @@ export function PricesSection() {
           indent
         >
           The same sandbox.{" "}
-          <span className="split-dim">A tenth of the price.</span>
+          <span className="split-dim">A tenth of the price</span>
         </SplitHeading>
       </SplitHead>
       <div className="hp-row">

@@ -23,7 +23,7 @@ export function PricingSection() {
         }
       >
         <SplitHeading id="pricing-title" className="split-display hp-title" indent>
-          Only Pay for What You <span className="split-dim split-dim--grey">Actually Use.</span>
+          Only Pay for What You <span className="split-dim split-dim--grey">Actually Use</span>
         </SplitHeading>
       </SplitHead>
 

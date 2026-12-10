@@ -22,7 +22,7 @@ export function TeamSection() {
         <SplitHeading id="team-title" className="split-display co-title" indent>
           Real people at ultra,
           <br />
-          <span className="split-dim">running real servers.</span>
+          <span className="split-dim">running real servers</span>
         </SplitHeading>
       </SplitHead>
       <div className="co-team__body">

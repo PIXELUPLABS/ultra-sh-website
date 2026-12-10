@@ -21,7 +21,7 @@ export function CompaniesSection() {
         <SplitHeading id="ve-companies-title" className="split-display ve-title" indent>
           Two clouds, compared
           <br />
-          <span className="split-dim">side by side.</span>
+          <span className="split-dim">side by side</span>
         </SplitHeading>
       </SplitHead>
       <div className="ve-row">

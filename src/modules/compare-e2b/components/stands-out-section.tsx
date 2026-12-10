@@ -20,7 +20,7 @@ export function StandsOutSection() {
         <SplitHeading id="ve-out-title" className="split-display ve-title" indent>
           Where Ultra stands
           <br />
-          <span className="split-dim">out from the rest.</span>
+          <span className="split-dim">out from the rest</span>
         </SplitHeading>
       </SplitHead>
       <div className="ve-row ve-row--light">

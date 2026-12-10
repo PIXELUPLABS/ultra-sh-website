@@ -25,7 +25,7 @@ export function ValuesSection() {
         <SplitHeading id="values-title" className="split-display co-title" indent>
           What you pay for
           <br />
-          <span className="split-dim">is what you get.</span>
+          <span className="split-dim">is what you get</span>
         </SplitHeading>
       </SplitHead>
       <div className="co-values__body">

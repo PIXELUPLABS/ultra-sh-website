@@ -48,7 +48,7 @@ export function HeroSection() {
           <SplitHeading as="h1" id="hero-title" className="hp-hero__title" indent>
             Give every agent
             <br />
-            the fastest computer.
+            the fastest computer
           </SplitHeading>
           <div className="hp-hero__start">
             <InstallBox />
