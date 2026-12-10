@@ -42,3 +42,16 @@
 .hp-feat__text { transition: color 0.5s var(--ease-out); }
 .hp-feat__card:hover .hp-feat__text { color: rgba(10, 10, 10, 0.75); }
 @media (prefers-reduced-motion: reduce) { .hp-feat__text { transition: none; } }
+/* the cards' titles and texts at a fixed 20px and 16px on every screen (not scaled with the window) */
+.hp-feat__title, .hp-feat__soon-title { font-size: 20px; letter-spacing: -0.6px; }
+.hp-feat__text, .hp-feat__soon-text { font-size: 16px; letter-spacing: -0.16px; }
+/* desktop: each row of cards shares its tracks (label, space, title, text), so titles and texts line up across
+   the row however many lines a text takes at this window width */
+@media (min-width: 901px) {
+  .hp-feat__grid { grid-template-rows: repeat(2, auto minmax(17.3rem, 1fr) auto auto); }
+  .hp-feat__card { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; height: auto; min-height: 35.4rem; }
+  .hp-feat__copy { display: contents; }
+  .hp-feat__label { align-self: start; }
+  .hp-feat__title { grid-row: 3; margin-top: 2rem; }
+  .hp-feat__text { grid-row: 4; min-height: 0; margin-top: 0.8rem; }
+}
