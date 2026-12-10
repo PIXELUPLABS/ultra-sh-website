@@ -3,6 +3,7 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 import { ScrambleButton } from "@/components/ui/scramble-button";
 import { SplitHeading } from "@/components/ui/split-heading";
 import { cssVars } from "@/lib/utils/css-vars";
+import { img } from "@/lib/utils/asset";
 import { cx } from "@/lib/utils/cx";
 import { route } from "@/lib/utils/route";
 import { PRICE_ROWS, PRICES_COPY } from "../../data/prices";
@@ -68,7 +69,12 @@ export function PricesSection() {
               <tbody>
                 {PRICE_ROWS.map((r, i) => (
                   <tr key={r.name} className={cx(r.ultra && "is-ultra")}>
-                    <th scope="row">{r.name}</th>
+                    <th scope="row">
+                      <span className="hp-prices__provider">
+                        <img src={img(r.logo)} alt="" width={20} height={20} loading="lazy" />
+                        {r.name}
+                      </span>
+                    </th>
                     <td>{r.hourly}</td>
                     <td>{r.monthly}</td>
                     <td aria-hidden="true">
