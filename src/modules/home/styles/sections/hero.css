@@ -44,6 +44,10 @@
 /* top row: headline, install box and calls to action | the intro */
 /* the headline block in the right-hand columns (from the rule at 37.1rem), as in Figma 2446:6892 */
 .hp-hero__top { position: relative; display: flex; justify-content: flex-end; height: 49.9rem; }
+/* the row spans the left-hand panel: it lets the pointer through to the panel's live field (its hover), the
+   headline block itself stays interactive */
+.hp-hero__top { pointer-events: none; }
+.hp-hero__head { pointer-events: auto; }
 .hp-hero__head { flex: none; width: 104.4rem; display: flex; flex-direction: column; gap: 5.2rem; padding: 8rem 4rem 4rem; }
 .hp-hero__title {
   font: 500 min(6.4rem, 64px)/1.2 var(--f-display); letter-spacing: max(-0.256rem, -2.56px); text-transform: uppercase; color: #fff; white-space: nowrap;
@@ -103,7 +107,7 @@
 /* the row lies over the glyph field: it lets the pointer through, so the field's hover (heat, cursor,
    ripples) works under it; the trust line, clear of the field on the left, stays selectable */
 .hp-hero__mid { pointer-events: none; }
-.hp-hero__trust { pointer-events: auto; }
+.hp-hero__trust > * { pointer-events: auto; }
 .hp-hero__mid::after { content: ""; flex: none; width: 34.8rem; }
 .hp-hero__trust { flex: none; width: 34.8rem; display: flex; flex-direction: column; justify-content: flex-end; gap: 3.2rem; padding: 1.2rem; }
 .hp-hero__trust img { width: 3.94885rem; height: 4.41342rem; }
