@@ -1,5 +1,6 @@
 import type { Cleanup } from "@/lib/dom/disposer";
 import { setRootScale } from "@/lib/dom/root-scale";
+import { initClickSound } from "@/lib/effects/click-sound";
 import { createEffectScope, type EffectScope } from "@/lib/effects/effect-scope";
 import { initHeadlineReveals } from "@/lib/effects/headline-reveals";
 import { initTextReveals } from "@/lib/effects/text-reveals";
@@ -24,6 +25,8 @@ export function initInnerPage(...pageEffects: Array<(scope: EffectScope) => void
     scope.on(window, "resize", setRootScale);
     initGlyphFields(scope);
     initHoverScramble(scope);
+    // a subtle click on every button (lib/effects/click-sound.ts)
+    initClickSound(scope);
     initSmoothScroll(scope, document.querySelector<HTMLElement>("[data-nav]"));
     // images and artwork can't be dragged off the page (the CSS covers Chrome and Safari; this, Firefox)
     scope.on(document, "dragstart", (e) => {
