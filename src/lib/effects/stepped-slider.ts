@@ -24,6 +24,7 @@ export function createCalculatorSlider(scope: EffectScope, wrap: HTMLElement, { 
   const ctl = wrap.querySelector<HTMLElement>(".slider__ctl")!;
   const track = wrap.querySelector<HTMLElement>(".slider__track")!;
   const outEl = wrap.querySelector<HTMLElement>(".slider__out")!;
+  const head = wrap.querySelector<HTMLElement>(".slider__head");
   const marks = [...wrap.querySelectorAll<HTMLElement>(".slider__lbls i")];
   const min = +input.min, max = +input.max;
   const pOf = (v: number) => (v - min) / (max - min);
@@ -43,6 +44,26 @@ export function createCalculatorSlider(scope: EffectScope, wrap: HTMLElement, { 
     }
   };
   const settle = scope.safe(settleTo);
+
+  // a subtle buzz as the value steps to the next stop: the playhead shivers ~1px (its own `translate`, which
+  // composes with the transform that places it) and, where the device allows it (Android), a 4ms haptic tick.
+  // At most one every 45ms, so a fast drag across many stops ticks rather than rattles
+  let lastBuzz = 0;
+  const buzz = () => {
+    const now = performance.now();
+    if (now - lastBuzz < 45) return;
+    lastBuzz = now;
+    try {
+      navigator.vibrate?.(4);
+    } catch {
+      /* not allowed (no gesture yet, or blocked) */
+    }
+    if (!scope.motion || !head?.animate) return;
+    head.animate(
+      [{ translate: "0 0" }, { translate: "0.06rem -0.1rem" }, { translate: "-0.06rem 0.1rem" }, { translate: "0.04rem -0.05rem" }, { translate: "0 0" }],
+      { duration: 140, easing: "linear" },
+    );
+  };
   const commit = (v: number) => {
     input.value = String(v);
     const text = format(v);
@@ -73,6 +94,7 @@ export function createCalculatorSlider(scope: EffectScope, wrap: HTMLElement, { 
   scope.on(input, "input", () => {
     // keyboard
     sync();
+    buzz();
     onChange(+input.value);
   });
   // keyboard focus mark: only after a key press here, cleared by the pointer or on leaving
@@ -88,6 +110,7 @@ export function createCalculatorSlider(scope: EffectScope, wrap: HTMLElement, { 
     const v = Math.round(min + p * (max - min));
     if (v !== +input.value) {
       commit(v);
+      buzz();
       onChange(v);
     }
   };
