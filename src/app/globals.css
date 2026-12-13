@@ -110,4 +110,6 @@
 @import "../modules/home-classic/styles/responsive/tablet-and-phone.css";
 @import "../modules/home-classic/styles/responsive/tablet.css";
 @import "../modules/home-classic/styles/responsive/phone.css";
+/* big-screen scale trials (/home-5 … /home-7), scoped to html[data-scale] */
+@import "../styles/scale-modes.css";
 @import "../styles/base/reduced-motion.css";
