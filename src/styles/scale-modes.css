@@ -62,8 +62,15 @@
   }
   html:is([data-scale="ease"], [data-scale="max"]) .nav::before { top: 0; bottom: 0; z-index: -1; background: #000; }
   html:is([data-scale="ease"], [data-scale="max"]) .nav::after { bottom: 0; height: 1px; background: var(--line); }
+  /* that line takes over from the bar's own border (kept, transparent, for its 1px of height): with both,
+     a fractional rem could leave them a pixel apart, a double line */
+  html:is([data-scale="ease"], [data-scale="max"]) .nav__inner { border-bottom-color: transparent; }
+  /* the inner pages' bar (the home page's included) has a top line as well: drawn the same way, as the top
+     border of the full-width black behind the bar, the bar's own kept transparent */
+  html:is([data-scale="ease"], [data-scale="max"]) .nav--inner::before { border-top: 1px solid var(--line); }
+  html:is([data-scale="ease"], [data-scale="max"]) .nav--inner .nav__inner { border-top-color: transparent; }
 
-  /* max (/home-7): the content stays in the 1660px frame (its text, cards, tables and rules), while the
+  /* max (/home-7 and the home page, /): the content stays in the 1660px frame (its text, cards, tables and rules), while the
      glyph fields and glows run on to the window's edges */
   html[data-scale="max"] .hp-hero { overflow-x: visible; }
   /* how far the hero's art reaches past its old edges on the left and right: the room beside the frame,
@@ -86,6 +93,8 @@
   html[data-scale="max"] .hp-hero__side { left: calc(2.5rem - var(--reach-l)); width: calc(34.6rem + var(--reach-l)); }
   html[data-scale="max"] :is(.hp-hero__side-glow, .hp-hero__side-pattern) { translate: var(--reach-l) 0; }
   html[data-scale="max"] .hp-hero__side-fade { width: calc(24.6rem + var(--reach-l)); }
+  /* hero: the rule between the top-left panel and the lower field, out to the window's edges like the nav's */
+  html[data-scale="max"] .hp-hero .ln--h { left: calc(-1 * var(--bleed)); right: calc(-1 * var(--bleed)); }
   /* closing CTA: its live field out to the right edge (it already ran to the page's edge) */
   html[data-scale="max"] .cta__field { right: calc(-1 * var(--bleed)); }
   /* footer: sized in rem like the sections above it, not one screen tall (on a wide window the rem stops

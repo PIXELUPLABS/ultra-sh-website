@@ -3,7 +3,7 @@
    ROOT_SCALE_BOOT_SCRIPT, so the page never renders at the wrong scale.
 
    A page can ask for another desktop scale through <html data-scale="…"> (components/layout/scale-mode.tsx,
-   the /home-5, /home-6 and /home-7 trials of big-screen scaling). With no data-scale the rule above is unchanged. */
+   the /home-5, /home-6 and /home-7 trials of big-screen scaling; max is also on the home page, /). With no data-scale the rule above is unchanged. */
 
 export const DESKTOP_QUERY = "(min-width: 901px)";
 
