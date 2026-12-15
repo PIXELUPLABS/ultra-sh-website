@@ -1,4 +1,5 @@
-/* ---------- big-screen scale trials (/home-5 … /home-7) ----------
+/* ---------- big-screen scale trials (/home-5 … /home-7) and the home page (/) ----------
+   [data-scale^="max"]: max (/home-7) and max-80 (/: max as at 80% zoom, its text at max's size) alike.
    Pages that render components/layout/scale-mode.tsx set <html data-scale="…">; lib/dom/root-scale.ts
    picks 1rem from it. Nothing here applies without data-scale, and nothing below 901px. */
 
@@ -9,11 +10,11 @@
      Clipped on the root, so nothing reaching into that room widens the page: body's own overflow-x clip let
      the nav's (sticky) pseudo-elements scroll the window sideways. clip, unlike hidden, makes no scroll
      container, so the sticky nav and footer still stick */
-  html:is([data-scale="ease"], [data-scale="max"]) {
+  html:is([data-scale="ease"], [data-scale^="max"]) {
     --bleed: max(0px, (100vw - 144rem) / 2);
     overflow-x: clip;
   }
-  html:is([data-scale="ease"], [data-scale="max"]) body > :is(.announce, .nav, main, .footer) {
+  html:is([data-scale="ease"], [data-scale^="max"]) body > :is(.announce, .nav, main, .footer) {
     width: 144rem; margin-inline: auto;
   }
 
@@ -21,87 +22,90 @@
      offset one and two frame widths sideways). Unlike a spread shadow they don't spill above or below, so
      nothing is clipped: the CTA's black notch still hangs over the footer. Each section carries its own, as
      the lime footer is sticky under the whole page and shows wherever nothing covers it */
-  html:is([data-scale="ease"], [data-scale="max"]) :is(.announce, main > section, .footer) {
+  html:is([data-scale="ease"], [data-scale^="max"]) :is(.announce, main > section, .footer) {
     --bleed-bg: #000;
     box-shadow: -144rem 0 var(--bleed-bg), 144rem 0 var(--bleed-bg), -288rem 0 var(--bleed-bg), 288rem 0 var(--bleed-bg);
   }
-  html:is([data-scale="ease"], [data-scale="max"]) :is(.hp-diff, .hp-pricing) { --bleed-bg: #010101; }
-  html:is([data-scale="ease"], [data-scale="max"]) .hp-light { --bleed-bg: var(--cream); }
-  html:is([data-scale="ease"], [data-scale="max"]) .footer { --bleed-bg: var(--lime); }
+  html:is([data-scale="ease"], [data-scale^="max"]) :is(.hp-diff, .hp-pricing) { --bleed-bg: #010101; }
+  html:is([data-scale="ease"], [data-scale^="max"]) .hp-light { --bleed-bg: var(--cream); }
+  html:is([data-scale="ease"], [data-scale^="max"]) .footer { --bleed-bg: var(--lime); }
   /* the hero clips its art to its box: let its own background out sideways (ease keeps the art clipped) */
-  html:is([data-scale="ease"], [data-scale="max"]) .hp-hero { clip-path: inset(0 -100vmax -0.5rem); }
+  html:is([data-scale="ease"], [data-scale^="max"]) .hp-hero { clip-path: inset(0 -100vmax -0.5rem); }
 
   /* the notches, carried out to the left edge as 8.4rem cream bands (9.6rem black under the CTA): the
      cream section after the difference rows reaches up into their bottom-left corner; Pricing's left copy
      is cut 8.4rem short at both ends (a negative spread, its offset adjusted to stay flush) so the cream
      sections either side reach into its corners. Later sections paint over earlier ones' copies */
-  html:is([data-scale="ease"], [data-scale="max"]) .hp-feat {
+  html:is([data-scale="ease"], [data-scale^="max"]) .hp-feat {
     box-shadow: -144rem 0 var(--cream), 144rem 0 var(--cream), -288rem 0 var(--cream), 288rem 0 var(--cream),
       -144rem -8.4rem var(--cream), -288rem -8.4rem var(--cream);
   }
-  html:is([data-scale="ease"], [data-scale="max"]) .hp-prices {
+  html:is([data-scale="ease"], [data-scale^="max"]) .hp-prices {
     box-shadow: -144rem 0 var(--cream), 144rem 0 var(--cream), -288rem 0 var(--cream), 288rem 0 var(--cream),
       -144rem 8.4rem var(--cream), -288rem 8.4rem var(--cream);
   }
-  html:is([data-scale="ease"], [data-scale="max"]) .hp-pricing {
+  html:is([data-scale="ease"], [data-scale^="max"]) .hp-pricing {
     box-shadow: -135.6rem 0 0 -8.4rem #010101, -262.8rem 0 0 -8.4rem #010101, 144rem 0 #010101, 288rem 0 #010101;
   }
-  html:is([data-scale="ease"], [data-scale="max"]) .hp-why {
+  html:is([data-scale="ease"], [data-scale^="max"]) .hp-why {
     box-shadow: -144rem 0 var(--cream), 144rem 0 var(--cream), -288rem 0 var(--cream), 288rem 0 var(--cream),
       -144rem -8.4rem var(--cream), -288rem -8.4rem var(--cream);
   }
-  html:is([data-scale="ease"], [data-scale="max"]) .cta {
+  html:is([data-scale="ease"], [data-scale^="max"]) .cta {
     box-shadow: -144rem 0 #000, 144rem 0 #000, -288rem 0 #000, 288rem 0 #000, -144rem 9.6rem #000, -288rem 9.6rem #000;
   }
 
   /* the nav's black and its bottom hairline, out to the window's edges (a pseudo-element: its menus hang
      below it) */
-  html:is([data-scale="ease"], [data-scale="max"]) .nav::before,
-  html:is([data-scale="ease"], [data-scale="max"]) .nav::after {
+  html:is([data-scale="ease"], [data-scale^="max"]) .nav::before,
+  html:is([data-scale="ease"], [data-scale^="max"]) .nav::after {
     content: ""; position: absolute; left: -100vmax; right: -100vmax; pointer-events: none;
   }
-  html:is([data-scale="ease"], [data-scale="max"]) .nav::before { top: 0; bottom: 0; z-index: -1; background: #000; }
-  html:is([data-scale="ease"], [data-scale="max"]) .nav::after { bottom: 0; height: 1px; background: var(--line); }
+  html:is([data-scale="ease"], [data-scale^="max"]) .nav::before { top: 0; bottom: 0; z-index: -1; background: #000; }
+  html:is([data-scale="ease"], [data-scale^="max"]) .nav::after { bottom: 0; height: 1px; background: var(--line); }
   /* that line takes over from the bar's own border (kept, transparent, for its 1px of height): with both,
      a fractional rem could leave them a pixel apart, a double line */
-  html:is([data-scale="ease"], [data-scale="max"]) .nav__inner { border-bottom-color: transparent; }
+  html:is([data-scale="ease"], [data-scale^="max"]) .nav__inner { border-bottom-color: transparent; }
   /* the inner pages' bar (the home page's included) has a top line as well: drawn the same way, as the top
      border of the full-width black behind the bar, the bar's own kept transparent */
-  html:is([data-scale="ease"], [data-scale="max"]) .nav--inner::before { border-top: 1px solid var(--line); }
-  html:is([data-scale="ease"], [data-scale="max"]) .nav--inner .nav__inner { border-top-color: transparent; }
+  html:is([data-scale="ease"], [data-scale^="max"]) .nav--inner::before { border-top: 1px solid var(--line); }
+  html:is([data-scale="ease"], [data-scale^="max"]) .nav--inner .nav__inner { border-top-color: transparent; }
 
   /* max (/home-7 and the home page, /): the content stays in the 1660px frame (its text, cards, tables and rules), while the
      glyph fields and glows run on to the window's edges */
-  html[data-scale="max"] .hp-hero { overflow-x: visible; }
+  html[data-scale^="max"] .hp-hero { overflow-x: visible; }
   /* how far the hero's art reaches past its old edges on the left and right: the room beside the frame,
      plus its 2.5rem / 2.4rem gutter as soon as there is any room (so at or below 1660px, with no room, the
      art is exactly the design's) */
-  html[data-scale="max"] {
+  html[data-scale^="max"] {
     --reach-l: calc(var(--bleed) + min(var(--bleed), 2.5rem));
     --reach-r: calc(var(--bleed) + min(var(--bleed), 2.4rem));
   }
   /* hero, lower field: from the 37.1rem rule out to the right edge (past the 2.4rem gutter it stopped at).
      Its stepped silhouette is set in rem, not in % of its width (the top-left block was 21.57% of 104.3rem) */
-  html[data-scale="max"] .hp-hero__pattern { width: calc(104.3rem + var(--reach-r)); }
-  html[data-scale="max"] .hp-hero__pattern .glyph-live {
+  html[data-scale^="max"] .hp-hero__pattern { width: calc(104.3rem + var(--reach-r)); }
+  html[data-scale^="max"] .hp-hero__pattern .glyph-live {
     clip-path: polygon(0 0, 22.5rem 0, 22.5rem 29.65%, 100% 29.65%, 100% 100%, 0 100%);
   }
-  html[data-scale="max"] .hp-hero__pattern img { object-fit: cover; object-position: left top; }
+  html[data-scale^="max"] .hp-hero__pattern img { object-fit: cover; object-position: left top; }
   /* hero, top-left panel: out to the left edge (past the 2.5rem gutter it started at), its right edge still
      on the 37.1rem rule. The live field fills it; the still pattern and the glow keep their place against
      that rule; the black fades widen with it, so the field still fades out towards the top all the way */
-  html[data-scale="max"] .hp-hero__side { left: calc(2.5rem - var(--reach-l)); width: calc(34.6rem + var(--reach-l)); }
-  html[data-scale="max"] :is(.hp-hero__side-glow, .hp-hero__side-pattern) { translate: var(--reach-l) 0; }
-  html[data-scale="max"] .hp-hero__side-fade { width: calc(24.6rem + var(--reach-l)); }
+  html[data-scale^="max"] .hp-hero__side { left: calc(2.5rem - var(--reach-l)); width: calc(34.6rem + var(--reach-l)); }
+  html[data-scale^="max"] :is(.hp-hero__side-glow, .hp-hero__side-pattern) { translate: var(--reach-l) 0; }
+  html[data-scale^="max"] .hp-hero__side-fade { width: calc(24.6rem + var(--reach-l)); }
   /* hero: the rule between the top-left panel and the lower field, out to the window's edges like the nav's */
-  html[data-scale="max"] .hp-hero .ln--h { left: calc(-1 * var(--bleed)); right: calc(-1 * var(--bleed)); }
+  html[data-scale^="max"] .hp-hero .ln--h { left: calc(-1 * var(--bleed)); right: calc(-1 * var(--bleed)); }
+  /* max-80 (/): the hero headline stays on one line in a column 80% as wide, so it alone scales with the
+     layout (its text at full size ran into the lime bar) */
+  html[data-scale="max-80"] .hp-hero__title { font-size: min(6.4rem, 64px); letter-spacing: max(-0.256rem, -2.56px); }
   /* closing CTA: its live field out to the right edge (it already ran to the page's edge) */
-  html[data-scale="max"] .cta__field { right: calc(-1 * var(--bleed)); }
+  html[data-scale^="max"] .cta__field { right: calc(-1 * var(--bleed)); }
   /* footer: sized in rem like the sections above it, not one screen tall (on a wide window the rem stops
      growing while the screen doesn't, and its bordered box was left mostly empty: 113rem at 2560×1300).
      74rem is about the CTA and its notch (64 + 9.6rem); the box takes 52rem of it and the logo, which gives
      up height first, about 21rem. Never taller than the window, so it still slides out from under the page */
-  html[data-scale="max"] .footer { height: min(100vh, 74rem); }
+  html[data-scale^="max"] .footer { height: min(100vh, 74rem); }
 }
 
 /* tight: the site's own scale, with less empty height on windows 1600px and wider, where the page is

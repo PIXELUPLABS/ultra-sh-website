@@ -1,7 +1,7 @@
 /* ---------- home: pieces shared by its sections ---------- */
 /* cream sections are positioned, so they paint over the black notches' 2px overhang above them */
 .hp-light { position: relative; background: var(--cream); color: #0a0a0a; }
-.hp-title { width: 100%; font-size: min(5.6rem, 56px); line-height: 1.2; letter-spacing: max(-0.224rem, -2.24px); }
+.hp-title { width: 100%; font-size: min(calc(5.6rem * var(--ts, 1)), 56px); line-height: 1.2; letter-spacing: max(calc(-0.224rem * var(--ts, 1)), -2.24px); }
 /* the design trims the headline's box to its capitals and baseline, so its last line sits on the frame's
    40px bottom padding */
 .hp-title { text-box: trim-both cap alphabetic; }
@@ -22,15 +22,15 @@
 }
 .hp-row--dark .hp-lead { border-right-color: var(--line-soft); }
 .hp-lead--top { justify-content: flex-start; }
-.hp-mono-lines { display: flex; flex-direction: column; font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: #fff; white-space: nowrap; }
+.hp-mono-lines { display: flex; flex-direction: column; font: 400 calc(1.2rem * var(--ts, 1))/normal var(--f-mono); text-transform: uppercase; color: #fff; white-space: nowrap; }
 .hp-mono-lines--dim { color: rgba(255, 255, 255, 0.45); }
 .hp-mono-lines--ink { color: rgba(10, 10, 10, 0.7); }
-.hp-mono-label { font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: #676767; white-space: nowrap; }
-.hp-text { font: 400 1.6rem/1.3 var(--f-sans); letter-spacing: -0.016rem; color: rgba(10, 10, 10, 0.8); }
-.hp-figure { font: 400 5.2rem/1 var(--f-sans); letter-spacing: -0.208rem; color: #0a0a0a; white-space: nowrap; }
+.hp-mono-label { font: 400 calc(1.2rem * var(--ts, 1))/normal var(--f-mono); text-transform: uppercase; color: #676767; white-space: nowrap; }
+.hp-text { font: 400 calc(1.6rem * var(--ts, 1))/1.3 var(--f-sans); letter-spacing: calc(-0.016rem * var(--ts, 1)); color: rgba(10, 10, 10, 0.8); }
+.hp-figure { font: 400 calc(5.2rem * var(--ts, 1))/1 var(--f-sans); letter-spacing: calc(-0.208rem * var(--ts, 1)); color: #0a0a0a; white-space: nowrap; }
 .hp-figure--light { color: #fff; }
 .hp-btn-full { width: 100%; padding: 0.6rem 1.4rem; }
 .hp-tag {
   flex: none; padding: 0.4rem 0.8rem; border: 1px dashed #9fb70f; background: rgba(208, 239, 14, 0.49);
-  font: 400 1rem/normal var(--f-mono); text-transform: uppercase; color: #363636; letter-spacing: 0;
+  font: 400 calc(1rem * var(--ts, 1))/normal var(--f-mono); text-transform: uppercase; color: #363636; letter-spacing: 0;
 }

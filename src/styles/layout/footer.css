@@ -40,7 +40,7 @@ main { position: relative; z-index: 2; background: #000; }
 .flink {
   position: relative; display: flex; align-items: flex-start; height: 4rem; padding-top: 1.2rem;
   border-bottom: 1px solid rgba(17, 17, 17, 0.35);
-  font: 500 2rem/2.4rem var(--f-mono); text-transform: uppercase; color: #111; white-space: nowrap;
+  font: 500 calc(2rem * var(--ts, 1))/calc(2.4rem * var(--ts, 1)) var(--f-mono); text-transform: uppercase; color: #111; white-space: nowrap;
 }
 .flink::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: #111;
@@ -49,4 +49,4 @@ main { position: relative; z-index: 2; background: #000; }
 .flink__t { display: inline-block; }
 .flink:hover::after, .flink:focus-visible::after { transform: scaleX(1); transform-origin: left; }
 .flink:focus-visible { outline: none; }
-.footer__legal { font: 500 1.2rem/1.6rem var(--f-mono); text-transform: uppercase; color: #111; }
+.footer__legal { font: 500 calc(1.2rem * var(--ts, 1))/calc(1.6rem * var(--ts, 1)) var(--f-mono); text-transform: uppercase; color: #111; }

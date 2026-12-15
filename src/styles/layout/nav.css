@@ -21,7 +21,7 @@
   position: relative; isolation: isolate; overflow: hidden;
   display: flex; align-items: center; gap: 0.3rem;
   padding: 0 3.2rem; border-right: 1px solid var(--line);
-  font: 500 1.4rem/1 var(--f-mono); letter-spacing: -0.02778rem; text-transform: uppercase; color: #fff;
+  font: 500 calc(1.4rem * var(--ts, 1))/1 var(--f-mono); letter-spacing: calc(-0.02778rem * var(--ts, 1)); text-transform: uppercase; color: #fff;
   white-space: nowrap;
   transition: color 0.45s var(--ease-out);
 }
@@ -61,7 +61,7 @@
 .nav__cta {
   position: relative; flex: none; display: flex; align-items: center; justify-content: center; gap: 1.6rem;
   width: 22.4rem; height: 5.4rem; padding: 0 2.8rem; background: var(--lime); color: #0a0a0a;
-  font: 500 1.4rem/1 var(--f-mono); text-transform: uppercase; white-space: nowrap;
+  font: 500 calc(1.4rem * var(--ts, 1))/1 var(--f-mono); text-transform: uppercase; white-space: nowrap;
   transition: background-color 0.35s var(--ease-out);
 }
 .nav__cta-dot { flex: none; width: 0.8rem; height: 0.8rem; background: #0a0a0a; transition: transform 0.45s var(--ease-out); }

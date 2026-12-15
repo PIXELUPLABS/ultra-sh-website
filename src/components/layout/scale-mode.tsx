@@ -1,4 +1,4 @@
-import { rootScalePx, type ScaleMode as Mode } from "@/lib/dom/root-scale";
+import { rootScalePx, rootTextScale, type ScaleMode as Mode } from "@/lib/dom/root-scale";
 import { ScaleModeEffect } from "./scale-mode-effect";
 
 /**
@@ -11,7 +11,11 @@ import { ScaleModeEffect } from "./scale-mode-effect";
 export function ScaleMode({ mode }: { mode: Exclude<Mode, "width"> }) {
   const script = `(function (r) {
   r.dataset.scale = ${JSON.stringify(mode)};
-  if (r.clientWidth > 900) r.style.fontSize = (${rootScalePx.toString()})(r.dataset.scale, r.clientWidth) + 'px';
+  if (r.clientWidth > 900) {
+    r.style.fontSize = (${rootScalePx.toString()})(r.dataset.scale, r.clientWidth) + 'px';
+    var ts = (${rootTextScale.toString()})(r.dataset.scale, r.clientWidth);
+    if (ts !== 1) r.style.setProperty('--ts', String(ts));
+  }
 })(document.documentElement);`;
   return (
     <>

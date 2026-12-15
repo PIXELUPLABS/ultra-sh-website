@@ -1,6 +1,6 @@
 /* ---------- home: 05 compare prices (cream) ---------- */
 .hp-prices__fig { display: flex; flex-direction: column; gap: 0.8rem; }
-.hp-prices__per { font: 400 1.2rem/normal var(--f-sans); text-transform: uppercase; color: rgba(10, 10, 10, 0.85); }
+.hp-prices__per { font: 400 calc(1.2rem * var(--ts, 1))/normal var(--f-sans); text-transform: uppercase; color: rgba(10, 10, 10, 0.85); }
 .hp-prices__foot { display: flex; flex-direction: column; gap: 2.4rem; }
 .hp-prices .btn--black { background: #0a0a0a; border-color: #0a0a0a; }
 .hp-prices__panel { --pad: 2rem; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2.8rem; padding: 2rem var(--pad); background: #e5e6d9; }
@@ -13,15 +13,15 @@
 .hp-prices__table tr > :last-child { padding-right: calc(var(--pad) + 1.2rem); text-align: right; }
 /* positioned, so the screen-reader label in the bar column stays inside the table's scroll box on phones */
 .hp-prices__table thead th:not(:first-child) { position: relative; }
-.hp-prices__table thead th { padding-bottom: 1.2rem; border-bottom: 1px solid rgba(10, 10, 10, 0.2); font: 400 1.2rem/normal var(--f-sans); text-transform: uppercase; color: rgba(10, 10, 10, 0.6); }
+.hp-prices__table thead th { padding-bottom: 1.2rem; border-bottom: 1px solid rgba(10, 10, 10, 0.2); font: 400 calc(1.2rem * var(--ts, 1))/normal var(--f-sans); text-transform: uppercase; color: rgba(10, 10, 10, 0.6); }
 .hp-prices__table thead th:nth-child(1) { width: 27rem; }
 .hp-prices__table thead th:nth-child(2) { width: 14rem; }
 .hp-prices__table thead th:nth-child(3) { width: 21rem; }
 .hp-prices__table thead th:nth-child(4) { width: 19.4rem; }
 .hp-prices__table tbody tr { height: 5.2rem; border-bottom: 1px solid rgba(10, 10, 10, 0.12); }
-.hp-prices__table tbody th { font: 500 1.6rem/1.3 var(--f-sans); letter-spacing: -0.032rem; color: rgba(10, 10, 10, 0.8); }
-.hp-prices__table tbody td { font: 400 1.6rem/normal var(--f-mono); color: rgba(10, 10, 10, 0.85); }
-.hp-prices__table tbody tr > :last-child { font: 500 2rem/1.3 var(--f-mono); letter-spacing: -0.06rem; }
+.hp-prices__table tbody th { font: 500 calc(1.6rem * var(--ts, 1))/1.3 var(--f-sans); letter-spacing: calc(-0.032rem * var(--ts, 1)); color: rgba(10, 10, 10, 0.8); }
+.hp-prices__table tbody td { font: 400 calc(1.6rem * var(--ts, 1))/normal var(--f-mono); color: rgba(10, 10, 10, 0.85); }
+.hp-prices__table tbody tr > :last-child { font: 500 calc(2rem * var(--ts, 1))/1.3 var(--f-mono); letter-spacing: calc(-0.06rem * var(--ts, 1)); }
 .hp-prices__table tbody tr.is-ultra { background: #c4e304; border-bottom: 0; }
 .hp-prices__table tbody tr.is-ultra > * { color: #0a0a0a; }
 /* each provider's mark before its name, in the table's dark grey (monochrome, so no brand colour competes
@@ -29,9 +29,9 @@
 .hp-prices__provider { display: inline-flex; align-items: center; gap: 1rem; vertical-align: middle; }
 .hp-prices__provider img { flex: none; width: 2rem; height: 2rem; object-fit: contain; opacity: 0.8; }
 .is-ultra .hp-prices__provider img { opacity: 1; }
-.hp-prices__table tbody tr.is-ultra > :last-child { font: 400 1.6rem/normal var(--f-mono); letter-spacing: 0; color: rgba(10, 10, 10, 0.35); }
+.hp-prices__table tbody tr.is-ultra > :last-child { font: 400 calc(1.6rem * var(--ts, 1))/normal var(--f-mono); letter-spacing: 0; color: rgba(10, 10, 10, 0.35); }
 /* Ultra's own price: Geist Medium 16, like its name (Figma 2912:1907) */
-.hp-prices__table tbody tr.is-ultra > :nth-child(2) { font: 500 1.6rem/1.3 var(--f-sans); letter-spacing: -0.032rem; }
+.hp-prices__table tbody tr.is-ultra > :nth-child(2) { font: 500 calc(1.6rem * var(--ts, 1))/1.3 var(--f-sans); letter-spacing: calc(-0.032rem * var(--ts, 1)); }
 /* --grow (0–1) scales each bar's fill: they grow from nothing as the table comes into view, one row after
    another (effects/price-bars.ts arms them; without it, or with reduced motion, they stand full) */
 @property --grow { syntax: "<number>"; inherits: false; initial-value: 1; }

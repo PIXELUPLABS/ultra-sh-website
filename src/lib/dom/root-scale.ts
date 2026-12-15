@@ -8,7 +8,7 @@
 export const DESKTOP_QUERY = "(min-width: 901px)";
 
 /** The desktop scales a page can ask for. "width" is the site's own (1rem = width / 144). */
-export type ScaleMode = "width" | "ease" | "tight" | "max";
+export type ScaleMode = "width" | "ease" | "tight" | "max" | "max-80";
 
 /**
  * 1rem in CSS px on desktop for a window w wide. Self-contained (no imports, no closures): its source is
@@ -16,19 +16,33 @@ export type ScaleMode = "width" | "ease" | "tight" | "max";
  * - ease: width / 144 up to 1440, then growing about a third as fast (+0.36px per 100px), stopping at 15px
  * - tight: the site's own scale (width / 144); the page tightens its spacing in CSS instead
  * - max:  width / 144 up to a 1660px window, then fixed (11.53px): a 1660px-wide page, centred
+ * - max-80: max as it looks at 80% browser zoom (the home page, /): width / 144 up to a 1328px window, then
+ *         fixed (9.22px), a 1328px-wide page; its text keeps max's size (rootTextScale)
  */
 export function rootScalePx(mode: string | undefined, w: number): number {
   const byWidth = w / 144;
   if (mode === "max") return Math.min(byWidth, 1660 / 144);
+  if (mode === "max-80") return Math.min(byWidth, (0.8 * 1660) / 144);
   if (mode === "ease") return w <= 1440 ? byWidth : Math.min(10 + (w - 1440) * 0.0036, 15);
   return byWidth;
 }
 
+/**
+ * How much larger than the layout's rem the text is set on desktop (the styles' --ts: their text sizes are
+ * calc(N rem * var(--ts, 1))). 1 except in max-80, whose text keeps the size max gives it, while the rest
+ * of the page is drawn as at 80% zoom. Self-contained like rootScalePx, and inlined the same way.
+ */
+export function rootTextScale(mode: string | undefined, w: number): number {
+  return mode === "max-80" ? Math.min(w, 1660) / Math.min(w, 0.8 * 1660) : 1;
+}
+
 export function setRootScale(): void {
   const root = document.documentElement;
-  root.style.fontSize = window.matchMedia(DESKTOP_QUERY).matches
-    ? rootScalePx(root.dataset.scale, root.clientWidth) + "px"
-    : "";
+  const desktop = window.matchMedia(DESKTOP_QUERY).matches;
+  const ts = desktop ? rootTextScale(root.dataset.scale, root.clientWidth) : 1;
+  root.style.fontSize = desktop ? rootScalePx(root.dataset.scale, root.clientWidth) + "px" : "";
+  if (ts === 1) root.style.removeProperty("--ts");
+  else root.style.setProperty("--ts", String(ts));
 }
 
 /** The current size of 1rem in CSS px. */

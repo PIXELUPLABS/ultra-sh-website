@@ -1,6 +1,6 @@
 .display {
   font-family: var(--f-display); font-weight: 500;
-  font-size: 5.6rem; line-height: 1.2; letter-spacing: -0.224rem;
+  font-size: calc(5.6rem * var(--ts, 1)); line-height: 1.2; letter-spacing: calc(-0.224rem * var(--ts, 1));
   text-transform: uppercase; color: #fff;
 }
 .display .dim { color: rgba(255, 255, 255, 0.4); }

@@ -13,7 +13,8 @@ import { PricingSection } from "./components/pricing/pricing-section";
 import { WhySection } from "./components/why/why-section";
 import { HomeEffects } from "./home-effects";
 
-export function HomePage() {
+/** The home page. The home page itself (/) leaves out Pricing and Why Ultra.sh for now; the /home-5…7 trials keep them. */
+export function HomePage({ pricing = true, why = true }: { pricing?: boolean; why?: boolean } = {}) {
   return (
     <>
       <AnnouncementBar />
@@ -24,8 +25,8 @@ export function HomePage() {
         <DifferenceSection />
         <FeaturesSection />
         <PricesSection />
-        <PricingSection />
-        <WhySection />
+        {pricing && <PricingSection />}
+        {why && <WhySection />}
         <CtaSection {...INNER_PAGE_CTA} />
         <HomeEffects />
       </main>
