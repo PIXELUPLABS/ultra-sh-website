@@ -73,7 +73,7 @@
   .hp-feat__soon-text { white-space: normal; }
 
   /* ---- compare prices: the table fits (the provider column 30%, its names wrapping) ---- */
-  .hp-prices__panel { --pad: 1.2rem; padding: 2.4rem var(--pad); }
+  .hp-prices__panel { --pad: 1.2rem; padding: 2.4rem var(--pad) 0; }
   .hp-prices__table thead th { white-space: normal; vertical-align: bottom; }
   .hp-prices__table thead th:nth-child(1) { width: 32%; }
   .hp-prices__table thead th:nth-child(2), .hp-prices__table thead th:nth-child(3) { width: auto; }
