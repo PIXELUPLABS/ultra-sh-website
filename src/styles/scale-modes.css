@@ -106,6 +106,39 @@
      74rem is about the CTA and its notch (64 + 9.6rem); the box takes 52rem of it and the logo, which gives
      up height first, about 21rem. Never taller than the window, so it still slides out from under the page */
   html[data-scale^="max"] .footer { height: min(100vh, 74rem); }
+
+  /* max-80 (/): a narrower lead column. The page's grid was a 34.8rem lead beside 104.4rem cut into three
+     34.8rem columns; here the lead is 28.8rem (--lead-d) and each column 36.8rem (--col-d), so the rule
+     after the lead stays one straight line down the page and the hero's proofs, the difference rows and the
+     feature cards still share their column lines. The hero's rules and corner squares read the same two
+     variables (components/hero/hero-section.tsx) */
+  html[data-scale="max-80"] { --lead-d: -6rem; --col-d: 2rem; }
+  html[data-scale="max-80"] :is(.hp-perf, .hp-light) .split-head__lead,
+  html[data-scale="max-80"] :is(.hp-lead, .hp-hero__trust, .cta__lead) { width: 28.8rem; }
+  html[data-scale="max-80"] :is(.hp-diff__lead, .hp-diff__code) { width: 28.9rem; }
+  /* hero */
+  html[data-scale="max-80"] .hp-hero__head { width: 110.4rem; }
+  html[data-scale="max-80"] .hp-hero__status { width: 36.8rem; }
+  html[data-scale="max-80"] .hp-proof--empty { flex: none; width: 28.8rem; }
+  html[data-scale="max-80"] .hp-hero__pattern { left: 31.3rem; width: calc(110.3rem + var(--reach-r)); }
+  html[data-scale="max-80"] .hp-hero__glow { left: 19.724rem; }
+  html[data-scale="max-80"] .hp-hero__side { width: calc(28.6rem + var(--reach-l)); }
+  html[data-scale="max-80"] :is(.hp-hero__side-glow, .hp-hero__side-pattern) { translate: calc(var(--reach-l) - 6rem) 0; }
+  html[data-scale="max-80"] .hp-hero__side-fade { width: calc(18.6rem + var(--reach-l)); }
+  /* the difference rows: illustration across two columns, the card in the third */
+  html[data-scale="max-80"] .hp-diff__art { width: 73.6rem; }
+  /* features */
+  html[data-scale="max-80"] :is(.hp-feat__wave-row, .hp-feat__soon) { width: 110.4rem; }
+  html[data-scale="max-80"] .hp-feat__grid { grid-template-columns: repeat(3, 36.8rem); }
+  html[data-scale="max-80"] .hp-feat__soon-item { width: 36.8rem; }
+  /* closing CTA: its art and live field start at the moved rule (the notch below keeps its shape) */
+  html[data-scale="max-80"] .cta__bg { left: 28.7rem; width: 112.8rem; }
+  html[data-scale="max-80"] .cta__field { left: 31.2rem; }
+  html[data-scale="max-80"] :is(.cta__field .cta__shade) { width: 112.8rem; }
+  html[data-scale="max-80"] .cta--wide .cta__bottom { padding-left: 32.8rem; }
+  html[data-scale="max-80"] .cta--wide .cta__field {
+    clip-path: polygon(0 0.1rem, 100% 0.1rem, 100% calc(var(--h) + 0.1rem), 91.55rem calc(var(--h) + 0.1rem), 82.586rem calc(var(--h) + 9.75rem), 0 calc(var(--h) + 9.75rem));
+  }
 }
 
 /* tight: the site's own scale, with less empty height on windows 1600px and wider, where the page is

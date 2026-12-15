@@ -57,13 +57,14 @@ export function HeroSection() {
       <GridLine axis="h" style={{ top: "54.2rem" }} />
       <GridLine axis="v" style={{ left: "2.4rem", top: "-0.2rem", height: "118.9rem" }} />
       <GridLine axis="v" style={{ left: "141.6rem", top: "-0.2rem", height: "104rem" }} />
-      <GridLine axis="v" style={{ left: "106.8rem", top: "54.6rem", height: "15.8rem" }} />
-      <GridLine axis="v" style={{ left: "calc(37.1rem + 1px)", top: "-0.2rem", height: "108.6rem" }} />
-      <GridNode left="106.5rem" top="53.9rem" />
+      {/* --lead-d and --col-d move the column rules on the home page (/, styles/scale-modes.css); 0 elsewhere */}
+      <GridLine axis="v" style={{ left: "calc(106.8rem - var(--col-d, 0rem))", top: "54.6rem", height: "15.8rem" }} />
+      <GridLine axis="v" style={{ left: "calc(37.1rem + var(--lead-d, 0rem) + 1px)", top: "-0.2rem", height: "108.6rem" }} />
+      <GridNode left="calc(106.5rem - var(--col-d, 0rem))" top="53.9rem" />
       {/* the "$0.0151 an hour" card's corners: centred on its rules (the previous card's right edge and this
           card's top edge; its own right and bottom edges) */}
-      <GridNode left="71.6rem" top="98.4rem" />
-      <GridNode left="106.4rem" top="118.3rem" />
+      <GridNode left="calc(71.6rem - 2 * var(--col-d, 0rem))" top="98.4rem" />
+      <GridNode left="calc(106.4rem - var(--col-d, 0rem))" top="118.3rem" />
 
       <div className="hp-hero__top">
         <div className="hp-hero__head">

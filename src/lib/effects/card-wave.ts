@@ -182,4 +182,18 @@ function initRow(scope: EffectScope, row: HTMLElement): void {
   document.fonts?.ready.then(() => {
     if (!scope.disposed) size();
   });
+  // the cards' boxes are measured, so measured again whenever the row or a card changes size after start-up
+  // (text settling, the page's scale), and as the pointer comes into the row: a stale measure drew the wave
+  // where a card used to be, outside the card it was hovering
+  scope.on(row, "pointerenter", size);
+  if (typeof ResizeObserver !== "undefined") {
+    let first = true;
+    const ro = new ResizeObserver(() => {
+      if (first) { first = false; return; } // its first call reports the sizes just measured
+      if (!scope.disposed) size();
+    });
+    ro.observe(row);
+    tiles.forEach((t) => ro.observe(t));
+    scope.add(() => ro.disconnect());
+  }
 }
