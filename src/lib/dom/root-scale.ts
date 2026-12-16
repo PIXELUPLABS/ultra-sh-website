@@ -29,11 +29,14 @@ export function rootScalePx(mode: string | undefined, w: number): number {
 
 /**
  * How much larger than the layout's rem the text is set on desktop (the styles' --ts: their text sizes are
- * calc(N rem * var(--ts, 1))). 1 except in max-80, whose text keeps the size max gives it, while the rest
- * of the page is drawn as at 80% zoom. Self-contained like rootScalePx, and inlined the same way.
+ * calc(N rem * var(--ts, 1))). 1 except in max-80 (the home page), whose text is set at Figma's own px
+ * while the rest of the page is drawn as at 80% zoom. Self-contained like rootScalePx, and inlined the same way.
  */
 export function rootTextScale(mode: string | undefined, w: number): number {
-  return mode === "max-80" ? Math.min(w, 1660) / Math.min(w, 0.8 * 1660) : 1;
+  // max-80 (the home page): text at Figma's own px (1rem of text = 10px) wherever the layout has reached its
+  // cap (1328px and wider), and scaling down with it below that. Constant, so w is unused here
+  void w;
+  return mode === "max-80" ? 144 / (0.8 * 166) : 1;
 }
 
 export function setRootScale(): void {

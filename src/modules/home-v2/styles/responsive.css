@@ -5,10 +5,10 @@
 @media (max-width: 900px) {
   /* ---- shared ---- */
   .hv-section { padding-left: 1.6rem; padding-right: 1.6rem; }
-  .hv-head { flex-direction: column; height: auto; }
+  .hv-head { flex-direction: column; min-height: 0; }
   .hv-head__main, .hv-head--light .hv-head__main { gap: 3.2rem; padding: 3.2rem 1.2rem; }
   .hv-head__side { width: auto; padding: 2.4rem 1.2rem; border-left: 0; border-top: 1px solid var(--line-soft); }
-  .hv-head--light { height: auto; }
+  .hv-head--light { min-height: 0; }
   .hv-head--light .hv-head__side { padding: 2.4rem 1.2rem; border-top: 1px solid rgba(10, 10, 10, 0.12); }
   .hv-cmp__notes { min-height: 0; }
   .hv-head__text { max-width: 48rem; }

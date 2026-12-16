@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 /* The home page (Figma "LP V2"), drawn as it looks at 80% browser zoom on the 1660px scale (it stops growing
-   past a 1328px window, so the browser's zoom scales the whole page), with its text at full size. The
+   past a 1328px window, so the browser's zoom scales the whole page), with its text at Figma's own px. The
    /home-5…/home-7 trials keep the first home page (modules/home). */
 export default function Page() {
   return (
