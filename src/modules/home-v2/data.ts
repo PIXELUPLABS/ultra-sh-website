@@ -109,7 +109,7 @@ export const PRICE_ROWS = [
   { name: "E2B", logo: "home/providers/e2b.png", hourly: "$0.166", monthly: "$121", bar: 199, times: "11×" },
   { name: "Daytona", logo: "home/providers/daytona.png", hourly: "$0.166", monthly: "$121", bar: 199, times: "11×" },
   { name: "Blaxel", logo: "home/providers/blaxel.png", hourly: "$0.166", monthly: "$121", bar: 199, times: "11×" },
-  { name: "Cloudflare Containers", logo: "home/providers/cloudflare.png", hourly: "$0.180", monthly: "$131", bar: 217, times: "12×" },
+  { name: "Cloudflare", logo: "home/providers/cloudflare.png", hourly: "$0.180", monthly: "$131", bar: 217, times: "12×" },
   { name: "Modal", logo: "home/providers/modal.png", hourly: "$0.238", monthly: "$174", bar: 289, times: "16×" },
   { name: "Runloop", logo: "home/providers/runloop.png", hourly: "$0.317", monthly: "$231", bar: 380, times: "21×" },
   { name: "Vercel Sandbox", logo: "home/providers/vercel.png", hourly: "$0.341", monthly: "$249", bar: 416, times: "23×" },
