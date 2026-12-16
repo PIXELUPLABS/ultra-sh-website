@@ -81,6 +81,15 @@
 .hv-proof__copy { display: flex; flex-direction: column; gap: 1.2rem; }
 .hv-proof__title { font: 500 calc(2.4rem * var(--ts, 1))/1.1 var(--f-sans); letter-spacing: calc(-0.072rem * var(--ts, 1)); color: #fff; white-space: nowrap; }
 .hv-proof__text { max-width: 30rem; font: 400 calc(1.4rem * var(--ts, 1))/1.3 var(--f-sans); letter-spacing: calc(-0.014rem * var(--ts, 1)); color: rgba(255, 255, 255, 0.6); }
+/* desktop: each row of three shares its tracks (icon, space, title, text), so the titles and texts of a row
+   line up however many lines a text takes */
+@media (min-width: 901px) {
+  .hv-proofs { grid-template-rows: repeat(2, auto minmax(0, 1fr) auto auto); }
+  .hv-proof { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
+  .hv-proof__copy { display: contents; }
+  .hv-proof__title { grid-row: 3; }
+  .hv-proof__text { grid-row: 4; margin-top: 1.2rem; }
+}
 
 /* ---------- 02 performance ---------- */
 .hv-perf { padding-top: 8.4rem; }
