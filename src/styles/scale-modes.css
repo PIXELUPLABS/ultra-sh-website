@@ -104,12 +104,8 @@
      up height first, about 21rem. Never taller than the window, so it still slides out from under the page */
   html[data-scale^="max"] .footer { height: min(100vh, 74rem); }
 
-  /* the home page (/, modules/home-v2): the cream compare section reaches up into the features section's
-     bottom-left corner (its notch), carried out to the left edge as an 8.4rem band */
-  html[data-scale^="max"] .hv-cmp {
-    box-shadow: -144rem 0 var(--cream), 144rem 0 var(--cream), -288rem 0 var(--cream), 288rem 0 var(--cream),
-      -144rem -8.4rem var(--cream), -288rem -8.4rem var(--cream);
-  }
+  /* the home page (/, modules/home-v2): the cream band beside its features section's notch is drawn with the notch
+     (.hv-feat__notch), so the two slide in together */
 }
 
 /* tight: the site's own scale, with less empty height on windows 1600px and wider, where the page is

@@ -100,7 +100,11 @@ export function FeaturesSection() {
           </ul>
         </div>
       </div>
-      <Notch src="notch-problem.svg" position="bl" />
+      {/* the cream corner of the section below, with its band out to the window's left edge: it slides in from
+          the left as it comes into view (effects.ts) */}
+      <div className="hv-feat__notch" data-notch-slide="" aria-hidden="true">
+        <Notch src="notch-problem.svg" position="bl" />
+      </div>
     </section>
   );
 }

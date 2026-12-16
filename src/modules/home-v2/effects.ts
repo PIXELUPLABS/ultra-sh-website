@@ -159,3 +159,25 @@ export function initPriceBars(scope: EffectScope): void {
   scope.add(() => table.classList.remove("is-armed", "is-grown"));
   ScrollTrigger.create({ trigger: table, start: "top 80%", once: true, onEnter: scope.safe(() => table.classList.add("is-grown")) });
 }
+
+/**
+ * The cream corner at the bottom-left of the features section (the compare section reaching up into it) slides in
+ * from the left, from beyond the window's edge, as it comes into view; back out if the page scrolls up past it.
+ * The motion is CSS (styles/home.css): armed here (out of view), .is-in brings it in. With reduced motion it
+ * simply stands in place.
+ */
+export function initNotchSlide(scope: EffectScope): void {
+  if (!scope.motion) return;
+  document.querySelectorAll<HTMLElement>("[data-notch-slide]").forEach((el) => {
+    el.classList.add("is-armed");
+    const st = ScrollTrigger.create({
+      trigger: el, start: "top 92%",
+      onEnter: () => el.classList.add("is-in"),
+      onLeaveBack: () => el.classList.remove("is-in"),
+    });
+    scope.add(() => {
+      st.kill();
+      el.classList.remove("is-armed", "is-in");
+    });
+  });
+}

@@ -340,6 +340,15 @@
 .hv-feat__soon-title { font: 500 calc(2rem * var(--ts, 1))/1.3 var(--f-sans); letter-spacing: calc(-0.06rem * var(--ts, 1)); color: rgba(255, 255, 255, 0.9); white-space: nowrap; }
 .hv-feat__soon-text { font: 400 calc(1.4rem * var(--ts, 1))/normal var(--f-sans); color: rgba(255, 255, 255, 0.55); }
 
+/* the cream corner at the section's bottom-left (the compare section reaching up), its band out to the window's
+   left edge drawn with it, so the two slide in from the left together (effects.ts) */
+.hv-feat__notch { position: absolute; left: 0; bottom: -2px; z-index: 1; pointer-events: none; }
+.hv-feat__notch .notch { position: static; display: block; }
+.hv-feat__notch::before { content: ""; position: absolute; top: 0; bottom: 0; right: 100%; width: 100vw; background: var(--cream); }
+/* armed (effects.ts): out past the window's left edge until it comes into view */
+.hv-feat__notch.is-armed { transform: translateX(-100vw); transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
+.hv-feat__notch.is-armed.is-in { transform: none; }
+
 /* ---------- 04 compare (cream) ---------- */
 .hv-cmp { padding-bottom: 0; background: var(--cream); }
 .hv-cmp__side { flex: none; width: 34.8rem; border-right: 1px solid rgba(10, 10, 10, 0.12); }
