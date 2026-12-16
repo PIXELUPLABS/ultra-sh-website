@@ -20,10 +20,11 @@ export function initProofTitles(scope: EffectScope): void {
     });
   });
   ScrollTrigger.create({
-    trigger: titles[0],
-    // unclamped: when the cards are already on screen as the page opens (a short hero, a tall window), the start
-    // lies above the page's top and the titles decode at once instead of waiting for a scroll
-    start: "top 90%",
+    // the first card, not its title: a title sits low in its card, so a card can be on screen as the page opens
+    // with its title still under a "90%" line, and the titles stayed blank until a scroll. Now they decode as soon
+    // as the card's top is in view (at once when it already is)
+    trigger: titles[0].closest<HTMLElement>(".hp-proof, .hv-proof") ?? titles[0],
+    start: "top bottom",
     once: true,
     onEnter: scope.safe(() => titles.forEach((el, i) => scrambleIn(scope, el, i * 0.15))),
   });
