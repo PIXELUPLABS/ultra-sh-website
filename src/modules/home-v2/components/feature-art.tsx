@@ -62,6 +62,12 @@ function Card({ label, status, left, top, className, style, children }: { label:
         <p className="hv-art__status">{status}</p>
       </div>
       <div className="hv-card__body">{children}</div>
+      {/* the pointer that comes onto the card and clicks its [data-art-target], which then lights up (effects.ts) */}
+      <span className="hv-pointer" aria-hidden="true">
+        <svg viewBox="0 0 16 20" fill="none">
+          <path d="M1.5 1.5v15.2l4.1-4 2.9 6.3 2.6-1.1-2.9-6.2h5.6L1.5 1.5Z" fill="#fff" stroke="#0a0a0a" strokeWidth="1.2" strokeLinejoin="round" />
+        </svg>
+      </span>
     </div>
   );
 }
@@ -97,7 +103,7 @@ function Isolation() {
       <Card label="Sandboxes" status="Isolated" left={574} top={46}>
         <div className="hv-card__vms">
           {["agent-a", "agent-b"].map((n, i) => (
-            <div key={n} className={cx("hv-card__vm", i === 1 && "is-on")}>
+            <div key={n} className={cx("hv-card__vm", i === 1 && "is-on")} data-art-target={i === 1 ? "" : undefined}>
               <p className="hv-card__vm-state">running</p>
               <p className="hv-card__vm-name">{n}</p>
               <p className="hv-card__vm-kind">isolated microVM</p>
@@ -142,7 +148,7 @@ function PauseResume() {
             <p className="hv-card__time">09:12</p>
           </div>
           <div className="is-wide">
-            <p className="hv-card__step is-on">Pause</p>
+            <p className="hv-card__step is-on" data-art-target="">Pause</p>
             <p className="hv-card__time">09:14 – 11:40</p>
           </div>
           <div>
@@ -216,7 +222,7 @@ function Dashboard() {
               <span className="hv-stem__value" style={{ left: u(s.x - 7.25) }}>
                 {s.value}
               </span>
-              <span className={cx("hv-stem__name", s.selected && "is-selected")} style={{ left: u(s.label) }}>
+              <span className={cx("hv-stem__name", s.selected && "is-selected")} style={{ left: u(s.label) }} data-art-target={s.selected ? "" : undefined}>
                 {s.name}
               </span>
             </div>
@@ -256,7 +262,7 @@ function Sdk() {
             ["03", "pause()", "paused · disk only", false, false],
             ["04", "resume()", "running · state intact", true, true],
           ].map(([n, call, state, filled, lime]) => (
-            <p key={n as string} className="hv-card__log-row">
+            <p key={n as string} className={cx("hv-card__log-row", n === "04" && "is-on")} data-art-target={n === "04" ? "" : undefined}>
               <span className={cx("hv-card__log-dot", !filled && "is-open")}></span>
               <span className="hv-card__log-n">{n}</span>
               <span className="hv-card__log-call">{call}</span>
@@ -295,7 +301,9 @@ function Teams() {
       <Card label="API keys" status="acme" left={574} top={51.5}>
         <p className="hv-card__key">
           <span>ultra_sk_••••••••4f2a</span>
-          <span className="hv-card__tag">Copy</span>
+          <span className="hv-card__tag is-on" data-art-target="">
+            Copy
+          </span>
         </p>
         <p className="hv-card__caption">Members</p>
         <div className="hv-card__members">
@@ -344,7 +352,7 @@ function Support() {
               <span>Ana</span>
               <span>Ultra support · real person</span>
             </p>
-            <p className="hv-card__bubble">Found it: the outbound rule on port 5432 was closed. I opened it, try again?</p>
+            <p className="hv-card__bubble is-on" data-art-target="">Found it: the outbound rule on port 5432 was closed. I opened it, try again?</p>
           </div>
         </div>
         <span className="hv-card__rule"></span>

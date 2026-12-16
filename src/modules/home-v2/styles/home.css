@@ -215,6 +215,27 @@
 .is-art-armed .hv-card { transition: opacity 0.7s var(--ease-out), translate 0.7s var(--ease-out); }
 .is-art-armed .hv-feat__panel:not(.is-typed) .hv-card { opacity: 0; translate: 0 1.2rem; transition: none; }
 .is-art-armed .hv-feat__panel:not(.is-typed) .hv-term__line--end { visibility: hidden; }
+/* the pointer: it comes onto the card once the card is in, glides to the card's highlight and clicks it; the
+   highlight is unlit until then (.is-pointed on the panel) */
+.hv-pointer {
+  position: absolute; z-index: 3; left: 0; top: 0; width: calc(16 * var(--u)); height: calc(20 * var(--u)); opacity: 0;
+  pointer-events: none; transform-origin: 0 0; filter: drop-shadow(0 calc(2 * var(--u)) calc(4 * var(--u)) rgba(0, 0, 0, 0.6));
+  transition: opacity 0.25s var(--ease-out), left 0.8s cubic-bezier(0.65, 0, 0.35, 1), top 0.8s cubic-bezier(0.65, 0, 0.35, 1), transform 0.15s var(--ease-out);
+}
+.hv-pointer svg { display: block; width: 100%; height: 100%; }
+.hv-pointer.is-shown { opacity: 1; }
+.hv-pointer.is-click { transform: scale(0.82); }
+.hv-pointer.is-still { transition: none; }
+.is-art-armed [data-art-target], .is-art-armed [data-art-target]::after, .is-art-armed .hv-card__vm-state::before {
+  transition: background-color 0.35s var(--ease-out), border-color 0.35s var(--ease-out), color 0.35s var(--ease-out), opacity 0.35s var(--ease-out);
+}
+.is-art-armed .hv-feat__panel:not(.is-pointed) .hv-card__vm.is-on { background: none; border-color: rgba(255, 255, 255, 0.3); }
+.is-art-armed .hv-feat__panel:not(.is-pointed) .hv-card__vm.is-on .hv-card__vm-state::before { background: #fff; }
+.is-art-armed .hv-feat__panel:not(.is-pointed) .hv-card__step.is-on { background: #7c7c7c; border-color: #7c7c7c; color: #0a0a0a; }
+.is-art-armed .hv-feat__panel:not(.is-pointed) .hv-stem__name.is-selected { background: transparent; color: rgba(255, 255, 255, 0.5); font-weight: 400; }
+.is-art-armed .hv-feat__panel:not(.is-pointed) .hv-card__log-row.is-on::after { opacity: 0; }
+.is-art-armed .hv-feat__panel:not(.is-pointed) .hv-card__tag.is-on { background: transparent; border-color: rgba(255, 255, 255, 0.3); color: #fff; }
+.is-art-armed .hv-feat__panel:not(.is-pointed) .hv-card__bubble.is-on { border-color: rgba(255, 255, 255, 0.1); }
 .hv-term__line.is-typing::after {
   content: ""; display: inline-block; width: calc(8 * var(--u)); height: calc(16 * var(--u)); vertical-align: calc(-3 * var(--u));
   background: var(--lime);
@@ -321,6 +342,8 @@
 .hv-card--log .hv-card__body, .hv-card__log { display: flex; flex-direction: column; }
 .hv-card__log-row { display: flex; align-items: center; gap: calc(12 * var(--u)); padding: calc(11 * var(--u)) 0; white-space: nowrap; }
 .hv-card__log-row + .hv-card__log-row { border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.hv-card__log-row { position: relative; }
+.hv-card__log-row.is-on::after { content: ""; position: absolute; inset: 0 calc(-8 * var(--u)); border: 1px dashed rgba(208, 239, 14, 0.8); background: rgba(208, 239, 14, 0.04); pointer-events: none; }
 .hv-card__log-dot { flex: none; width: calc(8 * var(--u)); height: calc(8 * var(--u)); background: var(--lime); }
 .hv-card__log-dot.is-open { background: none; border: 1px solid var(--lime); }
 .hv-card__log-n { font-size: calc(10 * var(--u)); color: rgba(255, 255, 255, 0.35); }
@@ -332,6 +355,8 @@
 .hv-card__tag { padding: calc(3 * var(--u)) calc(8 * var(--u)); border: 1px solid rgba(255, 255, 255, 0.3); font-weight: 500; font-size: calc(10 * var(--u)); letter-spacing: calc(0.6 * var(--u)); text-transform: uppercase; color: #fff; text-align: center; }
 .hv-card__tag.is-owner { width: calc(56 * var(--u)); border-color: rgba(208, 239, 14, 0.8); color: var(--lime); }
 .hv-card__tag.is-member { color: rgba(255, 255, 255, 0.7); }
+.hv-card__bubble.is-on { border-color: rgba(208, 239, 14, 0.8); }
+.hv-card__tag.is-on { background: rgba(208, 239, 14, 0.08); border-color: var(--lime); color: var(--lime); }
 .hv-card__caption { font-size: calc(10 * var(--u)); letter-spacing: calc(0.6 * var(--u)); text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
 .hv-card__members { display: flex; flex-direction: column; }
 .hv-card__member { display: flex; align-items: center; gap: calc(12 * var(--u)); padding: calc(10 * var(--u)) 0; }
@@ -346,7 +371,7 @@
 .hv-card__who { display: flex; align-items: center; gap: calc(8 * var(--u)); white-space: nowrap; }
 .hv-card__who > span:first-child { font: 500 calc(14 * var(--u))/normal var(--f-sans); color: #fff; }
 .hv-card__who > span:last-child { font-size: calc(10 * var(--u)); letter-spacing: calc(0.6 * var(--u)); text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
-.hv-card__bubble { padding: calc(12 * var(--u)); background: #171717; border: 1px solid rgba(255, 255, 255, 0.1); font: 400 calc(13 * var(--u))/calc(20 * var(--u)) var(--f-sans); color: #fff; }
+.hv-card__bubble { padding: calc(12 * var(--u)); background: #171717; border: 1px dashed rgba(255, 255, 255, 0.1); font: 400 calc(13 * var(--u))/calc(20 * var(--u)) var(--f-sans); color: #fff; }
 .hv-card__duty { display: flex; align-items: center; gap: calc(8 * var(--u)); font: 400 calc(13 * var(--u))/normal var(--f-sans); color: rgba(255, 255, 255, 0.7); }
 .hv-card__duty::before { content: ""; width: calc(6 * var(--u)); height: calc(6 * var(--u)); background: var(--lime); }
 /* the three cards one page column each (348 of the 1392 grid), so their dividers continue the heads' and the hero's

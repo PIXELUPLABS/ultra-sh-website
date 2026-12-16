@@ -61,7 +61,7 @@ export function initHeroIntro(scope: EffectScope): void {
 }
 
 /** how long each feature stays open before the list moves on by itself (ms) */
-const FEATURE_TIME = 6000;
+const FEATURE_TIME = 7000;
 
 /**
  * The feature list: the open feature's line fills with lime as a progress loader, and when it is full the
@@ -91,18 +91,42 @@ export function initFeatureTabs(scope: EffectScope): void {
   let typeTimer = 0, played = -1;
   const armed = !scope.reduceMotion;
   if (armed) root.classList.add("is-art-armed");
+  // each card's pointer and the highlight it clicks
+  const pointers = panels.map((p) => ({
+    el: p.querySelector<HTMLElement>(".hv-pointer"),
+    card: p.querySelector<HTMLElement>(".hv-card"),
+    target: p.querySelector<HTMLElement>("[data-art-target]"),
+  }));
+  const hidePointer = (k: number) => {
+    const { el } = pointers[k];
+    if (!el) return;
+    el.classList.add("is-still");
+    el.classList.remove("is-shown", "is-click");
+  };
+  /** where the pointer's tip goes on its card: into the highlight, right of its middle (as % of the card) */
+  const spot = (k: number, dx = 0, dy = 0) => {
+    const { card, target } = pointers[k];
+    if (!card || !target) return null;
+    const c = card.getBoundingClientRect(), t = target.getBoundingClientRect();
+    return {
+      x: ((t.left + t.width * 0.62 - c.left) / c.width) * 100 + dx,
+      y: ((t.top + t.height * 0.58 - c.top) / c.height) * 100 + dy,
+    };
+  };
   const fillArt = (k: number) => {
     arts[k].forEach(({ line, parts }) => {
       line.classList.remove("is-typing");
       parts.forEach(({ s, text }) => (s.textContent = text));
     });
-    panels[k].classList.add("is-typed");
+    panels[k].classList.add("is-typed", "is-pointed");
+    hidePointer(k);
   };
   const playArt = (k: number) => {
     window.clearTimeout(typeTimer);
     played = k;
     panels.forEach((p, i) => i !== k && fillArt(i));
-    panels[k].classList.remove("is-typed");
+    panels[k].classList.remove("is-typed", "is-pointed");
+    hidePointer(k);
     arts[k].forEach(({ line, parts }) => {
       line.classList.remove("is-typing");
       parts.forEach(({ s }) => (s.textContent = ""));
@@ -119,7 +143,42 @@ export function initFeatureTabs(scope: EffectScope): void {
       });
       steps.push({ run: () => line.classList.remove("is-typing"), wait: 0 });
     });
-    steps.push({ run: () => panels[k].classList.add("is-typed"), wait: 0 });
+    // the card rises in (0.7s); then the pointer comes onto it from below right, glides to the highlight, clicks it
+    steps.push({ run: () => panels[k].classList.add("is-typed"), wait: 650 });
+    const { el } = pointers[k];
+    if (el && pointers[k].target) {
+      steps.push({
+        run: () => {
+          const from = spot(k, 16, 34);
+          if (!from) return;
+          el.style.left = `${from.x}%`;
+          el.style.top = `${from.y}%`;
+          void el.offsetWidth;
+          el.classList.remove("is-still");
+          el.classList.add("is-shown");
+        },
+        wait: 250,
+      });
+      steps.push({
+        run: () => {
+          const to = spot(k);
+          if (!to) return;
+          el.style.left = `${to.x}%`;
+          el.style.top = `${to.y}%`;
+        },
+        wait: 820,
+      });
+      steps.push({
+        run: () => {
+          el.classList.add("is-click");
+          panels[k].classList.add("is-pointed");
+        },
+        wait: 160,
+      });
+      steps.push({ run: () => el.classList.remove("is-click"), wait: 0 });
+    } else {
+      steps.push({ run: () => panels[k].classList.add("is-pointed"), wait: 0 });
+    }
     let at = 0;
     const next = () => {
       const step = steps[at++];
