@@ -248,7 +248,7 @@
   vertical-align: calc(-2 * var(--u)); background: var(--lime);
 }
 .hv-term__line.is-typing::after {
-  content: ""; display: inline-block; width: calc(8 * var(--u)); height: calc(16 * var(--u)); vertical-align: calc(-3 * var(--u));
+  content: ""; display: inline-block; width: calc(5 * var(--u)); height: calc(16 * var(--u)); vertical-align: calc(-3 * var(--u));
   background: var(--lime);
 }
 /* the backdrop: a 9px grid of faint lines on near-black, fading to black at the bottom */
@@ -282,7 +282,7 @@
 .hv-term__line .w { color: rgba(255, 255, 255, 0.92); }
 .hv-term__line .m { color: rgba(255, 255, 255, 0.5); }
 .hv-term__line .d { color: rgba(255, 255, 255, 0.3); }
-.hv-term__cursor { display: inline-block; width: calc(8 * var(--u)); height: calc(16 * var(--u)); vertical-align: calc(-3 * var(--u)); background: var(--lime); }
+.hv-term__cursor { display: inline-block; width: calc(5 * var(--u)); height: calc(16 * var(--u)); vertical-align: calc(-3 * var(--u)); background: var(--lime); }
 @media (prefers-reduced-motion: no-preference) {
   .hv-term__cursor { animation: hv-blink 1.1s steps(1) infinite; }
 }
