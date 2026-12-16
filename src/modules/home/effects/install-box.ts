@@ -1,5 +1,4 @@
 import type { EffectScope } from "@/lib/effects/effect-scope";
-import { hasFinePointer } from "@/lib/dom/media";
 import { gsap } from "@/lib/motion/gsap";
 import { originalText, scrambleOnce } from "@/lib/motion/scramble";
 import { HERO } from "../data/hero";
@@ -7,7 +6,7 @@ import { HERO } from "../data/hero";
 /**
  * The hero's install box: the OS tabs (click, or the arrow keys once one has focus) and Copy, which puts
  * the command on the clipboard and says so for a moment. The command morphs (re-scrambles to itself) when a
- * tab changes and when the pointer comes onto it.
+ * tab changes; it decodes in once as the page opens (the hero intro) and stays still on hover.
  */
 export function initInstallBox(scope: EffectScope): void {
   const box = document.querySelector<HTMLElement>("[data-install]");
@@ -36,9 +35,6 @@ export function initInstallBox(scope: EffectScope): void {
       select((i + d + tabs.length) % tabs.length, true);
     });
   });
-
-  const line = command?.closest<HTMLElement>(".hp-install__line");
-  if (line && hasFinePointer()) scope.on(line, "mouseenter", morph);
 
   const copy = box.querySelector<HTMLButtonElement>("[data-install-copy]");
   // the label inside it (the button also holds the hover's lime fill)

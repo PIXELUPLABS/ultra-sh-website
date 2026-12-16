@@ -40,18 +40,18 @@ export const PERF = {
 const GREY_FAN = { src: "home/fan-grey-dark.svg", size: 50 };
 /** fill width in the design ÷ its track (596px; Ultra's 594px) */
 const share = (fill: number, track = 596) => +(fill / track).toFixed(4);
-const row = (name: string, price: string, fill: number): BenchmarkRowData => ({ name, score: price, unit: "/hr", to: share(fill), fan: GREY_FAN });
+const row = (name: string, logo: string, price: string, fill: number): BenchmarkRowData => ({ name, logo: `home/providers/${logo}.png`, score: price, unit: "/hr", to: share(fill), fan: GREY_FAN });
 
-/** the benchmark's rows (Figma 3213:9718): each provider's bar and its price an hour */
+/** the benchmark's rows (Figma 3213:9718): each provider's mark and bar and its price an hour */
 export const PERF_ROWS: BenchmarkRowData[] = [
-  { name: "Ultra.sh", score: "$0.0151", unit: "/hr", to: share(503.55, 594), fan: { src: "home/fan-lime-dark.svg", size: 99 }, ultra: true },
-  row("boat", "$0.018", 393),
-  row("E2B", "$0.166", 346),
-  row("Daytona", "$0.166", 310),
-  row("Cloudflare", "$0.180", 280),
-  row("Modal", "$0.238", 244),
-  row("Runloop", "$0.317", 215),
-  row("Vercel Sandbox", "$0.341", 179),
+  { name: "Ultra.sh", logo: "logo-mark.svg", score: "$0.0151", unit: "/hr", to: share(503.55, 594), fan: { src: "home/fan-lime-dark.svg", size: 99 }, ultra: true },
+  row("boat", "boat", "$0.018", 393),
+  row("E2B", "e2b", "$0.166", 346),
+  row("Daytona", "daytona", "$0.166", 310),
+  row("Cloudflare", "cloudflare", "$0.180", 280),
+  row("Modal", "modal", "$0.238", 244),
+  row("Runloop", "runloop", "$0.317", 215),
+  row("Vercel Sandbox", "vercel", "$0.341", 179),
 ];
 
 export const FEATURES = {

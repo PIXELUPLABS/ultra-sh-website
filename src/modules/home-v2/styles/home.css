@@ -99,7 +99,14 @@
 .hv-proof:not(:nth-child(3n)) { border-right: 1px solid var(--line); }
 .hv-proof:nth-child(-n + 3) { border-bottom: 1px solid var(--line); }
 /* the icon in the feature list's hexagon, as its tabs' (28 × 31) */
-.hv-proof__icon { width: 2.8rem; height: 3.1rem; }
+.hv-proof__icon { position: relative; display: block; width: 2.8rem; height: 3.1rem; }
+.hv-proof__icon img { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity 0.3s var(--ease-out); }
+.hv-proof__icon img + img { opacity: 0; }
+/* hovered card: the icon turns neon lime (no glow), and back to grey on the way out */
+@media (hover: hover) {
+  .hv-proof:hover .hv-proof__icon img:first-child { opacity: 0; }
+  .hv-proof:hover .hv-proof__icon img + img { opacity: 1; }
+}
 .hv-proof__copy { display: flex; flex-direction: column; gap: 1.2rem; }
 .hv-proof__title { font: 500 calc(2.4rem * var(--ts, 1))/1.1 var(--f-sans); letter-spacing: calc(-0.072rem * var(--ts, 1)); color: #fff; white-space: nowrap; }
 .hv-proof__text { max-width: 30rem; font: 400 calc(1.4rem * var(--ts, 1))/1.3 var(--f-sans); letter-spacing: calc(-0.014rem * var(--ts, 1)); color: rgba(255, 255, 255, 0.6); }
@@ -161,6 +168,10 @@
 .hv-perf .prow__name, .hv-perf .prow__val { color: rgba(255, 255, 255, 0.4); }
 .hv-perf .prow--ultra .prow__name, .hv-perf .prow--ultra .prow__val { color: #fff; }
 .hv-perf .prow__val { text-transform: none; }
+/* each provider's mark before its name, in white at the name's strength (monochrome, as in the price table) */
+.hv-perf .prow__name { display: flex; align-items: center; gap: 1rem; }
+.hv-perf .prow__logo { flex: none; width: 2rem; height: 2rem; object-fit: contain; filter: brightness(0) invert(1); opacity: 0.4; }
+.hv-perf .prow--ultra .prow__logo { opacity: 1; }
 .hv-perf .prow__track { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.16); }
 .hv-perf .prow--ultra .prow__track { background: none; }
 .hv-perf .prow__fill { background: linear-gradient(90deg, rgba(11, 11, 11, 0.5), rgba(213, 213, 213, 0.5)); }
@@ -172,7 +183,7 @@
    taller the rows grow evenly and the last one still ends level with the last point */
 @media (min-width: 901px) {
   .hv-perf .prow, .hv-perf .prow:last-child { flex: 1 1 auto; width: 86.1rem; height: auto; min-height: 6.2rem; padding: 0; }
-  .hv-perf .prow__name { width: 15.6rem; margin-right: 1.2rem; line-height: 1.3; }
+  .hv-perf .prow__name { width: 19.4rem; margin-right: 1.2rem; line-height: 1.3; white-space: nowrap; }
   .hv-perf .prow__bar, .hv-perf .prow--ultra .prow__bar { flex: 1 1 auto; width: auto; min-width: 0; }
   .hv-perf .prow__val { flex: none; width: 12.4rem; padding-left: 1.6rem; font-weight: 500; line-height: 1.3; }
   .hv-perf .prow__name, .hv-perf .prow__val { font-size: calc(2rem * var(--ts, 1)); letter-spacing: calc(-0.06rem * var(--ts, 1)); }
