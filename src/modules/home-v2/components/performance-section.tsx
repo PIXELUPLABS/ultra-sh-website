@@ -34,7 +34,7 @@ export function PerformanceSection() {
               </p>
               <div className="hv-perf__copy">
                 <h3 className="hv-perf__title">{p.title}</h3>
-                <p className="hv-perf__text" data-fadein="">{p.text}</p>
+                <p className="hv-perf__text">{p.text}</p>
               </div>
             </li>
           ))}
