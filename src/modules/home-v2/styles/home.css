@@ -140,6 +140,11 @@
 }
 
 /* ---------- 03 features ---------- */
+/* the headline on its two lines as drawn ("Everything an agent" | "needs to do real work"): at Figma's 56px in
+   the 80% layout the first line runs ~3rem into the column's 6rem right padding, clear of the rule */
+@media (min-width: 901px) {
+  .hv-feat__heading { white-space: nowrap; }
+}
 .hv-feat { padding-top: 2.4rem; padding-bottom: 8.4rem; }
 .hv-feat__side { flex: none; width: 34.8rem; padding: 4.4rem 0; border-right: 1px solid var(--line-soft); }
 .hv-feat__list { display: flex; flex-direction: column; }

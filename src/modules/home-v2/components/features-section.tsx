@@ -20,8 +20,10 @@ export function FeaturesSection() {
         className="hv-head--tall"
         eyebrow={<Eyebrow label={FEATURES.eyebrow} bracket="lime" />}
         title={
-          <SplitHeading id="feat-title" className="split-display hv-title" indent>
-            {FEATURES.title} <span className="split-dim">{FEATURES.dim}</span>
+          <SplitHeading id="feat-title" className="split-display hv-title hv-feat__heading" indent>
+            {FEATURES.title}
+            <br />
+            <span className="split-dim">{FEATURES.dim}</span>
           </SplitHeading>
         }
         text={FEATURES.text}
