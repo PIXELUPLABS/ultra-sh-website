@@ -115,7 +115,7 @@
 .hv-perf__copy { display: flex; flex-direction: column; gap: 1.2rem; }
 .hv-perf__title { font: 500 calc(2rem * var(--ts, 1))/1.3 var(--f-sans); letter-spacing: calc(-0.06rem * var(--ts, 1)); color: #fff; }
 .hv-perf__text { font: 400 calc(1.4rem * var(--ts, 1))/1.3 var(--f-sans); letter-spacing: calc(-0.014rem * var(--ts, 1)); color: rgba(255, 255, 255, 0.7); text-wrap: pretty; }
-.hv-perf__chart { flex: 1; min-width: 0; list-style: none; padding: 3.2rem 0; display: flex; flex-direction: column; }
+.hv-perf__chart { flex: 1; min-width: 0; list-style: none; padding: 4rem 0 3.2rem; display: flex; flex-direction: column; align-items: center; }
 /* the chart's rows (components/sections/benchmark-row) on black, as on the first home page */
 .hv-perf .prow { border-bottom-color: rgba(255, 255, 255, 0.2); }
 .hv-perf .prow:last-child { border-bottom: 0; }
@@ -127,17 +127,15 @@
 .hv-perf .prow__fill { background: linear-gradient(90deg, rgba(11, 11, 11, 0.5), rgba(213, 213, 213, 0.5)); }
 .hv-perf .prow--ultra .prow__fill { background: linear-gradient(90deg, rgba(210, 241, 19, 0) 5.362%, #d2f113); }
 .hv-perf .prow__fill::after { background: repeating-linear-gradient(90deg, #161616 0 0.4063rem, transparent 0.4063rem 0.7914rem); }
-/* desktop: each row runs the column's full width, its rule edge to edge; the name in a 21rem column, then the
-   bar and its price an hour centred in the rest */
+/* desktop: each row 86.1rem wide, centred in the column, its rule under it that wide (Figma 3213:17648); the
+   name (a little wider than drawn, for "Vercel Sandbox"), the bar, and the price in a column of its own so
+   every bar is the same length. The rows share the column's height, so when the points beside them run
+   taller the rows grow evenly and the last one still ends level with the last point */
 @media (min-width: 901px) {
-  /* the rows share the column's height: when the points beside them run taller (their text at full size), the
-     rows grow evenly, so the last one still ends level with the last point */
-  .hv-perf .prow, .hv-perf .prow:last-child { flex: 1 1 auto; width: 100%; height: auto; min-height: 6.2rem; padding: 0 9.1rem; }
-  .hv-perf .prow__name { width: 21rem; margin-right: 1.2rem; line-height: 1.3; }
-  .hv-perf .prow__bar { width: 59.6rem; margin-left: auto; }
-  .hv-perf .prow--ultra .prow__bar { width: 59.4rem; }
-  .hv-perf .prow__val { margin-right: auto; padding-left: 1.6rem; font-weight: 500; line-height: 1.3; }
-  /* the chart's labels scale with the layout, like its bars (at full text size the price ran past the frame) */
+  .hv-perf .prow, .hv-perf .prow:last-child { flex: 1 1 auto; width: 86.1rem; height: auto; min-height: 6.2rem; padding: 0; }
+  .hv-perf .prow__name { width: 15.6rem; margin-right: 1.2rem; line-height: 1.3; }
+  .hv-perf .prow__bar, .hv-perf .prow--ultra .prow__bar { flex: 1 1 auto; width: auto; min-width: 0; }
+  .hv-perf .prow__val { flex: none; width: 12.4rem; padding-left: 1.6rem; font-weight: 500; line-height: 1.3; }
   .hv-perf .prow__name, .hv-perf .prow__val { font-size: calc(2rem * var(--ts, 1)); letter-spacing: calc(-0.06rem * var(--ts, 1)); }
 }
 
