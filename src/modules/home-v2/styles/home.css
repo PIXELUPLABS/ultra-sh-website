@@ -406,3 +406,25 @@
 }
 /* the CTA's line under its eyebrow, as drawn (the site hides the side texts elsewhere: styles/components/split-head.css) */
 .hv-cta .cta__text { display: block !important; }
+
+/* ---------- footer (Figma 3213:19520): the shared lime footer (components/layout/site-footer.tsx), as drawn
+   for this page: 80.6rem tall with a 56.6rem box, the brand column 69.7rem, an outlined 45.9rem button, a
+   smaller logo, two link columns ---------- */
+@media (min-width: 901px) {
+  html body .footer.hv-footer { height: min(100vh, 80.6rem); padding-top: 12rem; }
+  .hv-footer .footer__box { flex: 0 1 56.6rem; }
+  .hv-footer .footer__brand { width: 69.7rem; justify-content: space-between; gap: 2.4rem; padding: 2.4rem 1.2rem; }
+  .hv-footer .footer__brand-top { flex: none; width: 45.9rem; }
+  .hv-footer .footer__btn-wrap { padding-right: 0; }
+  .hv-footer .footer__logo { flex: 0 1 auto; width: 18.81rem; height: 18.25rem; min-height: 0; }
+  .hv-footer .footer__nav { padding: 10.4rem 1.2rem 2.4rem; }
+  .hv-footer .footer__col:first-child { flex: none; width: 33.5rem; }
+}
+.hv-footer .footer__title { line-height: 1.1; }
+/* the outlined button on lime (Figma's "Outline on light"): 14px label, 0.6rem 1.4rem, an 8px square */
+.hv-footer .btn--dark { height: auto; padding: 0.6rem 1.4rem; border-color: #0a0a0a; color: #0a0a0a; }
+.hv-footer .btn--dark .btn__icon { height: 0.8rem; }
+.hv-footer .btn--dark .btn__icon i { width: 0.8rem; height: 0.8rem; background: currentColor; }
+.hv-footer .footer__legal { padding: 0 1.3rem; font-weight: 400; line-height: normal; }
+/* the headline flush left, as drawn (no leading indent) */
+.hv-footer .footer__title .ind { display: none; }

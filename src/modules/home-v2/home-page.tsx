@@ -3,11 +3,12 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteNav } from "@/components/layout/site-nav";
 import { CtaSection } from "@/components/sections/cta/cta-section";
 import { INNER_PAGE_CTA } from "@/components/sections/cta/inner-page-cta";
-import { SITE_FOOTER_COLUMNS, SITE_FOOTER_CTA, SITE_NAV_ACTIONS, SITE_NAV_LINKS } from "@/config/site";
+import { SITE_NAV_ACTIONS, SITE_NAV_LINKS } from "@/config/site";
 import { CompareSection } from "./components/compare-section";
 import { FeaturesSection } from "./components/features-section";
 import { HeroSection } from "./components/hero-section";
 import { PerformanceSection } from "./components/performance-section";
+import { FOOTER_COLUMNS, FOOTER_CTA } from "./data";
 import { HomeEffects } from "./home-effects";
 
 /** The home page, as drawn in the Figma "LP V2" frame (3213:17521). */
@@ -24,7 +25,7 @@ export function HomePage() {
         <CtaSection {...INNER_PAGE_CTA} button={{ label: "Connect a sandbox", href: "/pricing" }} className="hv-cta" />
         <HomeEffects />
       </main>
-      <SiteFooter cta={SITE_FOOTER_CTA} columns={SITE_FOOTER_COLUMNS} />
+      <SiteFooter cta={FOOTER_CTA} columns={FOOTER_COLUMNS} className="hv-footer" />
     </>
   );
 }

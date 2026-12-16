@@ -10,14 +10,16 @@ interface SiteFooterProps {
   cta?: SiteLink;
   /** link columns (default: the home page's) */
   columns?: SiteLink[][];
+  /** a page's own class on the footer, for its adjustments */
+  className?: string;
 }
 
 const DEFAULT_CTA: SiteLink = { label: "Get in touch", href: `mailto:${site.contactEmail}` };
 
 /** Lime footer, sticky under the page: the content above slides up off it like a sheet. */
-export function SiteFooter({ cta = DEFAULT_CTA, columns = FOOTER_COLUMNS }: SiteFooterProps) {
+export function SiteFooter({ cta = DEFAULT_CTA, columns = FOOTER_COLUMNS, className }: SiteFooterProps) {
   return (
-    <footer className="footer">
+    <footer className={className ? `footer ${className}` : "footer"}>
       <div className="footer__main" data-footer="">
         <div className="footer__box">
           <div className="footer__brand">

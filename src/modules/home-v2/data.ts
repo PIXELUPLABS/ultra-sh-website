@@ -1,4 +1,5 @@
 import type { BenchmarkRowData } from "@/components/sections/benchmark-row";
+import type { SiteLink } from "@/config/site";
 
 /* The home page's copy, word for word from the Figma "LP V2" frame (3213:17521). */
 
@@ -110,4 +111,19 @@ export const PRICE_ROWS = [
   { name: "Modal", hourly: "$0.238", monthly: "$174", bar: 289, times: "16×" },
   { name: "Runloop", hourly: "$0.317", monthly: "$231", bar: 380, times: "21×" },
   { name: "Vercel Sandbox", hourly: "$0.341", monthly: "$249", bar: 416, times: "23×" },
+];
+
+/** the footer's button and its two link columns (Figma 3213:19520) */
+export const FOOTER_CTA: SiteLink = { label: "Create a sandbox", href: "/pricing" };
+export const FOOTER_COLUMNS: SiteLink[][] = [
+  [
+    { label: "Pricing/", href: "/pricing" },
+    { label: "Company/", href: "/company" },
+    { label: "Docs/", href: "/#why" },
+  ],
+  [
+    { label: "Compare/", href: "/compare" },
+    { label: "Blog/", href: "/blog" },
+    { label: "Contact/", href: "/contact" },
+  ],
 ];
