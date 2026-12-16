@@ -207,20 +207,22 @@
 .hv-cmp__table.is-armed .hv-cmp__bar { --grow: 0; }
 .hv-cmp__table.is-grown .hv-cmp__bar { --grow: 1; transition: --grow 1.2s cubic-bezier(0.22, 1, 0.36, 1) calc(0.1s + var(--i, 0) * 0.08s); }
 /* how we checked */
-.hv-cmp__checked { flex: 1; min-width: 0; display: flex; align-items: flex-start; gap: 2.4rem; height: 32rem; padding: 4rem 1.2rem; }
+/* at least the design's 32rem, growing with its text (full size on the max-80 scale) so the 4rem below it holds */
+.hv-cmp__checked { flex: 1; min-width: 0; display: flex; align-items: flex-start; gap: 2.4rem; min-height: 32rem; padding: 4rem 1.2rem; }
 .hv-cmp__notes { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2rem; }
 .hv-cmp__lead { font: 400 calc(1.6rem * var(--ts, 1))/1.3 var(--f-sans); color: rgba(10, 10, 10, 0.85); }
 .hv-cmp__note { font: 400 calc(1.3rem * var(--ts, 1))/1.4 var(--f-sans); color: rgba(10, 10, 10, 0.55); }
-.hv-cmp__btn { width: 22rem; padding: 0.6rem 1.4rem; background: #0a0a0a; border-color: #0a0a0a; }
-.hv-cmp__card { flex: none; width: 44rem; background: #e5e6d9; border: 1px solid rgba(10, 10, 10, 0.1); white-space: nowrap; }
+.hv-cmp__btn { align-self: flex-start; width: auto; min-width: 22rem; gap: 2.4rem; padding: 0.6rem 1.4rem; background: #0a0a0a; border-color: #0a0a0a; }
+/* 44rem as drawn, widened by the text multiplier with its text, so its rows keep the design's spacing */
+.hv-cmp__card { flex: none; width: calc(44rem * var(--ts, 1)); background: #e5e6d9; border: 1px solid rgba(10, 10, 10, 0.1); white-space: nowrap; }
 .hv-cmp__card-top { display: flex; flex-direction: column; gap: 1.2rem; padding: 2rem; border-bottom: 1px solid rgba(10, 10, 10, 0.08); }
-.hv-cmp__card-label { display: flex; align-items: center; justify-content: space-between; }
+.hv-cmp__card-label { display: flex; align-items: center; justify-content: space-between; gap: 1.6rem; }
 .hv-cmp__card-label span:first-child { font: 500 calc(1.6rem * var(--ts, 1))/normal var(--f-sans); letter-spacing: calc(-0.016rem * var(--ts, 1)); color: #0a0a0a; }
 .hv-cmp__card-label span:last-child { font: 400 calc(1.4rem * var(--ts, 1))/normal var(--f-sans); color: rgba(10, 10, 10, 0.5); }
 .hv-cmp__card-value { display: flex; align-items: baseline; gap: 0.8rem; }
 .hv-cmp__card-value span:first-child { font: 500 calc(4rem * var(--ts, 1))/normal var(--f-sans); letter-spacing: calc(-0.12rem * var(--ts, 1)); color: #0a0a0a; }
 .hv-cmp__card-value span:last-child { font: 400 calc(1.6rem * var(--ts, 1))/normal var(--f-sans); color: rgba(10, 10, 10, 0.5); }
-.hv-cmp__card-foot { display: flex; align-items: center; justify-content: space-between; padding: 1.4rem 2rem; }
+.hv-cmp__card-foot { display: flex; align-items: center; justify-content: space-between; gap: 1.6rem; padding: 1.4rem 2rem; }
 .hv-cmp__card-foot span:first-child { font: 400 calc(1.6rem * var(--ts, 1))/normal var(--f-sans); letter-spacing: calc(-0.016rem * var(--ts, 1)); text-transform: uppercase; color: rgba(10, 10, 10, 0.85); }
 .hv-cmp__card-foot span:last-child { font: 400 calc(1.6rem * var(--ts, 1))/normal var(--f-mono); color: #0a0a0a; }
 

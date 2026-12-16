@@ -75,7 +75,7 @@
   .hv-cmp__table thead th { white-space: normal; vertical-align: middle; padding-right: 0.8rem; }
   .hv-cmp__table tbody th { white-space: normal; padding-right: 0.8rem; }
   .hv-cmp__table tbody th, .hv-cmp__table tbody td { font-size: 1.4rem; }
-  .hv-cmp__checked { flex-direction: column; align-items: stretch; height: auto; gap: 3.2rem; padding: 2.4rem 1.2rem 3.2rem; }
+  .hv-cmp__checked { flex-direction: column; align-items: stretch; min-height: 0; gap: 3.2rem; padding: 2.4rem 1.2rem 3.2rem; }
   .hv-cmp__btn { width: 100%; }
   .hv-cmp__card { width: auto; }
   .hv-cmp__card-foot { gap: 1.6rem; }
