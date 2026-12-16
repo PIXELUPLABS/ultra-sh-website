@@ -326,12 +326,17 @@
 .hv-card__bubble { padding: calc(12 * var(--u)); background: #171717; border: 1px solid rgba(255, 255, 255, 0.1); font: 400 calc(13 * var(--u))/calc(20 * var(--u)) var(--f-sans); color: #fff; }
 .hv-card__duty { display: flex; align-items: center; gap: calc(8 * var(--u)); font: 400 calc(13 * var(--u))/normal var(--f-sans); color: rgba(255, 255, 255, 0.7); }
 .hv-card__duty::before { content: ""; width: calc(6 * var(--u)); height: calc(6 * var(--u)); background: var(--lime); }
-.hv-feat__soon { display: flex; padding: 0 1.2rem; border-top: 1px solid var(--line-soft); list-style: none; }
+/* the three cards one page column each (348 of the 1392 grid), so their dividers continue the heads' and the hero's
+   column lines (Figma insets them 12px, 7px off those lines) */
+.hv-feat__soon { display: flex; padding: 0; border-top: 1px solid var(--line-soft); list-style: none; }
 /* the cards run down to the frame (their dividers with them), their text 1.2rem above it, as in the page's other
    cards (the hero's proofs, the performance points) */
 .hv-feat__soon-item { flex: 1 1 0; min-width: 0; height: 19.8rem; display: flex; flex-direction: column; justify-content: space-between; padding: 2.4rem 1.2rem 1.2rem; }
-.hv-feat__soon-item:first-child { padding-left: 0; }
 .hv-feat__soon-item:not(:last-child) { border-right: 1px solid var(--line-soft); }
+@media (min-width: 901px) {
+  /* the last two exactly one column wide (34.8rem, as the heads' side column), the first taking the rest */
+  .hv-feat__soon-item:not(:first-child) { flex: 0 0 34.8rem; }
+}
 .hv-feat__soon-top { display: flex; align-items: center; justify-content: space-between; }
 .hv-feat__soon-top img { width: 2.8rem; height: 3.1rem; }
 .hv-feat__tag {
