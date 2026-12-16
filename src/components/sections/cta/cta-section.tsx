@@ -15,6 +15,8 @@ export interface CtaArtLayer {
   src?: string;
   /** cta__img1 / cta__img2 / cta__img3: how the image sits in the frame */
   className?: string;
+  /** show the text as it is (no scroll fill) */
+  noFill?: boolean;
 }
 
 interface CtaSectionProps {
@@ -30,6 +32,8 @@ interface CtaSectionProps {
   art?: CtaArtLayer[];
   /** a page's own class on the section, for its adjustments */
   className?: string;
+  /** show the text as it is (no scroll fill) */
+  noFill?: boolean;
 }
 
 const HOME_ART: CtaArtLayer[] = [
@@ -55,9 +59,10 @@ export function CtaSection({
   layout = "home",
   art = HOME_ART,
   className,
+  noFill,
 }: CtaSectionProps) {
   return (
-    <section className={cx("cta", layout === "wide" && "cta--wide", className)} id="get-started">
+    <section className={cx("cta", layout === "wide" && "cta--wide", className)} id="get-started" data-no-fill={noFill ? "" : undefined}>
       <div className="cta__grid">
         {/* static artwork: the fallback when the live field below can't run (no WebGL2) */}
         <div className="cta__bg" aria-hidden="true">

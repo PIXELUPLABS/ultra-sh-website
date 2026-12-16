@@ -62,6 +62,8 @@ export function initTextReveals(scope: EffectScope): void {
   if (!scope.motion) return;
 
   document.querySelectorAll<HTMLElement>(FILL_TEXT).forEach((el) => {
+    // a section can opt its paragraphs out of the fill ([data-no-fill] on it or an ancestor)
+    if (el.closest("[data-no-fill]")) return;
     if (inHero(el) || !el.closest("main") || !el.textContent?.trim()) return;
     // words keep their letters together, so the text wraps exactly as before
     const split = SplitText.create(el, { type: "words, chars", wordsClass: "fill-w", charsClass: "fill-c" });

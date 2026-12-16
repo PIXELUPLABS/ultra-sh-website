@@ -22,7 +22,7 @@ export function HomePage() {
         <PerformanceSection />
         <FeaturesSection />
         <CompareSection />
-        <CtaSection {...INNER_PAGE_CTA} eyebrow="" button={{ label: "Connect a sandbox", href: "/pricing" }} className="hv-cta" />
+        <CtaSection {...INNER_PAGE_CTA} eyebrow="" button={{ label: "Connect a sandbox", href: "/pricing" }} className="hv-cta" noFill />
         <HomeEffects />
       </main>
       <SiteFooter cta={FOOTER_CTA} columns={FOOTER_COLUMNS} className="hv-footer" />
