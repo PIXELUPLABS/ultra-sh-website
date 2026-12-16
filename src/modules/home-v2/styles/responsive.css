@@ -29,8 +29,7 @@
   .hv-hero__head { display: contents; }
   .hv-hero__pattern { overflow: hidden; }
   .hv-hero__fade--x { left: 0; top: 0; width: 100%; height: 100%; }
-  .hv-hero__head > .eyebrow { order: 0; margin: 4.8rem 1.2rem 0; }
-  .hv-hero__start { order: 1; padding: 2.4rem 1.2rem 3.2rem; }
+  .hv-hero__start { order: 1; padding: 4.8rem 1.2rem 3.2rem; }
   .hv-hero__intro { order: 2; }
   .hv-hero__low { flex-direction: column; height: auto; }
   .hv-hero__status { width: auto; padding: 2.4rem 1.2rem; border-right: 0; border-bottom: 1px solid var(--line); }

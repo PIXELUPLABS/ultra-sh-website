@@ -1,4 +1,3 @@
-import { Eyebrow } from "@/components/ui/eyebrow";
 import { Notch } from "@/components/ui/notch";
 import { ScrambleButton } from "@/components/ui/scramble-button";
 import { SplitHeading } from "@/components/ui/split-heading";
@@ -18,7 +17,6 @@ export function FeaturesSection() {
     <section className="hv-section hv-feat" id="features" aria-labelledby="feat-title">
       <SectionHead
         className="hv-head--tall hv-head--perf"
-        eyebrow={<Eyebrow label={FEATURES.eyebrow} bracket="lime" />}
         title={
           <SplitHeading id="feat-title" className="split-display hv-title hv-feat__heading" indent>
             {FEATURES.title}

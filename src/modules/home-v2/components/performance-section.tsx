@@ -1,5 +1,4 @@
 import { BenchmarkRow } from "@/components/sections/benchmark-row";
-import { Eyebrow } from "@/components/ui/eyebrow";
 import { SplitHeading } from "@/components/ui/split-heading";
 import { PERF, PERF_ROWS } from "../data";
 import { SectionHead } from "./section-head";
@@ -11,7 +10,6 @@ export function PerformanceSection() {
     <section className="hv-section hv-perf" id="performance" aria-labelledby="perf-title" data-perf="">
       <SectionHead
         className="hv-head--tall hv-head--perf"
-        eyebrow={<Eyebrow label={PERF.eyebrow} bracket="lime" />}
         title={
           <SplitHeading id="perf-title" className="split-display hv-title" indent>
             {PERF.title}

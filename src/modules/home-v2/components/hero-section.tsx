@@ -1,4 +1,3 @@
-import { Eyebrow } from "@/components/ui/eyebrow";
 import { GlyphField } from "@/components/ui/glyph-field";
 import { ScrambleButton } from "@/components/ui/scramble-button";
 import { SplitHeading } from "@/components/ui/split-heading";
@@ -21,7 +20,6 @@ export function HeroSection() {
             <span className="hv-hero__fade hv-hero__fade--y"></span>
             <span className="hv-hero__fade hv-hero__fade--x"></span>
           </div>
-          <Eyebrow label={HERO.eyebrow} bracket="lime" />
           <div className="hv-hero__start">
             <SplitHeading as="h1" id="hero-title" className="hv-hero__title">
               {HERO.title[0]}

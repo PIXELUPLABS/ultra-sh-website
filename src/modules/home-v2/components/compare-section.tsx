@@ -16,7 +16,6 @@ export function CompareSection() {
       <SectionHead
         light
         className="hv-head--perf"
-        eyebrow={<Eyebrow label={COMPARE.eyebrow} bracket="olive" dark />}
         title={
           <SplitHeading id="cmp-title" className="split-display hv-title" indent="2.2em">
             {COMPARE.title}
