@@ -226,7 +226,9 @@
 .hv-feat__panel { display: flex; flex-direction: column; }
 /* the open feature's title, text and button over its illustration */
 /* the title and its line 5.2rem in, level with the tabs' labels; the button 4.8rem from the right (Figma 3213:19156) */
-.hv-feat__panel-head { display: flex; align-items: center; justify-content: space-between; gap: 2.4rem; height: 16.8rem; padding: 0 4.8rem 0 5.2rem; }
+.hv-feat__panel-head { display: flex; align-items: center; justify-content: space-between; gap: 2.4rem; height: calc(15.2rem - 1px); padding: 0 4.8rem 0 5.2rem; }
+/* the head's height puts the illustration's top rule on the same pixel as the second tab's bottom rule (the
+   list's 4.4rem padding + two 6.4rem tabs, less the main column's 2rem top padding and the rule itself) */
 .hv-feat__panel[hidden] { display: none; }
 .hv-feat__copy { display: flex; flex-direction: column; gap: 1.2rem; }
 .hv-feat__title { font: 500 calc(2.4rem * var(--ts, 1))/1.1 var(--f-sans); letter-spacing: calc(-0.072rem * var(--ts, 1)); color: #fff; }
@@ -283,8 +285,9 @@
 }
 /* the backdrop: a 9px grid of faint lines on near-black, fading to black at the bottom */
 .hv-feat__grid {
-  /* 44rem (Figma 51): a shorter section; the pictures drawn 3.7rem higher to stay centred (.hv-art__stage) */
-  height: 44rem; border-top: 1px solid rgba(255, 255, 255, 0.1);
+  /* 44rem (Figma 51): a shorter section; the pictures drawn 3.7rem higher to stay centred (.hv-art__stage);
+     plus what the head gave up when its rule moved up to the second tab's, so the section keeps its height */
+  height: calc(45.6rem + 1px); border-top: 1px solid rgba(255, 255, 255, 0.1);
   background:
     linear-gradient(to bottom, rgba(0, 0, 0, 0) 39.904%, #000),
     repeating-linear-gradient(to right, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 0.9rem),
@@ -296,7 +299,7 @@
    Sized in --u, one design px of the 1042px frame: the panel is a size container, so on desktop (the panel
    104.2rem wide) --u is 0.1rem, and below 900px the whole picture scales down with the panel */
 .hv-art { position: relative; overflow: hidden; container-type: inline-size; }
-.hv-art__stage { --u: calc(100cqw / 1042); position: absolute; left: 0; top: calc(-37 * var(--u)); width: 100%; height: calc(510 * var(--u)); font-family: var(--f-plex); }
+.hv-art__stage { --u: calc(100cqw / 1042); position: absolute; left: 0; top: calc(-37 * var(--u) + 0.8rem + 0.5px); width: 100%; height: calc(510 * var(--u)); font-family: var(--f-plex); }
 .hv-art p { margin: 0; }
 .hv-art__status { display: flex; align-items: center; gap: calc(6 * var(--u)); font-weight: 500; font-size: calc(10 * var(--u)); letter-spacing: calc(0.6 * var(--u)); text-transform: uppercase; color: rgba(255, 255, 255, 0.9); white-space: nowrap; }
 .hv-art__status::before { content: ""; flex: none; width: calc(6 * var(--u)); height: calc(6 * var(--u)); background: var(--lime); }
