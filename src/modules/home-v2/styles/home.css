@@ -118,6 +118,8 @@
 /* the performance and features heads (Figma 3213:17627, 3263:3545): 28rem; the headline and the text at its
    bottom, a rule between them */
 .hv-head--tall { min-height: 28rem; }
+/* the performance head a little shorter (22rem): less room above its headline and text */
+@media (min-width: 901px) { .hv-perf .hv-head--tall { min-height: 22rem; } }
 .hv-head--tall .hv-head__main { padding: 4rem 6rem 5.2rem 1.2rem; }
 .hv-head--tall .hv-head__side { padding: 4rem 1.2rem 5.2rem; }
 /* the performance, features and compare heads (Figma 3213:17627): the headline 3rem and its text 2rem up from the bottom */
