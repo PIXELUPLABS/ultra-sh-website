@@ -83,8 +83,8 @@ export function CompareSection() {
         </div>
         <div className="hv-cmp__checked">
           <div className="hv-cmp__notes">
-            <p className="hv-cmp__lead" data-fadein="">{COMPARE.checkedLead}</p>
-            <p className="hv-cmp__note" data-fadein="">{COMPARE.checkedNote}</p>
+            <p className="hv-cmp__lead">{COMPARE.checkedLead}</p>
+            <p className="hv-cmp__note">{COMPARE.checkedNote}</p>
             <ScrambleButton variant="black" href={route(COMPARE.cta.href)} label={COMPARE.cta.label} className="hv-cmp__btn" />
           </div>
           <div className="hv-cmp__card">
