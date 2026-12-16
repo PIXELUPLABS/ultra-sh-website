@@ -66,7 +66,6 @@ export function FeaturesSection() {
                 </div>
                 <div className="hv-feat__soon-copy">
                   <p className="hv-feat__soon-title">{c.title}</p>
-                  <p className="hv-feat__soon-text">{c.text}</p>
                 </div>
               </li>
             ))}
