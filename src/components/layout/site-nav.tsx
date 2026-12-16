@@ -34,15 +34,15 @@ export function SiteNav({ links = NAV_LINKS, actions, logoHref = "#top" }: SiteN
             {/* the links and the plain action share one row, which scrolls sideways on small screens */}
             <div className="nav__row">
               {linkRow}
-              <a className="nav__link nav__link--action" href={route(actions.secondary.href)} data-scramble-hover="">
+              <a className="nav__link nav__link--action" href={route(actions.secondary.href)}>
                 <span className="nav__fill"></span>
-                <span className="nav__txt" data-scramble-hover-text="">
+                <span className="nav__txt">
                   {actions.secondary.label}
                 </span>
               </a>
             </div>
-            <a className="nav__cta" href={route(actions.primary.href)} data-scramble-hover="">
-              <span className="nav__cta-txt" data-scramble-hover-text="">
+            <a className="nav__cta" href={route(actions.primary.href)}>
+              <span className="nav__cta-txt">
                 {actions.primary.label}
               </span>
               <span className="nav__cta-dot"></span>

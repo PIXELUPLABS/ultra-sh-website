@@ -40,18 +40,13 @@ export function FeaturesSection() {
                 tabIndex={i === FEATURES.active ? 0 : -1}
                 className={cx("hv-feat__tab", i === FEATURES.active && "is-on")}
                 data-feature-tab=""
-                data-scramble-hover=""
               >
                 {/* the icon in grey, and in lime while its feature is open */}
                 <span className="hv-feat__icon">
                   <img src={img(`home-v2/feat-${f.icon}.svg`)} alt="" width={28} height={31} />
                   <img src={img(`home-v2/feat-${f.icon}-on.svg`)} alt="" width={28} height={31} />
                 </span>
-                {/* the label morphs on hover, as the nav's links do (lib/motion/scramble.ts), through letters in its
-                    own case so it keeps its size ("SDK" in capitals, the rest in lowercase) */}
-                <span data-scramble-hover-text="" data-scramble-chars={/[a-z]/.test(f.label) ? "ultrash" : "ULTRASH"}>
-                  {f.label}
-                </span>
+                <span>{f.label}</span>
               </button>
             ))}
           </div>
@@ -59,17 +54,14 @@ export function FeaturesSection() {
               they move under the open feature (styles/responsive.css) */}
           <ul className="hv-feat__soon">
             {COMING_SOON.map((c) => (
-              <li className="hv-feat__soon-item" key={c.title} data-scramble-hover="">
+              <li className="hv-feat__soon-item" key={c.title}>
                 <div className="hv-feat__soon-top">
                   <img src={img(`home-v2/feat-${c.icon}.svg`)} alt="" width={28} height={31} />
                   <span className="hv-feat__tag">{FEATURES.coming}</span>
                 </div>
                 <div className="hv-feat__soon-copy">
-                  {/* morphs on hover, as the tabs above do, through letters in its own case */}
                   <p className="hv-feat__soon-title">
-                    <span data-scramble-hover-text="" data-scramble-chars="ultrash">
-                      {c.title}
-                    </span>
+                    <span>{c.title}</span>
                   </p>
                 </div>
               </li>
