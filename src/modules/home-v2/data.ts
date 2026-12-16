@@ -26,7 +26,7 @@ export const PERF = {
   eyebrow: "Performance",
   title: "Fastest sandboxes",
   dim: "for AI agents",
-  text: "Agents spend their day installing packages, running tests and building code. Every second they wait is a second you pay for. On Ultra.sh that work runs on fast hardware and a network we own, so it gets done sooner and costs less.",
+  text: "Ultra.sh runs agent workloads on fast, owned hardware, speeding up builds and tests while lowering costs.",
   points: [
     { code: "01  /  CPU", title: "Top single-core speed.", text: "Builds, tests and installs depend on single-core speed. Our CPUs make every step faster." },
     { code: "02  /  Network", title: "Our own tier-1 network.", text: "Every location is tier-1 and runs on a network we own, so packages, models and data arrive fast." },
