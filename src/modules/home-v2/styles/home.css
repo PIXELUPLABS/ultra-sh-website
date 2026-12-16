@@ -25,7 +25,7 @@
 .hv-head--light .hv-head__side { padding: 8rem 1.2rem 5.2rem; border-left: 0; }
 /* how we checked: its eyebrow's bracket in the label's 85% black */
 .hv-cmp__side .eyebrow img { opacity: 0.85; }
-.hv-head--light .hv-head__text { color: rgba(10, 10, 10, 0.8); }
+.hv-head--light .hv-head__text { color: rgba(10, 10, 10, 0.8); text-wrap: pretty; }
 .hv-head--light .split-display { color: #0a0a0a; }
 .hv-head--light .split-dim { color: #676767; }
 .hv-head--light .hv-title .ind { width: 2.2em; }
