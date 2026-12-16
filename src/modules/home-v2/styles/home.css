@@ -464,3 +464,7 @@
 .hv-footer .footer__legal { padding: 0 1.3rem; font-weight: 400; line-height: normal; }
 /* the headline flush left, as drawn (no leading indent) */
 .hv-footer .footer__title .ind { display: none; }
+
+/* ---------- buttons: 36px tall (the label centred), in the page and in the footer; the nav's lime call to
+   action is a cell of the bar and keeps its height. Sized like the text (Figma px from 1440px up) ---------- */
+.hv-page .btn, .hv-footer .btn { height: calc(3.6rem * var(--ts, 1)); padding-top: 0; padding-bottom: 0; }
