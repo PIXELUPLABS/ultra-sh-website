@@ -4,7 +4,7 @@ import { ScrollTrigger } from "@/lib/motion/gsap";
 import { originalText, scrambleIn, scrambleOnce } from "@/lib/motion/scramble";
 
 /**
- * The hero's proof cards ("Pause and resume" and the others): each title starts blank and decodes in as the
+ * The hero's proof cards ("Pause and resume" and the others; on either home page): each title starts blank and decodes in as the
  * cards scroll into view (one after another), then morphs again when the pointer comes onto its card.
  */
 export function initProofTitles(scope: EffectScope): void {
@@ -21,13 +21,15 @@ export function initProofTitles(scope: EffectScope): void {
   });
   ScrollTrigger.create({
     trigger: titles[0],
-    start: "clamp(top 90%)",
+    // unclamped: when the cards are already on screen as the page opens (a short hero, a tall window), the start
+    // lies above the page's top and the titles decode at once instead of waiting for a scroll
+    start: "top 90%",
     once: true,
     onEnter: scope.safe(() => titles.forEach((el, i) => scrambleIn(scope, el, i * 0.15))),
   });
   if (!hasFinePointer()) return;
   titles.forEach((el) => {
-    const card = el.closest<HTMLElement>(".hp-proof");
+    const card = el.closest<HTMLElement>(".hp-proof, .hv-proof");
     if (card) scope.on(card, "mouseenter", scope.safe(() => scrambleOnce(el, originalText(el))));
   });
 }

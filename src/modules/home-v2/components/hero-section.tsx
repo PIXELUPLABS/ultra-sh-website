@@ -37,7 +37,7 @@ export function HeroSection() {
             </div>
           </div>
         </div>
-        <p className="hv-hero__intro" data-reveal="">
+        <p className="hv-hero__intro">
           {HERO.intro}
         </p>
         <span className="hv-hero__node" aria-hidden="true"></span>
@@ -56,7 +56,7 @@ export function HeroSection() {
             <li className="hv-proof" key={p.title}>
               <img className="hv-proof__icon" src={img(p.alt ? "home-v2/proof-node-alt.svg" : "home-v2/proof-node.svg")} alt="" width={25.32} height={25.32} />
               <div className="hv-proof__copy">
-                <p className="hv-proof__title">{p.title}</p>
+                <p className="hv-proof__title" data-proof-title="">{p.title}</p>
                 <p className="hv-proof__text">{p.text}</p>
               </div>
             </li>

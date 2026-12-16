@@ -28,10 +28,11 @@ export const PERF = {
   title: "Fastest sandboxes",
   dim: "for AI agents",
   text: "Ultra.sh runs agent workloads on fast, owned hardware, speeding up builds and tests while lowering costs.",
+  /** `code`: the label over each point, "01  /  CPU" (its parts decode in one by one; the gaps are CSS) */
   points: [
-    { code: "01  /  CPU", title: "Top single-core speed.", text: "Builds, tests and installs depend on single-core speed. Our CPUs make every step faster." },
-    { code: "02  /  Network", title: "Our own tier-1 network.", text: "Every location is tier-1 and runs on a network we own, so packages, models and data arrive fast." },
-    { code: "03  /  Hardware", title: "Servers we run ourselves.", text: "We don’t resell someone else’s cloud. We own and optimise our hardware across global locations." },
+    { code: ["01", "CPU"], title: "Top single-core speed.", text: "Builds, tests and installs depend on single-core speed. Our CPUs make every step faster." },
+    { code: ["02", "Network"], title: "Our own tier-1 network.", text: "Every location is tier-1 and runs on a network we own, so packages, models and data arrive fast." },
+    { code: ["03", "Hardware"], title: "Servers we run ourselves.", text: "We don’t resell someone else’s cloud. We own and optimise our hardware across global locations." },
   ],
 } as const;
 

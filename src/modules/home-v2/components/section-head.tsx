@@ -10,7 +10,7 @@ export function SectionHead({ eyebrow, title, text, light, className }: { eyebro
         {title}
       </div>
       <div className="hv-head__side">
-        <p className="hv-head__text" data-reveal="">
+        <p className="hv-head__text" data-fadein="">
           {text}
         </p>
       </div>

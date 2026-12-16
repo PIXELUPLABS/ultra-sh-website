@@ -26,7 +26,7 @@ export function CompareSection() {
       />
       <div className="hv-row hv-row--light">
         <div className="hv-cmp__side">
-          <p className="hv-cmp__label">{COMPARE.includedLabel}</p>
+          <p className="hv-cmp__label" data-scramble-text="">{COMPARE.includedLabel}</p>
           <ul className="hv-cmp__included">
             {COMPARE.included.map((t) => (
               <li key={t}>{t}</li>
@@ -76,8 +76,8 @@ export function CompareSection() {
         </div>
         <div className="hv-cmp__checked">
           <div className="hv-cmp__notes">
-            <p className="hv-cmp__lead">{COMPARE.checkedLead}</p>
-            <p className="hv-cmp__note">{COMPARE.checkedNote}</p>
+            <p className="hv-cmp__lead" data-fadein="">{COMPARE.checkedLead}</p>
+            <p className="hv-cmp__note" data-fadein="">{COMPARE.checkedNote}</p>
             <ScrambleButton variant="black" href={route(COMPARE.cta.href)} label={COMPARE.cta.label} className="hv-cmp__btn" />
           </div>
           <div className="hv-cmp__card">

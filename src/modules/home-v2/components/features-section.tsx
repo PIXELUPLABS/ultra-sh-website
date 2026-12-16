@@ -73,7 +73,7 @@ export function FeaturesSection() {
                 <div className="hv-feat__panel-head">
                   <div className="hv-feat__copy">
                     <h3 className="hv-feat__title">{f.title}</h3>
-                    <p className="hv-feat__text">{f.text}</p>
+                    <p className="hv-feat__text" data-fadein="">{f.text}</p>
                   </div>
                   <ScrambleButton variant="light" href={route(FEATURES.learnMore.href)} label={FEATURES.learnMore.label} srContext={`about ${f.label}`} className="hv-feat__btn" />
                 </div>

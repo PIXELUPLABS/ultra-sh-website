@@ -24,11 +24,17 @@ export function PerformanceSection() {
       <div className="hv-row">
         <ol className="hv-perf__points">
           {PERF.points.map((p) => (
-            <li className="hv-perf__point" key={p.code}>
-              <p className="hv-perf__code">{p.code}</p>
+            <li className="hv-perf__point" key={p.code[1]}>
+              {/* "01  /  CPU": its parts decode in (the decode would collapse the design's double spaces, so the
+                  gaps are drawn in CSS) */}
+              <p className="hv-perf__code" aria-label={`${p.code[0]} / ${p.code[1]}`}>
+                <span data-scramble-text="">{p.code[0]}</span>
+                <span aria-hidden="true">/</span>
+                <span data-scramble-text="">{p.code[1]}</span>
+              </p>
               <div className="hv-perf__copy">
                 <h3 className="hv-perf__title">{p.title}</h3>
-                <p className="hv-perf__text">{p.text}</p>
+                <p className="hv-perf__text" data-fadein="">{p.text}</p>
               </div>
             </li>
           ))}
