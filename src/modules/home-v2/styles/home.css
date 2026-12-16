@@ -108,7 +108,7 @@
 .hv-head--tall { min-height: 29.2rem; }
 .hv-head--tall .hv-head__main { padding: 4rem 6rem 5.2rem 1.2rem; }
 .hv-head--tall .hv-head__side { padding: 4rem 1.2rem 5.2rem; }
-/* the performance and features heads (Figma 3213:17627): the headline 3rem and its text 2rem up from the bottom */
+/* the performance, features and compare heads (Figma 3213:17627): the headline 3rem and its text 2rem up from the bottom */
 @media (min-width: 901px) {
   .hv-head--perf .hv-head__main { padding-bottom: 3rem; }
   .hv-head--perf .hv-head__side { padding-bottom: 2rem; }
