@@ -132,7 +132,15 @@ export function initFeatureTabs(scope: EffectScope): void {
   const charts = panels.map((p) => p.querySelector<HTMLElement>("[data-card-chart]"));
   const nums = panels.map((p) => [...p.querySelectorAll<HTMLElement>("[data-card-num]")]);
   nums.flat().forEach(originalText);
+  // values that read one way until the card's highlight is clicked, then morph to another (the pause card's)
+  const swaps = panels.map((p) => [...p.querySelectorAll<HTMLElement>("[data-swap-after]")]);
+  const setSwaps = (k: number, which: "swapBefore" | "swapAfter") =>
+    swaps[k].forEach((el) => {
+      gsap.killTweensOf(el);
+      el.textContent = el.dataset[which] ?? "";
+    });
   const fillArt = (k: number) => {
+    setSwaps(k, "swapAfter");
     charts[k]?.classList.add("is-charted");
     nums[k].forEach((el) => {
       gsap.killTweensOf(el);
@@ -155,6 +163,7 @@ export function initFeatureTabs(scope: EffectScope): void {
     hidePointer(k);
     setReply(k, 0);
     charts[k]?.classList.remove("is-charted");
+    setSwaps(k, "swapBefore");
     arts[k].forEach(({ line, parts }) => {
       line.classList.remove("is-typing");
       parts.forEach(({ s }) => (s.textContent = ""));
@@ -200,6 +209,11 @@ export function initFeatureTabs(scope: EffectScope): void {
         run: () => {
           el.classList.add("is-click");
           panels[k].classList.add("is-pointed");
+          // the card's values morph to what the click did, one after another, through letters in their own case
+          swaps[k].forEach((s, i) => {
+            const to = s.dataset.swapAfter ?? "";
+            scrambleOnce(s, to, 0.1 + i * 0.12, /[a-z]/.test(to) ? "ultrash" : "ULTRASH");
+          });
         },
         wait: 160,
       });

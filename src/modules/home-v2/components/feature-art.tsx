@@ -55,12 +55,14 @@ function Terminal({ title, status, icon, top, lines }: { title: string; status: 
 
 /** a product card: its centre `top` (design px from the panel's middle), as drawn; its right edge on the terminal's
     (and the panel's button's, above), 48 design px in from the panel's right */
-function Card({ label, status, top, className, style, children }: { label: string; status: string; top: number; className?: string; style?: CSSProperties; children: ReactNode }) {
+function Card({ label, status, statusBefore, top, className, style, children }: { label: string; status: string; statusBefore?: string; top: number; className?: string; style?: CSSProperties; children: ReactNode }) {
   return (
     <div className={cx("hv-card", className)} style={{ right: u(48), top: `calc(50% + ${u(top)})`, ...style }}>
       <div className="hv-card__head">
         <p>{label}</p>
-        <p className="hv-art__status">{status}</p>
+        <p className="hv-art__status">
+          <Swap before={statusBefore} after={status} />
+        </p>
       </div>
       <div className="hv-card__body">{children}</div>
       {/* the pointer that comes onto the card and clicks its [data-art-target], which then lights up (effects.ts) */}
@@ -73,10 +75,25 @@ function Card({ label, status, top, className, style, children }: { label: strin
   );
 }
 
-const Row = ({ k, v, tone }: { k: string; v: string; tone?: "lime" }) => (
+/**
+ * A value that reads one way until the card's pointer clicks its highlight and morphs to another then (effects.ts:
+ * initFeatureTabs). Drawn with the after value, so without the animation the card shows its end state.
+ */
+const Swap = ({ before, after }: { before?: string; after: string }) =>
+  before ? (
+    <span data-swap-before={before} data-swap-after={after}>
+      {after}
+    </span>
+  ) : (
+    <>{after}</>
+  );
+
+const Row = ({ k, v, before, tone }: { k: string; v: string; before?: string; tone?: "lime" }) => (
   <p className="hv-card__row">
     <span>{k}</span>
-    <span className={cx("hv-card__val", tone === "lime" && "is-lime")}>{v}</span>
+    <span className={cx("hv-card__val", tone === "lime" && "is-lime")}>
+      <Swap before={before} after={v} />
+    </span>
   </p>
 );
 
@@ -142,7 +159,8 @@ function PauseResume() {
           "cursor",
         ]}
       />
-      <Card label="Lifecycle · agent-a" status="Paused" top={53.82}>
+      {/* the sandbox running until the pointer clicks Pause, then paused: memory and processes kept, disk only */}
+      <Card label="Lifecycle · agent-a" status="Paused" statusBefore="Running" top={53.82}>
         <div className="hv-card__steps">
           <div>
             <p className="hv-card__step">Run</p>
@@ -158,9 +176,9 @@ function PauseResume() {
           </div>
         </div>
         <div className="hv-card__rows">
-          <Row k="Memory" v="kept" tone="lime" />
-          <Row k="Running processes" v="kept" tone="lime" />
-          <Row k="Billed while paused" v="disk only" />
+          <Row k="Memory" before="in use" v="kept" tone="lime" />
+          <Row k="Running processes" before="running" v="kept" tone="lime" />
+          <Row k="Billed" before="CPU + memory + disk" v="disk only" />
         </div>
       </Card>
     </>

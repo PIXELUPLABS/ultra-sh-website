@@ -322,6 +322,9 @@
 .hv-card__row > span:first-child { font: 400 calc(13 * var(--u))/normal var(--f-sans); color: rgba(255, 255, 255, 0.6); }
 .hv-card__val { font-weight: 500; font-size: calc(12 * var(--u)); color: #fff; }
 .hv-card__val.is-lime { color: var(--lime); }
+/* the pause card's values are white while it runs, the kept ones lime once paused */
+.is-art-armed .hv-card__val { transition: color 0.4s var(--ease-out); }
+.is-art-armed .hv-feat__panel:not(.is-pointed) .hv-card__val.is-lime { color: #fff; }
 /* dashboard: the card drawn at 86.6% (its 400 × 397 box scaled about its left edge) */
 .hv-card--dash { height: calc(397 * var(--u)); transform: translateY(-50%) scale(0.866); transform-origin: right center; }
 .hv-card--dash .hv-card__body { gap: calc(8 * var(--u)); }
