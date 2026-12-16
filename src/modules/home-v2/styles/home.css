@@ -192,7 +192,7 @@
 .hv-feat__soon-item:first-child { padding-left: 0; }
 .hv-feat__soon-item:not(:last-child) { border-right: 1px solid var(--line-soft); }
 .hv-feat__soon-top { display: flex; align-items: center; justify-content: space-between; }
-.hv-feat__soon-top img { width: 2.8rem; height: 3.1rem; opacity: 0.45; }
+.hv-feat__soon-top img { width: 2.8rem; height: 3.1rem; }
 .hv-feat__tag {
   padding: 0.2rem 0.6rem; border: 1px solid var(--line);
   font: 400 calc(1rem * var(--ts, 1))/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.5);
