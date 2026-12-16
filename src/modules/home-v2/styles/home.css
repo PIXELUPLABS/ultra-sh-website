@@ -380,6 +380,14 @@
 .hv-cmp__col-times { width: 8.4rem; }
 .hv-cmp__table tr > :first-child { padding-left: 1.2rem; }
 .hv-cmp__table tbody tr > :last-child { padding: 0 1.2rem 0 1.6rem; text-align: right; }
+/* desktop: 2.4rem in from the table's left and right edges (the first and last columns widened to match, so the
+   others keep their widths and the bars give up the difference) */
+@media (min-width: 901px) {
+  .hv-cmp__col-name { width: 24.4rem; }
+  .hv-cmp__col-times { width: 9.6rem; }
+  .hv-cmp__table tr > :first-child { padding-left: 2.4rem; }
+  .hv-cmp__table tbody tr > :last-child { padding-right: 2.4rem; }
+}
 .hv-cmp__table thead th { font: 400 calc(1.2rem * var(--ts, 1))/normal var(--f-sans); text-transform: uppercase; color: rgba(10, 10, 10, 0.6); }
 .hv-cmp__table tbody th { font: 400 calc(1.6rem * var(--ts, 1))/normal var(--f-sans); color: rgba(10, 10, 10, 0.85); }
 .hv-cmp__table tbody td { font: 400 calc(1.6rem * var(--ts, 1))/normal var(--f-mono); color: #0a0a0a; }
