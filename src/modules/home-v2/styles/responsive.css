@@ -63,7 +63,7 @@
   .hv-feat__btn { width: 100%; }
   /* the backdrop is decoration only: a short band */
   .hv-feat__grid { height: 16rem; }
-  .hv-feat__soon-item { height: auto; min-height: 17.8rem; gap: 3.2rem; }
+  .hv-feat__soon-item { height: auto; min-height: 17.8rem; gap: 3.2rem; padding-bottom: 2.4rem; }
 
   /* ---- compare: the list of what's included, then the table (it fits: the provider column 30%) ---- */
   .hv-cmp__side { width: auto; border-right: 0; border-bottom: 1px solid rgba(10, 10, 10, 0.12); }

@@ -166,7 +166,7 @@
 .hv-feat__icon img { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity 0.3s var(--ease-out); }
 .hv-feat__icon img + img, .hv-feat__tab.is-on .hv-feat__icon img:first-child { opacity: 0; }
 .hv-feat__tab.is-on .hv-feat__icon img + img { opacity: 1; }
-.hv-feat__main { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 2rem 0; }
+.hv-feat__main { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 2rem 0 0; }
 .hv-feat__panel { display: flex; align-items: center; justify-content: space-between; gap: 2.4rem; height: 16.8rem; padding: 0 1.2rem; }
 .hv-feat__panel[hidden] { display: none; }
 .hv-feat__copy { display: flex; flex-direction: column; gap: 1.2rem; }
@@ -188,7 +188,9 @@
   background-position: 0 0, 0.3rem 0, 0 0.85rem, 0 0;
 }
 .hv-feat__soon { display: flex; padding: 0 1.2rem; border-top: 1px solid var(--line-soft); list-style: none; }
-.hv-feat__soon-item { flex: 1 1 0; min-width: 0; height: 17.8rem; display: flex; flex-direction: column; justify-content: space-between; padding: 2.4rem 1.2rem; }
+/* the column's 2rem below them is taken inside the cards, so their dividers run down to the frame (the text
+   stays where it was drawn) */
+.hv-feat__soon-item { flex: 1 1 0; min-width: 0; height: 19.8rem; display: flex; flex-direction: column; justify-content: space-between; padding: 2.4rem 1.2rem 4.4rem; }
 .hv-feat__soon-item:first-child { padding-left: 0; }
 .hv-feat__soon-item:not(:last-child) { border-right: 1px solid var(--line-soft); }
 .hv-feat__soon-top { display: flex; align-items: center; justify-content: space-between; }
