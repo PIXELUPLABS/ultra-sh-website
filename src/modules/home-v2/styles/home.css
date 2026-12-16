@@ -86,8 +86,8 @@
 .hv-proof { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; padding: 1.2rem; overflow: hidden; }
 .hv-proof:not(:nth-child(3n)) { border-right: 1px solid var(--line); }
 .hv-proof:nth-child(-n + 3) { border-bottom: 1px solid var(--line); }
-.hv-proof__icon { width: 2.532rem; height: 2.532rem; transition: transform 0.7s var(--ease-io); }
-.hv-proof:hover .hv-proof__icon { transform: rotate(90deg); }
+/* the icon in the feature list's hexagon, as its tabs' (28 × 31) */
+.hv-proof__icon { width: 2.8rem; height: 3.1rem; }
 .hv-proof__copy { display: flex; flex-direction: column; gap: 1.2rem; }
 .hv-proof__title { font: 500 calc(2.4rem * var(--ts, 1))/1.1 var(--f-sans); letter-spacing: calc(-0.072rem * var(--ts, 1)); color: #fff; white-space: nowrap; }
 .hv-proof__text { max-width: 30rem; font: 400 calc(1.4rem * var(--ts, 1))/1.3 var(--f-sans); letter-spacing: calc(-0.014rem * var(--ts, 1)); color: rgba(255, 255, 255, 0.6); }

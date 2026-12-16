@@ -54,7 +54,7 @@ export function HeroSection() {
         <ul className="hv-proofs">
           {PROOFS.map((p) => (
             <li className="hv-proof" key={p.title}>
-              <img className="hv-proof__icon" src={img(p.alt ? "home-v2/proof-node-alt.svg" : "home-v2/proof-node.svg")} alt="" width={25.32} height={25.32} />
+              <img className="hv-proof__icon" src={img(`home-v2/proof-${p.icon}.svg`)} alt="" width={28} height={31} />
               <div className="hv-proof__copy">
                 <p className="hv-proof__title" data-proof-title="">{p.title}</p>
                 <p className="hv-proof__text">{p.text}</p>

@@ -13,14 +13,15 @@ export const HERO = {
   status: ["Sandbox · running", "2 vCPU · 4 GB · 40 GB"],
 } as const;
 
-/** the six proof cards under the hero, two rows of three; `alt`: the design's slightly offset node icon */
+/** the six proof cards under the hero, two rows of three, each with its icon in the feature list's hexagon style
+    (public/assets/img/home-v2/proof-*.svg) */
 export const PROOFS = [
-  { title: "Fastest sandboxes", text: "Top single-core speed on a tier-1 network." },
-  { title: "Pause and resume", text: "Memory and running processes kept", alt: true },
-  { title: "$0.0151 an hour", text: "For 2 vCPU, 4 GB of memory, 40 GB of disk" },
-  { title: "Tier-1", text: "Our own servers and network around the world." },
-  { title: "35,000+", text: "Active customers. Hosting since 2011." },
-  { title: "24/7", text: "Real people on duty" },
+  { icon: "speed", title: "Fastest sandboxes", text: "Top single-core speed on a tier-1 network." },
+  { icon: "pause", title: "Pause and resume", text: "Memory and running processes kept" },
+  { icon: "price", title: "$0.0151 an hour", text: "For 2 vCPU, 4 GB of memory, 40 GB of disk" },
+  { icon: "network", title: "Tier-1", text: "Our own servers and network around the world." },
+  { icon: "customers", title: "35,000+", text: "Active customers. Hosting since 2011." },
+  { icon: "support", title: "24/7", text: "Real people on duty" },
 ];
 
 export const PERF = {
