@@ -140,6 +140,12 @@
 .hv-perf__point { position: relative; overflow: hidden; transition: background-color 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
 .hv-perf__point > :not(.gglow) { position: relative; }
 .hv-perf__point .gglow { transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+@media (min-width: 901px) {
+  /* the first point reaches up through the column's top padding and the last down through its bottom one (their
+     text staying put), so hovering there lights the card and the glow fills the whole height */
+  .hv-perf__point:first-child { margin-top: -3.2rem; padding-top: 4.4rem; }
+  .hv-perf__point:last-child { margin-bottom: -3.2rem; padding-bottom: 4.4rem; }
+}
 @media (hover: hover) {
   .hv-perf__point:hover { background-color: rgba(255, 255, 255, 0.015); }
   .hv-perf__point:hover .gglow { opacity: 0.55; }
