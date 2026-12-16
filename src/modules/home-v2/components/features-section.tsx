@@ -59,13 +59,18 @@ export function FeaturesSection() {
               they move under the open feature (styles/responsive.css) */}
           <ul className="hv-feat__soon">
             {COMING_SOON.map((c) => (
-              <li className="hv-feat__soon-item" key={c.title}>
+              <li className="hv-feat__soon-item" key={c.title} data-scramble-hover="">
                 <div className="hv-feat__soon-top">
                   <img src={img(`home-v2/feat-${c.icon}.svg`)} alt="" width={28} height={31} />
                   <span className="hv-feat__tag">{FEATURES.coming}</span>
                 </div>
                 <div className="hv-feat__soon-copy">
-                  <p className="hv-feat__soon-title">{c.title}</p>
+                  {/* morphs on hover, as the tabs above do, through letters in its own case */}
+                  <p className="hv-feat__soon-title">
+                    <span data-scramble-hover-text="" data-scramble-chars="ultrash">
+                      {c.title}
+                    </span>
+                  </p>
                 </div>
               </li>
             ))}
