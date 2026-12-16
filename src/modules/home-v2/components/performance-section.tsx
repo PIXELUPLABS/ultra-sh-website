@@ -20,7 +20,8 @@ export function PerformanceSection() {
         text={PERF.text}
       />
       <div className="hv-row">
-        <ol className="hv-perf__points">
+        {/* a glyph glow follows the cursor over each point, as on the first home page's plans (lib/effects/glyph-hover.ts) */}
+        <ol className="hv-perf__points" data-glyph-hover="#ffffff" data-glyph-follow="0.08">
           {PERF.points.map((p) => (
             <li className="hv-perf__point" key={p.code[1]}>
               {/* "01  /  CPU": its parts decode in (the decode would collapse the design's double spaces, so the
