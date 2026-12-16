@@ -175,7 +175,7 @@
 }
 .hv-feat__list { display: flex; flex-direction: column; }
 .hv-feat__tab {
-  position: relative; display: flex; align-items: center; gap: 1.2rem; width: 100%; height: 7.2rem; padding: 1.2rem;
+  position: relative; display: flex; align-items: center; gap: 1.2rem; width: 100%; height: 6.4rem; padding: 1.2rem;
   border: 0; border-bottom: 1px solid var(--line-soft); background: none; cursor: pointer; text-align: left;
   font: 500 calc(1.6rem * var(--ts, 1))/1.3 var(--f-sans); letter-spacing: calc(-0.032rem * var(--ts, 1)); color: rgba(255, 255, 255, 0.6);
   transition: color 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
@@ -253,7 +253,8 @@
 }
 /* the backdrop: a 9px grid of faint lines on near-black, fading to black at the bottom */
 .hv-feat__grid {
-  height: 51rem; border-top: 1px solid rgba(255, 255, 255, 0.1);
+  /* 44rem (Figma 51): a shorter section; the pictures drawn 3.7rem higher to stay centred (.hv-art__stage) */
+  height: 44rem; border-top: 1px solid rgba(255, 255, 255, 0.1);
   background:
     linear-gradient(to bottom, rgba(0, 0, 0, 0) 39.904%, #000),
     repeating-linear-gradient(to right, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 0.9rem),
@@ -265,7 +266,7 @@
    Sized in --u, one design px of the 1042px frame: the panel is a size container, so on desktop (the panel
    104.2rem wide) --u is 0.1rem, and below 900px the whole picture scales down with the panel */
 .hv-art { position: relative; overflow: hidden; container-type: inline-size; }
-.hv-art__stage { --u: calc(100cqw / 1042); position: absolute; inset: 0; font-family: var(--f-plex); }
+.hv-art__stage { --u: calc(100cqw / 1042); position: absolute; left: 0; top: calc(-37 * var(--u)); width: 100%; height: calc(510 * var(--u)); font-family: var(--f-plex); }
 .hv-art p { margin: 0; }
 .hv-art__status { display: flex; align-items: center; gap: calc(6 * var(--u)); font-weight: 500; font-size: calc(10 * var(--u)); letter-spacing: calc(0.6 * var(--u)); text-transform: uppercase; color: rgba(255, 255, 255, 0.9); white-space: nowrap; }
 .hv-art__status::before { content: ""; flex: none; width: calc(6 * var(--u)); height: calc(6 * var(--u)); background: var(--lime); }
@@ -396,7 +397,7 @@
      (icon, then the title and its line, the tag at the right) */
   .hv-feat__side .hv-feat__soon { flex: 1 1 auto; flex-direction: column; border-top: 0; }
   .hv-feat__side .hv-feat__soon-item {
-    flex: 1 1 0; height: auto; min-height: 7.2rem; flex-direction: row; align-items: center; justify-content: flex-start;
+    flex: 1 1 0; height: auto; min-height: 6.4rem; flex-direction: row; align-items: center; justify-content: flex-start;
     gap: 1.2rem; padding: 1.2rem;
   }
   .hv-feat__side .hv-feat__soon-item:not(:last-child) { border-right: 0; border-bottom: 1px solid var(--line-soft); }
