@@ -80,6 +80,56 @@ export function initFeatureTabs(scope: EffectScope): void {
   let current = Math.max(0, tabs.findIndex((t) => t.classList.contains("is-on")));
   let elapsed = 0, last = 0, raf = 0, inView = false;
 
+  // the open feature's illustration: its last two terminal lines type out, then its card rises in (CSS, on
+  // .is-typed). It plays when its feature opens with the section in view, or when the section comes into view
+  const arts = panels.map((p) =>
+    [...p.querySelectorAll<HTMLElement>("[data-type-line]")].map((line) => ({
+      line,
+      parts: [...line.querySelectorAll<HTMLElement>(":scope > span")].map((s) => ({ s, text: s.textContent ?? "" })),
+    })),
+  );
+  let typeTimer = 0, played = -1;
+  const armed = !scope.reduceMotion;
+  if (armed) root.classList.add("is-art-armed");
+  const fillArt = (k: number) => {
+    arts[k].forEach(({ line, parts }) => {
+      line.classList.remove("is-typing");
+      parts.forEach(({ s, text }) => (s.textContent = text));
+    });
+    panels[k].classList.add("is-typed");
+  };
+  const playArt = (k: number) => {
+    window.clearTimeout(typeTimer);
+    played = k;
+    panels.forEach((p, i) => i !== k && fillArt(i));
+    panels[k].classList.remove("is-typed");
+    arts[k].forEach(({ line, parts }) => {
+      line.classList.remove("is-typing");
+      parts.forEach(({ s }) => (s.textContent = ""));
+    });
+    // one character at a time, each line in 0.9s at most (a long table row doesn't hold the card back), with a
+    // short pause between the two lines; then the prompt and the card
+    const steps: Array<{ run: () => void; wait: number }> = [];
+    arts[k].forEach(({ line, parts }) => {
+      const len = parts.reduce((n, p) => n + p.text.length, 0);
+      const each = Math.min(30, Math.max(12, 900 / Math.max(1, len)));
+      steps.push({ run: () => line.classList.add("is-typing"), wait: 120 });
+      parts.forEach(({ s, text }) => {
+        for (let c = 1; c <= text.length; c++) steps.push({ run: () => (s.textContent = text.slice(0, c)), wait: each });
+      });
+      steps.push({ run: () => line.classList.remove("is-typing"), wait: 0 });
+    });
+    steps.push({ run: () => panels[k].classList.add("is-typed"), wait: 0 });
+    let at = 0;
+    const next = () => {
+      const step = steps[at++];
+      if (!step) return;
+      step.run();
+      typeTimer = window.setTimeout(next, step.wait);
+    };
+    // after the terminal has faded in
+    typeTimer = window.setTimeout(next, 450);
+  };
   const progress = (p: number) => tabs.forEach((t, i) => t.style.setProperty("--p", i === current ? p.toFixed(4) : "0"));
   // on phones the list is a row of chips that scrolls sideways: bring the open one into view (the row only,
   // never the page)
@@ -99,6 +149,10 @@ export function initFeatureTabs(scope: EffectScope): void {
       panels[i].hidden = !on;
     });
     progress(scope.reduceMotion ? 1 : 0);
+    if (armed) {
+      if (inView) playArt(k);
+      else played = -1;
+    }
     reveal(k);
     if (focus) tabs[k].focus();
   };
@@ -122,6 +176,9 @@ export function initFeatureTabs(scope: EffectScope): void {
     }
   };
   scope.add(() => {
+    window.clearTimeout(typeTimer);
+    panels.forEach((_, i) => fillArt(i));
+    root.classList.remove("is-art-armed");
     cancelAnimationFrame(raf);
     tabs.forEach((t) => t.style.removeProperty("--p"));
   });
@@ -138,6 +195,7 @@ export function initFeatureTabs(scope: EffectScope): void {
   if (typeof IntersectionObserver !== "undefined") {
     const io = new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;
+      if (armed && inView && played !== current) playArt(current);
       run();
     }, { threshold: 0.25 });
     io.observe(root);

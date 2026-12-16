@@ -207,10 +207,18 @@
   .hv-feat__panel:not([hidden]) .hv-feat__copy { animation: hv-feat-in 0.5s var(--ease-out); }
   /* its illustration: the terminal rises in, the card a beat after it */
   .hv-feat__panel:not([hidden]) .hv-term { animation: hv-feat-in 0.6s var(--ease-out) both; }
-  .hv-feat__panel:not([hidden]) .hv-card { animation: hv-card-in 0.6s var(--ease-out) 0.12s both; }
 }
 @keyframes hv-feat-in { from { opacity: 0; transform: translateY(0.8rem); } }
-@keyframes hv-card-in { from { opacity: 0; translate: 0 1.2rem; } }
+/* the illustration's typing (effects.ts: initFeatureTabs arms the list with .is-art-armed): the last two lines type
+   out with a lime caret at their end, then the prompt shows and the card rises in */
+.hv-term__line { min-height: calc(20 * var(--u)); }
+.is-art-armed .hv-card { transition: opacity 0.7s var(--ease-out), translate 0.7s var(--ease-out); }
+.is-art-armed .hv-feat__panel:not(.is-typed) .hv-card { opacity: 0; translate: 0 1.2rem; transition: none; }
+.is-art-armed .hv-feat__panel:not(.is-typed) .hv-term__line--end { visibility: hidden; }
+.hv-term__line.is-typing::after {
+  content: ""; display: inline-block; width: calc(8 * var(--u)); height: calc(16 * var(--u)); vertical-align: calc(-3 * var(--u));
+  background: var(--lime);
+}
 /* the backdrop: a 9px grid of faint lines on near-black, fading to black at the bottom */
 .hv-feat__grid {
   height: 51rem; border-top: 1px solid rgba(255, 255, 255, 0.1);

@@ -17,6 +17,9 @@ type Tone = "p" | "w" | "m" | "d";
 type Line = Array<[Tone, string]> | "" | "cursor" | "caret";
 
 function Terminal({ title, status, icon, top, lines }: { title: string; status: string; icon?: string; top: number; lines: Line[] }) {
+  // the last two lines of text type out as the feature opens (effects.ts: initFeatureTabs), the prompt after them
+  // shows once they're done
+  const typed = lines.flatMap((l, i) => (Array.isArray(l) ? [i] : [])).slice(-2);
   return (
     <div className="hv-term" style={{ top: u(top) }}>
       <div className="hv-term__head">
@@ -31,12 +34,12 @@ function Terminal({ title, status, icon, top, lines }: { title: string; status: 
           l === "" ? (
             <p key={i} className="hv-term__gap"></p>
           ) : l === "cursor" || l === "caret" ? (
-            <p key={i} className="hv-term__line">
+            <p key={i} className="hv-term__line hv-term__line--end">
               {l === "cursor" && <span className="p">$</span>}
               <span className="hv-term__cursor"></span>
             </p>
           ) : (
-            <p key={i} className="hv-term__line">
+            <p key={i} className="hv-term__line" data-type-line={typed.includes(i) ? "" : undefined}>
               {l.map(([tone, text], j) => (
                 <span key={j} className={tone}>
                   {text}
