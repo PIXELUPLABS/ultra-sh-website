@@ -345,9 +345,11 @@
 .hv-feat__notch { position: absolute; left: 0; bottom: -2px; z-index: 1; pointer-events: none; }
 .hv-feat__notch .notch { position: static; display: block; }
 .hv-feat__notch::before { content: ""; position: absolute; top: 0; bottom: 0; right: 100%; width: 100vw; background: var(--cream); }
-/* armed (effects.ts): out past the window's left edge until it comes into view */
-.hv-feat__notch.is-armed { transform: translateX(-100vw); transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
-.hv-feat__notch.is-armed.is-in { transform: none; }
+/* armed (effects.ts): out past the window's left edge until it comes into view. It comes in on an expo ease-out
+   (quick, then settling); it goes back out on the same curve mirrored (an ease-in: easing away, then quick), so
+   leaving reads as its arrival played backwards rather than a snap */
+.hv-feat__notch.is-armed { transform: translateX(-100vw); transition: transform 1.2s cubic-bezier(0.7, 0, 0.84, 0); }
+.hv-feat__notch.is-armed.is-in { transform: none; transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
 
 /* ---------- 04 compare (cream) ---------- */
 .hv-cmp { padding-bottom: 0; background: var(--cream); }
