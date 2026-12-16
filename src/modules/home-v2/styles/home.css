@@ -131,7 +131,9 @@
 /* desktop: each row runs the column's full width, its rule edge to edge; the name in a 21rem column, then the
    bar and its price an hour centred in the rest */
 @media (min-width: 901px) {
-  .hv-perf .prow { width: 100%; padding: 0 9.1rem; }
+  /* the rows share the column's height: when the points beside them run taller (their text at full size), the
+     rows grow evenly, so the last one still ends level with the last point */
+  .hv-perf .prow, .hv-perf .prow:last-child { flex: 1 1 auto; width: 100%; height: auto; min-height: 6.2rem; padding: 0 9.1rem; }
   .hv-perf .prow__name { width: 21rem; margin-right: 1.2rem; line-height: 1.3; }
   .hv-perf .prow__bar { width: 59.6rem; margin-left: auto; }
   .hv-perf .prow--ultra .prow__bar { width: 59.4rem; }
