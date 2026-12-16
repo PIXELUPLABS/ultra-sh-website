@@ -156,7 +156,8 @@
 @media (min-width: 901px) {
   .hv-feat__heading { white-space: nowrap; }
 }
-.hv-feat { padding-top: 2.4rem; padding-bottom: 8.4rem; }
+/* 4rem of black under the row before the cream corner (8.4rem tall) begins */
+.hv-feat { padding-top: 2.4rem; padding-bottom: 12.4rem; }
 .hv-feat__side { flex: none; width: 34.8rem; padding: 4.4rem 0; border-right: 1px solid var(--line-soft); }
 @media (min-width: 901px) {
   /* the tabs, then what's coming filling the rest of the column down to the row's bottom line */
