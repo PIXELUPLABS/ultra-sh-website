@@ -28,6 +28,8 @@ interface CtaSectionProps {
       grid running to the page's right edge (inner pages) */
   layout?: "home" | "wide";
   art?: CtaArtLayer[];
+  /** a page's own class on the section, for its adjustments */
+  className?: string;
 }
 
 const HOME_ART: CtaArtLayer[] = [
@@ -52,9 +54,10 @@ export function CtaSection({
   button = { label: "Choose your plan", href: "#pricing" },
   layout = "home",
   art = HOME_ART,
+  className,
 }: CtaSectionProps) {
   return (
-    <section className={cx("cta", layout === "wide" && "cta--wide")} id="get-started">
+    <section className={cx("cta", layout === "wide" && "cta--wide", className)} id="get-started">
       <div className="cta__grid">
         {/* static artwork: the fallback when the live field below can't run (no WebGL2) */}
         <div className="cta__bg" aria-hidden="true">

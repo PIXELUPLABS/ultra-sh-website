@@ -1,0 +1,94 @@
+/* The home page's copy, word for word from the Figma "LP V2" frame (3213:17521). */
+
+export const HERO = {
+  eyebrow: "Sandboxes for AI agents",
+  title: ["Give every agent", "the fastest computer."],
+  intro:
+    "The fastest, most affordable cloud computers your agents can spin up, pause, fork and throw away. Each one is an isolated microVM on servers we own, from $0.0151 an hour, billed per second.",
+  primary: { label: "Create a sandbox", href: "/pricing" },
+  secondary: { label: "Compare prices", href: "/#compare" },
+  status: ["Sandbox · running", "2 vCPU · 4 GB · 40 GB"],
+} as const;
+
+/** the six proof cards under the hero, two rows of three; `alt`: the design's slightly offset node icon */
+export const PROOFS = [
+  { title: "Fastest sandboxes", text: "Top single-core speed on a tier-1 network." },
+  { title: "Pause and resume", text: "Memory and running processes kept", alt: true },
+  { title: "$0.0151 an hour", text: "For 2 vCPU, 4 GB of memory, 40 GB of disk" },
+  { title: "Tier-1", text: "Our own servers and network around the world." },
+  { title: "35,000+", text: "Active customers. Hosting since 2011." },
+  { title: "24/7", text: "Real people on duty" },
+];
+
+export const PERF = {
+  eyebrow: "Performance",
+  title: "Fastest sandboxes",
+  dim: "for AI agents.",
+  text: "Agents spend their day installing packages, running tests and building code. Ultra.sh runs agent workloads on fast, owned hardware, making builds and tests faster at a lower cost.",
+  points: [
+    { code: "01  /  CPU", title: "Top single-core speed.", text: "Builds, tests and installs depend on single-core speed. Our CPUs make every step faster." },
+    { code: "02  /  Network", title: "Our own tier-1 network.", text: "Every location is tier-1 and runs on a network we own, so packages, models and data arrive fast." },
+    { code: "03  /  Hardware", title: "Servers we run ourselves.", text: "We don’t resell someone else’s cloud. We own and optimise our hardware across global locations." },
+  ],
+} as const;
+
+export const FEATURES = {
+  eyebrow: "Features",
+  title: "Everything an agent",
+  dim: "needs to do real work",
+  text: "Agents spend most of their time waiting: for a model, a review or the next task. On Ultra.sh an idle sandbox pauses with everything in memory, and costs only its disk until the agent needs it again.",
+  learnMore: { label: "Learn more", href: "/#hero" },
+  coming: "Coming",
+  /** the design opens on Pause and resume */
+  active: 1,
+} as const;
+
+/** the feature list (left) and the panel each one opens (right); copy beyond Pause and resume from the first home page */
+export const FEATURE_ITEMS = [
+  { icon: "isolation", label: "Isolation", title: "One microVM per sandbox.", text: "Every sandbox is a Firecracker microVM with its own kernel and file system. One agent’s work stays in its own machine." },
+  { icon: "pause", label: "Pause and resume", title: "Memory included.", text: "Pause mid-task with memory and running processes kept, and resume exactly where it left off. A paused sandbox costs only its disk." },
+  { icon: "dashboard", label: "Dashboard", title: "Watch it work.", text: "A web terminal, file browser, logs and usage graphs for every sandbox." },
+  { icon: "sdk", label: "SDK", title: "Keep the SDK you already use.", text: "Point your agents at Ultra.sh with two settings, the domain and your API key, and rebuild your templates once." },
+  { icon: "teams", label: "Teams and API keys", title: "Built for teams.", text: "Owner, Developer, Billing and Viewer roles. API keys you see once and revoke any time. Two-factor and passkeys." },
+  { icon: "support", label: "Support", title: "A person, not a bot.", text: "Open a ticket from the dashboard any time. Our team is on duty 24/7." },
+];
+
+export const COMING_SOON = [
+  { icon: "forking", title: "Forking", text: "To try several fixes at once." },
+  { icon: "snapshots", title: "Snapshots", text: "To start from a known state." },
+  { icon: "ci", title: "CI runners", text: "For builds that start warm." },
+];
+
+export const COMPARE = {
+  eyebrow: "Compare",
+  title: "The same sandbox,",
+  dim: "A tenth of the price",
+  text: "Every provider here lists a price for a sandbox with 2 vCPU and 4 GB of memory. Side by side, Ultra.sh costs about a tenth of the typical rate.",
+  includedLabel: "Included with every sandbox",
+  included: [
+    "CPU, memory and 40 GB of disk in one price per hour.",
+    "No setup fees and no scalability tax.",
+    "A thousand sandboxes cost the same per hour as one.",
+    "Billed per second. A paused sandbox costs only its disk.",
+  ],
+  columns: ["Provider", "Per hour", "Per month, 24/7", "Compared with Ultra.sh"],
+  checkedLabel: "How we checked",
+  checkedLead: "That is before pausing. A paused Ultra.sh sandbox stops compute billing and costs only its disk.",
+  checkedNote:
+    "Public list prices in USD for 2 vCPU and 4 GB of memory, checked on 23 November 2026 on each provider's pricing page. Plan fees, credits and taxes are excluded. Cloudflare and Vercel bill CPU only while it is busy and are shown at full CPU use. Blaxel prices by memory alone. Some providers sell memory in GiB; Ultra.sh sizes use 1 GB = 1,024 MB. Ultra.sh includes 40 GB of disk; disk is priced differently elsewhere. Monthly figures assume 730 hours.",
+  cta: { label: "Create a sandbox", href: "/pricing" },
+  card: { title: "Ultra.sh, per hour", spec: "2 vCPU · 4 GB", figure: "$0.0151", per: "/ hour", median: "Median of the other eight", medianValue: "$0.173 · 11×" },
+} as const;
+
+/** `bar`: the bar's length in px of its 416px track, as drawn */
+export const PRICE_ROWS = [
+  { name: "Ultra.sh", hourly: "$0.0151", monthly: "$11", bar: 18, times: "1×", ultra: true },
+  { name: "boat", hourly: "$0.018", monthly: "$13", bar: 22, times: "1.2×" },
+  { name: "E2B", hourly: "$0.166", monthly: "$121", bar: 199, times: "11×" },
+  { name: "Daytona", hourly: "$0.166", monthly: "$121", bar: 199, times: "11×" },
+  { name: "Blaxel", hourly: "$0.166", monthly: "$121", bar: 199, times: "11×" },
+  { name: "Cloudflare Containers", hourly: "$0.180", monthly: "$131", bar: 217, times: "12×" },
+  { name: "Modal", hourly: "$0.238", monthly: "$174", bar: 289, times: "16×" },
+  { name: "Runloop", hourly: "$0.317", monthly: "$231", bar: 380, times: "21×" },
+  { name: "Vercel Sandbox", hourly: "$0.341", monthly: "$249", bar: 416, times: "23×" },
+];

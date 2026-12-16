@@ -1,0 +1,30 @@
+import { AnnouncementBar } from "@/components/layout/announcement-bar";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteNav } from "@/components/layout/site-nav";
+import { CtaSection } from "@/components/sections/cta/cta-section";
+import { INNER_PAGE_CTA } from "@/components/sections/cta/inner-page-cta";
+import { SITE_FOOTER_COLUMNS, SITE_FOOTER_CTA, SITE_NAV_ACTIONS, SITE_NAV_LINKS } from "@/config/site";
+import { CompareSection } from "./components/compare-section";
+import { FeaturesSection } from "./components/features-section";
+import { HeroSection } from "./components/hero-section";
+import { PerformanceSection } from "./components/performance-section";
+import { HomeEffects } from "./home-effects";
+
+/** The home page, as drawn in the Figma "LP V2" frame (3213:17521). */
+export function HomePage() {
+  return (
+    <>
+      <AnnouncementBar />
+      <SiteNav links={SITE_NAV_LINKS} actions={SITE_NAV_ACTIONS} logoHref="#top" />
+      <main id="top" className="inner-page hv-page">
+        <HeroSection />
+        <PerformanceSection />
+        <FeaturesSection />
+        <CompareSection />
+        <CtaSection {...INNER_PAGE_CTA} button={{ label: "Connect a sandbox", href: "/pricing" }} className="hv-cta" />
+        <HomeEffects />
+      </main>
+      <SiteFooter cta={SITE_FOOTER_CTA} columns={SITE_FOOTER_COLUMNS} />
+    </>
+  );
+}

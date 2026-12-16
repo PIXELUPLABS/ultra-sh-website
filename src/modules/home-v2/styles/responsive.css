@@ -1,0 +1,129 @@
+/* the home page below 900px (Figma has the desktop frame only: derived by the rules in CLAUDE.md).
+   Heads stack (headline, then its text); the hero's pattern gets its own full-width row; the feature list
+   becomes a row of chips that scrolls sideways; grids step down; the price table fits a tablet and scrolls
+   sideways on phones, its provider column pinned */
+@media (max-width: 900px) {
+  /* ---- shared ---- */
+  .hv-section { padding-left: 1.6rem; padding-right: 1.6rem; }
+  .hv-head { flex-direction: column; height: auto; }
+  .hv-head__main, .hv-head--light .hv-head__main { gap: 3.2rem; padding: 3.2rem 1.2rem; }
+  .hv-head__side { width: auto; padding: 2.4rem 1.2rem; border-left: 0; border-top: 1px solid var(--line-soft); }
+  .hv-head--light .hv-head__side { border-top: 1px solid rgba(10, 10, 10, 0.12); }
+  .hv-head__text { max-width: 48rem; }
+  .hv-title { width: auto; }
+  .hv-row { flex-direction: column; }
+
+  /* ---- hero: headline, install and buttons, intro, then the pattern, the status and the proofs ---- */
+  .hv-hero { display: flex; flex-direction: column; padding: 0 1.6rem; }
+  .hv-hero__strip, .hv-hero__node { display: none; }
+  .hv-hero__top { flex-direction: column; height: auto; }
+  .hv-hero__start { gap: 3.2rem; }
+  .hv-hero__title { font-size: 3rem; letter-spacing: -0.1rem; white-space: normal; }
+  .hv-hero__actions { width: auto; max-width: 56rem; }
+  .hv-hero__btn { width: 27.6rem; }
+  .hv-hero__intro { align-self: stretch; max-width: 48rem; padding: 0 1.2rem 3.2rem; }
+  /* the pattern as its own row under the intro, across the screen, at its own proportions */
+  .hv-hero__pattern { order: 3; position: relative; left: auto; top: auto; width: calc(100% + 3.2rem); height: auto; margin: 0 -1.6rem; aspect-ratio: 598 / 257; }
+  .hv-hero__head { display: contents; }
+  .hv-hero__pattern { overflow: hidden; }
+  .hv-hero__fade--x { left: 0; top: 0; width: 100%; height: 100%; }
+  .hv-hero__head > .eyebrow { order: 0; margin: 4.8rem 1.2rem 0; }
+  .hv-hero__start { order: 1; padding: 2.4rem 1.2rem 3.2rem; }
+  .hv-hero__intro { order: 2; }
+  .hv-hero__low { flex-direction: column; height: auto; }
+  .hv-hero__status { width: auto; padding: 2.4rem 1.2rem; border-right: 0; border-bottom: 1px solid var(--line); }
+  .hv-proofs { width: auto; grid-template-rows: none; }
+  .hv-proof { min-height: 18rem; gap: 4rem; }
+  .hv-proof__title { font-size: 2rem; letter-spacing: -0.06rem; white-space: normal; }
+  /* a tab of the install box is a full tap target; the command scrolls sideways */
+  .hp-install__tab { height: 4.4rem; }
+  .hp-install__line { overflow-x: auto; scrollbar-width: none; }
+  .hp-install__line::-webkit-scrollbar { display: none; }
+
+  /* ---- performance: the three points side by side over the chart ---- */
+  .hv-perf { padding-top: 6rem; }
+  .hv-perf__points { width: auto; flex-direction: row; padding: 0; border-right: 0; border-bottom: 1px solid var(--line-soft); }
+  .hv-perf__point { min-width: 0; gap: 3.2rem; padding: 2.4rem 1.2rem; }
+  .hv-perf__point:not(:last-child) { border-bottom: 0; border-right: 1px solid var(--line-soft); }
+  .hv-perf__chart { padding: 2rem 1.2rem; }
+
+  /* ---- features: the list as a row of chips that scrolls sideways, above the open feature ---- */
+  .hv-feat { padding-top: 6rem; }
+  .hv-feat__side { width: auto; padding: 0; border-right: 0; border-bottom: 1px solid var(--line-soft); overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .hv-feat__side::-webkit-scrollbar { display: none; }
+  .hv-feat__list { flex-direction: row; width: max-content; }
+  .hv-feat__tab { width: auto; height: 6rem; padding: 0 1.6rem 0 1.2rem; border-bottom: 2px solid transparent; border-right: 1px solid var(--line-soft); white-space: nowrap; }
+  .hv-feat__tab.is-on { border-bottom-color: var(--lime); }
+  .hv-feat__main { padding: 0; }
+  .hv-feat__panel { flex-direction: column; align-items: stretch; height: auto; gap: 2.4rem; padding: 3.2rem 1.2rem; }
+  .hv-feat__btn { width: 100%; }
+  /* the backdrop is decoration only: a short band */
+  .hv-feat__grid { height: 16rem; }
+  .hv-feat__soon-item { height: auto; min-height: 17.8rem; gap: 3.2rem; }
+
+  /* ---- compare: the list of what's included, then the table (it fits: the provider column 30%) ---- */
+  .hv-cmp__side { width: auto; border-right: 0; border-bottom: 1px solid rgba(10, 10, 10, 0.12); }
+  .hv-cmp__side--pad { padding: 2.4rem 1.2rem; }
+  .hv-cmp__included { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hv-cmp__included li { height: auto; min-height: 8rem; padding: 1.6rem 1.2rem; border-bottom: 1px solid rgba(10, 10, 10, 0.08); }
+  .hv-cmp__included li:nth-child(odd) { border-right: 1px solid rgba(10, 10, 10, 0.08); }
+  .hv-cmp__included li:nth-last-child(-n + 2) { border-bottom: 0; }
+  .hv-cmp__col-name { width: 30%; }
+  .hv-cmp__col-hour { width: 12rem; }
+  .hv-cmp__col-month { width: 12rem; }
+  .hv-cmp__col-times { width: 7.2rem; }
+  .hv-cmp__table thead th { white-space: normal; vertical-align: middle; padding-right: 0.8rem; }
+  .hv-cmp__table tbody th { white-space: normal; padding-right: 0.8rem; }
+  .hv-cmp__table tbody th, .hv-cmp__table tbody td { font-size: 1.4rem; }
+  .hv-cmp__checked { flex-direction: column; align-items: stretch; height: auto; gap: 3.2rem; padding: 2.4rem 1.2rem 3.2rem; }
+  .hv-cmp__btn { width: 100%; }
+  .hv-cmp__card { width: auto; }
+  .hv-cmp__card-foot { gap: 1.6rem; }
+  .hv-cmp__card-foot span:first-child { white-space: normal; }
+
+  /* ---- closing CTA: 2.4rem down from the compare section, as on desktop ---- */
+  .hv-cta { padding-top: 2.4rem; }
+}
+
+/* phones */
+@media (max-width: 600px) {
+  .hv-hero__title { font-size: 2.4rem; letter-spacing: -0.08rem; }
+  .hv-hero__ctas { flex-direction: column; }
+  .hv-hero__btn { width: 100%; }
+  .hp-install__tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hp-install__tab { min-width: 0; justify-content: center; padding: 0 0.4rem; }
+  .hp-install__tab:not(.is-on) { padding-left: 0.4rem; padding-right: 1.8rem; }
+  .hp-install__tab:last-child { border-right: 0; }
+  .hp-install__line {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1.6rem), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 1.6rem), transparent);
+  }
+  /* proofs: two to a row (short cards; six stacked made a long strip) */
+  .hv-proofs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hv-proof:nth-child(n) { min-height: 16rem; border-right: 0; border-bottom: 1px solid var(--line); }
+  .hv-proof:nth-child(odd) { border-right: 1px solid var(--line); }
+  .hv-proof:nth-last-child(-n + 2) { border-bottom: 0; }
+  .hv-proof__title { font-size: 2rem; letter-spacing: -0.06rem; }
+
+  .hv-perf__points { flex-direction: column; }
+  .hv-perf__point { gap: 2.4rem; }
+  .hv-perf__point:not(:last-child) { border-right: 0; border-bottom: 1px solid var(--line-soft); }
+
+  .hv-feat__soon { flex-direction: column; padding: 0; }
+  .hv-feat__soon-item, .hv-feat__soon-item:first-child { flex: none; min-height: 0; padding: 2.4rem 1.2rem; }
+  .hv-feat__soon-item:not(:last-child) { border-right: 0; border-bottom: 1px solid var(--line-soft); }
+
+  .hv-cmp__included { grid-template-columns: minmax(0, 1fr); }
+  .hv-cmp__included li, .hv-cmp__included li:nth-child(odd) { min-height: 0; border-right: 0; border-bottom: 1px solid rgba(10, 10, 10, 0.08); }
+  .hv-cmp__included li:last-child { border-bottom: 0; }
+  /* the table keeps readable columns and scrolls sideways inside its frame, the provider column pinned */
+  .hv-cmp__scroll { overflow-x: auto; overscroll-behavior-x: contain; }
+  .hv-cmp__table { width: 68rem; }
+  .hv-cmp__col-name { width: 17rem; }
+  .hv-cmp__table thead th { white-space: nowrap; }
+  .hv-cmp__table tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--cream); }
+  .hv-cmp__table tbody tr.is-ultra > :first-child { background: var(--lime); }
+  .hv-cmp__card-value span:first-child { font-size: 3.2rem; letter-spacing: -0.1rem; }
+  .hv-cmp__card-foot span:first-child { font-size: 1.4rem; }
+  .hv-cmp__card-foot span:last-child { font-size: 1.4rem; }
+}

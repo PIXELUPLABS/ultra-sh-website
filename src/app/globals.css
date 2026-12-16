@@ -36,6 +36,7 @@
 @import "../modules/home/styles/sections/pricing.css";
 @import "../modules/home/styles/sections/why.css";
 @import "../styles/sections/cta.css";
+@import "../modules/home-v2/styles/home.css";
 
 /* contact sections, top to bottom */
 @import "../modules/contact/styles/sections/hero.css";
@@ -97,6 +98,7 @@
 @import "../modules/compare-e2b/styles/responsive/phone.css";
 @import "../modules/home/styles/responsive/tablet-and-phone.css";
 @import "../modules/home/styles/responsive/phone.css";
+@import "../modules/home-v2/styles/responsive.css";
 /* the first home page (/home-2), scoped to .home-classic */
 @import "../modules/home-classic/styles/sections/hero.css";
 @import "../modules/home-classic/styles/sections/gpu.css";

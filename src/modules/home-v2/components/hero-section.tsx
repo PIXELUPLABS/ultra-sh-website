@@ -1,0 +1,68 @@
+import { Eyebrow } from "@/components/ui/eyebrow";
+import { GlyphField } from "@/components/ui/glyph-field";
+import { ScrambleButton } from "@/components/ui/scramble-button";
+import { SplitHeading } from "@/components/ui/split-heading";
+import { img } from "@/lib/utils/asset";
+import { route } from "@/lib/utils/route";
+import { InstallBox } from "@/modules/home/components/hero/install-box";
+import { HERO, PROOFS } from "../data";
+
+/** 01 · Headline, install command and calls to action beside the intro; the sandbox's status and six proofs below (Figma 3213:17547). */
+export function HeroSection() {
+  return (
+    <section className="hv-hero" id="hero" aria-labelledby="hero-title">
+      <span className="hv-hero__strip" aria-hidden="true"></span>
+      <div className="hv-hero__top">
+        <div className="hv-hero__head">
+          {/* the glyph pattern under the buttons, fading out towards its top and its left */}
+          <div className="hv-hero__pattern" data-glyph-host="" aria-hidden="true">
+            <img src={img("home-v2/hero-pattern.webp")} alt="" width={598} height={257} fetchPriority="high" />
+            <GlyphField cell={1.1} cellTablet={1.6} cellPhone={1.6} color="#D0EF0E" hidden />
+            <span className="hv-hero__fade hv-hero__fade--y"></span>
+            <span className="hv-hero__fade hv-hero__fade--x"></span>
+          </div>
+          <Eyebrow label={HERO.eyebrow} bracket="lime" />
+          <div className="hv-hero__start">
+            <SplitHeading as="h1" id="hero-title" className="hv-hero__title">
+              {HERO.title[0]}
+              <br />
+              {HERO.title[1]}
+            </SplitHeading>
+            <div className="hv-hero__actions">
+              <InstallBox />
+              <div className="hv-hero__ctas">
+                <ScrambleButton variant="lime" href={route(HERO.primary.href)} label={HERO.primary.label} className="hv-hero__btn" />
+                <ScrambleButton variant="light" href={route(HERO.secondary.href)} label={HERO.secondary.label} className="hv-hero__btn hv-hero__btn--outline" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <p className="hv-hero__intro" data-reveal="">
+          {HERO.intro}
+        </p>
+        <span className="hv-hero__node" aria-hidden="true"></span>
+      </div>
+      <div className="hv-hero__low">
+        <div className="hv-hero__status">
+          <img src={img("home-v2/layers.svg")} alt="" width={35.46} height={38.56} />
+          <p className="hv-mono-status">
+            {HERO.status.map((l) => (
+              <span key={l}>{l}</span>
+            ))}
+          </p>
+        </div>
+        <ul className="hv-proofs">
+          {PROOFS.map((p) => (
+            <li className="hv-proof" key={p.title}>
+              <img className="hv-proof__icon" src={img(p.alt ? "home-v2/proof-node-alt.svg" : "home-v2/proof-node.svg")} alt="" width={25.32} height={25.32} />
+              <div className="hv-proof__copy">
+                <p className="hv-proof__title">{p.title}</p>
+                <p className="hv-proof__text">{p.text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}

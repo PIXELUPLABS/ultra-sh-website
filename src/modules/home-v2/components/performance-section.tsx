@@ -1,0 +1,41 @@
+import { BenchmarkRow } from "@/components/sections/benchmark-row";
+import { Eyebrow } from "@/components/ui/eyebrow";
+import { SplitHeading } from "@/components/ui/split-heading";
+import { PERF_ROWS } from "@/modules/home/data/performance";
+import { PERF } from "../data";
+import { SectionHead } from "./section-head";
+
+/** 02 · Performance: three points beside the single-core benchmark, its bars rolling out as it scrolls in (Figma 3213:17626). */
+export function PerformanceSection() {
+  return (
+    <section className="hv-section hv-perf" id="performance" aria-labelledby="perf-title" data-perf="">
+      <SectionHead
+        eyebrow={<Eyebrow label={PERF.eyebrow} bracket="lime" />}
+        title={
+          <SplitHeading id="perf-title" className="split-display hv-title" indent>
+            {PERF.title} <span className="split-dim">{PERF.dim}</span>
+          </SplitHeading>
+        }
+        text={PERF.text}
+      />
+      <div className="hv-row">
+        <ol className="hv-perf__points">
+          {PERF.points.map((p) => (
+            <li className="hv-perf__point" key={p.code}>
+              <p className="hv-perf__code">{p.code}</p>
+              <div className="hv-perf__copy">
+                <h3 className="hv-perf__title">{p.title}</h3>
+                <p className="hv-perf__text">{p.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <ol className="hv-perf__chart" aria-label="CPU benchmark, single-core speed: providers ranked" data-perf-chart="">
+          {PERF_ROWS.map((row) => (
+            <BenchmarkRow key={row.name} {...row} />
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
