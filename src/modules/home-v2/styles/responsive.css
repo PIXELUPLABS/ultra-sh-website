@@ -51,10 +51,14 @@
 
   /* ---- features: the list as a row of chips that scrolls sideways, above the open feature ---- */
   .hv-feat { padding-top: 6rem; }
-  .hv-feat__side { width: auto; padding: 0; border-right: 0; border-bottom: 1px solid var(--line-soft); overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
-  .hv-feat__side::-webkit-scrollbar { display: none; }
-  .hv-feat__list { flex-direction: row; width: max-content; }
-  .hv-feat__tab { width: auto; height: 6rem; padding: 0 1.6rem 0 1.2rem; border-bottom: 2px solid transparent; border-right: 1px solid var(--line-soft); white-space: nowrap; }
+  /* the column dissolves (its list and what's coming become rows of the section): the list above the open
+     feature, what's coming under it */
+  .hv-feat__side { display: contents; }
+  .hv-feat__list { order: 0; flex-direction: row; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; border-bottom: 1px solid var(--line-soft); }
+  .hv-feat__list::-webkit-scrollbar { display: none; }
+  .hv-feat__main { order: 1; }
+  .hv-feat__soon { order: 2; }
+  .hv-feat__tab { flex: none; width: auto; height: 6rem; padding: 0 1.6rem 0 1.2rem; border-bottom: 2px solid transparent; border-right: 1px solid var(--line-soft); white-space: nowrap; }
   .hv-feat__tab::after { bottom: -2px; height: 2px; }
   .hv-feat__main { padding: 0; }
   .hv-feat__panel-head { flex-direction: column; align-items: stretch; height: auto; gap: 2.4rem; padding: 3.2rem 1.2rem; }

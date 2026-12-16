@@ -55,6 +55,22 @@ export function FeaturesSection() {
               </button>
             ))}
           </div>
+          {/* what's coming, under the list: on desktop the three share the column's remaining height; below 900px
+              they move under the open feature (styles/responsive.css) */}
+          <ul className="hv-feat__soon">
+            {COMING_SOON.map((c) => (
+              <li className="hv-feat__soon-item" key={c.title}>
+                <div className="hv-feat__soon-top">
+                  <img src={img(`home-v2/feat-${c.icon}.svg`)} alt="" width={28} height={31} />
+                  <span className="hv-feat__tag">{FEATURES.coming}</span>
+                </div>
+                <div className="hv-feat__soon-copy">
+                  <p className="hv-feat__soon-title">{c.title}</p>
+                  <p className="hv-feat__soon-text">{c.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
         <div className="hv-feat__main">
           <div className="hv-feat__panels">
@@ -82,20 +98,6 @@ export function FeaturesSection() {
               </div>
             ))}
           </div>
-          <ul className="hv-feat__soon">
-            {COMING_SOON.map((c) => (
-              <li className="hv-feat__soon-item" key={c.title}>
-                <div className="hv-feat__soon-top">
-                  <img src={img(`home-v2/feat-${c.icon}.svg`)} alt="" width={28} height={31} />
-                  <span className="hv-feat__tag">{FEATURES.coming}</span>
-                </div>
-                <div className="hv-feat__soon-copy">
-                  <p className="hv-feat__soon-title">{c.title}</p>
-                  <p className="hv-feat__soon-text">{c.text}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
       {/* the cream corner of the section below, with its band out to the window's left edge: it slides in from
