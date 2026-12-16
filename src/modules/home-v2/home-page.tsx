@@ -17,7 +17,9 @@ export function HomePage() {
     <>
       <AnnouncementBar />
       <SiteNav links={SITE_NAV_LINKS} actions={SITE_NAV_ACTIONS} logoHref="#top" />
-      <main id="top" className="inner-page hv-page">
+      {/* no paragraph fills in on scroll on this page (lib/effects/text-reveals.ts skips [data-no-fill]); the
+          headlines still rise and the labels still decode */}
+      <main id="top" className="inner-page hv-page" data-no-fill="">
         <HeroSection />
         <PerformanceSection />
         <FeaturesSection />
