@@ -90,7 +90,9 @@ export function initFeatureTabs(scope: EffectScope): void {
   );
   let typeTimer = 0, played = -1;
   const armed = !scope.reduceMotion;
-  if (armed) root.classList.add("is-art-armed");
+  // the chart hides its bars only under its own class, set here, so a page holding older script never shows a
+  // chart that waits for a grow that never comes
+  if (armed) root.classList.add("is-art-armed", "is-chart-armed");
   // each card's pointer and the highlight it clicks
   const pointers = panels.map((p) => ({
     el: p.querySelector<HTMLElement>(".hv-pointer"),
@@ -280,7 +282,7 @@ export function initFeatureTabs(scope: EffectScope): void {
   scope.add(() => {
     window.clearTimeout(typeTimer);
     panels.forEach((_, i) => fillArt(i));
-    root.classList.remove("is-art-armed");
+    root.classList.remove("is-art-armed", "is-chart-armed");
     cancelAnimationFrame(raf);
     tabs.forEach((t) => t.style.removeProperty("--p"));
   });
