@@ -117,9 +117,9 @@
   flex: none; width: 34.8rem; display: grid; grid-template-rows: repeat(3, 1fr); padding: 3.2rem 0; list-style: none;
   border-right: 1px solid var(--line-soft);
 }
-/* as drawn: the label at the top, then 5rem, then the title and its text; the three boxes share the column
-   equally, so their titles line up when a text runs to another line */
-.hv-perf__point { flex: 1 1 0; display: flex; flex-direction: column; justify-content: flex-start; gap: 5rem; padding: 1.2rem; }
+/* as drawn (Figma 3213:19092): each point 32.8rem wide, centred in the column (its rule stopping short of the
+   column's edges), its label, title and text together 1.2rem apart and centred in its third of the column */
+.hv-perf__point { justify-self: center; width: 32.8rem; display: flex; flex-direction: column; justify-content: center; gap: 1.2rem; padding: 1.2rem; }
 .hv-perf__point:not(:last-child) { border-bottom: 1px solid var(--line-soft); }
 .hv-perf__code { display: flex; gap: 2ch; font: 400 calc(1.2rem * var(--ts, 1))/normal var(--f-mono); text-transform: uppercase; white-space: pre; color: rgba(255, 255, 255, 0.45); }
 .hv-perf__copy { display: flex; flex-direction: column; gap: 1.2rem; }

@@ -46,7 +46,7 @@
   .hv-perf { padding-top: 6rem; }
   .hv-head--tall { min-height: 0; }
   .hv-perf__points { width: auto; grid-template-rows: none; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0; border-right: 0; border-bottom: 1px solid var(--line-soft); }
-  .hv-perf__point { min-width: 0; gap: 3.2rem; padding: 2.4rem 1.2rem; }
+  .hv-perf__point { justify-self: stretch; width: auto; min-width: 0; justify-content: flex-start; gap: 1.2rem; padding: 2.4rem 1.2rem; }
   .hv-perf__point:not(:last-child) { border-bottom: 0; border-right: 1px solid var(--line-soft); }
   .hv-perf__chart { padding: 2rem 1.2rem; }
 
@@ -111,7 +111,7 @@
   .hv-proof__title { font-size: 2rem; letter-spacing: -0.06rem; }
 
   .hv-perf__points { grid-template-columns: minmax(0, 1fr); }
-  .hv-perf__point { gap: 2.4rem; }
+  .hv-perf__point { gap: 1.2rem; }
   .hv-perf__point:not(:last-child) { border-right: 0; border-bottom: 1px solid var(--line-soft); }
 
   .hv-feat__soon { flex-direction: column; padding: 0; }
