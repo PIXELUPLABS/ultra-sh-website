@@ -42,13 +42,15 @@ export function FeaturesSection() {
                 tabIndex={i === FEATURES.active ? 0 : -1}
                 className={cx("hv-feat__tab", i === FEATURES.active && "is-on")}
                 data-feature-tab=""
+                data-scramble-hover=""
               >
                 {/* the icon in grey, and in lime while its feature is open */}
                 <span className="hv-feat__icon">
                   <img src={img(`home-v2/feat-${f.icon}.svg`)} alt="" width={28} height={31} />
                   <img src={img(`home-v2/feat-${f.icon}-on.svg`)} alt="" width={28} height={31} />
                 </span>
-                <span>{f.label}</span>
+                {/* the label morphs on hover, as the nav's links do (lib/motion/scramble.ts) */}
+                <span data-scramble-hover-text="">{f.label}</span>
               </button>
             ))}
           </div>
