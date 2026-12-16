@@ -2,6 +2,7 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 import { ScrambleButton } from "@/components/ui/scramble-button";
 import { SplitHeading } from "@/components/ui/split-heading";
 import { cssVars } from "@/lib/utils/css-vars";
+import { img } from "@/lib/utils/asset";
 import { cx } from "@/lib/utils/cx";
 import { route } from "@/lib/utils/route";
 import { COMPARE, PRICE_ROWS } from "../data";
@@ -57,7 +58,12 @@ export function CompareSection() {
               <tbody>
                 {PRICE_ROWS.map((r, i) => (
                   <tr key={r.name} className={cx(r.ultra && "is-ultra")}>
-                    <th scope="row">{r.name}</th>
+                    <th scope="row">
+                      <span className="hv-cmp__provider">
+                        <img src={img(r.logo)} alt="" width={20} height={20} loading="lazy" />
+                        {r.name}
+                      </span>
+                    </th>
                     <td>{r.hourly}</td>
                     <td>{r.monthly}</td>
                     <td className="hv-cmp__bar-cell">

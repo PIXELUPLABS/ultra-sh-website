@@ -101,17 +101,18 @@ export const COMPARE = {
   card: { title: "Ultra.sh, per hour", spec: "2 vCPU · 4 GB", figure: "$0.0151", per: "/ hour", median: "Median of the other eight", medianValue: "$0.173 · 11×" },
 } as const;
 
-/** `bar`: the bar's length in px of its 416px track, as drawn */
+/** `logo`: the provider's mark (public/assets/img, monochrome, as on the first home page); `bar`: the bar's length in px
+    of its 416px track, as drawn */
 export const PRICE_ROWS = [
-  { name: "Ultra.sh", hourly: "$0.0151", monthly: "$11", bar: 18, times: "1×", ultra: true },
-  { name: "boat", hourly: "$0.018", monthly: "$13", bar: 22, times: "1.2×" },
-  { name: "E2B", hourly: "$0.166", monthly: "$121", bar: 199, times: "11×" },
-  { name: "Daytona", hourly: "$0.166", monthly: "$121", bar: 199, times: "11×" },
-  { name: "Blaxel", hourly: "$0.166", monthly: "$121", bar: 199, times: "11×" },
-  { name: "Cloudflare Containers", hourly: "$0.180", monthly: "$131", bar: 217, times: "12×" },
-  { name: "Modal", hourly: "$0.238", monthly: "$174", bar: 289, times: "16×" },
-  { name: "Runloop", hourly: "$0.317", monthly: "$231", bar: 380, times: "21×" },
-  { name: "Vercel Sandbox", hourly: "$0.341", monthly: "$249", bar: 416, times: "23×" },
+  { name: "Ultra.sh", logo: "logo-mark.svg", hourly: "$0.0151", monthly: "$11", bar: 18, times: "1×", ultra: true },
+  { name: "boat", logo: "home/providers/boat.png", hourly: "$0.018", monthly: "$13", bar: 22, times: "1.2×" },
+  { name: "E2B", logo: "home/providers/e2b.png", hourly: "$0.166", monthly: "$121", bar: 199, times: "11×" },
+  { name: "Daytona", logo: "home/providers/daytona.png", hourly: "$0.166", monthly: "$121", bar: 199, times: "11×" },
+  { name: "Blaxel", logo: "home/providers/blaxel.png", hourly: "$0.166", monthly: "$121", bar: 199, times: "11×" },
+  { name: "Cloudflare Containers", logo: "home/providers/cloudflare.png", hourly: "$0.180", monthly: "$131", bar: 217, times: "12×" },
+  { name: "Modal", logo: "home/providers/modal.png", hourly: "$0.238", monthly: "$174", bar: 289, times: "16×" },
+  { name: "Runloop", logo: "home/providers/runloop.png", hourly: "$0.317", monthly: "$231", bar: 380, times: "21×" },
+  { name: "Vercel Sandbox", logo: "home/providers/vercel.png", hourly: "$0.341", monthly: "$249", bar: 416, times: "23×" },
 ];
 
 /** the footer's button and its two link columns (Figma 3213:19520) */

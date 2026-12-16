@@ -384,6 +384,11 @@
 .hv-cmp__table tbody th { font: 400 calc(1.6rem * var(--ts, 1))/normal var(--f-sans); color: rgba(10, 10, 10, 0.85); }
 .hv-cmp__table tbody td { font: 400 calc(1.6rem * var(--ts, 1))/normal var(--f-mono); color: #0a0a0a; }
 .hv-cmp__table tbody td:last-child { font-size: calc(1.4rem * var(--ts, 1)); color: rgba(10, 10, 10, 0.6); }
+/* each provider's mark before its name, in the table's dark grey (monochrome, so no brand colour competes with
+   the lime Ultra.sh row), as on the first home page */
+.hv-cmp__provider { display: inline-flex; align-items: center; gap: 1rem; vertical-align: middle; }
+.hv-cmp__provider img { flex: none; width: 2rem; height: 2rem; object-fit: contain; opacity: 0.8; }
+.is-ultra .hv-cmp__provider img { opacity: 1; }
 .hv-cmp__table tbody tr.is-ultra { background: var(--lime); }
 .hv-cmp__table tbody tr.is-ultra > * { color: #141414; }
 .hv-cmp__table tbody tr.is-ultra th, .hv-cmp__table tbody tr.is-ultra td:nth-child(2) { font-weight: 500; }
