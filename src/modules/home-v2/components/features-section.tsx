@@ -6,6 +6,7 @@ import { img } from "@/lib/utils/asset";
 import { cx } from "@/lib/utils/cx";
 import { route } from "@/lib/utils/route";
 import { COMING_SOON, FEATURE_ITEMS, FEATURES } from "../data";
+import { FEATURE_ART } from "./feature-art";
 import { SectionHead } from "./section-head";
 
 /**
@@ -16,6 +17,7 @@ export function FeaturesSection() {
   return (
     <section className="hv-section hv-feat" id="features" aria-labelledby="feat-title">
       <SectionHead
+        className="hv-head--tall"
         eyebrow={<Eyebrow label={FEATURES.eyebrow} bracket="lime" />}
         title={
           <SplitHeading id="feat-title" className="split-display hv-title" indent>
@@ -61,15 +63,20 @@ export function FeaturesSection() {
                 hidden={i !== FEATURES.active}
                 data-feature-panel=""
               >
-                <div className="hv-feat__copy">
-                  <h3 className="hv-feat__title">{f.title}</h3>
-                  <p className="hv-feat__text">{f.text}</p>
+                <div className="hv-feat__panel-head">
+                  <div className="hv-feat__copy">
+                    <h3 className="hv-feat__title">{f.title}</h3>
+                    <p className="hv-feat__text">{f.text}</p>
+                  </div>
+                  <ScrambleButton variant="light" href={route(FEATURES.learnMore.href)} label={FEATURES.learnMore.label} srContext={`about ${f.label}`} className="hv-feat__btn" />
                 </div>
-                <ScrambleButton variant="light" href={route(FEATURES.learnMore.href)} label={FEATURES.learnMore.label} srContext={`about ${f.label}`} className="hv-feat__btn" />
+                {/* the feature's illustration on the grid (components/feature-art.tsx) */}
+                <div className="hv-feat__grid hv-art" aria-hidden="true">
+                  <div className="hv-art__stage">{FEATURE_ART[f.icon]?.()}</div>
+                </div>
               </div>
             ))}
           </div>
-          <div className="hv-feat__grid" aria-hidden="true"></div>
           <ul className="hv-feat__soon">
             {COMING_SOON.map((c) => (
               <li className="hv-feat__soon-item" key={c.title}>

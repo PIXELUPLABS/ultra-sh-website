@@ -44,7 +44,7 @@
 
   /* ---- performance: the three points side by side over the chart ---- */
   .hv-perf { padding-top: 6rem; }
-  .hv-head--perf { min-height: 0; }
+  .hv-head--tall { min-height: 0; }
   .hv-perf__points { width: auto; grid-template-rows: none; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0; border-right: 0; border-bottom: 1px solid var(--line-soft); }
   .hv-perf__point { min-width: 0; gap: 3.2rem; padding: 2.4rem 1.2rem; }
   .hv-perf__point:not(:last-child) { border-bottom: 0; border-right: 1px solid var(--line-soft); }
@@ -58,10 +58,12 @@
   .hv-feat__tab { width: auto; height: 6rem; padding: 0 1.6rem 0 1.2rem; border-bottom: 2px solid transparent; border-right: 1px solid var(--line-soft); white-space: nowrap; }
   .hv-feat__tab::after { bottom: -2px; height: 2px; }
   .hv-feat__main { padding: 0; }
-  .hv-feat__panel { flex-direction: column; align-items: stretch; height: auto; gap: 2.4rem; padding: 3.2rem 1.2rem; }
+  .hv-feat__panel-head { flex-direction: column; align-items: stretch; height: auto; gap: 2.4rem; padding: 3.2rem 1.2rem; }
   .hv-feat__btn { width: 100%; }
-  /* the backdrop is decoration only: a short band */
-  .hv-feat__grid { height: 16rem; }
+  /* the illustration as its own full-width row, cropped to its terminal and card (the empty grid around them
+     trimmed): the 1042 × 510 picture drawn so its middle 900 × 420 fills the panel */
+  .hv-feat__grid { height: auto; aspect-ratio: 900 / 420; }
+  .hv-art__stage { --u: calc(100cqw / 900); inset: auto; left: calc(-96 * var(--u)); top: calc(-45 * var(--u)); width: calc(1042 * var(--u)); height: calc(510 * var(--u)); }
   .hv-feat__soon-item { height: auto; min-height: 17.8rem; gap: 3.2rem; padding-bottom: 2.4rem; }
 
   /* ---- compare: the list of what's included, then the table (it fits: the provider column 30%) ---- */

@@ -55,7 +55,7 @@ export const FEATURES = {
   eyebrow: "Features",
   title: "Everything an agent",
   dim: "needs to do real work",
-  text: "Agents spend most of their time waiting: for a model, a review or the next task. On Ultra.sh an idle sandbox pauses with everything in memory, and costs only its disk until the agent needs it again.",
+  text: "Agents spend much of their time waiting. Ultra.sh pauses idle sandboxes with memory intact, charging only for disk until work resumes.",
   learnMore: { label: "Learn more", href: "/#hero" },
   coming: "Coming",
   /** the design opens on Pause and resume */
