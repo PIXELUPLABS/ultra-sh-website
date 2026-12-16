@@ -49,8 +49,11 @@ export function FeaturesSection() {
                   <img src={img(`home-v2/feat-${f.icon}.svg`)} alt="" width={28} height={31} />
                   <img src={img(`home-v2/feat-${f.icon}-on.svg`)} alt="" width={28} height={31} />
                 </span>
-                {/* the label morphs on hover, as the nav's links do (lib/motion/scramble.ts) */}
-                <span data-scramble-hover-text="">{f.label}</span>
+                {/* the label morphs on hover, as the nav's links do (lib/motion/scramble.ts), through letters in its
+                    own case so it keeps its size ("SDK" in capitals, the rest in lowercase) */}
+                <span data-scramble-hover-text="" data-scramble-chars={/[a-z]/.test(f.label) ? "ultrash" : "ULTRASH"}>
+                  {f.label}
+                </span>
               </button>
             ))}
           </div>

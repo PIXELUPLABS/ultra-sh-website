@@ -37,11 +37,12 @@ export function scrambleIn(scope: EffectScope, el: HTMLElement, delay = 0, durat
   });
 }
 
-/** Re-scramble a label to the same text (hover / focus): `delay` per label in the group. */
-export function scrambleOnce(el: HTMLElement, text: string, delay = 0): void {
+/** Re-scramble a label to the same text (hover / focus): `delay` per label in the group; `chars` the letters it
+    cycles through (default the brand's capitals). */
+export function scrambleOnce(el: HTMLElement, text: string, delay = 0, chars = SCRAMBLE_CHARS): void {
   gsap.killTweensOf(el);
   gsap.to(el, {
-    scrambleText: { chars: SCRAMBLE_CHARS, text, speed: HOVER.speed },
+    scrambleText: { chars, text, speed: HOVER.speed },
     duration: HOVER.duration,
     delay,
     ease: "none",
@@ -62,7 +63,9 @@ export function initHoverScramble(scope: EffectScope): void {
       if (!targets.length) return;
       targets.forEach(originalText);
       targets.forEach((t) => restoreLater(scope, t));
-      const run = scope.safe(() => targets.forEach((t, i) => scrambleOnce(t, originalText(t), i * 0.1)));
+      // a label may name its own letters (data-scramble-chars), e.g. lowercase ones for a mixed-case label, so it
+      // doesn't swell into capitals while it morphs
+      const run = scope.safe(() => targets.forEach((t, i) => scrambleOnce(t, originalText(t), i * 0.1, t.dataset.scrambleChars)));
       scope.on(host, "mouseenter", run);
       scope.on(host, "focus", run);
     });
