@@ -99,7 +99,7 @@ export const COMPARE = {
   checkedNote:
     "USD list prices for 2 vCPU and 4 GB memory, checked on 23 November 2026. Excludes fees, credits and taxes. CPU billing assumes full usage; Blaxel charges by memory. Sizes are normalised (1 GB = 1,024 MB). Ultra.sh includes 40 GB disk. Monthly costs assume 730 hours.",
   cta: { label: "Create a sandbox", href: "/pricing" },
-  card: { title: "Ultra.sh, per hour", spec: "2 vCPU · 4 GB", figure: "$0.0151", per: "/ hour", median: "Median of the other eight", medianValue: "$0.173 · 11×" },
+  card: { title: "Ultra.sh, per hour", spec: "2 vCPU · 4 GB", figure: "$0.0151", per: "/ hour", median: "Median of the other seven", medianValue: "$0.166 · 11×" },
 } as const;
 
 /** `logo`: the provider's mark (public/assets/img, monochrome, as on the first home page); `bar`: the bar's length in px
@@ -112,7 +112,6 @@ export const PRICE_ROWS = [
   { name: "Blaxel", logo: "home/providers/blaxel.png", hourly: "$0.166", monthly: "$121", bar: 199, times: "11×" },
   { name: "Cloudflare", logo: "home/providers/cloudflare.png", hourly: "$0.180", monthly: "$131", bar: 217, times: "12×" },
   { name: "Modal", logo: "home/providers/modal.png", hourly: "$0.238", monthly: "$174", bar: 289, times: "16×" },
-  { name: "Runloop", logo: "home/providers/runloop.png", hourly: "$0.317", monthly: "$231", bar: 380, times: "21×" },
   { name: "Vercel Sandbox", logo: "home/providers/vercel.png", hourly: "$0.341", monthly: "$249", bar: 416, times: "23×" },
 ];
 
