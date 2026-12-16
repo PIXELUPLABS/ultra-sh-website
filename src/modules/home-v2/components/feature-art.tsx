@@ -53,10 +53,11 @@ function Terminal({ title, status, icon, top, lines }: { title: string; status: 
   );
 }
 
-/** a product card: its centre `top` (design px from the panel's middle), as drawn */
-function Card({ label, status, left, top, className, style, children }: { label: string; status: string; left: number; top: number; className?: string; style?: CSSProperties; children: ReactNode }) {
+/** a product card: its centre `top` (design px from the panel's middle), as drawn; its right edge on the terminal's
+    (and the panel's button's, above), 48 design px in from the panel's right */
+function Card({ label, status, top, className, style, children }: { label: string; status: string; top: number; className?: string; style?: CSSProperties; children: ReactNode }) {
   return (
-    <div className={cx("hv-card", className)} style={{ left: u(left), top: `calc(50% + ${u(top)})`, ...style }}>
+    <div className={cx("hv-card", className)} style={{ right: u(48), top: `calc(50% + ${u(top)})`, ...style }}>
       <div className="hv-card__head">
         <p>{label}</p>
         <p className="hv-art__status">{status}</p>
@@ -100,7 +101,7 @@ function Isolation() {
           "cursor",
         ]}
       />
-      <Card label="Sandboxes" status="Isolated" left={574} top={46}>
+      <Card label="Sandboxes" status="Isolated" top={46}>
         <div className="hv-card__vms">
           {["agent-a", "agent-b"].map((n, i) => (
             <div key={n} className={cx("hv-card__vm", i === 1 && "is-on")} data-art-target={i === 1 ? "" : undefined}>
@@ -141,7 +142,7 @@ function PauseResume() {
           "cursor",
         ]}
       />
-      <Card label="Lifecycle · agent-a" status="Paused" left={580} top={53.82}>
+      <Card label="Lifecycle · agent-a" status="Paused" top={53.82}>
         <div className="hv-card__steps">
           <div>
             <p className="hv-card__step">Run</p>
@@ -195,7 +196,7 @@ function Dashboard() {
         ]}
       />
       {/* drawn at 86.6% of a 400px card in the design */}
-      <Card label="Overview" status="Live" left={622} top={-23} className="hv-card--dash">
+      <Card label="Overview" status="Live" top={-23} className="hv-card--dash">
         <div className="hv-card__stats">
           {[
             ["3", "Running"],
@@ -257,7 +258,7 @@ function Sdk() {
           "caret",
         ]}
       />
-      <Card label="Run log · box" status="Running" left={580} top={36.5}>
+      <Card label="Run log · box" status="Running" top={36.5}>
         <div className="hv-card__log">
           {[
             ["01", "create()", "ready", true, true],
@@ -301,7 +302,7 @@ function Teams() {
           "cursor",
         ]}
       />
-      <Card label="API keys" status="acme" left={574} top={51.5}>
+      <Card label="API keys" status="acme" top={51.5}>
         <p className="hv-card__key">
           <span>ultra_sk_••••••••4f2a</span>
           <span className="hv-card__tag is-on" data-art-target="">
@@ -347,7 +348,7 @@ function Support() {
           "cursor",
         ]}
       />
-      <Card label="Support · ticket open" status="24/7" left={580.84} top={47}>
+      <Card label="Support · ticket open" status="24/7" top={47}>
         <div className="hv-card__chat">
           <span className="hv-card__avatar is-lime is-big">A</span>
           <div className="hv-card__chat-body">

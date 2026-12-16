@@ -64,9 +64,9 @@
   .hv-feat__panel-head { flex-direction: column; align-items: stretch; height: auto; gap: 2.4rem; padding: 3.2rem 1.2rem; }
   .hv-feat__btn { width: 100%; }
   /* the illustration as its own full-width row, cropped to its terminal and card (the empty grid around them
-     trimmed): the 1042 × 510 picture drawn so its middle 900 × 420 fills the panel */
-  .hv-feat__grid { height: auto; aspect-ratio: 900 / 420; }
-  .hv-art__stage { --u: calc(100cqw / 900); inset: auto; left: calc(-96 * var(--u)); top: calc(-45 * var(--u)); width: calc(1042 * var(--u)); height: calc(510 * var(--u)); }
+     trimmed): the 1042 × 510 picture drawn so its middle 950 × 420 (the terminal, 52–994) fills the panel */
+  .hv-feat__grid { height: auto; aspect-ratio: 950 / 420; }
+  .hv-art__stage { --u: calc((100cqw - 2.4rem) / 942); inset: auto; left: calc(1.2rem - 52 * var(--u)); top: calc(-45 * var(--u)); width: calc(1042 * var(--u)); height: calc(510 * var(--u)); }
   .hv-feat__soon-item { height: auto; min-height: 17.8rem; gap: 3.2rem; padding-bottom: 2.4rem; }
 
   /* ---- compare: the list of what's included, then the table (it fits: the provider column 30%) ---- */
