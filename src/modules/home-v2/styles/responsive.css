@@ -44,10 +44,7 @@
 
   /* ---- performance: the three points side by side over the chart ---- */
   .hv-perf { padding-top: 6rem; }
-  .hv-perf__head { gap: 3.2rem; min-height: 0; padding: 3.2rem 1.2rem; }
-  .hv-perf__head-row { flex-direction: column; gap: 3.2rem; }
-  .hv-perf__heading { width: auto; }
-  .hv-perf__intro { width: auto; max-width: 48rem; }
+  .hv-head--perf { min-height: 0; }
   .hv-perf__points { width: auto; grid-template-rows: none; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0; border-right: 0; border-bottom: 1px solid var(--line-soft); }
   .hv-perf__point { min-width: 0; gap: 3.2rem; padding: 2.4rem 1.2rem; }
   .hv-perf__point:not(:last-child) { border-bottom: 0; border-right: 1px solid var(--line-soft); }

@@ -2,25 +2,25 @@ import { BenchmarkRow } from "@/components/sections/benchmark-row";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { SplitHeading } from "@/components/ui/split-heading";
 import { PERF, PERF_ROWS } from "../data";
+import { SectionHead } from "./section-head";
 
-/** 02 · Performance: the head (headline beside its text), then three points beside the benchmark, each bar
+/** 02 · Performance: the head (headline | its text), then three points beside the benchmark, each bar
     ending in its price an hour and rolling out as it scrolls in (Figma 3213:9718). */
 export function PerformanceSection() {
   return (
     <section className="hv-section hv-perf" id="performance" aria-labelledby="perf-title" data-perf="">
-      <div className="hv-perf__head">
-        <Eyebrow label={PERF.eyebrow} bracket="lime" />
-        <div className="hv-perf__head-row">
-          <SplitHeading id="perf-title" className="split-display hv-perf__heading" indent>
+      <SectionHead
+        className="hv-head--perf"
+        eyebrow={<Eyebrow label={PERF.eyebrow} bracket="lime" />}
+        title={
+          <SplitHeading id="perf-title" className="split-display hv-title" indent>
             {PERF.title}
             <br />
             <span className="split-dim">{PERF.dim}</span>
           </SplitHeading>
-          <p className="hv-perf__intro" data-reveal="">
-            {PERF.text}
-          </p>
-        </div>
-      </div>
+        }
+        text={PERF.text}
+      />
       <div className="hv-row">
         <ol className="hv-perf__points">
           {PERF.points.map((p) => (

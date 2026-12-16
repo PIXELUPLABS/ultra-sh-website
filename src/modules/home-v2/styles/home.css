@@ -97,20 +97,12 @@
 }
 
 /* ---------- 02 performance ---------- */
-.hv-perf { padding-top: 2.4rem; }
-/* the head: eyebrow, then the headline beside its text, in one frame */
-.hv-perf__head { display: flex; flex-direction: column; justify-content: flex-end; gap: 4rem; min-height: 28rem; padding: 8rem 6rem 4rem 1.2rem; border: 1px solid var(--line-soft); }
-.hv-perf__head-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 2.4rem; }
-.hv-perf__heading { flex: 1; min-width: 0; line-height: 1.1; text-box: trim-both cap alphabetic; }
-.hv-perf__heading .ind { width: 2.66em; }
-.hv-perf__intro {
-  flex: none; width: calc(41.5rem * var(--ts, 1)); max-width: 50%;
-  font: 400 calc(1.6rem * var(--ts, 1))/1.3 var(--f-sans); letter-spacing: calc(-0.016rem * var(--ts, 1)); color: rgba(255, 255, 255, 0.8);
-}
-/* desktop: the headline scales with the layout (as the other headlines), 48px as drawn */
-@media (min-width: 901px) {
-  main .hv-section h2.hv-perf__heading { font-size: calc(4.8rem * var(--ts, 1)); letter-spacing: calc(-0.192rem * var(--ts, 1)); }
-}
+.hv-perf { padding-top: 4rem; }
+/* its head (Figma 3213:17627): 29.2rem; the eyebrow 4rem down, the headline and the text 5.2rem up from the
+   bottom, a rule between them */
+.hv-head--perf { min-height: 29.2rem; }
+.hv-head--perf .hv-head__main { padding: 4rem 6rem 5.2rem 1.2rem; }
+.hv-head--perf .hv-head__side { padding: 4rem 1.2rem 5.2rem; }
 .hv-perf__points {
   flex: none; width: 34.8rem; display: grid; grid-template-rows: repeat(3, 1fr); padding: 3.2rem 0; list-style: none;
   border-right: 1px solid var(--line-soft);
