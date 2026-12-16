@@ -1,7 +1,7 @@
 import type { EffectScope } from "@/lib/effects/effect-scope";
 import { EXPO } from "@/lib/motion/eases";
 import { gsap, ScrollTrigger } from "@/lib/motion/gsap";
-import { scrambleIn } from "@/lib/motion/scramble";
+import { originalText, scrambleIn, scrambleOnce } from "@/lib/motion/scramble";
 import { splitWords } from "@/lib/motion/split-words";
 
 /** How long the intro waits for the fonts before playing anyway (ms), as the page's own reveal does. */
@@ -126,7 +126,16 @@ export function initFeatureTabs(scope: EffectScope): void {
     r.shown.textContent = r.text.slice(0, c);
     r.rest.textContent = r.text.slice(c);
   };
+  // a card's chart that grows in once the card is in, its numbers morphing (the dashboard's overview)
+  const charts = panels.map((p) => p.querySelector<HTMLElement>("[data-card-chart]"));
+  const nums = panels.map((p) => [...p.querySelectorAll<HTMLElement>("[data-card-num]")]);
+  nums.flat().forEach(originalText);
   const fillArt = (k: number) => {
+    charts[k]?.classList.add("is-charted");
+    nums[k].forEach((el) => {
+      gsap.killTweensOf(el);
+      el.textContent = originalText(el);
+    });
     setReply(k, replies[k]?.text.length ?? 0);
     replies[k]?.box.classList.remove("is-typing");
     arts[k].forEach(({ line, parts }) => {
@@ -143,6 +152,7 @@ export function initFeatureTabs(scope: EffectScope): void {
     panels[k].classList.remove("is-typed", "is-pointed");
     hidePointer(k);
     setReply(k, 0);
+    charts[k]?.classList.remove("is-charted");
     arts[k].forEach(({ line, parts }) => {
       line.classList.remove("is-typing");
       parts.forEach(({ s }) => (s.textContent = ""));
@@ -194,6 +204,16 @@ export function initFeatureTabs(scope: EffectScope): void {
       steps.push({ run: () => el.classList.remove("is-click"), wait: 0 });
     } else {
       steps.push({ run: () => panels[k].classList.add("is-pointed"), wait: 0 });
+    }
+    // the card's chart grows and its numbers morph (no pointer on that card)
+    if (charts[k]) {
+      steps.push({
+        run: () => {
+          charts[k]?.classList.add("is-charted");
+          nums[k].forEach((el, i) => scrambleOnce(el, originalText(el), i * 0.06, "0123456789"));
+        },
+        wait: 0,
+      });
     }
     // the card's message types out (no pointer on that card)
     const reply = replies[k];

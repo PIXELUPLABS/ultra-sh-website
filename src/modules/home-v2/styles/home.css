@@ -232,7 +232,14 @@
 .is-art-armed .hv-feat__panel:not(.is-pointed) .hv-card__vm.is-on { background: none; border-color: rgba(255, 255, 255, 0.3); }
 .is-art-armed .hv-feat__panel:not(.is-pointed) .hv-card__vm.is-on .hv-card__vm-state::before { background: #fff; }
 .is-art-armed .hv-feat__panel:not(.is-pointed) .hv-card__step.is-on { background: #7c7c7c; border-color: #7c7c7c; color: #0a0a0a; }
-.is-art-armed .hv-feat__panel:not(.is-pointed) .hv-stem__name.is-selected { background: transparent; color: rgba(255, 255, 255, 0.5); font-weight: 400; }
+/* the overview chart: each bar grows from the floor, its marker riding on top, one after another; the values fade in */
+.hv-stem__line { transform-origin: 50% 100%; }
+.is-art-armed .hv-card__chart .hv-stem__line { transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 0.1s); }
+.is-art-armed .hv-card__chart .hv-stem__marker { transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 0.1s), opacity 0.3s var(--ease-out) calc(var(--i) * 0.1s); }
+.is-art-armed .hv-card__chart .hv-stem__value { transition: opacity 0.4s var(--ease-out) calc(var(--i) * 0.1s + 0.2s); }
+.is-art-armed .hv-card__chart:not(.is-charted) .hv-stem__line { transform: scaleY(0); transition: none; }
+.is-art-armed .hv-card__chart:not(.is-charted) .hv-stem__marker { transform: translateY(calc(var(--h) * var(--u))); opacity: 0; transition: none; }
+.is-art-armed .hv-card__chart:not(.is-charted) .hv-stem__value { opacity: 0; transition: none; }
 .is-art-armed .hv-feat__panel:not(.is-pointed) .hv-card__log-row.is-on::after { opacity: 0; }
 .is-art-armed .hv-feat__panel:not(.is-pointed) .hv-card__tag.is-on { background: transparent; border-color: rgba(255, 255, 255, 0.3); color: #fff; }
 .hv-card__bubble [data-rest] { visibility: hidden; }

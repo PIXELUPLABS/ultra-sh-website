@@ -203,7 +203,9 @@ function Dashboard() {
             ["4", "Sandboxes"],
           ].map(([n, l], i) => (
             <div key={l}>
-              <p className={cx("hv-card__stat", i === 0 && "is-lime")}>{n}</p>
+              <p className={cx("hv-card__stat", i === 0 && "is-lime")} data-card-num="">
+                {n}
+              </p>
               <p className="hv-card__stat-label">{l}</p>
             </div>
           ))}
@@ -213,16 +215,17 @@ function Dashboard() {
           <span className="hv-card__chart-rule"></span>
           <p className="hv-card__chart-period">Now</p>
         </div>
-        <div className="hv-card__chart">
+        {/* the bars grow from the floor and the numbers morph in once the card is in (effects.ts) */}
+        <div className="hv-card__chart" data-card-chart="">
           <img src={img("home-v2/art-chart-grid.svg")} alt="" width={358} height={196} />
-          {STEMS.map((s) => (
-            <div key={s.name} className={cx("hv-stem", `is-${s.tone}`)}>
+          {STEMS.map((s, i) => (
+            <div key={s.name} className={cx("hv-stem", `is-${s.tone}`)} style={{ "--h": s.h, "--i": i } as CSSProperties}>
               {s.h > 0 && <span className="hv-stem__line" style={{ left: u(s.x), top: u(s.top), height: u(s.h) }}></span>}
               <span className="hv-stem__marker" style={{ left: u(s.x - 2.75), top: u(s.top - 3.5) }}></span>
-              <span className="hv-stem__value" style={{ left: u(s.x - 7.25) }}>
+              <span className="hv-stem__value" style={{ left: u(s.x - 7.25) }} data-card-num={s.value === "—" ? undefined : ""}>
                 {s.value}
               </span>
-              <span className={cx("hv-stem__name", s.selected && "is-selected")} style={{ left: u(s.label) }} data-art-target={s.selected ? "" : undefined}>
+              <span className={cx("hv-stem__name", s.selected && "is-selected")} style={{ left: u(s.label) }}>
                 {s.name}
               </span>
             </div>
