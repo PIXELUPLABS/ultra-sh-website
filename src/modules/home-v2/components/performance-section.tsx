@@ -10,7 +10,7 @@ export function PerformanceSection() {
   return (
     <section className="hv-section hv-perf" id="performance" aria-labelledby="perf-title" data-perf="">
       <SectionHead
-        className="hv-head--tall"
+        className="hv-head--tall hv-head--perf"
         eyebrow={<Eyebrow label={PERF.eyebrow} bracket="lime" />}
         title={
           <SplitHeading id="perf-title" className="split-display hv-title" indent>

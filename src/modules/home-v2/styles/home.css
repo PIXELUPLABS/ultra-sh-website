@@ -108,6 +108,11 @@
 .hv-head--tall { min-height: 29.2rem; }
 .hv-head--tall .hv-head__main { padding: 4rem 6rem 5.2rem 1.2rem; }
 .hv-head--tall .hv-head__side { padding: 4rem 1.2rem 5.2rem; }
+/* the performance head (Figma 3213:17627): the headline 3rem and its text 2rem up from the bottom */
+@media (min-width: 901px) {
+  .hv-head--perf .hv-head__main { padding-bottom: 3rem; }
+  .hv-head--perf .hv-head__side { padding-bottom: 2rem; }
+}
 .hv-perf__points {
   flex: none; width: 34.8rem; display: grid; grid-template-rows: repeat(3, 1fr); padding: 3.2rem 0; list-style: none;
   border-right: 1px solid var(--line-soft);
