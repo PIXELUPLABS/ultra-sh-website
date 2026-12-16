@@ -23,14 +23,15 @@ const APPEAR = { speed: 1, duration: 1.2 };
 /** The element's text as authored, remembered on first read (the scramble rewrites it). */
 export const originalText = (el: HTMLElement): string => (el.dataset.originalText ??= el.textContent ?? "");
 
-/** Decode the element's original text in from whatever it shows now (`duration` in seconds; default 1.2). */
-export function scrambleIn(scope: EffectScope, el: HTMLElement, delay = 0, duration = APPEAR.duration): void {
+/** Decode the element's original text in from whatever it shows now (`duration` in seconds; default 1.2; `chars` the
+    letters it cycles through, default the brand's capitals). */
+export function scrambleIn(scope: EffectScope, el: HTMLElement, delay = 0, duration = APPEAR.duration, chars = SCRAMBLE_CHARS): void {
   if (scope.reduceMotion) {
     el.textContent = originalText(el);
     return;
   }
   gsap.to(el, {
-    scrambleText: { chars: SCRAMBLE_CHARS, text: originalText(el), speed: APPEAR.speed },
+    scrambleText: { chars, text: originalText(el), speed: APPEAR.speed },
     duration,
     delay,
     ease: "power2.out",

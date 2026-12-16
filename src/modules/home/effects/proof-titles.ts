@@ -19,6 +19,13 @@ export function initProofTitles(scope: EffectScope): void {
       delete el.dataset.originalText;
     });
   });
+  // on the home page's cards (.hv-proof) a title morphs through characters of its own kind, so it keeps its size:
+  // lowercase letters for a title with lowercase ("Pause and resume"), digits for a figure ("35,000+", "24/7")
+  const charsFor = (el: HTMLElement): string | undefined => {
+    if (!el.closest(".hv-proof")) return undefined;
+    const text = originalText(el);
+    return /[a-z]/.test(text) ? "ultrash" : /\d/.test(text) ? "0123456789" : undefined;
+  };
   ScrollTrigger.create({
     // the first card, not its title: a title sits low in its card, so a card can be on screen as the page opens
     // with its title still under a "90%" line, and the titles stayed blank until a scroll. Now they decode as soon
@@ -26,11 +33,13 @@ export function initProofTitles(scope: EffectScope): void {
     trigger: titles[0].closest<HTMLElement>(".hp-proof, .hv-proof") ?? titles[0],
     start: "top bottom",
     once: true,
-    onEnter: scope.safe(() => titles.forEach((el, i) => scrambleIn(scope, el, i * 0.15))),
+    onEnter: scope.safe(() => titles.forEach((el, i) => scrambleIn(scope, el, i * 0.15, undefined, charsFor(el)))),
   });
   if (!hasFinePointer()) return;
   titles.forEach((el) => {
     const card = el.closest<HTMLElement>(".hp-proof, .hv-proof");
-    if (card) scope.on(card, "mouseenter", scope.safe(() => scrambleOnce(el, originalText(el))));
+    if (!card) return;
+    const chars = charsFor(el);
+    scope.on(card, "mouseenter", scope.safe(() => scrambleOnce(el, originalText(el), 0, chars)));
   });
 }
