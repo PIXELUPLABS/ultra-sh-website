@@ -9,6 +9,25 @@ import { COMPARE, PRICE_ROWS } from "../data";
 import { SectionHead } from "./section-head";
 
 /** 04 · Compare (cream): what every sandbox includes beside the price table, then how the prices were checked (Figma 3213:19221). */
+/* the included list's icons, in the hex style of the hero's and the features' icons (a 16px line glyph in a 28 × 31
+   hexagon): one price for CPU, memory and disk (a chip), no fees (a tag), a thousand at the price of one (layers),
+   billed per second (a stopwatch) */
+const INCLUDED_GLYPHS = [
+  "M5.5 4.5h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1ZM7 7h2v2H7ZM6.5 2v2.5M9.5 2v2.5M6.5 11.5V14M9.5 11.5V14M2 6.5h2.5M2 9.5h2.5M11.5 6.5H14M11.5 9.5H14",
+  "M2.4 8.4V3.2a.8.8 0 0 1 .8-.8h5.2l5.2 5.2a.8.8 0 0 1 0 1.1l-5.1 5.1a.8.8 0 0 1-1.1 0ZM5.6 5.6h.01",
+  "M8 2.2l5.8 3.1L8 8.4 2.2 5.3ZM2.2 8l5.8 3.1L13.8 8M2.2 10.7l5.8 3.1 5.8-3.1",
+  "M8 14.4a5.2 5.2 0 1 0 0-10.4 5.2 5.2 0 0 0 0 10.4ZM8 9.2V6.8M6.4 1.6h3.2M12.2 4.4l1-1",
+];
+
+function IncludedIcon({ glyph }: { glyph: string }) {
+  return (
+    <svg className="hv-cmp__inc-icon" viewBox="0 0 28 31" fill="none" aria-hidden="true">
+      <path d="M14 .7l13.3 7.65v14.3L14 30.3.7 22.65V8.35L14 .7Z" stroke="currentColor" strokeOpacity="0.3" strokeWidth="1.15" strokeLinejoin="round" />
+      <path d={glyph} transform="translate(6 7.5)" stroke="currentColor" strokeWidth="1.33" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 export function CompareSection() {
   const { card } = COMPARE;
   return (
@@ -29,8 +48,11 @@ export function CompareSection() {
         <div className="hv-cmp__side">
           <p className="hv-cmp__label" data-scramble-text="">{COMPARE.includedLabel}</p>
           <ul className="hv-cmp__included">
-            {COMPARE.included.map((t) => (
-              <li key={t}>{t}</li>
+            {COMPARE.included.map((t, i) => (
+              <li key={t}>
+                <IncludedIcon glyph={INCLUDED_GLYPHS[i]} />
+                <span>{t}</span>
+              </li>
             ))}
           </ul>
         </div>
