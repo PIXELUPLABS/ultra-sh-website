@@ -352,7 +352,11 @@ function Support() {
               <span>Ana</span>
               <span>Ultra support · real person</span>
             </p>
-            <p className="hv-card__bubble is-on" data-art-target="">Found it: the outbound rule on port 5432 was closed. I opened it, try again?</p>
+            {/* the reply types out once the card is in (effects.ts); the rest of it holds its place, unseen */}
+            <p className="hv-card__bubble" data-card-type="">
+              <span data-typed="">Found it: the outbound rule on port 5432 was closed. I opened it, try again?</span>
+              <span data-rest="" aria-hidden="true"></span>
+            </p>
           </div>
         </div>
         <span className="hv-card__rule"></span>

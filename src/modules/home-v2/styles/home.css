@@ -235,7 +235,11 @@
 .is-art-armed .hv-feat__panel:not(.is-pointed) .hv-stem__name.is-selected { background: transparent; color: rgba(255, 255, 255, 0.5); font-weight: 400; }
 .is-art-armed .hv-feat__panel:not(.is-pointed) .hv-card__log-row.is-on::after { opacity: 0; }
 .is-art-armed .hv-feat__panel:not(.is-pointed) .hv-card__tag.is-on { background: transparent; border-color: rgba(255, 255, 255, 0.3); color: #fff; }
-.is-art-armed .hv-feat__panel:not(.is-pointed) .hv-card__bubble.is-on { border-color: rgba(255, 255, 255, 0.1); }
+.hv-card__bubble [data-rest] { visibility: hidden; }
+.hv-card__bubble.is-typing [data-typed]::after {
+  content: ""; display: inline-block; width: calc(2 * var(--u)); height: calc(14 * var(--u)); margin-right: calc(-2 * var(--u));
+  vertical-align: calc(-2 * var(--u)); background: var(--lime);
+}
 .hv-term__line.is-typing::after {
   content: ""; display: inline-block; width: calc(8 * var(--u)); height: calc(16 * var(--u)); vertical-align: calc(-3 * var(--u));
   background: var(--lime);
@@ -355,7 +359,6 @@
 .hv-card__tag { padding: calc(3 * var(--u)) calc(8 * var(--u)); border: 1px solid rgba(255, 255, 255, 0.3); font-weight: 500; font-size: calc(10 * var(--u)); letter-spacing: calc(0.6 * var(--u)); text-transform: uppercase; color: #fff; text-align: center; }
 .hv-card__tag.is-owner { width: calc(56 * var(--u)); border-color: rgba(208, 239, 14, 0.8); color: var(--lime); }
 .hv-card__tag.is-member { color: rgba(255, 255, 255, 0.7); }
-.hv-card__bubble.is-on { border-color: rgba(208, 239, 14, 0.8); }
 .hv-card__tag.is-on { background: rgba(208, 239, 14, 0.08); border-color: var(--lime); color: var(--lime); }
 .hv-card__caption { font-size: calc(10 * var(--u)); letter-spacing: calc(0.6 * var(--u)); text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
 .hv-card__members { display: flex; flex-direction: column; }
@@ -371,7 +374,7 @@
 .hv-card__who { display: flex; align-items: center; gap: calc(8 * var(--u)); white-space: nowrap; }
 .hv-card__who > span:first-child { font: 500 calc(14 * var(--u))/normal var(--f-sans); color: #fff; }
 .hv-card__who > span:last-child { font-size: calc(10 * var(--u)); letter-spacing: calc(0.6 * var(--u)); text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
-.hv-card__bubble { padding: calc(12 * var(--u)); background: #171717; border: 1px dashed rgba(255, 255, 255, 0.1); font: 400 calc(13 * var(--u))/calc(20 * var(--u)) var(--f-sans); color: #fff; }
+.hv-card__bubble { padding: calc(12 * var(--u)); background: #171717; border: 1px solid rgba(255, 255, 255, 0.1); font: 400 calc(13 * var(--u))/calc(20 * var(--u)) var(--f-sans); color: #fff; }
 .hv-card__duty { display: flex; align-items: center; gap: calc(8 * var(--u)); font: 400 calc(13 * var(--u))/normal var(--f-sans); color: rgba(255, 255, 255, 0.7); }
 .hv-card__duty::before { content: ""; width: calc(6 * var(--u)); height: calc(6 * var(--u)); background: var(--lime); }
 /* the three cards one page column each (348 of the 1392 grid), so their dividers continue the heads' and the hero's

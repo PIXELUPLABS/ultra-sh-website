@@ -113,7 +113,22 @@ export function initFeatureTabs(scope: EffectScope): void {
       y: ((t.top + t.height * 0.58 - c.top) / c.height) * 100 + dy,
     };
   };
+  // a card's message that types out once the card is in (the support reply): the typed part, then the rest unseen
+  const replies = panels.map((p) => {
+    const box = p.querySelector<HTMLElement>("[data-card-type]");
+    const shown = box?.querySelector<HTMLElement>("[data-typed]");
+    const rest = box?.querySelector<HTMLElement>("[data-rest]");
+    return box && shown && rest ? { box, shown, rest, text: shown.textContent ?? "" } : null;
+  });
+  const setReply = (k: number, c: number) => {
+    const r = replies[k];
+    if (!r) return;
+    r.shown.textContent = r.text.slice(0, c);
+    r.rest.textContent = r.text.slice(c);
+  };
   const fillArt = (k: number) => {
+    setReply(k, replies[k]?.text.length ?? 0);
+    replies[k]?.box.classList.remove("is-typing");
     arts[k].forEach(({ line, parts }) => {
       line.classList.remove("is-typing");
       parts.forEach(({ s, text }) => (s.textContent = text));
@@ -127,6 +142,7 @@ export function initFeatureTabs(scope: EffectScope): void {
     panels.forEach((p, i) => i !== k && fillArt(i));
     panels[k].classList.remove("is-typed", "is-pointed");
     hidePointer(k);
+    setReply(k, 0);
     arts[k].forEach(({ line, parts }) => {
       line.classList.remove("is-typing");
       parts.forEach(({ s }) => (s.textContent = ""));
@@ -178,6 +194,13 @@ export function initFeatureTabs(scope: EffectScope): void {
       steps.push({ run: () => el.classList.remove("is-click"), wait: 0 });
     } else {
       steps.push({ run: () => panels[k].classList.add("is-pointed"), wait: 0 });
+    }
+    // the card's message types out (no pointer on that card)
+    const reply = replies[k];
+    if (reply) {
+      steps.push({ run: () => reply.box.classList.add("is-typing"), wait: 150 });
+      for (let c = 1; c <= reply.text.length; c++) steps.push({ run: () => setReply(k, c), wait: 24 });
+      steps.push({ run: () => reply.box.classList.remove("is-typing"), wait: 0 });
     }
     let at = 0;
     const next = () => {
