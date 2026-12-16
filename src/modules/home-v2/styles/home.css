@@ -31,7 +31,8 @@
 
 /* ---------- 01 hero ---------- */
 .hv-hero { position: relative; margin-top: -1px; padding: 0 2.4rem; background: #000; border-top: 1px solid var(--line); scroll-margin-top: 20rem; }
-.hv-hero__strip { position: absolute; left: 141.6rem; top: -1px; width: 2.4rem; height: 54.5rem; background: #dcff00; pointer-events: none; }
+/* the lime strip in the right gutter, from the hero's top line down to the rule under the headline row */
+.hv-hero__strip { position: absolute; left: 141.6rem; top: -1px; width: 2.4rem; height: 58.2rem; background: #dcff00; pointer-events: none; }
 .hv-hero__top { position: relative; display: flex; height: 58.2rem; border: 1px solid var(--line); border-top: 0; }
 .hv-hero__head {
   position: relative; flex: none; width: 104.4rem; display: flex; flex-direction: column; gap: 2.4rem;
