@@ -72,7 +72,7 @@ export function CompareSection() {
       </div>
       <div className="hv-row hv-row--light">
         <div className="hv-cmp__side hv-cmp__side--pad">
-          <p className="hv-cmp__label">{COMPARE.checkedLabel}</p>
+          <Eyebrow label={COMPARE.checkedLabel} bracket="dark" dark />
         </div>
         <div className="hv-cmp__checked">
           <div className="hv-cmp__notes">

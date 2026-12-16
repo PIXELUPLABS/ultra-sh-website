@@ -82,7 +82,7 @@ export const COMPARE = {
   eyebrow: "Compare",
   title: "The same sandbox,",
   dim: "A tenth of the price",
-  text: "Every provider here lists a price for a sandbox with 2 vCPU and 4 GB of memory. Side by side, Ultra.sh costs about a tenth of the typical rate.",
+  text: "All providers offer 2 vCPU and 4 GB sandboxes, but Ultra.sh costs around 90% less than the typical rate.",
   includedLabel: "Included with every sandbox",
   included: [
     "CPU, memory and 40 GB of disk in one price per hour.",
@@ -94,7 +94,7 @@ export const COMPARE = {
   checkedLabel: "How we checked",
   checkedLead: "That is before pausing. A paused Ultra.sh sandbox stops compute billing and costs only its disk.",
   checkedNote:
-    "Public list prices in USD for 2 vCPU and 4 GB of memory, checked on 23 November 2026 on each provider's pricing page. Plan fees, credits and taxes are excluded. Cloudflare and Vercel bill CPU only while it is busy and are shown at full CPU use. Blaxel prices by memory alone. Some providers sell memory in GiB; Ultra.sh sizes use 1 GB = 1,024 MB. Ultra.sh includes 40 GB of disk; disk is priced differently elsewhere. Monthly figures assume 730 hours.",
+    "USD list prices for 2 vCPU and 4 GB memory, checked on 23 November 2026. Excludes fees, credits and taxes. CPU billing assumes full usage; Blaxel charges by memory. Sizes are normalised (1 GB = 1,024 MB). Ultra.sh includes 40 GB disk. Monthly costs assume 730 hours.",
   cta: { label: "Create a sandbox", href: "/pricing" },
   card: { title: "Ultra.sh, per hour", spec: "2 vCPU · 4 GB", figure: "$0.0151", per: "/ hour", median: "Median of the other eight", medianValue: "$0.173 · 11×" },
 } as const;

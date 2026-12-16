@@ -19,8 +19,12 @@
 /* the indent before the first line: the design's run of spaces (twelve; the compare head's ten) */
 .hv-title .ind { width: 2.66em; }
 .hv-head--light { border-color: rgba(10, 10, 10, 0.12); }
-.hv-head--light .hv-head__main { justify-content: flex-end; gap: 1.6rem; padding-top: 8.8rem; }
-.hv-head--light .hv-head__side { border-left: 0; }
+/* the compare head (Figma 3213:19484): 29.2rem, 8rem above the eyebrow and 5.2rem under the headline and the text */
+.hv-head--light { height: 29.2rem; }
+.hv-head--light .hv-head__main { justify-content: flex-end; gap: 1.6rem; padding: 8rem 6rem 5.2rem 1.2rem; }
+.hv-head--light .hv-head__side { padding: 8rem 1.2rem 5.2rem; border-left: 0; }
+/* how we checked: its eyebrow's bracket in the label's 85% black */
+.hv-cmp__side .eyebrow img { opacity: 0.85; }
 .hv-head--light .hv-head__text { color: rgba(10, 10, 10, 0.8); }
 .hv-head--light .split-display { color: #0a0a0a; }
 .hv-head--light .split-dim { color: #676767; }
@@ -247,7 +251,8 @@
 /* how we checked */
 /* at least the design's 32rem, growing with its text (full size on the max-80 scale) so the 4rem below it holds */
 .hv-cmp__checked { flex: 1; min-width: 0; display: flex; align-items: flex-start; gap: 2.4rem; min-height: 32rem; padding: 4rem 1.2rem; }
-.hv-cmp__notes { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2rem; }
+/* the lead, the note and the button spread over 17.6rem (at least 2rem apart when the text runs longer) */
+.hv-cmp__notes { flex: 1; min-width: 0; min-height: 17.6rem; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; }
 .hv-cmp__lead { font: 400 calc(1.6rem * var(--ts, 1))/1.3 var(--f-sans); color: rgba(10, 10, 10, 0.85); }
 .hv-cmp__note { font: 400 calc(1.3rem * var(--ts, 1))/1.4 var(--f-sans); color: rgba(10, 10, 10, 0.55); }
 .hv-cmp__btn { align-self: flex-start; width: auto; min-width: 22rem; gap: 2.4rem; padding: 0.6rem 1.4rem; background: #0a0a0a; border-color: #0a0a0a; }
