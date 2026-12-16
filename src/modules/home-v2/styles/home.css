@@ -483,6 +483,9 @@
 .hv-footer .footer__title { line-height: 1.1; }
 /* the outlined button on lime (Figma's "Outline on light"): 14px label, 0.6rem 1.4rem, an 8px square */
 .hv-footer .btn--dark { height: auto; padding: 0.6rem 1.4rem; border-color: #0a0a0a; color: #0a0a0a; }
+/* on hover the black fill slides in: the label and its squares turn lime, as the shared button does (the colour
+   above would otherwise keep them black on black) */
+.hv-footer .btn--dark:hover, .hv-footer .btn--dark:focus-visible { color: var(--lime); border-color: #000; }
 .hv-footer .btn--dark .btn__icon { height: 0.8rem; }
 .hv-footer .btn--dark .btn__icon i { width: 0.8rem; height: 0.8rem; background: currentColor; }
 .hv-footer .footer__legal { padding: 0 1.3rem; font-weight: 400; line-height: normal; }
