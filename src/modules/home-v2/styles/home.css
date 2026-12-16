@@ -571,3 +571,9 @@
 @media (min-width: 901px) {
   .hv-feat__btn, .hv-cmp__btn, .hv-cta .cta__action .btn, .hv-footer .footer__btn-wrap .btn { width: 27.6rem; padding-left: 1.4rem; padding-right: 1.4rem; }
 }
+
+/* ---------- the nav's Sign in cell 2px wider on the home page (only it runs the max-90 scale), so its left rule
+   continues the hero's column line (the hero's right column is one page column plus its two rules) ---------- */
+@media (min-width: 901px) {
+  html[data-scale="max-90"] .nav--inner .nav__link--action { width: calc(12.4rem + 2px); }
+}
