@@ -1,11 +1,11 @@
 /* ---------- the home page (Figma "LP V2", 3213:17521): modules/home-v2 ----------
-   rem = Figma px / 10 at 1440 (the root is scaled: styles/scale-modes.css, max-80). Text sizes carry
-   var(--ts), the max-80 text multiplier, so text keeps its full size while the layout is drawn at 80%. */
+   rem = Figma px / 10 at 1440 (the root is scaled: styles/scale-modes.css, max-90). Text sizes carry
+   var(--ts), the max-90 text multiplier, so text stays at Figma's px while the layout is drawn at 90%. */
 
 /* ---------- shared ---------- */
 .hv-section { position: relative; padding: 0 2.4rem; background: #000; }
 /* a section's opening row: eyebrow over the headline | a short text */
-/* 27.2rem as drawn, growing if its headline takes another line (its text is at Figma's px, the layout at 80%) */
+/* 27.2rem as drawn, growing if its headline takes another line (its text is at Figma's px, the layout at 90%) */
 .hv-head { display: flex; min-height: 27.2rem; border: 1px solid var(--line-soft); }
 .hv-head__main { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 4rem 6rem 4rem 1.2rem; }
 .hv-head__side { flex: none; width: 34.8rem; display: flex; flex-direction: column; justify-content: flex-end; padding: 4rem 1.2rem; border-left: 1px solid var(--line-soft); }
@@ -140,8 +140,7 @@
 }
 
 /* ---------- 03 features ---------- */
-/* the headline on its two lines as drawn ("Everything an agent" | "needs to do real work"): at Figma's 56px in
-   the 80% layout the first line runs ~3rem into the column's 6rem right padding, clear of the rule */
+/* the headline on its two lines as drawn ("Everything an agent" | "needs to do real work") at every desktop width */
 @media (min-width: 901px) {
   .hv-feat__heading { white-space: nowrap; }
 }
@@ -373,7 +372,7 @@
 .hv-cmp__table.is-armed .hv-cmp__bar { --grow: 0; }
 .hv-cmp__table.is-grown .hv-cmp__bar { --grow: 1; transition: --grow 1.2s cubic-bezier(0.22, 1, 0.36, 1) calc(0.1s + var(--i, 0) * 0.08s); }
 /* how we checked */
-/* at least the design's 32rem, growing with its text (full size on the max-80 scale) so the 4rem below it holds */
+/* at least the design's 32rem, growing with its text (Figma's px on the max-90 scale) so the 4rem below it holds */
 .hv-cmp__checked { flex: 1; min-width: 0; display: flex; align-items: flex-start; gap: 2.4rem; min-height: 32rem; padding: 4rem 1.2rem; }
 /* the lead, the note and the button spread over 17.6rem (at least 2rem apart when the text runs longer) */
 .hv-cmp__notes { flex: 1; min-width: 0; min-height: 17.6rem; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; }

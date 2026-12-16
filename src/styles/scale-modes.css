@@ -1,5 +1,5 @@
 /* ---------- big-screen scale trials (/home-5 … /home-7) and the home page (/) ----------
-   [data-scale^="max"]: max (/home-7) and max-80 (/: max as at 80% zoom, its text at max's size) alike.
+   [data-scale^="max"]: max (/home-7) and max-90 (/: max as at 90% zoom, its text at Figma's px) alike.
    Pages that render components/layout/scale-mode.tsx set <html data-scale="…">; lib/dom/root-scale.ts
    picks 1rem from it. Nothing here applies without data-scale, and nothing below 901px. */
 
