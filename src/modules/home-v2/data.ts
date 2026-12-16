@@ -1,3 +1,5 @@
+import type { BenchmarkRowData } from "@/components/sections/benchmark-row";
+
 /* The home page's copy, word for word from the Figma "LP V2" frame (3213:17521). */
 
 export const HERO = {
@@ -23,14 +25,31 @@ export const PROOFS = [
 export const PERF = {
   eyebrow: "Performance",
   title: "Fastest sandboxes",
-  dim: "for AI agents.",
-  text: "Agents spend their day installing packages, running tests and building code. Ultra.sh runs agent workloads on fast, owned hardware, making builds and tests faster at a lower cost.",
+  dim: "for AI agents",
+  text: "Agents spend their day installing packages, running tests and building code. Every second they wait is a second you pay for. On Ultra.sh that work runs on fast hardware and a network we own, so it gets done sooner and costs less.",
   points: [
     { code: "01  /  CPU", title: "Top single-core speed.", text: "Builds, tests and installs depend on single-core speed. Our CPUs make every step faster." },
     { code: "02  /  Network", title: "Our own tier-1 network.", text: "Every location is tier-1 and runs on a network we own, so packages, models and data arrive fast." },
     { code: "03  /  Hardware", title: "Servers we run ourselves.", text: "We don’t resell someone else’s cloud. We own and optimise our hardware across global locations." },
   ],
 } as const;
+
+const GREY_FAN = { src: "home/fan-grey-dark.svg", size: 50 };
+/** fill width in the design ÷ its track (596px; Ultra's 594px) */
+const share = (fill: number, track = 596) => +(fill / track).toFixed(4);
+const row = (name: string, price: string, fill: number): BenchmarkRowData => ({ name, score: price, unit: "/hr", to: share(fill), fan: GREY_FAN });
+
+/** the benchmark's rows (Figma 3213:9718): each provider's bar and its price an hour */
+export const PERF_ROWS: BenchmarkRowData[] = [
+  { name: "Ultra.sh", score: "$0.0151", unit: "/hr", to: share(503.55, 594), fan: { src: "home/fan-lime-dark.svg", size: 99 }, ultra: true },
+  row("boat", "$0.018", 393),
+  row("E2B", "$0.166", 346),
+  row("Daytona", "$0.166", 310),
+  row("Cloudflare", "$0.180", 280),
+  row("Modal", "$0.238", 244),
+  row("Runloop", "$0.317", 215),
+  row("Vercel Sandbox", "$0.341", 179),
+];
 
 export const FEATURES = {
   eyebrow: "Features",
