@@ -550,8 +550,8 @@
    action is a cell of the bar and keeps its height. Sized like the text (Figma px from 1440px up) ---------- */
 .hv-page .btn, .hv-footer .btn { height: calc(3.6rem * var(--ts, 1)); padding-top: 0; padding-bottom: 0; }
 
-/* ---------- one button width (Figma 3316:5740, 3316:5716, 3316:5730): Learn more, the CTA's and the footer's
-   276px, as the hero's two (below 900px they go full width, as before) ---------- */
+/* ---------- one button width (Figma 3316:5740, 3316:5716, 3316:5730): Learn more, the compare's, the CTA's and
+   the footer's 276px, as the hero's two (below 900px they go full width, as before) ---------- */
 @media (min-width: 901px) {
-  .hv-feat__btn, .hv-cta .cta__action .btn, .hv-footer .footer__btn-wrap .btn { width: 27.6rem; padding-left: 1.4rem; padding-right: 1.4rem; }
+  .hv-feat__btn, .hv-cmp__btn, .hv-cta .cta__action .btn, .hv-footer .footer__btn-wrap .btn { width: 27.6rem; padding-left: 1.4rem; padding-right: 1.4rem; }
 }
