@@ -17,7 +17,7 @@ export function FeaturesSection() {
   return (
     <section className="hv-section hv-feat" id="features" aria-labelledby="feat-title">
       <SectionHead
-        className="hv-head--tall"
+        className="hv-head--tall hv-head--perf"
         eyebrow={<Eyebrow label={FEATURES.eyebrow} bracket="lime" />}
         title={
           <SplitHeading id="feat-title" className="split-display hv-title hv-feat__heading" indent>
