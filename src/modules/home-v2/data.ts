@@ -117,7 +117,7 @@ export const PRICE_ROWS = [
 ];
 
 /** the footer's button and its two link columns (Figma 3213:19520) */
-export const FOOTER_CTA: SiteLink = { label: "Create a sandbox", href: "/pricing" };
+export const FOOTER_CTA: SiteLink = { label: "Talk to us", href: "/contact" };
 export const FOOTER_COLUMNS: SiteLink[][] = [
   [
     { label: "Pricing/", href: "/pricing" },
