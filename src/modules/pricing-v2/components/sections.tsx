@@ -30,14 +30,15 @@ export function PricingHero() {
         text={HERO.text}
       />
       <div className="hv-row">
-        {/* the glyph field fading in from the left, as drawn: the picture until the live field starts, then the live
-            field (lib/glyph-field), which answers the cursor as the home hero's does */}
-        <div className="pv-hero__strip" data-glyph-host="" aria-hidden="true">
-          <img src={img("pricing-v2/hero-strip.webp")} alt="" width={1042} height={156} fetchPriority="high" />
-          <div className="pv-hero__field">
-            <GlyphField cell={1.6} exactCell color="#D0EF0E" hidden />
-            <span className="pv-hero__fade pv-hero__fade--x"></span>
+        {/* the home hero's glyph pattern, at its size (598 × 257) in the strip's bottom-right corner and reaching up
+            into the head, fading out towards its top and its left: the picture until the live field starts
+            (lib/glyph-field), which answers the cursor */}
+        <div className="pv-hero__strip">
+          <div className="pv-hero__pattern" data-glyph-host="" aria-hidden="true">
+            <img src={img("home-v2/hero-pattern.webp")} alt="" width={598} height={257} fetchPriority="high" />
+            <GlyphField cell={1.1} color="#D0EF0E" hidden />
             <span className="pv-hero__fade pv-hero__fade--y"></span>
+            <span className="pv-hero__fade pv-hero__fade--x"></span>
           </div>
         </div>
         <div className="pv-hero__ctas">

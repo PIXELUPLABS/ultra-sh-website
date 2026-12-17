@@ -39,17 +39,18 @@
 .pv-hero .pv-head { border-bottom: 0; }
 /* its text sits right on the line below, no space under it (desktop) */
 @media (min-width: 901px) { .pv-hero .pv-head .hv-head__side { padding-bottom: 0; } }
-.pv-hero__strip { position: relative; flex: 1; min-width: 0; height: 15.6rem; overflow: hidden; background: #010101; }
-.pv-hero__strip img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; }
-/* the live field over the strip's right part (Figma's 499 of 1042px), under the strip's fade from the left */
-.pv-hero__field { position: absolute; top: 0; right: 0; bottom: 0; width: 47.89%; }
-.pv-hero__field .glyph-live { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.5; }
-/* the field fades out towards its left and its top, as drawn (and as the home hero's) */
-.pv-hero__fade { position: absolute; inset: 0; pointer-events: none; }
-.pv-hero__fade--x { background: linear-gradient(to right, #010101, rgba(1, 1, 1, 0) 55%); }
-.pv-hero__fade--y { background: linear-gradient(to bottom, rgba(1, 1, 1, 0.6), rgba(1, 1, 1, 0) 60%); }
-.pv-hero__strip:not(.is-live) .pv-hero__field { visibility: hidden; }
-.pv-hero__strip.is-live img { visibility: hidden; }
+.pv-hero__strip { position: relative; flex: 1; min-width: 0; height: 15.6rem; background: #010101; }
+/* the pattern as the home hero's (home.css .hv-hero__pattern): 59.752 × 25.704rem in the strip's bottom-right corner,
+   reaching up into the head (no rule between them), the picture and the live field at half strength under two black
+   fades, from the top and from the left; the headline stays above it */
+.pv-hero__pattern { position: absolute; right: 0; bottom: 0; width: 59.752rem; height: 25.704rem; pointer-events: none; }
+.pv-hero__pattern img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.5; }
+.pv-hero__pattern .glyph-live { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.5; pointer-events: auto; }
+.pv-hero__pattern.is-live img { visibility: hidden; }
+.pv-hero__fade { position: absolute; pointer-events: none; }
+.pv-hero__fade--y { inset: 0; background: linear-gradient(to bottom, #000, rgba(0, 0, 0, 0) 50%); }
+.pv-hero__fade--x { left: -0.048rem; top: 1.604rem; width: 59.8rem; height: 25.7rem; background: linear-gradient(to right, #000, rgba(0, 0, 0, 0) 60%); }
+.pv-hero .hv-head__main > * { position: relative; z-index: 1; }
 .pv-hero__ctas { flex: none; width: 34.8rem; display: flex; flex-direction: column; justify-content: flex-end; gap: 1.2rem; padding: 4rem 1.2rem; border-left: 1px solid var(--line-soft); }
 .pv-hero__ctas .btn { width: 100%; }
 
