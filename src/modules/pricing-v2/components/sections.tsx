@@ -1,3 +1,4 @@
+import { GlyphField } from "@/components/ui/glyph-field";
 import { Notch } from "@/components/ui/notch";
 import { ScrambleButton } from "@/components/ui/scramble-button";
 import { SplitHeading } from "@/components/ui/split-heading";
@@ -29,9 +30,15 @@ export function PricingHero() {
         text={HERO.text}
       />
       <div className="hv-row">
-        {/* the glyph field fading in from the left, as drawn */}
-        <div className="pv-hero__strip" aria-hidden="true">
+        {/* the glyph field fading in from the left, as drawn: the picture until the live field starts, then the live
+            field (lib/glyph-field), which answers the cursor as the home hero's does */}
+        <div className="pv-hero__strip" data-glyph-host="" aria-hidden="true">
           <img src={img("pricing-v2/hero-strip.webp")} alt="" width={1042} height={156} fetchPriority="high" />
+          <div className="pv-hero__field">
+            <GlyphField cell={1.6} exactCell color="#D0EF0E" hidden />
+            <span className="pv-hero__fade pv-hero__fade--x"></span>
+            <span className="pv-hero__fade pv-hero__fade--y"></span>
+          </div>
         </div>
         <div className="pv-hero__ctas">
           <ScrambleButton variant="lime" href={route(HERO.primary.href)} label={HERO.primary.label} />
