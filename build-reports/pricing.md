@@ -1,74 +1,87 @@
-# Build report: /pricing
+# /pricing build report
 
-**Status: done, with open items** (no sign-up or docs pages yet for the buttons; see Decisions).
+**Status:** done, with open items (listed below).
 
-Figma: "Pricing" frame `2728:1317` (1440 × 6111) in "Ultra.sh — For Work".
-Branch: `build/home` (as asked: no new branch). Route: `/pricing` (`src/app/pricing/page.tsx`).
+**Branch:** build/home (as asked; not pushed).
 
 ## Breakpoints
+- **Desktop (1440):** built from the design (Figma "Pricing", 3279:4290).
+- **Tablet (601–900):** derived, no design.
+- **Phone (≤600):** derived, no design.
 
-| Breakpoint | Source |
-|---|---|
-| Desktop (above 900px, checked at 1440) | from design |
-| Tablet (601–900px, checked at 768) | derived, no design |
-| Phone (600px and below, checked at 375 and 320) | derived, no design |
+## Built
+The page uses the home page's scale (max-90: layout at 90% on the 1660px scale, text at Figma's exact px from 1440 up). It also reuses the home page's parts: section head, rows, buttons, eyebrow, notch, CTA and footer.
 
-## Built (desktop, against Figma at 1440)
+| # | Section (Figma) | Status | Height at 1440 (built / Figma) |
+|---|---|---|---|
+| 1 | Hero (3279:4316) | matching | 457 / 449 |
+| 2 | Plans (3279:4338) | matching | 578 / 574 |
+| 3 | Compare plans (3279:4426) | matching | 1279 / 1273 |
+| 4 | Sandbox sizes (3279:4621) | matching | 661 / 661 |
+| 5 | Past the plan (3279:4705) | matching | 748 / 744 |
+| 6 | CTA (3282:239) | matching | 561 / 561 |
+| 7 | Footer (3282:259) | as on the home page | — |
 
-Every text in the frame was matched to the page by its content and compared by position: all within 2px,
-except large display type, whose glyph box reads 2–5px off its line box (measurement, not spacing). Section
-tops: hero 96 / 95, plans 821 / 820, compare 1368 / 1367, sizes 2661 / 2661, balance 3481 / 3481, CTA 4432 / 4432
-(the 1px is the nav's bottom line, shared with the other inner pages).
+The height differences come from the buttons being 36px tall rather than Figma's 32px, the height set for the home page; the hero has two buttons, so it is 8px taller. Head, card, row and column measurements match Figma within 1px:
 
-| Section | Result |
-|---|---|
-| Announcement bar, nav | matching (shared; the nav's Pricing now goes to /pricing) |
-| Hero: head (eyebrow, text, headline), Start on Starter / Compare plans beside the glyph band, a band of space | matching |
-| Plans (black): note; Starter (lime rule), Essentials, Pro with its tiers; cream notch | matching (frame 427, tiers in 104.9px columns 12px apart) |
-| Compare plans (cream): head, the six plans' table with grouped rows, note | matching (head 80, groups 57, rows 54) |
-| Sandbox sizes (cream): head, billing facts, note and Read the docs, the sizes table | matching |
-| Past the plan (black, under a cream notch): head, balance, running / paused / starts | matching |
-| CTA, footer | matching (shared; the shorter CTA kept, as on the other pages) |
-
-## Motion (as the other pages)
-
-- Hero intro (`lib/effects/hero-intro.ts`): headline rises word by word, the label decodes, the text fills in.
-- Live glyph field in the hero band (the heroes' field, with their hover).
-- Plan prices ($0 / $20 / $100) and the balance figures ($0.0151 / $0.15 / 60 s) decode in as their row scrolls in and morph on hover (`effects/figures.ts`).
-- Shared scroll reveals: headlines rise, eyebrows decode, intro texts fill in; buttons scramble on hover.
+- **Heads:** 292 tall; eyebrow 40px down; headline and text 52px up from the bottom; first-line indent 137px.
+- **Plan columns:** 348 / 348 / 348 / 346.
+- **Plan rows:** 39 each.
+- **Comparison rows:** 80 / 57 / 54 / 57.
+- **Footnote:** 49.
+- **Sizes:** column 318; header 44; rows 68.5.
+- **Balance:** figures at 171 / 171 / 192.
 
 ## Derived layouts
+Rules are from CLAUDE.md, the same ones the home page follows.
 
-Screenshots: `build-reports/pricing/tablet-768-derived.png`, `phone-375-derived.png`, `phone-320-derived.png`
-(and `desktop-1440.png`). Rules from `CLAUDE.md`.
+- **Hero:** head, then text. The decorative glyph strip is dropped below 900px. The two buttons go full width.
+- **Plans:** the lead (label and note) comes first.
+  - Tablet: Starter and Essentials sit two to a row, and Pro spans both on its side (name, price and button on the left, tiers on the right).
+  - Phone: one column.
+- **Compare:**
+  - Tablet: fits, with the feature column at 30% and its text wrapping; plan names may wrap.
+  - Phone: scrolls sideways inside its frame, with the feature column pinned.
+- **Sizes:** notes and button first, then the table.
+  - Tablet: the headers wrap.
+  - Phone: the table scrolls sideways, with the size column pinned.
+- **Balance:** the note first.
+  - Tablet: the three figures across.
+  - Phone: the three figures stacked.
 
-- **Hero**: head stacks; buttons full width above the band; the band shows its artwork's busy right part.
-- **Plans**: the note above; tablet: Starter and Essentials side by side, Pro across both on its side (name and price left, tiers right); phones: one column.
-- **Compare plans**: tablet: the whole table fits, feature column at 30%, names and prices wrapping; phones: the table keeps readable columns and scrolls sideways, the feature column pinned.
-- **Sandbox sizes**: facts and note above; the table fits on tablet, scrolls sideways on phones with the size column pinned.
-- **Past the plan**: the balance across the top, then the three facts three across (tablet) or stacked (phones).
+Screenshots: `build-reports/pricing/tablet-768.png`, `tablet-1024.png`, `phone-375.png`, `phone-320.png`.
 
 ## Components
+- **Reused:**
+  - `SectionHead` (modules/home-v2), `Eyebrow`, `Notch`, `ScrambleButton`, `SplitHeading`
+  - `CtaSection` (+ INNER_PAGE_CTA), `SiteFooter` with the home page's footer data
+  - `initNotchSlide`
+- **New:**
+  - `src/modules/pricing-v2/` (data.ts, components/sections.tsx, pricing-page.tsx, pricing-effects.tsx)
+  - `styles/pricing.css` and `styles/responsive.css`
+  - asset `public/assets/img/pricing-v2/hero-strip.webp`
+- **Old page:** `src/modules/pricing` is left in place, unused; the route now renders pricing-v2.
 
-Reused: `AnnouncementBar`, `SiteNav`, `SiteFooter`, `CtaSection` + `INNER_PAGE_CTA`, `SplitHead`, `SplitHeading`,
-`Eyebrow`, `ScrambleButton`, `Notch`, `GlyphField`, `BleedImage`, the CTA's artwork, `initInnerPage`, `initHeroIntro`.
-
-New (`src/modules/pricing/`): `pricing-page.tsx`, `pricing-effects.tsx`; `components/` (hero + band, plans,
-compare, sizes, balance); `data/pricing.ts`; `effects/` (hero-intro, figures); `styles/`.
-Asset: `public/assets/img/pricing/check-dark.svg` (as exported).
-
-## Decisions (made without asking; please check)
-
-1. **Links**: "Start on Starter" (hero) → the plans; "Compare plans" → the table; the plan buttons → where the nav's "Create a sandbox" goes; "Read the docs" → where the nav's Docs goes (no sign-up or docs pages yet).
-2. **Nav and footer**: "Pricing" / "Pricing/" now point at /pricing.
-3. The glyph band's static fallback (no WebGL) uses the CTA's pictures; the live field covers it once running.
-4. The "Starts" card keeps its 40px padding (as drawn; the other two have 24px).
+## Decisions
+- **Buttons:** 36px tall, as on the home page (Figma 32px).
+- **No scroll fill:** paragraphs show at once, as on the home page. Headlines rise and labels decode.
+- **Headlines:** each line is kept whole on desktop (`nowrap`). The browser sets Bounded slightly wider than Figma, which broke "One powerful sandbox" onto a third line. The home page's features headline does the same.
+- **Footer:** the home page's ("Talk to us" → /contact). Figma's pricing frame still shows "Create a sandbox".
+- **CTA:** keeps the "Get started" eyebrow at the top of its card, as Figma draws it here.
+- **Plan buttons:** "Start on Starter", "Choose Essentials" and "Choose Pro" are buttons with no destination, as on the old pricing page.
+- **Docs link:** "Read the docs" goes to the same place as the nav's Docs link (/#hero).
+- **Hero strip:** Figma's exported row, a single image with its fade already applied.
+- **Nav:** the Sign in cell is 1px wider on this page, so its rule meets the heads' column line.
 
 ## Open items
-
-- Sign-up and docs pages for the buttons (Decision 1).
-- The design's note: "Feature availability per plan to be confirmed before launch."
+- **Motion:** none beyond the shared start-up and the plans' sliding cream corner.
+- **Figma differences:**
+  - The hero strip has no live glyph field (the home hero has one).
+  - The comparison table has no hover states (none drawn).
 
 ## Not verified
+- Real-device Safari; WebKit in Playwright matches Chromium within 6px per section.
+- Real touch devices.
 
-- Real Safari and a real iPhone (checked in Playwright's WebKit at 1440: no overflow, no errors).
+## Noticed, not touched
+- The old `src/modules/pricing` styles are still imported in globals.css but no longer used by any route.

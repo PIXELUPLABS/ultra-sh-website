@@ -1,0 +1,73 @@
+/* the pricing page below 900px (Figma has the desktop frame only: derived by the rules in CLAUDE.md, as on the home
+   page, whose responsive styles already stack the heads and rows and set the gutters). The hero's decorative strip
+   drops; split rows stack, lead first; the plans go two to a row with Pro across both, then one column; the
+   comparison fits a tablet with its feature column at 30% and scrolls sideways on phones, its first column pinned;
+   the sizes table does the same on phones */
+@media (max-width: 900px) {
+  .pv-head .hv-head__main { gap: 3.2rem; padding: 3.2rem 1.2rem; }
+  .pv-head .hv-head__side { padding: 2.4rem 1.2rem; }
+  .pv-head--light .hv-head__side { border-left: 0; }
+
+  /* ---- hero: head, text, then the two buttons full width ---- */
+  .pv-hero__strip { display: none; }
+  .pv-hero__ctas { width: auto; padding: 2.4rem 1.2rem; border-left: 0; }
+
+  /* ---- plans: the lead, then Starter and Essentials side by side, Pro across both on its side ---- */
+  .pv-plans { padding-top: 1.6rem; padding-bottom: 10rem; }
+  .pv-plans__row { flex-wrap: wrap; }
+  .pv-plans__side { width: 100%; gap: 2.4rem; justify-content: flex-start; border-right: 0; border-bottom: 1px solid var(--line-soft); }
+  .pv-plan { width: 50%; }
+  .pv-plan:nth-of-type(2) { border-right: 0; }
+  .pv-plan--pro { flex: none; width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 2.4rem; border-top: 1px solid var(--line-soft); }
+  .pv-plan--pro .pv-plan__top { display: contents; }
+  .pv-plan--pro .pv-plan__head { grid-column: 1; grid-row: 1; }
+  .pv-plan--pro .pv-plan__tiers { grid-column: 2; grid-row: 1 / span 2; }
+  .pv-plan--pro .pv-plan__btn { grid-column: 1; grid-row: 2; align-self: end; }
+  .pv-plan.is-featured::before { right: 0; }
+
+  /* ---- compare: fits, the feature column 30% and its text wrapping; the plans' names may wrap ---- */
+  .pv-compare__col-label { width: 30%; }
+  .pv-compare__table thead th { padding: 1.6rem 0.6rem; white-space: normal; }
+  .pv-compare__table thead th.pv-compare__plan-label { padding-left: 1.2rem; }
+  .pv-compare__plan { font-size: 1.4rem; }
+  .pv-compare__price { font-size: 1rem; }
+  .pv-compare__table tbody th[scope="row"] { padding: 1.4rem 1.2rem; font-size: 1.5rem; }
+  .pv-compare__table tbody td { padding: 1.4rem 0.4rem; font-size: 1.4rem; }
+
+  /* ---- sizes: the notes, then the table ---- */
+  .pv-sizes { padding-top: 1.6rem; padding-bottom: 1.6rem; }
+  .pv-sizes__side { width: auto; min-height: 0; gap: 3.2rem; border-right: 0; border-bottom: 1px solid rgba(10, 10, 10, 0.12); }
+  .pv-sizes__main { overflow-x: auto; overscroll-behavior-x: contain; }
+  .pv-sizes__table { height: auto; }
+  .pv-sizes__table thead th { white-space: normal; vertical-align: bottom; }
+
+  /* ---- balance: the note, then the three figures side by side ---- */
+  .pv-balance { padding-bottom: 1.6rem; }
+  .pv-balance__side { width: auto; gap: 2.4rem; justify-content: flex-start; border-right: 0; border-bottom: 1px solid var(--line-soft); }
+  .pv-balance__item { min-height: 28rem; }
+}
+
+@media (max-width: 600px) {
+  /* ---- plans: one column; Pro's tiers under its price ---- */
+  .pv-plan, .pv-plan:nth-of-type(2) { width: 100%; border-right: 0; }
+  .pv-plan:not(:last-child) { border-bottom: 1px solid var(--line-soft); }
+  .pv-plan--pro { display: flex; border-top: 0; }
+  .pv-plan--pro .pv-plan__top { display: flex; }
+
+  /* ---- compare: scrolls sideways inside its frame, the feature column pinned ---- */
+  .pv-compare__frame { overflow-x: auto; overscroll-behavior-x: contain; }
+  .pv-compare__table { width: 76rem; }
+  .pv-compare__col-label { width: 17rem; }
+  .pv-compare__table tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--cream); border-right: 1px solid rgba(10, 10, 10, 0.12); }
+  .pv-compare__table thead tr > :first-child { background: #e5e6d9; }
+
+  /* ---- sizes: readable columns, scrolling sideways, the size pinned ---- */
+  .pv-sizes__table { flex: none; width: 64rem; min-width: 64rem; }
+  .pv-sizes__table tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--cream); padding-left: 1.2rem; }
+  .pv-sizes__table tr > :last-child { padding-right: 1.2rem; }
+
+  /* ---- balance: the figures stacked ---- */
+  .pv-balance__items { grid-template-columns: minmax(0, 1fr); }
+  .pv-balance__item { min-height: 0; gap: 4rem; }
+  .pv-balance__item:not(:last-child) { border-right: 0; border-bottom: 1px solid var(--line-soft); }
+}
