@@ -106,7 +106,7 @@ export const BALANCE = {
   label: "From your balance",
   note: "Top up by card from $5. Your balance never expires, and auto top-up keeps sandboxes running.",
   items: [
-    { label: "Running sandboxes", figure: "$0.0151", unit: "an hour · 2 vCPU · 4 GB", text: "Billed per second at the size rates above once your plan’s included usage is spent.", lines: 3 },
+    { label: "Running sandboxes", figure: "$0.0151", unit: "an hour · 2 vCPU · 4 GB", text: "Billed per second at the size rates above once your plan’s included usage is spent." },
     { label: "Paused sandboxes", figure: "$0.15", unit: "per GB a month", text: "A paused sandbox stops compute billing and costs only its disk. It still counts toward your plan’s limit." },
     { label: "Starts", figure: "60 s", unit: "minimum per start", text: "Each time a sandbox starts, at least 60 seconds are billed." },
   ],

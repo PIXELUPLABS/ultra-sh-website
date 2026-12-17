@@ -276,9 +276,7 @@ export function PricingBalance() {
                   <span>{it.figure}</span>
                   <span className="pv-unit">{it.unit}</span>
                 </p>
-                <p className="pv-body" style={it.lines ? { minHeight: `${it.lines * 1.3}em` } : undefined}>
-                  {it.text}
-                </p>
+                <p className="pv-body pv-balance__text">{it.text}</p>
               </div>
             </li>
           ))}

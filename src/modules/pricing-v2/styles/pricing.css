@@ -129,6 +129,9 @@
 .pv-balance__item { display: flex; flex-direction: column; justify-content: space-between; gap: 4rem; min-height: 35.4rem; padding: 2.4rem 1.2rem; }
 .pv-balance__item:not(:last-child) { border-right: 1px solid var(--line-soft); }
 .pv-balance__foot { display: flex; flex-direction: column; gap: 2.8rem; }
+/* every card's text takes three lines' room (the longest needs three), so the figures, their units and the texts'
+   first lines sit level across the cards, and level with the side's note */
+.pv-balance__text { min-height: 3.9em; }
 .pv-balance__figure { display: flex; flex-direction: column; gap: 0.8rem; white-space: nowrap; }
 .pv-balance__figure > span:first-child { font: 400 calc(4rem * var(--ts, 1))/1.1 var(--f-sans); letter-spacing: calc(-0.16rem * var(--ts, 1)); color: #fff; }
 

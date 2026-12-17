@@ -45,6 +45,7 @@
   .pv-balance { padding-bottom: 1.6rem; }
   .pv-balance__side { width: auto; gap: 2.4rem; justify-content: flex-start; border-right: 0; border-bottom: 1px solid var(--line-soft); }
   .pv-balance__item { min-height: 28rem; }
+  .pv-balance__text { min-height: 5.2em; }
 }
 
 @media (max-width: 600px) {
@@ -69,5 +70,6 @@
   /* ---- balance: the figures stacked ---- */
   .pv-balance__items { grid-template-columns: minmax(0, 1fr); }
   .pv-balance__item { min-height: 0; gap: 4rem; }
+  .pv-balance__text { min-height: 0; }
   .pv-balance__item:not(:last-child) { border-right: 0; border-bottom: 1px solid var(--line-soft); }
 }
