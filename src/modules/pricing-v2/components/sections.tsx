@@ -1,4 +1,3 @@
-import { Eyebrow } from "@/components/ui/eyebrow";
 import { Notch } from "@/components/ui/notch";
 import { ScrambleButton } from "@/components/ui/scramble-button";
 import { SplitHeading } from "@/components/ui/split-heading";
@@ -20,7 +19,6 @@ export function PricingHero() {
     <section className="hv-section pv-hero" aria-labelledby="pricing-title">
       <SectionHead
         className="hv-head--tall pv-head"
-        eyebrow={<Eyebrow label={HERO.eyebrow} bracket="lime" />}
         title={
           <SplitHeading as="h1" id="pricing-title" className="split-display hv-title pv-hero__title">
             {HERO.title[0]}
@@ -139,7 +137,6 @@ export function PricingCompare() {
       <SectionHead
         light
         className="pv-head pv-head--light"
-        eyebrow={<Eyebrow label={COMPARE.eyebrow} bracket="olive" dark />}
         title={
           <SplitHeading id="compare-title" className="split-display hv-title" indent>
             {COMPARE.title}
@@ -201,7 +198,6 @@ export function PricingSizes() {
       <SectionHead
         light
         className="pv-head pv-head--light"
-        eyebrow={<Eyebrow label={SIZES.eyebrow} bracket="olive" dark />}
         title={
           <SplitHeading id="sizes-title" className="split-display hv-title" indent>
             {SIZES.title}
@@ -257,7 +253,6 @@ export function PricingBalance() {
       </div>
       <SectionHead
         className="hv-head--tall pv-head"
-        eyebrow={<Eyebrow label={BALANCE.eyebrow} bracket="lime" />}
         title={
           <SplitHeading id="balance-title" className="split-display hv-title" indent>
             {BALANCE.title}

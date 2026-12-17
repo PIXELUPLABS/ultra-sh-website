@@ -21,7 +21,7 @@ export function PricingPage() {
         <PricingCompare />
         <PricingSizes />
         <PricingBalance />
-        <CtaSection {...INNER_PAGE_CTA} button={{ label: "Connect a sandbox", href: "/pricing" }} className="hv-cta pv-cta" noFill />
+        <CtaSection {...INNER_PAGE_CTA} eyebrow="" button={{ label: "Connect a sandbox", href: "/pricing" }} className="hv-cta" noFill />
         <PricingEffects />
       </main>
       <SiteFooter cta={FOOTER_CTA} columns={FOOTER_COLUMNS} className="hv-footer" />

@@ -12,10 +12,10 @@
 .pv-page .btn--ink { font-family: var(--f-mono); padding-left: 1.4rem; padding-right: 1.4rem; }
 .pv-page .btn--light { background: #000; padding-left: 1.4rem; padding-right: 1.4rem; }
 
-/* ---------- section heads (Figma 3282:203…): 29.2rem; the eyebrow 4rem down, the headline and the text 5.2rem
-   up from the bottom ---------- */
+/* ---------- section heads (Figma 3282:203…): 29.2rem, the headline and the text 5.2rem up from the bottom (no
+   eyebrows: removed, as on the home page) ---------- */
 .pv-head { min-height: 29.2rem; }
-.pv-head .hv-head__main { justify-content: space-between; padding: 4rem 6rem 5.2rem 1.2rem; }
+.pv-head .hv-head__main { justify-content: flex-end; padding: 4rem 6rem 5.2rem 1.2rem; }
 .pv-head .hv-head__side { padding: 4rem 1.2rem 5.2rem; }
 .pv-head--light .hv-head__main { gap: 0; }
 .pv-head--light .hv-head__side { border-left: 1px solid rgba(10, 10, 10, 0.12); }
@@ -131,10 +131,6 @@
 .pv-balance__figure { display: flex; flex-direction: column; gap: 0.8rem; white-space: nowrap; }
 .pv-balance__figure > span:first-child { font: 400 calc(4rem * var(--ts, 1))/1.1 var(--f-sans); letter-spacing: calc(-0.16rem * var(--ts, 1)); color: #fff; }
 
-/* ---------- CTA: its eyebrow and line at the top of the lead card, 2rem apart (Figma 3282:246) ---------- */
-@media (min-width: 901px) {
-  .hv-cta.pv-cta.cta--wide .cta__lead { justify-content: flex-start; gap: 2rem; }
-}
 
 /* the nav's Sign in cell 1px wider here (the home page's is 2px: its hero's rule sits a pixel further left than
    this page's heads'), so its left rule continues the heads' column line */
