@@ -23,7 +23,7 @@ const rows = (atOnce: string, usage: string, none = false): PlanRow[] => [
 ];
 
 export const PLAN_CARDS = [
-  { name: "Starter", price: "$0", rows: rows("10", "—", true), button: "Start on Starter", featured: true },
+  { name: "Starter", price: "$0", rows: rows("10", "—", true), button: "Start on Starter" },
   { name: "Essentials", price: "$20", rows: rows("100", "$20"), button: "Choose Essentials" },
 ];
 

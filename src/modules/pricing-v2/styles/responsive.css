@@ -23,7 +23,7 @@
   .pv-plan--pro .pv-plan__head { grid-column: 1; grid-row: 1; }
   .pv-plan--pro .pv-plan__tiers { grid-column: 2; grid-row: 1 / span 2; }
   .pv-plan--pro .pv-plan__btn { grid-column: 1; grid-row: 2; align-self: end; }
-  .pv-plan.is-featured::before { right: 0; }
+  .pv-plan::before { right: 0; }
 
   /* ---- compare: fits, the feature column 30% and its text wrapping; the plans' names may wrap ---- */
   .pv-compare__col-label { width: 30%; }

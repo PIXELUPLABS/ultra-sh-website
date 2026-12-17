@@ -44,12 +44,21 @@
 .pv-plans__side { flex: none; width: 34.8rem; display: flex; flex-direction: column; justify-content: space-between; gap: 4rem; padding: 2.4rem 1.2rem; border-right: 1px solid var(--line-soft); }
 .pv-plan { position: relative; flex: none; width: 34.8rem; display: flex; flex-direction: column; justify-content: space-between; gap: 4rem; padding: 2.4rem 1.2rem; border-right: 1px solid var(--line-soft); }
 .pv-plan--pro { flex: 1; width: auto; min-width: 0; border-right: 0; }
-/* Starter: a lime rule over its top edge, its name in lime */
-.pv-plan.is-featured::before { content: ""; position: absolute; left: 0; right: -1px; top: -1px; height: 1px; background: var(--lime); }
+/* a card lights up while hovered: a lime rule over its top edge, its name and its button in lime (none by default;
+   mouse / pen only) */
+.pv-plan::before { content: ""; position: absolute; left: 0; right: -1px; top: -1px; height: 1px; background: var(--lime); opacity: 0; transition: opacity 0.35s var(--ease-out); }
+.pv-plan__name { transition: color 0.35s var(--ease-out); }
+.pv-plan .pv-plan__btn { transition: color 0.45s var(--ease-out), border-color 0.45s var(--ease-out), background-color 0.35s var(--ease-out); }
+@media (hover: hover) {
+  .pv-plan:hover::before { opacity: 1; }
+  .pv-plan:hover .pv-plan__name { color: var(--lime); }
+  .pv-plan:hover .pv-plan__btn { background: var(--lime); border-color: var(--lime); color: #0a0a0a; }
+  /* the button's own hover still runs its wipe (white over the lime, as the lime button's) */
+  .pv-plan:hover .pv-plan__btn .btn__fill { background: #fff; }
+}
 .pv-plan__top { display: flex; flex-direction: column; gap: 3.2rem; }
 .pv-plan__head { display: flex; flex-direction: column; gap: 1.2rem; }
 .pv-plan__name { font: 400 calc(1.2rem * var(--ts, 1))/normal var(--f-mono); text-transform: uppercase; color: #fff; }
-.pv-plan.is-featured .pv-plan__name { color: var(--lime); }
 .pv-plan__price { display: flex; align-items: baseline; gap: 0.8rem; white-space: nowrap; }
 .pv-plan__price > span:first-child { font: 400 calc(5.2rem * var(--ts, 1))/1 var(--f-sans); letter-spacing: calc(-0.208rem * var(--ts, 1)); color: #fff; }
 .pv-plan__rows { border-top: 1px solid var(--line-soft); }

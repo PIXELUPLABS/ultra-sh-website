@@ -53,7 +53,7 @@ export function PricingPlans() {
           <p className="pv-body">{PLANS.note}</p>
         </div>
         {PLAN_CARDS.map((p) => (
-          <article className={cx("pv-plan", p.featured && "is-featured")} key={p.name}>
+          <article className="pv-plan" key={p.name}>
             <div className="pv-plan__top">
               <PlanHead name={p.name} price={p.price} />
               <dl className="pv-plan__rows">
@@ -65,7 +65,7 @@ export function PricingPlans() {
                 ))}
               </dl>
             </div>
-            <ScrambleButton variant={p.featured ? "lime" : "light"} label={p.button} className="pv-plan__btn" />
+            <ScrambleButton variant="light" label={p.button} className="pv-plan__btn" />
           </article>
         ))}
         <article className="pv-plan pv-plan--pro">
