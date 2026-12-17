@@ -1,8 +1,8 @@
 # Ultra.sh website
 
 The Ultra.sh landing page, built with [Next.js](https://nextjs.org) (App Router), React and TypeScript.
-Motion uses [GSAP](https://gsap.com) (ScrollTrigger, ScrambleText, SplitText) and [Lenis](https://lenis.darkroom.engineering)
-for smooth scrolling. The live glyph fields come from the vendored Beam Loop WebGL2 renderer.
+Motion uses [GSAP](https://gsap.com) (ScrollTrigger, ScrambleText, SplitText); the page scrolls natively.
+The live glyph fields come from the vendored Beam Loop WebGL2 renderer.
 
 ## Commands
 

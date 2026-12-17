@@ -97,7 +97,6 @@ export function NavMenu({ signIn, cta }: { signIn: SiteLink; cta: SiteLink }) {
         ref={dialog}
         className="nav-m__panel"
         aria-label="Menu"
-        data-lenis-prevent=""
         onClose={close}
         onClick={(e) => e.target === e.currentTarget && close()}
       >
