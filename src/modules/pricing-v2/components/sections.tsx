@@ -274,7 +274,8 @@ export function PricingBalance() {
           <p className="pv-label">{BALANCE.label}</p>
           <p className="pv-body">{BALANCE.note}</p>
         </div>
-        <ul className="pv-balance__items">
+        {/* a glyph glow follows the cursor over each card, as on the home page's performance points (lib/effects/glyph-hover.ts) */}
+        <ul className="pv-balance__items" data-glyph-hover="#ffffff" data-glyph-follow="0.08">
           {BALANCE.items.map((it) => (
             <li className="pv-balance__item" key={it.label}>
               <p className="pv-label">{it.label}</p>
