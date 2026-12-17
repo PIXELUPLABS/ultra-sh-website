@@ -35,6 +35,8 @@
 /* ---------- 01 hero ---------- */
 /* the head's top edge is the nav's bottom rule (its own would draw a second line under it) */
 .pv-hero .pv-head { border-top: 0; }
+/* and no rule between the head and the row under it (the pattern and the buttons) */
+.pv-hero .pv-head { border-bottom: 0; }
 /* its text sits right on the line below, no space under it (desktop) */
 @media (min-width: 901px) { .pv-hero .pv-head .hv-head__side { padding-bottom: 0; } }
 .pv-hero__strip { position: relative; flex: 1; min-width: 0; height: 15.6rem; overflow: hidden; background: #010101; }
