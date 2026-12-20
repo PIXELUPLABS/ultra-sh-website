@@ -1,12 +1,12 @@
 /* contact below 900px (no tablet or phone design: derived from the desktop frame and the home page's
-   rules): split heads stack, the form's aside moves under the form, the map gets its own row cropped to
+   rules): heads stack, the form's aside moves under the form, the map gets its own row cropped to
    the dots, then the pager and the card */
 @media (max-width: 900px) {
-  .c-hero .split-head, .c-loc .split-head { min-height: 0; }
-  .c-hero__title, .c-loc__title { width: auto; }
-  /* the glyph art: top right of the headline row, which leaves room for it */
-  .c-hero .split-head__title { min-height: 22rem; justify-content: flex-end; }
-  .c-hero__art { left: auto; right: 0; top: -1rem; width: min(66.154rem, 85%); height: auto; aspect-ratio: 661.54 / 284.58; }
+  /* the heads stack, as the home and pricing heads (headline, then its text); the hero's decorative pattern drops */
+  .ct-head .hv-head__main { gap: 3.2rem; padding: 3.2rem 1.2rem; }
+  .ct-head .hv-head__side { padding: 2.4rem 1.2rem; }
+  .c-hero__pattern { display: none; }
+  .c-loc { padding-top: 2.4rem; }
 
   .c-hero__body { flex-direction: column; }
   .c-hero__side { order: 2; width: auto; padding: 3.2rem 1.2rem; border-right: 0; border-top: 1px solid var(--line-soft); }

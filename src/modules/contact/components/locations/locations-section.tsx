@@ -1,27 +1,26 @@
-import { Eyebrow } from "@/components/ui/eyebrow";
 import { SplitHeading } from "@/components/ui/split-heading";
-import { SplitHead } from "@/components/sections/split-head";
+import { SectionHead } from "@/modules/home-v2/components/section-head";
 import { LOCATIONS_COPY } from "../../data/cities";
 import { CityList } from "./city-list";
 import { NetworkFacts } from "./network-facts";
 import { WorldMap } from "./world-map";
 
-/** 02 · Where we are: the five cities listed beside a world map, then the network they share. */
+/** 02 · Where we are: the head as the home and pricing pages' (headline | text), the five cities listed beside a
+    world map, then the network they share. */
 export function LocationsSection() {
   return (
-    <section className="inner-section c-loc" id="locations" aria-labelledby="locations-title">
-      <SplitHead
-        lead={
-          <>
-            <Eyebrow label={LOCATIONS_COPY.eyebrow} bracket="lime" />
-            <p className="split-head__text">{LOCATIONS_COPY.text}</p>
-          </>
+    <section className="hv-section c-loc" id="locations" aria-labelledby="locations-title">
+      <SectionHead
+        className="hv-head--tall ct-head"
+        title={
+          <SplitHeading id="locations-title" className="split-display hv-title" indent>
+            Five Cities. One Vision.
+            <br />
+            <span className="split-dim">A Growing Network</span>
+          </SplitHeading>
         }
-      >
-        <SplitHeading id="locations-title" className="split-display c-loc__title" indent>
-          Five Cities. One Vision. <span className="split-dim split-dim--grey">A Growing Network</span>
-        </SplitHeading>
-      </SplitHead>
+        text={LOCATIONS_COPY.text}
+      />
       <div className="loc__stage" data-locations="">
         <CityList />
         <WorldMap />

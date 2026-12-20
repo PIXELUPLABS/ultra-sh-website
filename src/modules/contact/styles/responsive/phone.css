@@ -1,6 +1,5 @@
 /* contact on phones */
 @media (max-width: 600px) {
-  .c-hero .split-head__title { min-height: 18rem; }
   .cform__fields { grid-template-columns: minmax(0, 1fr); gap: 2.4rem; }
   /* the buttons stack above the note, the main one first */
   .cform__foot { flex-direction: column-reverse; align-items: stretch; gap: 1.6rem; }

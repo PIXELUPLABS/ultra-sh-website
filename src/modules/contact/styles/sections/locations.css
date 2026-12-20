@@ -1,8 +1,6 @@
-/* ---------- contact: 02 where we are (Figma 2442:4693) ---------- */
-.c-loc .split-head { min-height: 34rem; }
-.c-loc .split-head__lead { padding-top: 2rem; padding-bottom: 2rem; }
-.c-loc .split-head__title { padding-bottom: 2rem; }
-.c-loc__title { width: 100%; font-size: 5.2rem; line-height: 1.2; letter-spacing: -0.208rem; }
+/* ---------- contact: 02 where we are ---------- */
+/* 4rem under the hero, as the home page's performance section under its hero; its head as the hero's (.ct-head) */
+.c-loc { padding-top: 4rem; padding-bottom: 0; }
 
 /* the stage: the five cities listed beside the map, framed in hairlines */
 .loc__stage { display: flex; border: 1px solid var(--line-soft); border-top: 0; }
@@ -15,13 +13,13 @@
 }
 .loc__item-top {
   position: relative; display: flex; justify-content: space-between; gap: 1.6rem;
-  font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.5); white-space: nowrap;
+  font: 400 calc(1.2rem * var(--ts, 1))/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.5); white-space: nowrap;
 }
 .loc__item-code { transition: color 0.3s var(--ease-out); }
 .loc__item.is-active .loc__item-code { color: var(--lime); }
 .loc__item-name {
   position: relative; display: flex; align-items: center; gap: 1rem;
-  font: 500 2.4rem/1.1 var(--f-sans); letter-spacing: -0.072rem; color: rgba(255, 255, 255, 0.7); white-space: nowrap;
+  font: 500 calc(2.4rem * var(--ts, 1))/1.1 var(--f-sans); letter-spacing: calc(-0.072rem * var(--ts, 1)); color: rgba(255, 255, 255, 0.7); white-space: nowrap;
   transition: color 0.3s var(--ease-out);
 }
 .loc__item-node { flex: none; width: 0.7rem; height: 0.7rem; background: rgba(255, 255, 255, 0.3); transition: background-color 0.3s var(--ease-out), transform 0.45s var(--ease-out); }
@@ -56,7 +54,7 @@
 .loc__hair { position: absolute; background: rgba(208, 239, 14, 0.25); pointer-events: none; }
 .loc__hair--h { left: 0; right: 0; height: 1px; top: calc(var(--cy) * var(--u) - 0.5px); transition-property: top; }
 .loc__hair--v { top: 0; width: 1px; height: calc(487 * var(--u)); left: calc(var(--cx) * var(--u) - 0.5px); transition-property: left; }
-.loc__lat, .loc__lon { position: absolute; font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: var(--lime); white-space: nowrap; pointer-events: none; }
+.loc__lat, .loc__lon { position: absolute; font: 400 calc(1.2rem * var(--ts, 1))/normal var(--f-mono); text-transform: uppercase; color: var(--lime); white-space: nowrap; pointer-events: none; }
 .loc__lat { right: calc(40 * var(--u)); top: calc(var(--cy) * var(--u) - 2.2rem); transition-property: top; }
 .loc__lon { top: calc(24 * var(--u)); left: calc(var(--cx) * var(--u) + 0.8rem); transition-property: left; }
 
@@ -75,7 +73,7 @@
    city's under the hairline, clear of its ring */
 .loc__name {
   position: absolute; left: calc(50% + 0.95rem); top: calc(50% - 0.75rem);
-  font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.7); white-space: nowrap;
+  font: 400 calc(1.2rem * var(--ts, 1))/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.7); white-space: nowrap;
   transition: color 0.3s var(--ease-out), left 0.45s var(--ease-out), top 0.45s var(--ease-out);
 }
 .loc__marker--above .loc__name { left: calc(50% - 0.35rem); top: calc(50% - 2.55rem); }
@@ -89,7 +87,7 @@
 .loc__marker--above.is-active .loc__name { left: calc(50% - 0.35rem); top: calc(50% - 3.2rem); }
 
 /* the readout (bottom left) and the legend (bottom right), 4rem in */
-.loc__readout, .loc__legend { position: absolute; z-index: 1; font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.5); white-space: nowrap; pointer-events: none; }
+.loc__readout, .loc__legend { position: absolute; z-index: 1; font: 400 calc(1.2rem * var(--ts, 1))/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.5); white-space: nowrap; pointer-events: none; }
 .loc__readout { left: calc(40 * var(--u)); bottom: calc(40 * var(--u)); display: flex; flex-direction: column; gap: 0.4rem; }
 .loc__legend { right: calc(40 * var(--u)); bottom: calc(40 * var(--u)); display: flex; align-items: center; gap: 0.8rem; }
 .loc__legend i { width: 0.7rem; height: 0.7rem; background: var(--lime); }
@@ -98,10 +96,10 @@
 .loc__facts { display: grid; grid-template-columns: 34.8rem repeat(3, minmax(0, 1fr)); border: 1px solid var(--line-soft); border-top: 0; }
 .loc__fact { display: flex; flex-direction: column; justify-content: space-between; gap: 2.4rem; min-height: 24rem; padding: 2rem 1.2rem; }
 .loc__fact + .loc__fact { border-left: 1px solid var(--line-soft); }
-.loc__fact dt { display: flex; align-items: center; gap: 0.6rem; font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.5); white-space: nowrap; }
+.loc__fact dt { display: flex; align-items: center; gap: 0.6rem; font: 400 calc(1.2rem * var(--ts, 1))/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.5); white-space: nowrap; }
 /* the node icon, as on the home page's cards: a quarter turn while the cell is hovered */
 .loc__fact dt img { flex: none; width: 2.532rem; height: 2.532rem; transition: transform 0.7s var(--ease-io); }
 .loc__fact:hover dt img { transform: rotate(90deg); }
-.loc__fact dd { font: 500 2.4rem/1.1 var(--f-sans); letter-spacing: -0.072rem; color: rgba(255, 255, 255, 0.9); }
+.loc__fact dd { font: 500 calc(2.4rem * var(--ts, 1))/1.1 var(--f-sans); letter-spacing: calc(-0.072rem * var(--ts, 1)); color: rgba(255, 255, 255, 0.9); }
 /* held at its text's height while it morphs (effects/locations/network-facts.ts): a longer frame is clipped */
 .loc__fact dd { overflow: clip; overflow-clip-margin: 0.3rem; }

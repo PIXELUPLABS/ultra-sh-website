@@ -27,6 +27,11 @@ export interface FormStep {
   next: string;
 }
 
+/** the hero head's text, beside the headline (the page's own description line) */
+export const HERO_COPY = {
+  text: "Tell us who you are and what you’re running, or find the city nearest your users.",
+};
+
 export const FORM_STEPS: FormStep[] = [
   {
     title: "Your details",

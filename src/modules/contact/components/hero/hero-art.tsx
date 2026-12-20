@@ -2,20 +2,17 @@ import { GlyphField } from "@/components/ui/glyph-field";
 import { img } from "@/lib/utils/asset";
 
 /**
- * The glyph pattern in the hero's top right, faded out to the left and toward the bottom. Once the page runs
- * a live glyph field (the picture's colour, cell and stepped outline; idle motion) takes the picture's
- * place, with the home hero's hover (heat, crosshair, ripples); the picture is its fallback without WebGL2.
+ * The home hero's glyph pattern (598 × 257) in the bottom-right corner of the headline's column, fading out towards
+ * its top and its left: the picture until the live field starts (lib/glyph-field), which answers the cursor as the
+ * home and pricing heroes' do.
  */
 export function HeroArt() {
   return (
-    <div className="c-hero__art" aria-hidden="true">
-      {/* the first big image on screen: fetched ahead of the rest */}
-      <img src={img("contact-hero-pattern.webp")} alt="" width={1324} height={570} fetchPriority="high" />
-      <div className="c-hero__live" data-glyph-host="">
-        <GlyphField cell={1.375} cellTablet={1.2} cellPhone={1} exactCell outline color="#D0EF0E" />
-      </div>
-      <span className="c-hero__fade c-hero__fade--x"></span>
+    <div className="c-hero__pattern" data-glyph-host="" aria-hidden="true">
+      <img src={img("home-v2/hero-pattern.webp")} alt="" width={598} height={257} fetchPriority="high" />
+      <GlyphField cell={1.1} color="#D0EF0E" hidden />
       <span className="c-hero__fade c-hero__fade--y"></span>
+      <span className="c-hero__fade c-hero__fade--x"></span>
     </div>
   );
 }

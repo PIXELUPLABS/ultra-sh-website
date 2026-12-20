@@ -1,24 +1,25 @@
 /* ---------- contact: 01 hero ---------- */
-/* the nav's bottom line is this frame's top edge */
-.c-hero .split-head { min-height: 33.9rem; border-top: 0; }
-.c-hero__title { width: 95rem; font-size: 6rem; line-height: 1.2; letter-spacing: -0.24rem; }
-.c-hero__art { position: absolute; left: 42.046rem; top: -2rem; width: 66.154rem; height: 28.458rem; pointer-events: none; }
-.c-hero__art img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.7; }
-/* the live field: the picture's stepped outline (a block at the top left, full width from 21% down) */
-.c-hero__live { position: absolute; inset: 0; opacity: 0.7; }
-/* the field takes the pointer, as the home hero's does (its frame and fades don't); the headline over it
-   lets the pointer through to it */
-.c-hero__live { pointer-events: auto; }
-.c-hero__title { pointer-events: none; }
-.c-hero__live .glyph-live {
-  inset: 0; width: 100%; height: 100%;
-  clip-path: polygon(0 0, 21.53% 0, 21.53% 21.05%, 100% 21.05%, 100% 100%, 0 100%);
+/* the head, as the home and pricing pages' (modules/home-v2/styles/home.css .hv-head; the 22rem spacing as
+   .pv-head): the headline 3rem and its text 2rem up from the bottom; the nav's bottom line is its top edge */
+.ct-head { min-height: 22rem; }
+.ct-head .hv-head__main { position: relative; overflow: hidden; justify-content: flex-end; padding: 4rem 6rem 3rem 1.2rem; }
+.ct-head .hv-head__side { padding: 4rem 1.2rem 2rem; }
+.ct-head .hv-title .ind { width: 2.45em; }
+.c-hero .ct-head { border-top: 0; }
+@media (min-width: 901px) {
+  /* each line whole, as drawn (as the home and pricing heads) */
+  .ct-head .hv-title { white-space: nowrap; }
 }
-.c-hero__live.is-live .glyph-live { opacity: 0.7; }
-.c-hero__art:has(.c-hero__live.is-live) img { visibility: hidden; }
-.c-hero__fade { position: absolute; inset: 0; }
-.c-hero__fade--x { background: linear-gradient(to right, #010101 0%, rgba(1, 1, 1, 0) 55%); }
-.c-hero__fade--y { background: linear-gradient(to bottom, rgba(1, 1, 1, 0) 35%, #010101 100%); }
+/* the home hero's glyph pattern (home.css .hv-hero__pattern): 59.752 × 25.704rem in the headline column's
+   bottom-right corner, at half strength under two black fades, from the top and from the left; the headline over it */
+.c-hero__pattern { position: absolute; right: 0; bottom: 0; width: 59.752rem; height: 25.704rem; pointer-events: none; }
+.c-hero__pattern img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.5; }
+.c-hero__pattern .glyph-live { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.5; pointer-events: auto; }
+.c-hero__pattern.is-live img { visibility: hidden; }
+.c-hero__fade { position: absolute; pointer-events: none; }
+.c-hero__fade--y { inset: 0; background: linear-gradient(to bottom, #000, rgba(0, 0, 0, 0) 50%); }
+.c-hero__fade--x { left: -0.048rem; top: 1.604rem; width: 59.8rem; height: 25.7rem; background: linear-gradient(to right, #000, rgba(0, 0, 0, 0) 60%); }
+.c-hero .hv-head__main > :not(.c-hero__pattern) { position: relative; z-index: 1; }
 
 .c-hero__body { display: flex; border: 1px solid var(--line-soft); border-top: 0; }
 .c-hero__side {
@@ -26,10 +27,10 @@
   padding: 5.6rem 1.2rem; border-right: 1px solid var(--line-soft);
 }
 .c-aside { display: flex; flex-direction: column; align-items: flex-start; gap: 1.2rem; }
-.c-aside__text { width: 30.5rem; font: 400 1.4rem/1.3 var(--f-sans); letter-spacing: -0.014rem; color: rgba(255, 255, 255, 0.65); }
+.c-aside__text { width: 30.5rem; font: 400 calc(1.4rem * var(--ts, 1))/1.3 var(--f-sans); letter-spacing: calc(-0.014rem * var(--ts, 1)); color: rgba(255, 255, 255, 0.65); }
 .c-aside__link {
   display: inline-flex; align-items: center; gap: 0.8rem;
-  font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: #fff;
+  font: 400 calc(1.2rem * var(--ts, 1))/normal var(--f-mono); text-transform: uppercase; color: #fff;
   transition: color 0.3s var(--ease-out);
 }
 .c-aside__node { flex: none; width: 0.6rem; height: 0.6rem; background: var(--lime); transition: transform 0.45s var(--ease-out); }
@@ -37,11 +38,12 @@
 .c-aside__link:hover .c-aside__node, .c-aside__link:focus-visible .c-aside__node { transform: rotate(90deg); }
 .c-aside__link:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
 
-/* the updated frame (Figma 2442:4693): the head's lead and headline 2rem in from top and bottom, the form and
-   its aside 4rem (the form's own: styles/sections/form.css), and 12rem under the section (where the next one's head begins) */
+/* the form and its aside 4rem in from top and bottom (the form's own: styles/sections/form.css) */
 @media (min-width: 901px) {
-  .c-hero { padding-bottom: 12rem; }
-  .c-hero .split-head__lead { padding-top: 2rem; padding-bottom: 2rem; }
-  .c-hero .split-head__title { padding-bottom: 2rem; }
   .c-hero__side { padding-top: 4rem; padding-bottom: 4rem; }
+}
+
+/* the nav's Sign in cell 1px wider here (as on the pricing page), so its left rule continues the heads' column line */
+@media (min-width: 901px) {
+  html[data-scale="max-90"]:has(.ct-page) .nav--inner .nav__link--action { width: calc(12.4rem + 1px); }
 }
