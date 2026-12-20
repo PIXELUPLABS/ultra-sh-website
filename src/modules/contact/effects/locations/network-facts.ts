@@ -34,11 +34,17 @@ export function initNetworkFacts(scope: EffectScope): void {
     });
   });
   scope.on(window, "resize", () => values.forEach(lock));
+  // each value morphs through characters of its own kind, so it keeps its size (the brand's capitals made the
+  // mixed-case values swell): lowercase letters for a value with lowercase, digits for a figure
+  const charsFor = (el: HTMLElement): string | undefined => {
+    const text = originalText(el);
+    return /[a-z]/.test(text) ? "ultrash" : /\d/.test(text) ? "0123456789" : undefined;
+  };
   ScrollTrigger.create({
     trigger: values[0].closest(".loc__facts") ?? values[0],
     start: "clamp(top 85%)",
     once: true,
-    onEnter: scope.safe(() => values.forEach((el, i) => scrambleIn(scope, el, i * 0.15))),
+    onEnter: scope.safe(() => values.forEach((el, i) => scrambleIn(scope, el, i * 0.15, undefined, charsFor(el)))),
   });
   if (!hasFinePointer()) return;
   values.forEach((el) => {
@@ -46,7 +52,7 @@ export function initNetworkFacts(scope: EffectScope): void {
     if (cell) {
       scope.on(cell, "mouseenter", scope.safe(() => {
         lock(el);
-        scrambleOnce(el, originalText(el));
+        scrambleOnce(el, originalText(el), 0, charsFor(el));
       }));
     }
   });
