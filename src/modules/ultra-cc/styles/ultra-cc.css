@@ -6,7 +6,8 @@
 .uc-unit { font: 400 calc(1.2rem * var(--ts, 1))/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.5); letter-spacing: 0; }
 
 /* ---------- 01 hero: as the pricing hero, the latest news in the buttons' place ---------- */
-.uc-hero__news { flex: none; width: 34.8rem; display: flex; flex-direction: column; justify-content: flex-end; gap: 1.6rem; padding: 4rem 1.2rem; border-left: 1px solid var(--line-soft); }
+.uc-hero__news { flex: none; width: 34.8rem; display: flex; flex-direction: column; justify-content: flex-end; gap: 1.6rem; padding: 4rem 1.2rem 1.2rem; border-left: 1px solid var(--line-soft); }
+/* the news cell's foot as its sides (1.2rem), so the text and button sit at the hero's bottom edge */
 .uc-hero__news .btn { width: 100%; }
 /* the strip grows with the news cell (its text makes the row taller than the strip's 15.6rem), so the pattern
    meets the hero's bottom edge */
