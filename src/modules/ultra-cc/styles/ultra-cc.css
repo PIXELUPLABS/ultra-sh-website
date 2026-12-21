@@ -81,7 +81,9 @@
 .uc-pick__name { font: 400 calc(2.8rem * var(--ts, 1))/1.1 var(--f-sans); letter-spacing: calc(-0.084rem * var(--ts, 1)); color: #fff; }
 .uc-plans--light .uc-pick__name { color: #0a0a0a; }
 .uc-pick__btns > [hidden] { display: none; }
-.uc-pick__plan > .uc-plan__rows { align-self: start; margin: 2.4rem 1.2rem; }
+.uc-pick__plan > .uc-plan__rows { display: flex; flex-direction: column; margin: 2.4rem 1.2rem; }
+/* the availability row sits at the foot of the column, its tags level with the order button's bottom edge */
+.uc-pick__plan .uc-plan__row--where { margin-top: auto; padding-bottom: 0; }
 /* no rule over the first row or under the last: the box's own edges close them */
 .uc-pick__plan > .uc-plan__rows { border-top: 0; }
 .uc-pick__plan .uc-plan__row:last-child { border-bottom: 0; }
