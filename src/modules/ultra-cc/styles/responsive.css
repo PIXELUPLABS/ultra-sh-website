@@ -1,0 +1,46 @@
+/* the Ultra.cc page below 900px, by the rules in CLAUDE.md (the pricing page's heads, hero strip and gutters already
+   follow them: pricing-v2/styles/responsive.css). Split rows stack, lead first; the plan and info cards go two to a
+   row, a card left alone across both on its side, then one column; the switches' options grow to tap size */
+@media (max-width: 900px) {
+  /* ---- hero: head, text, then the latest news ---- */
+  .uc-hero__news { width: auto; padding: 2.4rem 1.2rem; border-left: 0; }
+
+  /* ---- plans: the features and switches, then the cards ---- */
+  .uc-hdd { padding-bottom: 10rem; }
+  .uc-plans__side { width: auto; border-right: 0; border-bottom: 1px solid var(--line-soft); }
+  .uc-plans--light .uc-plans__side { border-bottom-color: rgba(10, 10, 10, 0.12); }
+  .uc-plans__stick { gap: 2.4rem; }
+  .uc-switch__opt { height: max(4.4rem, 44px); }
+  .uc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* a card alone on the last row: across both columns, its name, price and button left, its rows right */
+  .uc-grid > .uc-plan:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 2.4rem; row-gap: 3.2rem; }
+  .uc-grid > .uc-plan:last-child:nth-child(odd) .uc-plan__top { display: contents; }
+  .uc-grid > .uc-plan:last-child:nth-child(odd) .uc-plan__head { grid-column: 1; grid-row: 1; }
+  .uc-grid > .uc-plan:last-child:nth-child(odd) .uc-plan__price { grid-column: 1; grid-row: 2; }
+  .uc-grid > .uc-plan:last-child:nth-child(odd) .uc-plan__rows { grid-column: 2; grid-row: 1 / span 3; align-self: start; }
+  .uc-grid > .uc-plan:last-child:nth-child(odd) .uc-plan__btn { grid-column: 1; grid-row: 3; align-self: end; }
+
+  /* ---- support and security: the head (no side text: its empty cell drops), the label and text, then the cards ---- */
+  .uc-cards .hv-head__side:empty { display: none; }
+  .uc-support { padding-top: 1.6rem; padding-bottom: 1.6rem; }
+  .uc-security { padding-bottom: 1.6rem; }
+  .uc-cards__side { width: auto; gap: 2.4rem; justify-content: flex-start; border-right: 0; border-bottom: 1px solid var(--line-soft); }
+  .uc-cards--light .uc-cards__side { border-bottom-color: rgba(10, 10, 10, 0.12); }
+  .uc-cards__items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .uc-card { min-height: 28rem; }
+  .uc-card:nth-child(2) { border-right: 0; }
+  .uc-card:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 2.4rem; min-height: 0; border-top: 1px solid var(--line-soft); }
+  .uc-cards--light .uc-card:last-child:nth-child(odd) { border-top-color: rgba(10, 10, 10, 0.12); }
+}
+
+@media (max-width: 600px) {
+  .uc-grid, .uc-grid--two { grid-template-columns: minmax(0, 1fr); }
+  .uc-grid > .uc-plan:last-child:nth-child(odd) { display: flex; }
+  .uc-grid > .uc-plan:last-child:nth-child(odd) .uc-plan__top { display: flex; }
+
+  .uc-cards__items { grid-template-columns: minmax(0, 1fr); }
+  .uc-card, .uc-card:last-child:nth-child(odd) { display: flex; min-height: 0; gap: 4rem; border-right: 0; border-top: 0; }
+  .uc-card:not(:last-child) { border-right: 0; border-bottom: 1px solid var(--line-soft); }
+  .uc-cards--light .uc-card:not(:last-child) { border-bottom-color: rgba(10, 10, 10, 0.12); }
+  .uc-card__foot .pv-body { min-height: 0; }
+}
