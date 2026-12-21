@@ -108,8 +108,9 @@ export function UltraCcNvme() {
   return <PlanGroup id="nvme" group={NVME} light table className="uc-nvme" />;
 }
 
-/** a section of three cards: head (title), then its label and text beside the cards */
-function CardsSection({ id, data, light, className, before }: { id: string; data: typeof SUPPORT; light?: boolean; className?: string; before?: ReactNode }) {
+/** a section of three cards: head (title), then its label and text beside the cards, or (rows) beside one hairline row
+    per item */
+function CardsSection({ id, data, light, rows, className, before }: { id: string; data: typeof SUPPORT; light?: boolean; rows?: boolean; className?: string; before?: ReactNode }) {
   return (
     <section className={cx("hv-section uc-cards", light && "pv-light uc-cards--light", className)} aria-labelledby={`${id}-title`}>
       {before}
@@ -129,11 +130,19 @@ function CardsSection({ id, data, light, className, before }: { id: string; data
           <p className="pv-label">{data.label}</p>
           <p className="pv-body">{data.text}</p>
         </div>
-        <ul className="uc-cards__items">
-          {data.cards.map((c) => (
-            <InfoCard key={c.title} card={c} light={light} />
-          ))}
-        </ul>
+        {rows ? (
+          <ul className="uc-rows">
+            {data.cards.map((c) => (
+              <InfoRow key={c.title} card={c} light={light} />
+            ))}
+          </ul>
+        ) : (
+          <ul className="uc-cards__items">
+            {data.cards.map((c) => (
+              <InfoCard key={c.title} card={c} light={light} />
+            ))}
+          </ul>
+        )}
       </div>
     </section>
   );
@@ -151,17 +160,29 @@ function InfoCard({ card, light }: { card: Card; light?: boolean }) {
   );
 }
 
+/** an item as a row: title | text | its link */
+function InfoRow({ card, light }: { card: Card; light?: boolean }) {
+  return (
+    <li className="uc-row">
+      <h3 className="uc-card__title uc-row__title">{card.title}</h3>
+      <p className="pv-body uc-row__text">{card.text}</p>
+      <ScrambleButton variant={light ? "ink" : "light"} href={card.button.href} label={card.button.label} target="_blank" rel="noopener noreferrer" className="uc-row__btn" />
+    </li>
+  );
+}
+
 /** 04 · Support, on cream. */
 export function UltraCcSupport() {
   return <CardsSection id="support" data={SUPPORT} light className="uc-support" />;
 }
 
-/** 05 · Security and privacy. Cream reaches down into its top-left corner. */
+/** 05 · Security and privacy, as rows. Cream reaches down into its top-left corner. */
 export function UltraCcSecurity() {
   return (
     <CardsSection
       id="security"
       data={SECURITY}
+      rows
       className="uc-security"
       before={
         <div className="pv-notch pv-notch--tl" aria-hidden="true">

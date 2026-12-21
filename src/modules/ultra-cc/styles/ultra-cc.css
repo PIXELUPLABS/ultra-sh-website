@@ -162,4 +162,13 @@
 .uc-card__foot .pv-body { min-height: 3.9em; }
 .uc-card__btn { width: 100%; }
 
+/* the items as rows (security): title | text | link, a hairline between them; the title turns lime on hover */
+.uc-rows { flex: 1; min-width: 0; list-style: none; display: flex; flex-direction: column; }
+.uc-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) 26rem; column-gap: 2.4rem; align-items: start; padding: 2.4rem 1.2rem; }
+.uc-row:not(:last-child) { border-bottom: 1px solid var(--line-soft); }
+.uc-cards--light .uc-row:not(:last-child) { border-bottom-color: rgba(10, 10, 10, 0.12); }
+.uc-row__title { transition: color 0.35s var(--ease-out); }
+@media (hover: hover) { .uc-row:hover .uc-row__title { color: var(--lime); } .uc-cards--light .uc-row:hover .uc-row__title { color: #0a0a0a; } }
+.uc-row__btn { width: 100%; }
+
 /* the nav's Sign in cell, as on the pricing page (pricing.css, :has(.pv-page)), already applies: this main is .pv-page */
