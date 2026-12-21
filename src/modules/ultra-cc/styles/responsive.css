@@ -3,6 +3,7 @@
    phones; the info cards go two to a row, a card left alone across both on its side, then one column; the switches' options grow to tap size */
 @media (max-width: 900px) {
   /* ---- hero: head, text, then the latest news ---- */
+  .uc-hero .hv-head__side:empty { display: none; }
   .uc-hero__news { width: auto; padding: 2.4rem 1.2rem; border-left: 0; }
 
   /* ---- plans: the features and switches, then the storage scale and the chosen plan ---- */

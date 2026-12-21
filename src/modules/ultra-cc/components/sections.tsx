@@ -16,7 +16,8 @@ import { PlanPicker } from "./plan-picker";
  * (modules/pricing-v2/styles/pricing.css, .pv-*). This page's own rules are .uc-* (styles/ultra-cc.css).
  */
 
-/** 01 · Head (headline | text), then the glyph strip beside the latest news. */
+/** 01 · Head (the headline; its side cell left empty), then the glyph strip beside the text and the latest news, so the
+    text sits just over the news at the hero's foot. */
 export function UltraCcHero() {
   return (
     <section className="hv-section pv-hero uc-hero" aria-labelledby="ultra-cc-title">
@@ -29,7 +30,6 @@ export function UltraCcHero() {
             {HERO.title[1]}
           </SplitHeading>
         }
-        text={HERO.text}
       />
       <div className="hv-row">
         {/* the pricing hero's glyph pattern, in the strip's bottom-right corner and reaching up into the head */}
@@ -42,6 +42,9 @@ export function UltraCcHero() {
           </div>
         </div>
         <div className="uc-hero__news">
+          <p className="hv-head__text uc-hero__text" data-fadein="">
+            {HERO.text}
+          </p>
           <p className="pv-label">{HERO.news.label}</p>
           <ScrambleButton variant="light" href={HERO.news.href} label={HERO.news.title} target="_blank" rel="noopener noreferrer" />
         </div>
