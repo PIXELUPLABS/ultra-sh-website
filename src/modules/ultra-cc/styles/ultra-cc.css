@@ -82,6 +82,9 @@
 .uc-plans--light .uc-pick__name { color: #0a0a0a; }
 .uc-pick__btns > [hidden] { display: none; }
 .uc-pick__plan > .uc-plan__rows { align-self: start; margin: 2.4rem 1.2rem; }
+/* no rule over the first row or under the last: the box's own edges close them */
+.uc-pick__plan > .uc-plan__rows { border-top: 0; }
+.uc-pick__plan .uc-plan__row:last-child { border-bottom: 0; }
 .uc-plan__series { font: 400 calc(1.2rem * var(--ts, 1))/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.4); }
 .uc-plan__price { display: flex; flex-direction: column; gap: 1rem; }
 .uc-plan__amount { display: flex; align-items: baseline; gap: 0.8rem; white-space: nowrap; }
