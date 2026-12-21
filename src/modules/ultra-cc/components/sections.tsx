@@ -9,6 +9,7 @@ import { SectionHead } from "@/modules/home-v2/components/section-head";
 import { type Card, HDD, HERO, NVME, SECURITY, SUPPORT } from "../data";
 import { BillingSwitches } from "./billing";
 import { PlanPicker } from "./plan-picker";
+import { PlanTable } from "./plan-table";
 
 /*
  * The Ultra.cc page's sections, with ultra.cc's copy, on the pricing page's system: the home page's heads, rows and
@@ -53,8 +54,9 @@ export function UltraCcHero() {
   );
 }
 
-/** a group of plans: head (title | text), then the features and switches beside the storage scale and the chosen plan */
-function PlanGroup({ id, group, light, initial, className, children }: { id: string; group: typeof HDD; light?: boolean; initial?: number; className?: string; children?: ReactNode }) {
+/** a group of plans: head (title | text), then the features and switches beside the storage scale and the chosen plan,
+    or (table) beside a table of the plans */
+function PlanGroup({ id, group, light, table, initial, className, children }: { id: string; group: typeof HDD; light?: boolean; table?: boolean; initial?: number; className?: string; children?: ReactNode }) {
   return (
     <section className={cx("hv-section uc-plans", light && "pv-light uc-plans--light", className)} id={id} aria-labelledby={`${id}-title`}>
       <SectionHead
@@ -79,7 +81,11 @@ function PlanGroup({ id, group, light, initial, className, children }: { id: str
             <BillingSwitches />
           </div>
         </div>
-        <PlanPicker plans={group.plans} storageLabel={group.storageLabel} light={light} initial={initial} />
+        {table ? (
+          <PlanTable plans={group.plans} storageLabel={group.storageLabel} light={light} />
+        ) : (
+          <PlanPicker plans={group.plans} storageLabel={group.storageLabel} light={light} initial={initial} />
+        )}
       </div>
       {children}
     </section>
@@ -97,9 +103,9 @@ export function UltraCcHdd() {
   );
 }
 
-/** 03 · The NVMe plans, on cream. */
+/** 03 · The NVMe plans, on cream, as a table. */
 export function UltraCcNvme() {
-  return <PlanGroup id="nvme" group={NVME} light className="uc-nvme" />;
+  return <PlanGroup id="nvme" group={NVME} light table className="uc-nvme" />;
 }
 
 /** a section of three cards: head (title), then its label and text beside the cards */

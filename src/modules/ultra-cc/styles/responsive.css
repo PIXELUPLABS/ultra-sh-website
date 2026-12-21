@@ -13,6 +13,13 @@
   .uc-plans__stick { gap: 2.4rem; }
   .uc-switch__opt { height: max(4.4rem, 44px); }
   .uc-pick__scale { padding-top: 1.6rem; }
+  /* the plan table on tablet: headings wrap, names and prices a size down, the button column narrower */
+  .uc-table__grid thead th { white-space: normal; overflow: visible; vertical-align: bottom; }
+  .uc-table__grid thead th:first-child { width: 20%; }
+  .uc-table__grid thead th:nth-child(4) { width: 20%; }
+  .uc-table__grid thead th:last-child { width: 21rem; }
+  .uc-table__name, .uc-table__price .uc-plan__amount > span:first-child { font-size: calc(2.2rem * var(--ts, 1)); letter-spacing: calc(-0.066rem * var(--ts, 1)); }
+  .uc-table__price .uc-plan__amount { gap: 0.4rem; }
 
   /* ---- support and security: the head (no side text: its empty cell drops), the label and text, then the cards ---- */
   .uc-cards .hv-head__side:empty { display: none; }
@@ -28,6 +35,21 @@
 }
 
 @media (max-width: 600px) {
+  /* the plan table: each row a block, name and price on top, the storage and upload labelled, then the button */
+  .uc-table__grid thead { display: none; }
+  .uc-table__grid, .uc-table__grid tbody { display: block; }
+  .uc-table__grid tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.2rem; row-gap: 1.2rem; padding: 2.4rem 1.2rem; border-bottom: 1px solid var(--tbl-line); }
+  .uc-table__grid tbody > tr > * { display: block; padding: 0; border: 0; }
+  .uc-table__plan { grid-column: 1; grid-row: 1; }
+  .uc-table__price { grid-column: 2; grid-row: 1; text-align: right; }
+  .uc-table__price .uc-plan__amount { justify-content: flex-end; }
+  .uc-table__grid td[data-label] { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--tbl-line); }
+  .uc-table__grid td[data-label]::before { content: attr(data-label); font-size: calc(1.2rem * var(--ts, 1)); text-transform: uppercase; color: var(--tbl-dim); }
+  .uc-table__order { grid-column: 1 / -1; }
+  .uc-table__all { grid-template-columns: minmax(0, 1fr); row-gap: 0; padding-top: 0; }
+  .uc-table__all .uc-plan__row { flex-direction: row; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--tbl-line); }
+  .uc-table__all .uc-plan__row--where { flex-direction: column; align-items: flex-start; border-bottom: 0; }
+
   /* the chosen plan stacks: name, price and button, then its rows */
   .uc-pick__plan { grid-template-columns: minmax(0, 1fr); }
   .uc-pick__main { gap: 2.4rem; border-right: 0; border-bottom: 1px solid var(--pick-line); }

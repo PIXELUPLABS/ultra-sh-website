@@ -63,7 +63,9 @@
 .uc-pick__range::-moz-range-track { height: 2px; background: linear-gradient(to right, var(--pick-ink) var(--p), var(--pick-line) var(--p)); }
 .uc-pick__range::-webkit-slider-thumb { -webkit-appearance: none; width: var(--thumb); height: var(--thumb); margin-top: calc(1px - var(--thumb) / 2); border: 0; border-radius: 0; background: var(--pick-ink); }
 .uc-pick__range::-moz-range-thumb { width: var(--thumb); height: var(--thumb); border: 0; border-radius: 0; background: var(--pick-ink); }
-.uc-pick__range:focus-visible { outline: 1px solid var(--pick-ink); outline-offset: 2px; }
+.uc-pick__range:focus-visible { outline: 0; }
+.uc-pick__range:focus-visible::-webkit-slider-thumb { outline: 1px solid var(--pick-ink); outline-offset: 3px; }
+.uc-pick__range:focus-visible::-moz-range-thumb { outline: 1px solid var(--pick-ink); outline-offset: 3px; }
 /* the stops as buttons, one column each, under their stops */
 .uc-pick__ticks { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
 .uc-pick__tick {
@@ -90,6 +92,32 @@
 .uc-pick__plan > .uc-plan__rows { display: flex; flex-direction: column; margin: 2.4rem 1.2rem; }
 /* the availability row sits at the foot of the column, its tags level with the order button's bottom edge */
 .uc-pick__plan .uc-plan__row--where { margin-top: auto; padding-bottom: 0; }
+/* the plan table (components/plan-table.tsx, the NVMe plans): name | storage | upload | price | button, a hairline under
+   each row; the rows every plan shares under it */
+.uc-table { flex: 1; min-width: 0; display: flex; flex-direction: column; --tbl-line: var(--line-soft); --tbl-dim: rgba(255, 255, 255, 0.5); --tbl-ink: #fff; }
+.uc-plans--light .uc-table { --tbl-line: rgba(10, 10, 10, 0.12); --tbl-dim: rgba(10, 10, 10, 0.5); --tbl-ink: #0a0a0a; }
+.uc-table__grid { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.uc-table__grid thead th { padding: 2.4rem 1.2rem 1.2rem; border-bottom: 1px solid var(--tbl-line); text-align: left; font: 400 calc(1.2rem * var(--ts, 1))/normal var(--f-mono); text-transform: uppercase; color: var(--tbl-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.uc-table__grid thead th:first-child { width: 26%; }
+.uc-table__grid thead th:nth-child(4) { width: 22%; }
+.uc-table__grid thead th:last-child { width: 24rem; }
+.uc-table__grid tbody > tr > * { padding: 2.4rem 1.2rem; border-bottom: 1px solid var(--tbl-line); text-align: left; vertical-align: middle; }
+.uc-table__grid td { font: 400 calc(1.4rem * var(--ts, 1))/normal var(--f-mono); color: var(--tbl-ink); white-space: nowrap; }
+.uc-table__plan { display: table-cell; font-weight: 400; }
+.uc-table__name { display: block; margin-bottom: 0.6rem; font: 400 calc(2.8rem * var(--ts, 1))/1.1 var(--f-sans); letter-spacing: calc(-0.084rem * var(--ts, 1)); color: var(--tbl-ink); }
+/* the price in the row: the readout's price, smaller */
+.uc-table__price .uc-plan__price { gap: 0.6rem; }
+.uc-table__price .uc-plan__amount > span:first-child { font-size: calc(2.8rem * var(--ts, 1)); letter-spacing: calc(-0.084rem * var(--ts, 1)); }
+.uc-table__price .uc-plan__billed { white-space: normal; }
+.uc-table__order .btn { width: 100%; }
+/* out of stock: the row dimmed, its button disabled */
+.uc-table__grid tr.is-sold-out > :not(.uc-table__order) { opacity: 0.45; }
+.uc-table__grid tr.is-sold-out .uc-plan__series { color: var(--tbl-ink); }
+@media (hover: hover) { .uc-table__grid tbody tr:not(.is-sold-out) { transition: background-color 0.3s var(--ease-out); } .uc-table__grid tbody tr:not(.is-sold-out):hover { background: rgba(255, 255, 255, 0.03); } .uc-plans--light .uc-table__grid tbody tr:not(.is-sold-out):hover { background: #e5e6d9; } }
+.uc-table__all { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); column-gap: 2.4rem; padding: 1.2rem 1.2rem 2.4rem; }
+.uc-table__all .uc-plan__row { border-bottom: 0; flex-direction: column; align-items: flex-start; gap: 0.8rem; }
+.uc-table__all .uc-plan__row dd { text-align: left; }
+
 /* no rule over the first row or under the last: the box's own edges close them */
 .uc-pick__plan > .uc-plan__rows { border-top: 0; }
 .uc-pick__plan .uc-plan__row:last-child { border-bottom: 0; }
