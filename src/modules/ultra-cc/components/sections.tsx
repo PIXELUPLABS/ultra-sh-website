@@ -8,6 +8,7 @@ import { cx } from "@/lib/utils/cx";
 import { SectionHead } from "@/modules/home-v2/components/section-head";
 import { type Card, HDD, HERO, NVME, SECURITY, SUPPORT } from "../data";
 import { BillingSwitches } from "./billing";
+import { CardIcon } from "./card-icon";
 import { PlanPicker } from "./plan-picker";
 import { PlanTable } from "./plan-table";
 
@@ -151,7 +152,10 @@ function CardsSection({ id, data, light, rows, className, before }: { id: string
 function InfoCard({ card, light }: { card: Card; light?: boolean }) {
   return (
     <li className="uc-card">
-      <h3 className="uc-card__title">{card.title}</h3>
+      <div className="uc-card__top">
+        {card.icon && <CardIcon icon={card.icon} />}
+        <h3 className="uc-card__title">{card.title}</h3>
+      </div>
       <div className="uc-card__foot">
         <p className="pv-body">{card.text}</p>
         <ScrambleButton variant={light ? "ink" : "light"} href={card.button.href} label={card.button.label} target="_blank" rel="noopener noreferrer" className="uc-card__btn" />

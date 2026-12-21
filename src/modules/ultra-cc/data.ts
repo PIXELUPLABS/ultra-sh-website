@@ -77,16 +77,17 @@ export const NVME = {
 /** the rows every plan card lists, under its storage */
 export const PLAN_ROWS = { upload: "Monthly Upload", speed: "Shared Upload Speed", speedValue: "50Gbps", media: "Plex, Jellyfin or Emby", locations: "Availability" };
 
-export type Card = { title: string; text: string; button: { label: string; href: string } };
+/** icon: the card's mark (components/card-icon.tsx), in the home page's hexagon style */
+export type Card = { title: string; text: string; button: { label: string; href: string }; icon?: "docs" | "community" | "ticket" };
 
 export const SUPPORT = {
   label: "Customer Support",
   title: ["Support you can", "depend on"],
   text: "Providing exceptional customer support is our passion and we do everything in our power to ensure that every issue is resolved swiftly and thoroughly.",
   cards: [
-    { title: "Documentation", text: "Take a look at our ever-expanding collection of comprehensive guides and tutorials.", button: { label: "View Docs", href: "https://docs.ultra.cc" } },
-    { title: "Discord Community", text: "Join us on Discord and connect with our community of helpful, like-minded folks just like you.", button: { label: "Join Discord", href: "https://discord.ultra.cc" } },
-    { title: "Support Tickets", text: "If you’re stuck, please submit a support ticket and our professional support team will assist you within the hour.", button: { label: "Open Ticket", href: "https://my.ultra.cc/submitticket.php" } },
+    { icon: "docs", title: "Documentation", text: "Take a look at our ever-expanding collection of comprehensive guides and tutorials.", button: { label: "View Docs", href: "https://docs.ultra.cc" } },
+    { icon: "community", title: "Discord Community", text: "Join us on Discord and connect with our community of helpful, like-minded folks just like you.", button: { label: "Join Discord", href: "https://discord.ultra.cc" } },
+    { icon: "ticket", title: "Support Tickets", text: "If you’re stuck, please submit a support ticket and our professional support team will assist you within the hour.", button: { label: "Open Ticket", href: "https://my.ultra.cc/submitticket.php" } },
   ] as Card[],
 };
 

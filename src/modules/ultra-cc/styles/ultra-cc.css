@@ -157,6 +157,18 @@
 .uc-cards--light .uc-card:not(:last-child) { border-right-color: rgba(10, 10, 10, 0.12); }
 .uc-card__title { font: 400 calc(2.8rem * var(--ts, 1))/1.1 var(--f-sans); letter-spacing: calc(-0.084rem * var(--ts, 1)); color: #fff; }
 .uc-cards--light .uc-card__title { color: #0a0a0a; }
+/* the card's mark over its title, in the home page's hexagon style (components/card-icon.tsx): grey, and on hover
+   the hexagon turns 30° and the mark takes the title's colour (lime on black, ink on cream) */
+.uc-card__top { display: flex; flex-direction: column; align-items: flex-start; gap: 2.4rem; }
+.uc-card__icon { display: block; width: 2.8rem; height: 3.1rem; overflow: visible; color: rgba(255, 255, 255, 0.45); transition: color 0.3s var(--ease-out); }
+.uc-cards--light .uc-card__icon { color: rgba(10, 10, 10, 0.4); }
+.uc-card__hex { transform-box: fill-box; transform-origin: center; transition: transform 0.7s var(--ease-io); }
+@media (hover: hover) {
+  .uc-card:hover .uc-card__icon { color: var(--lime); }
+  .uc-cards--light .uc-card:hover .uc-card__icon { color: #0a0a0a; }
+  .uc-card:hover .uc-card__hex { transform: rotate(30deg); }
+}
+@media (prefers-reduced-motion: reduce) { .uc-card__hex { transition: none; } }
 .uc-card__foot { display: flex; flex-direction: column; gap: 2.4rem; }
 /* every card's text takes three lines' room, so the buttons sit level */
 .uc-card__foot .pv-body { min-height: 3.9em; }
