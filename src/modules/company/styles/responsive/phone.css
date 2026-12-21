@@ -5,8 +5,8 @@
   .co-values__cards, .co-regions__cards { grid-template-columns: minmax(0, 1fr); }
   /* people stay two to a row (a column of seven portraits ran over 3,000px) */
   .co-person { gap: 1.2rem; padding: 0.8rem 0.8rem 2rem; }
-  .co-person__name { font-size: 1.7rem; }
-  .co-person__role { font-size: 1.4rem; }
+  .co-person__name { font-size: calc(1.7rem * var(--ts, 1)); }
+  .co-person__role { font-size: calc(1.4rem * var(--ts, 1)); }
   /* the mark scales with its smaller box (it kept its 2.9rem desktop size and was cut off) */
   .co-person__in { width: 2.8rem; height: 2.8rem; }
   .co-person__in img { width: 2.25rem; height: 2.25rem; }
@@ -17,6 +17,5 @@
   .co-net { flex-direction: column; }
   .co-net__body { border-right: 0; border-bottom: 1px solid var(--line-soft); }
   .co-net__media { width: auto; aspect-ratio: 347 / 399; }
-  .co-net__title { font-size: 2.4rem; letter-spacing: -0.08rem; }
-  .co-btn { width: 100%; }
+  .co-net__title { font-size: calc(2.4rem * var(--ts, 1)); letter-spacing: calc(-0.08rem * var(--ts, 1)); }
 }

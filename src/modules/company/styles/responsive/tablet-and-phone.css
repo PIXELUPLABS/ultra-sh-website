@@ -1,17 +1,20 @@
-/* company below 900px (no tablet or phone design: derived by the rules in CLAUDE.md). Heads and the
-   lead columns stack; card grids go 2 columns on tablet (a lone last card lies on its side across both)
+/* company below 900px (no tablet or phone design: derived by the rules in CLAUDE.md). Heads and rows
+   stack (home-v2's responsive rules), the lead columns; card grids go 2 columns on tablet (a lone last card lies on its side across both)
    and 1 on phones; the team grid's empty cells were spacing, so they go */
 @media (max-width: 900px) {
   .co-hero { padding-bottom: 9.6rem; }
   /* room for the cream notches above and below (the shared section padding would drop it) */
   .co-values { padding-top: 8.4rem; padding-bottom: 9.6rem; }
-  .co-hero .split-head, .co-team .split-head, .co-values .split-head, .co-regions .split-head { min-height: 0; }
-  .co-hero__title, .co-title { width: auto; }
-  .co-band { --band-h: 30rem; padding: 2rem 1.6rem; }
+  .co-head .hv-head__main { gap: 3.2rem; padding: 3.2rem 1.2rem; }
+  .co-head .hv-head__side { padding: 2.4rem 1.2rem; }
+  .co-head--light .hv-head__side { border-left: 0; }
+  .co-band { --band-h: 30rem; padding: 2rem 1.2rem; }
+  .co-band::after { display: none; }
+  .co-btn { width: 100%; }
   .co-band__art { --art-top: -22rem; left: 0; }
 
   /* lead columns (team, values, network, locations) sit above their content */
-  .co-team__body, .co-regions__body, .co-values__row { flex-direction: column; }
+  .co-values__row { flex-direction: column; }
   .co-team__side, .co-regions__side { width: auto; padding: 2.4rem 1.2rem; border-right: 0; border-bottom: 1px solid rgba(10, 10, 10, 0.12); }
   .co-values__lead { width: auto; padding: 2.4rem 1.2rem; border-right: 0; border-bottom: 1px solid var(--line-soft); }
   .co-side-text { max-width: 48rem; }
@@ -34,7 +37,7 @@
   .co-net__lead { flex: 1 1 100%; }
   .co-net__body { flex: 1; min-width: 0; width: auto; padding: 2.4rem 1.2rem; }
   .co-net__media { flex: none; width: 40%; }
-  .co-net__title { font-size: 2.6rem; letter-spacing: -0.12rem; }
+  .co-net__title { font-size: calc(2.6rem * var(--ts, 1)); letter-spacing: calc(-0.12rem * var(--ts, 1)); }
 
   /* locations: two regions and the third across both */
   .co-regions__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }

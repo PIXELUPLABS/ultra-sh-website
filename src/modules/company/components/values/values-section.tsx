@@ -1,8 +1,7 @@
-import { SplitHead } from "@/components/sections/split-head";
-import { Eyebrow } from "@/components/ui/eyebrow";
 import { Notch } from "@/components/ui/notch";
 import { ScrambleButton } from "@/components/ui/scramble-button";
 import { SplitHeading } from "@/components/ui/split-heading";
+import { SectionHead } from "@/modules/home-v2/components/section-head";
 import { img } from "@/lib/utils/asset";
 import { route } from "@/lib/utils/route";
 import { NETWORK, VALUES, VALUES_COPY } from "../../data/values";
@@ -11,23 +10,21 @@ import { ValueCard } from "./value-card";
 /** 03 · Values (black, between cream notches): the three promises, then the network. */
 export function ValuesSection() {
   return (
-    <section className="inner-section co-values" aria-labelledby="values-title">
-      <Notch src="notch-problem.svg" position="tl" />
-      <Notch src="notch-problem.svg" position="bl" />
-      <SplitHead
-        lead={
-          <>
-            <Eyebrow label={VALUES_COPY.eyebrow} bracket="lime" />
-            <p className="split-head__text">{VALUES_COPY.text}</p>
-          </>
+    <section className="hv-section co-values" aria-labelledby="values-title">
+      <div className="co-notch co-notch--tl" aria-hidden="true">
+        <Notch src="notch-problem.svg" position="tl" />
+      </div>
+      <SectionHead
+        className="hv-head--tall co-head"
+        title={
+          <SplitHeading id="values-title" className="split-display hv-title" indent>
+            What you pay for
+            <br />
+            <span className="split-dim">is what you get</span>
+          </SplitHeading>
         }
-      >
-        <SplitHeading id="values-title" className="split-display co-title" indent>
-          What you pay for
-          <br />
-          <span className="split-dim">is what you get</span>
-        </SplitHeading>
-      </SplitHead>
+        text={VALUES_COPY.text}
+      />
       <div className="co-values__body">
         <div className="co-values__row">
           <div className="co-values__lead">
@@ -56,6 +53,9 @@ export function ValuesSection() {
             </div>
           </div>
         </div>
+      </div>
+      <div className="co-notch co-notch--bl" data-notch-slide="" aria-hidden="true">
+        <Notch src="notch-problem.svg" position="bl" />
       </div>
     </section>
   );
