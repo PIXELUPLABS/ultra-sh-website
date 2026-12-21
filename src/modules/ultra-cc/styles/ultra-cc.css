@@ -8,6 +8,9 @@
 /* ---------- 01 hero: as the pricing hero, the latest news in the buttons' place ---------- */
 .uc-hero__news { flex: none; width: 34.8rem; display: flex; flex-direction: column; justify-content: flex-end; gap: 1.6rem; padding: 4rem 1.2rem; border-left: 1px solid var(--line-soft); }
 .uc-hero__news .btn { width: 100%; }
+/* the strip grows with the news cell (its text makes the row taller than the strip's 15.6rem), so the pattern
+   meets the hero's bottom edge */
+.uc-hero .pv-hero__strip { height: auto; min-height: 15.6rem; align-self: stretch; }
 /* the text over the news, 2.4rem clear of its label */
 .uc-hero__text { margin-bottom: 0.8rem; }
 
