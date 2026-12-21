@@ -6,8 +6,9 @@ import { SplitHeading } from "@/components/ui/split-heading";
 import { img } from "@/lib/utils/asset";
 import { cx } from "@/lib/utils/cx";
 import { SectionHead } from "@/modules/home-v2/components/section-head";
-import { type Card, HDD, HERO, NVME, type Plan, PLAN_ROWS, SECURITY, SUPPORT } from "../data";
-import { BillingSwitches, PlanPrice } from "./billing";
+import { type Card, HDD, HERO, NVME, SECURITY, SUPPORT } from "../data";
+import { BillingSwitches } from "./billing";
+import { PlanPicker } from "./plan-picker";
 
 /*
  * The Ultra.cc page's sections, with ultra.cc's copy, on the pricing page's system: the home page's heads, rows and
@@ -49,8 +50,8 @@ export function UltraCcHero() {
   );
 }
 
-/** a group of plans: head (title | text), then the features and switches beside the plan cards */
-function PlanGroup({ id, group, light, className, children }: { id: string; group: typeof HDD; light?: boolean; className?: string; children?: ReactNode }) {
+/** a group of plans: head (title | text), then the features and switches beside the storage scale and the chosen plan */
+function PlanGroup({ id, group, light, initial, className, children }: { id: string; group: typeof HDD; light?: boolean; initial?: number; className?: string; children?: ReactNode }) {
   return (
     <section className={cx("hv-section uc-plans", light && "pv-light uc-plans--light", className)} id={id} aria-labelledby={`${id}-title`}>
       <SectionHead
@@ -64,7 +65,7 @@ function PlanGroup({ id, group, light, className, children }: { id: string; grou
         text={group.text}
       />
       <div className={cx("hv-row", light && "hv-row--light")}>
-        {/* the features and the switches stay in view while the cards scroll past (desktop) */}
+        {/* the features and the switches beside the plan picker, held in view on desktop */}
         <div className="uc-plans__side">
           <div className="uc-plans__stick">
             <ul className="uc-features">
@@ -75,65 +76,17 @@ function PlanGroup({ id, group, light, className, children }: { id: string; grou
             <BillingSwitches />
           </div>
         </div>
-        <ul className={cx("uc-grid", group.plans.length % 3 !== 0 && "uc-grid--two")}>
-          {group.plans.map((p) => (
-            <PlanCard key={p.id} plan={p} storageLabel={group.storageLabel} light={light} />
-          ))}
-        </ul>
+        <PlanPicker plans={group.plans} storageLabel={group.storageLabel} light={light} initial={initial} />
       </div>
       {children}
     </section>
   );
 }
 
-function PlanCard({ plan, storageLabel, light }: { plan: Plan; storageLabel: string; light?: boolean }) {
-  const soldOut = plan.action === "No Stock";
-  return (
-    <li className={cx("uc-plan", soldOut && "is-sold-out")}>
-      <div className="uc-plan__top">
-        <div className="uc-plan__head">
-          <h3 className="uc-plan__name">{plan.name}</h3>
-          <p className="uc-plan__series">{plan.series}</p>
-        </div>
-        <PlanPrice id={plan.id} />
-        <dl className="uc-plan__rows">
-          <div className="uc-plan__row">
-            <dt>{storageLabel}</dt>
-            <dd>{plan.storage}</dd>
-          </div>
-          <div className="uc-plan__row">
-            <dt>{PLAN_ROWS.upload}</dt>
-            <dd>{plan.upload}</dd>
-          </div>
-          <div className="uc-plan__row">
-            <dt>{PLAN_ROWS.speed}</dt>
-            <dd>{PLAN_ROWS.speedValue}</dd>
-          </div>
-          <div className="uc-plan__row">
-            <dt>{PLAN_ROWS.media}</dt>
-            <dd className={cx(plan.media === "Not Allowed" && "is-none")}>{plan.media}</dd>
-          </div>
-          <div className="uc-plan__row uc-plan__row--where">
-            <dt>{PLAN_ROWS.locations}</dt>
-            <dd>
-              {plan.locations.map((l) => (
-                <span className="uc-plan__place" key={l}>
-                  {l}
-                </span>
-              ))}
-            </dd>
-          </div>
-        </dl>
-      </div>
-      <ScrambleButton variant={light ? "ink" : "light"} label={plan.action} className="uc-plan__btn" disabled={soldOut} />
-    </li>
-  );
-}
-
-/** 02 · The HDD plans. Cream reaches up into its bottom-left corner. */
+/** 02 · The HDD plans (Steel chosen at first, the middle of the scale). Cream reaches up into its bottom-left corner. */
 export function UltraCcHdd() {
   return (
-    <PlanGroup id="hdd" group={HDD} className="uc-hdd">
+    <PlanGroup id="hdd" group={HDD} initial={4} className="uc-hdd">
       <div className="pv-notch pv-notch--bl" data-notch-slide="" aria-hidden="true">
         <Notch src="notch-problem.svg" position="bl" />
       </div>
