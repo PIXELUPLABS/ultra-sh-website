@@ -1,14 +1,14 @@
 /* ---------- compare: 01 hero ---------- */
-.cp-hero { position: relative; padding-bottom: 12rem; }
-/* the nav's bottom line is this frame's top edge */
-.cp-hero .split-head { min-height: 33.9rem; border-top: 0; }
-.cp-hero__title { width: 100%; font-size: 6rem; line-height: 1.2; letter-spacing: -0.24rem; }
+/* room under the figures for the cream corner */
+.cp-hero { padding-bottom: 12rem; }
+/* the head's top edge is the nav's bottom rule (its own would draw a second line under it) */
+.cp-hero .cp-head { border-top: 0; }
 
-/* the glyph band: the CTA's artwork in a wider frame (1229 × 1072), faded in from the left; the lead
-   column's line runs down through it */
+/* the glyph band: the CTA's artwork in a wide frame (1229 × 1072), faded in from the left; the head's text column
+   runs down through it as a line */
 .cp-band { --band-h: 35.4rem; position: relative; height: var(--band-h); background: #010101; border: 1px solid var(--line-soft); border-top: 0; overflow: hidden; }
-.cp-band::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 34.8rem; border-right: 1px solid var(--line-soft); }
-.cp-band__art { --art-top: -28.3rem; position: absolute; left: 34.9rem; top: var(--art-top); width: 122.9rem; height: 107.2rem; overflow: hidden; pointer-events: none; }
+.cp-band::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 34.8rem; border-left: 1px solid var(--line-soft); pointer-events: none; }
+.cp-band__art { --art-top: -28.3rem; position: absolute; right: 0; top: var(--art-top); width: 122.9rem; height: 107.2rem; overflow: hidden; pointer-events: none; }
 .cp-band__img { position: absolute; background-size: 100% 100%; background-repeat: no-repeat; }
 .cp-band__img-a { left: -17.71%; top: 0; width: 133.17%; height: 100%; }
 .cp-band__img-b { left: -11.71%; top: 12.83%; width: 119.69%; height: 69.96%; }
@@ -16,7 +16,7 @@
 .cp-band__field .glyph-live { left: 0; top: 0; width: 100%; height: 100%; }
 /* the field takes the pointer, with the home hero's hover (its frame and the layers over it don't) */
 .cp-band__field { pointer-events: auto; }
-.cp-band__grad, .cp-band::after { pointer-events: none; }
+.cp-band__grad { pointer-events: none; }
 .cp-band__art:has(.cp-band__field.is-live) .cp-band__img { visibility: hidden; }
 .cp-band__shade { position: absolute; left: -28.57%; top: 0; width: 128.58%; height: 100%; }
 .cp-band__fade { position: absolute; left: -31.8rem; bottom: 0; width: 134.883rem; height: 107.2rem; display: flex; align-items: center; justify-content: center; }
@@ -28,30 +28,28 @@
 .cp-band__rot { position: relative; flex: none; width: 49.362rem; height: 147.743rem; transform: rotate(-142.56deg) skewX(-5.59deg); }
 /* the readout at the band's top left (the home hero's status lines) */
 .cp-band__status {
-  position: absolute; z-index: 1; left: calc(34.9rem + 1.2rem); top: 1.2rem; display: flex; flex-direction: column; pointer-events: none;
-  font: 400 1.2rem/normal var(--f-mono); letter-spacing: 0.024rem; text-transform: uppercase; color: rgba(255, 255, 255, 0.7); white-space: nowrap;
+  position: absolute; z-index: 1; left: 1.2rem; top: 1.2rem; display: flex; flex-direction: column; pointer-events: none;
+  font: 400 calc(1.2rem * var(--ts, 1))/normal var(--f-mono); letter-spacing: calc(0.024rem * var(--ts, 1)); text-transform: uppercase; color: rgba(255, 255, 255, 0.7); white-space: nowrap;
 }
-.cp-band__grad { position: absolute; left: 34.9rem; top: 0; width: 106.4rem; height: 100%; background: linear-gradient(to right, #010101 0%, rgba(1, 1, 1, 0) 45%); }
+.cp-band__grad { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: linear-gradient(to right, #010101 12%, rgba(1, 1, 1, 0) 55%); }
 
-/* three figures under the band, beside an empty lead column */
+/* three figures under the headline's column (34.8rem each, as the page's columns), the text column carried down */
 .cp-stats { display: flex; background: #000; border: 1px solid var(--line-soft); border-top: 0; }
-.cp-stats__lead { flex: none; width: 34.8rem; border-right: 1px solid var(--line-soft); }
-.cp-stats__list { flex: 1; min-width: 0; display: flex; }
-.cp-stat { flex: none; width: 34.7rem; display: flex; flex-direction: column; gap: 5.6rem; padding: 2.4rem 1.2rem; border-right: 1px solid var(--line-soft); }
-.cp-stat:nth-child(2) { width: 34.8rem; }
-.cp-stat:last-child { flex: 1; min-width: 0; width: auto; border-right: 0; }
-.cp-stat__label { display: flex; align-items: center; gap: 0.8rem; font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
-/* the home page cards' node icon before the label (it was a lime square), a quarter turn while hovered */
-.cp-stat__label { gap: 0.6rem; }
-/* its 2.532rem icon overhangs the 1.6rem label line, so the figures below keep their places */
+.cp-stats__list { flex: 1; min-width: 0; display: flex; margin: 0; }
+.cp-stats__side { flex: none; width: 34.8rem; border-left: 1px solid var(--line-soft); }
+.cp-stat { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 5.6rem; padding: 2.4rem 1.2rem; }
+.cp-stat:not(:last-child) { border-right: 1px solid var(--line-soft); }
+/* the home page cards' node icon before the label, a quarter turn while hovered; its 2.532rem icon overhangs the
+   label's line, so the figures below keep their places */
+.cp-stat__label { display: flex; align-items: center; gap: 0.6rem; font: 400 calc(1.2rem * var(--ts, 1))/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
 .cp-stat__label img { flex: none; width: 2.532rem; height: 2.532rem; margin: -0.466rem 0; transition: transform 0.7s var(--ease-io); }
 .cp-stat:hover .cp-stat__label img { transform: rotate(90deg); }
 .cp-stat__body { display: flex; flex-direction: column; gap: 1.2rem; margin: 0; }
-.cp-stat__figure { font: 400 5.2rem/1 var(--f-sans); letter-spacing: -0.208rem; color: #fff; white-space: nowrap; }
-.cp-stat__text { font: 400 1.6rem/1.3 var(--f-sans); letter-spacing: -0.016rem; color: rgba(255, 255, 255, 0.6); }
+.cp-stat__figure { font: 400 calc(5.2rem * var(--ts, 1))/1 var(--f-sans); letter-spacing: calc(-0.208rem * var(--ts, 1)); color: #fff; white-space: nowrap; }
+.cp-stat__text { font: 400 calc(1.6rem * var(--ts, 1))/1.3 var(--f-sans); letter-spacing: calc(-0.016rem * var(--ts, 1)); color: rgba(255, 255, 255, 0.6); }
 
 /* the intro (effects/hero-intro.ts): while the fonts load these wait hidden, so they don't show and then jump
    into their start pose; the rest of the page shows at once */
 @media (prefers-reduced-motion: no-preference) {
-  html.is-loading .cp-hero :is(.cp-hero__title, .split-head__text, .eyebrow > span, .cp-stat__label span, .cp-stat__text, .cp-band__status) { visibility: hidden; }
+  html.is-loading .cp-hero :is(.hv-title, .cp-stat__label span, .cp-band__status) { visibility: hidden; }
 }

@@ -2,6 +2,8 @@
 
 export const CALC_COPY = {
   eyebrow: "Calculator",
+  /** the head's text (not in the design, which had none: written for the head's text column) */
+  text: "Set your fleet and see its month on Ultra and at four other providers, and what a year on Ultra saves.",
   included: "Included with every plan",
   plans: "Ultra VM plans",
 } as const;

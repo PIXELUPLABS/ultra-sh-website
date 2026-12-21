@@ -1,30 +1,28 @@
-import { SplitHead } from "@/components/sections/split-head";
-import { Eyebrow } from "@/components/ui/eyebrow";
 import { Notch } from "@/components/ui/notch";
-import { img } from "@/lib/utils/asset";
 import { SplitHeading } from "@/components/ui/split-heading";
+import { img } from "@/lib/utils/asset";
+import { SectionHead } from "@/modules/home-v2/components/section-head";
 import { HERO, HERO_STATS } from "../../data/hero";
 import { HeroBand } from "./hero-band";
 
-/** 01 · Compare: the headline, the glyph band, then three figures; a cream notch leads into the chart below. */
+/** 01 · Compare: the head as the home, pricing and contact pages' (headline | text), the glyph band, then three
+    figures under the headline's column; a cream corner leads into the chart below. */
 export function CompareHeroSection() {
   return (
-    <section className="inner-section cp-hero" aria-labelledby="compare-title">
-      <SplitHead
-        lead={
-          <>
-            <Eyebrow label={HERO.eyebrow} bracket="lime" />
-            <p className="split-head__text">{HERO.text}</p>
-          </>
+    <section className="hv-section cp-hero" aria-labelledby="compare-title">
+      <SectionHead
+        className="hv-head--tall cp-head"
+        title={
+          <SplitHeading as="h1" id="compare-title" className="split-display hv-title" indent>
+            Ultra Compared
+            <br />
+            <span className="split-dim">to other Sandbox</span>
+          </SplitHeading>
         }
-      >
-        <SplitHeading as="h1" id="compare-title" className="split-display cp-hero__title" indent>
-          Ultra Compared <span className="split-dim">to other Sandbox</span>
-        </SplitHeading>
-      </SplitHead>
+        text={HERO.text}
+      />
       <HeroBand />
       <div className="cp-stats">
-        <div className="cp-stats__lead"></div>
         <dl className="cp-stats__list">
           {HERO_STATS.map((s) => (
             <div className="cp-stat" key={s.label}>
@@ -39,8 +37,12 @@ export function CompareHeroSection() {
             </div>
           ))}
         </dl>
+        {/* the head's text column, carried down (empty) */}
+        <div className="cp-stats__side"></div>
       </div>
-      <Notch src="notch-problem.svg" position="bl" />
+      <div className="cp-notch cp-notch--bl" data-notch-slide="" aria-hidden="true">
+        <Notch src="notch-problem.svg" position="bl" />
+      </div>
     </section>
   );
 }

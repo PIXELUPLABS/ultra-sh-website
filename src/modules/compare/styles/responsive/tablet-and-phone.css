@@ -1,32 +1,36 @@
-/* compare below 900px (no tablet or phone design: derived by the rules in CLAUDE.md). Heads and lead
-   columns stack; the glyph band keeps its artwork; cards beside a visual go below it; the capabilities
-   table fits a tablet and scrolls sideways on phones with the feature column pinned */
+/* compare below 900px (no tablet or phone design: derived by the rules in CLAUDE.md, as the home and pricing pages;
+   the home page's responsive styles already stack the heads and rows and set the gutters). The glyph band keeps its
+   artwork; lead columns go above their content; cards beside a visual go below it; the capabilities table fits a
+   tablet and scrolls sideways on phones with the feature column pinned */
 @media (max-width: 900px) {
-  /* room for the cream notches (the shared section padding would drop it) */
+  .cp-head .hv-head__main { gap: 3.2rem; padding: 3.2rem 1.2rem; }
+  .cp-head .hv-head__side { padding: 2.4rem 1.2rem; }
+  .cp-head--light .hv-head__side { border-left: 0; }
+
+  /* room for the cream corners */
   .cp-hero { padding-bottom: 9.6rem; }
   .cp-cap { padding-top: 8.4rem; padding-bottom: 9.6rem; }
-  .cp-hero .split-head, .cp-light .split-head, .cp-cap .split-head { min-height: 0; }
-  .cp-hero__title, .cp-title { width: auto; }
+  .cp-calc { padding-top: 1.6rem; }
 
   /* hero band: the artwork's busy right half in view, faded in from the left; no column line */
   .cp-band { --band-h: 30rem; }
   .cp-band::after { display: none; }
-  .cp-band__art { --art-top: -30rem; left: -36rem; }
-  .cp-band__grad { left: 0; width: 100%; background: linear-gradient(to right, #010101 0%, rgba(1, 1, 1, 0) 60%); }
-  .cp-band__status { left: 1.2rem; }
-  /* figures: the empty lead column (spacing) goes; three across */
-  .cp-stats__lead { display: none; }
-  .cp-stat, .cp-stat:nth-child(2) { flex: 1; width: auto; min-width: 0; gap: 3.2rem; }
-  .cp-stat__figure { font-size: 4rem; letter-spacing: -0.16rem; }
+  .cp-band__art { --art-top: -30rem; right: auto; left: -36rem; }
+  .cp-band__grad { background: linear-gradient(to right, #010101 0%, rgba(1, 1, 1, 0) 60%); }
+  /* figures: the empty text column goes; three across */
+  .cp-stats__side { display: none; }
+  .cp-stat { gap: 3.2rem; }
+  .cp-stat__figure { font-size: calc(4rem * var(--ts, 1)); letter-spacing: calc(-0.16rem * var(--ts, 1)); }
 
   /* lead columns sit above their content */
-  .cp-row { flex-direction: column; }
   .cp-lead { width: auto; padding: 2.4rem 1.2rem; border-right: 0; border-bottom: 1px solid rgba(10, 10, 10, 0.12); }
   .cp-text { max-width: 48rem; }
-  .cp-btn { width: 100%; }
 
   /* chart */
   .cp-perf__chart { padding: 2rem 1.2rem; }
+  /* the names and figures at the small-screen chart's 16px, the name column wide enough for "Vercel Sandbox" */
+  .cp-perf .prow__name, .cp-perf .prow__val { font-size: 1.6rem; letter-spacing: -0.048rem; }
+  .cp-perf .prow__name { width: 13.6rem; }
 
   /* calculator: sliders, then the providers card full width; the plan table, then the saving card */
   .cp-incl { max-width: 60rem; }
@@ -53,7 +57,7 @@
   .cp-cap__table tbody th { white-space: normal; }
   .cp-cap__table th, .cp-cap__table td { padding-left: 0.8rem; padding-right: 0.8rem; }
   .cp-cap__table tbody th, .cp-cap__table thead .cp-cap__feature { padding-left: 1.2rem; }
-  .cp-cap__price { font-size: 1.4rem; }
+  .cp-cap__price { font-size: calc(1.4rem * var(--ts, 1)); }
 
   /* providers: two to a row; a lone last card spans both; lines follow the cards */
   .cp-prov__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

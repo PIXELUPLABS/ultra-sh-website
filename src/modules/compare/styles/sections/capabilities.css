@@ -1,24 +1,31 @@
-/* ---------- compare: 04 capabilities (black, between cream notches) ---------- */
-.cp-cap { position: relative; padding-top: 8.4rem; padding-bottom: 12rem; overflow: hidden; }
+/* ---------- compare: 04 capabilities (black, between cream corners) ---------- */
+/* room above and below for the cream corners (as the pricing page's balance and plans) */
+.cp-cap { padding-top: 8.4rem; padding-bottom: 12rem; }
 .cp-cap__wrap { border: 1px solid var(--line-soft); border-top: 0; }
 .cp-cap__table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
 .cp-cap__table th, .cp-cap__table td { padding: 1.6rem 1.2rem; text-align: center; vertical-align: middle; border-right: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); }
 .cp-cap__table tr > :last-child { border-right: 0; }
 .cp-cap__table tbody tr:last-child > * { border-bottom: 0; }
-.cp-cap__table thead th { padding: 2rem 1.2rem; font: 500 1.6rem/1.3 var(--f-sans); letter-spacing: -0.032rem; color: #fff; white-space: nowrap; }
+.cp-cap__table thead th { padding: 2rem 1.2rem; font: 500 calc(1.6rem * var(--ts, 1))/1.3 var(--f-sans); letter-spacing: calc(-0.032rem * var(--ts, 1)); color: #fff; white-space: nowrap; }
 .cp-cap__table thead th:nth-child(1) { width: 34.8rem; }
 .cp-cap__table thead th:nth-child(2), .cp-cap__table thead th:nth-child(4) { width: 20.8rem; }
 .cp-cap__table thead th:nth-child(3), .cp-cap__table thead th:nth-child(5) { width: 20.9rem; }
-.cp-cap__table thead .cp-cap__feature { text-align: left; font: 400 1.2rem/normal var(--f-mono); letter-spacing: 0; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
+.cp-cap__table thead .cp-cap__feature { text-align: left; font: 400 calc(1.2rem * var(--ts, 1))/normal var(--f-mono); letter-spacing: 0; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
 .cp-cap__table thead th.is-ultra { background: var(--lime); color: #0a0a0a; }
-.cp-cap__table tbody th { text-align: left; font: 400 1.6rem/1.3 var(--f-sans); letter-spacing: -0.016rem; color: #fff; white-space: nowrap; }
+.cp-cap__table tbody th { text-align: left; font: 400 calc(1.6rem * var(--ts, 1))/1.3 var(--f-sans); letter-spacing: calc(-0.016rem * var(--ts, 1)); color: #fff; white-space: nowrap; }
 .cp-cap__table td.is-ultra { background: rgba(208, 239, 14, 0.06); }
-.cp-cap__table td img { width: 2rem; height: 2rem; margin: 0 auto; }
-.cp-cap__price { font: 400 1.6rem/normal var(--f-mono); color: rgba(255, 255, 255, 0.8); white-space: nowrap; }
+/* the marks, in the hex style of the home and pricing pages' (lime in Ultra's column) */
+.cp-hex { display: block; margin: 0 auto; width: 2.2rem; height: 2.4rem; color: #fff; overflow: visible; }
+.cp-hex .cp-hex__frame { stroke-opacity: 0.5; }
+.cp-hex.is-none { color: rgba(255, 255, 255, 0.5); }
+.cp-hex.is-none .cp-hex__frame { stroke-opacity: 0.35; }
+.is-ultra .cp-hex { color: var(--lime); }
+.is-ultra .cp-hex .cp-hex__frame { stroke-opacity: 0.7; }
+.cp-cap__price { font: 400 calc(1.6rem * var(--ts, 1))/normal var(--f-mono); color: rgba(255, 255, 255, 0.8); white-space: nowrap; }
 .is-ultra .cp-cap__price { color: var(--lime); }
-.cp-cap__note { font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
-.is-ultra .cp-cap__note { font-size: 1rem; }
-.cp-cap__note-line { padding: 1.6rem 1.2rem 0; font: 400 1.2rem/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.4); }
+.cp-cap__note { font: 400 calc(1.2rem * var(--ts, 1))/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
+.is-ultra .cp-cap__note { font-size: calc(1rem * var(--ts, 1)); }
+.cp-cap__note-line { padding: 1.6rem 1.2rem; border: 1px solid var(--line-soft); border-top: 0; font: 400 calc(1.2rem * var(--ts, 1))/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.4); }
 
 /* the updated frame: rows of 5.4rem (the last 5.3rem, no rule under it) under a 6.2rem head, as drawn */
 @media (min-width: 901px) {

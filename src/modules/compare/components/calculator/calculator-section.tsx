@@ -1,8 +1,7 @@
-import { SplitHead } from "@/components/sections/split-head";
-import { Eyebrow } from "@/components/ui/eyebrow";
 import { SteppedSlider } from "@/components/ui/stepped-slider";
 import { SplitHeading } from "@/components/ui/split-heading";
 import { img } from "@/lib/utils/asset";
+import { SectionHead } from "@/modules/home-v2/components/section-head";
 import { CALC_COPY, FLEET_SLIDERS, INCLUDED, INITIAL_FLEET } from "../../data/calculator";
 import { fleetOutput, fleetQuote } from "../../lib/fleet-model";
 import { FleetSaving } from "./fleet-saving";
@@ -10,21 +9,27 @@ import { PlanTable } from "./plan-table";
 import { ProviderCosts } from "./provider-costs";
 
 /**
- * 03 · Calculator (cream). Rendered at the design's starting fleet; effects/fleet-calculator.ts drives the
+ * 03 · Calculator (cream): the head, then the included list beside the sliders and the costs, then the plans beside
+ * the saving. Rendered at the design's starting fleet; effects/fleet-calculator.ts drives the
  * sliders and every figure from then on, with the same model (lib/fleet-model.ts).
  */
 export function CalculatorSection() {
   const quote = fleetQuote(INITIAL_FLEET);
   return (
-    <section className="inner-section cp-light cp-calc" aria-labelledby="calc-title" data-fleet="">
-      <SplitHead light lead={<Eyebrow label={CALC_COPY.eyebrow} bracket="olive" dark />}>
-        <SplitHeading id="calc-title" className="split-display cp-title" indent="2.7em">
-          Your Annual Fleet
-          <br />
-          <span className="cp-dim cp-dim--calc">Savings</span>
-        </SplitHeading>
-      </SplitHead>
-      <div className="cp-row">
+    <section className="hv-section cp-light cp-calc" aria-labelledby="calc-title" data-fleet="">
+      <SectionHead
+        light
+        className="cp-head cp-head--light"
+        title={
+          <SplitHeading id="calc-title" className="split-display hv-title" indent>
+            Your Annual Fleet
+            <br />
+            <span className="split-dim">Savings</span>
+          </SplitHeading>
+        }
+        text={CALC_COPY.text}
+      />
+      <div className="hv-row hv-row--light">
         <div className="cp-lead cp-lead--top">
           <p className="cp-mono">{CALC_COPY.included}</p>
           <ul className="cp-incl">
@@ -53,7 +58,7 @@ export function CalculatorSection() {
           <ProviderCosts quote={quote} />
         </div>
       </div>
-      <div className="cp-row">
+      <div className="hv-row hv-row--light">
         <div className="cp-lead cp-lead--top">
           <p className="cp-mono">{CALC_COPY.plans}</p>
         </div>

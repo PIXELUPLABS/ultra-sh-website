@@ -1,40 +1,32 @@
-import { SplitHead } from "@/components/sections/split-head";
-import { Eyebrow } from "@/components/ui/eyebrow";
 import { SplitHeading } from "@/components/ui/split-heading";
 import { img } from "@/lib/utils/asset";
 import { route } from "@/lib/utils/route";
+import { SectionHead } from "@/modules/home-v2/components/section-head";
 import { PROVIDER_LINKS, PROVIDERS_COPY } from "../../data/providers";
 
-/** 05 · One by one (cream): the providers with a detailed comparison, three to a row; a lime wave rises in the hovered card (lib/effects/card-wave.ts). */
+/** 05 · One by one (cream): the providers with a detailed comparison, three to a row; hovered, a card's arrow turns. */
 export function ProvidersSection() {
   return (
-    <section
-      className="inner-section cp-light cp-prov"
-      aria-labelledby="prov-title"
-    >
-      <SplitHead
+    <section className="hv-section cp-light cp-prov" aria-labelledby="prov-title">
+      <SectionHead
         light
-        lead={
-          <>
-            <Eyebrow label={PROVIDERS_COPY.eyebrow} bracket="olive" dark />
-            <p className="split-head__text">{PROVIDERS_COPY.text}</p>
-          </>
+        className="cp-head cp-head--light"
+        title={
+          <SplitHeading id="prov-title" className="split-display hv-title" indent>
+            Pick a provider,
+            <br />
+            <span className="split-dim">see the difference</span>
+          </SplitHeading>
         }
-      >
-        <SplitHeading id="prov-title" className="split-display cp-title" indent>
-          Pick a provider,{" "}
-          <span className="split-dim">see the difference</span>
-        </SplitHeading>
-      </SplitHead>
-      <div className="cp-row">
+        text={PROVIDERS_COPY.text}
+      />
+      <div className="hv-row hv-row--light">
         <div className="cp-lead">
           <p className="cp-prov__count">
             <span>{PROVIDERS_COPY.label}</span>
             <span>{String(PROVIDER_LINKS.length).padStart(2, "0")}</span>
           </p>
-          <p className="cp-text" data-fill-with=".cp-row">
-            {PROVIDERS_COPY.missing}
-          </p>
+          <p className="cp-text">{PROVIDERS_COPY.missing}</p>
         </div>
         <div className="cp-prov__wave-row">
           <ul className="cp-prov__grid">

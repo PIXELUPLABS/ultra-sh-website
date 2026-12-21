@@ -1,20 +1,23 @@
 /* compare on phones */
 @media (max-width: 600px) {
   .cp-band { --band-h: 24rem; }
-  .cp-band__art { --art-top: -34rem; left: -48rem; }
+  .cp-band__art { --art-top: -34rem; right: auto; left: -48rem; }
+  /* the chart's rows as the home page's on phones: the name and figure above the bar */
+  .cp-perf .prow__name { width: auto; }
+  .cp-perf .prow__name, .cp-perf .prow__val { font-size: 1.4rem; }
   /* figures one under another */
   .cp-stats__list { flex-direction: column; }
-  .cp-stat, .cp-stat:nth-child(2) { gap: 1.6rem; padding: 2rem 1.2rem; border-right: 0; border-bottom: 1px solid var(--line-soft); }
-  .cp-stat:last-child { border-bottom: 0; }
-  .cp-stat__figure { font-size: 3.6rem; letter-spacing: -0.12rem; }
+  .cp-stat { gap: 1.6rem; padding: 2rem 1.2rem; }
+  .cp-stat:not(:last-child) { border-right: 0; border-bottom: 1px solid var(--line-soft); }
+  .cp-stat__figure { font-size: calc(3.6rem * var(--ts, 1)); letter-spacing: calc(-0.12rem * var(--ts, 1)); }
 
   .cp-calc__content, .cp-plans { padding: 1.6rem 1.2rem; }
   .cp-plans__table thead th:nth-child(1) { width: 9.6rem; }
-  .cp-plans__table tbody th, .cp-plans__table tbody td { font-size: 1.4rem; }
-  .cp-saving__value b { font-size: 3.6rem; letter-spacing: -0.12rem; }
-  .cp-saving__fleet { font-size: 1.4rem; }
-  .cp-saving__mo { font-size: 1.4rem; }
-  .cp-cost__fig { font-size: 1.4rem; }
+  .cp-plans__table tbody th, .cp-plans__table tbody td { font-size: calc(1.4rem * var(--ts, 1)); }
+  .cp-saving__value b { font-size: calc(3.6rem * var(--ts, 1)); letter-spacing: calc(-0.12rem * var(--ts, 1)); }
+  .cp-saving__fleet { font-size: calc(1.4rem * var(--ts, 1)); }
+  .cp-saving__mo { font-size: calc(1.4rem * var(--ts, 1)); }
+  .cp-cost__fig { font-size: calc(1.4rem * var(--ts, 1)); }
 
   /* capabilities: the table keeps readable columns and scrolls sideways, the feature column pinned */
   .cp-cap__wrap { overflow-x: auto; overscroll-behavior-x: contain; }
@@ -33,5 +36,5 @@
   .cp-prov__card, .cp-prov__card:nth-child(odd) { border-right: 0; border-bottom: 1px solid rgba(10, 10, 10, 0.12); }
   .cp-prov__card:nth-child(odd):nth-last-child(2) { border-bottom: 1px solid rgba(10, 10, 10, 0.12); }
   .cp-prov__card:last-child { border-bottom: 0; }
-  .cp-prov__title { font-size: 1.8rem; }
+  .cp-prov__title { font-size: calc(1.8rem * var(--ts, 1)); }
 }
