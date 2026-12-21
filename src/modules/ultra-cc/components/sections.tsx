@@ -57,7 +57,7 @@ function PlanGroup({ id, group, light, className, children }: { id: string; grou
         light={light}
         className={cx("pv-head", light ? "pv-head--light" : "hv-head--tall")}
         title={
-          <SplitHeading id={`${id}-title`} className="split-display hv-title" indent>
+          <SplitHeading id={`${id}-title`} className="split-display hv-title">
             {group.title}
           </SplitHeading>
         }
@@ -155,7 +155,7 @@ function CardsSection({ id, data, light, className, before }: { id: string; data
         light={light}
         className={cx("pv-head", light ? "pv-head--light" : "hv-head--tall")}
         title={
-          <SplitHeading id={`${id}-title`} className="split-display hv-title" indent>
+          <SplitHeading id={`${id}-title`} className="split-display hv-title">
             {data.title[0]}
             <br />
             <span className="split-dim">{data.title[1]}</span>
