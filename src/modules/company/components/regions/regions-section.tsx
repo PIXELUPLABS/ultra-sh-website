@@ -13,7 +13,7 @@ export function RegionsSection() {
         light
         className="co-head co-head--light"
         title={
-          <SplitHeading id="regions-title" className="split-display hv-title" indent>
+          <SplitHeading id="regions-title" className="split-display hv-title">
             Spread across
             <br />
             Five cities, <span className="split-dim">in three regions</span>
