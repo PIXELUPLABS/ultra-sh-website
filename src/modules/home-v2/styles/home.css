@@ -441,10 +441,11 @@
   .hv-home .hp-install__tab:nth-child(2) { width: 8.3rem; }
   .hv-home .hp-install__tab:nth-child(3) { width: 8.4rem; }
   .hv-home .hp-install__copy { width: 6.1rem; padding: 0; }
-  /* the nav: its two links and Sign in at their drawn widths, Sign in's left rule on the hero's column line
+  /* the nav: its three links and Sign in at their drawn widths, Sign in's left rule on the hero's column line
      (2px wider on the other pages of this scale, whose hero column is a pixel further left) */
   html[data-scale="max-90"] .nav--inner .nav__link--action { width: calc(12.4rem + 2px); }
   html[data-scale="max-90"] body:has(.hv-home) .nav--inner .nav__link--action { width: calc(12.4rem + 1px); }
   body:has(.hv-home) .nav--inner .nav__links .nav__link:nth-child(1) { width: calc(12.4rem + 1px); }
-  body:has(.hv-home) .nav--inner .nav__links .nav__link:nth-child(2) { width: 11.5rem; }
+  body:has(.hv-home) .nav--inner .nav__links .nav__link:nth-child(2) { width: 12.4rem; }
+  body:has(.hv-home) .nav--inner .nav__links .nav__link:nth-child(3) { width: 11.5rem; }
 }

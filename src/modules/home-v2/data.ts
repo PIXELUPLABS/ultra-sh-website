@@ -1,5 +1,5 @@
 import type { BenchmarkRowData } from "@/components/sections/benchmark-row";
-import { SITE_NAV_LINKS, type Announcement, type SiteLink } from "@/config/site";
+import { type Announcement, type SiteLink } from "@/config/site";
 
 /* The home page's copy, word for word from the Figma "LP V2" frame (3549:207, December 2026). */
 
@@ -7,9 +7,6 @@ export const ANNOUNCEMENT: Announcement = {
   text: "Introducing Ultra.sh sandboxes for AI agents and runners for GitHub Actions.",
   link: { label: "Learn more", context: "about Ultra.sh sandboxes and runners", href: "/" },
 };
-
-/** this page's nav: Pricing and Docs only, as drawn (the phone menu still lists every page) */
-export const NAV_LINKS: SiteLink[] = SITE_NAV_LINKS.filter((l) => l.label !== "Compare");
 
 export const HERO = {
   eyebrow: "Sandboxes for AI agents · Runners for GitHub Actions",
