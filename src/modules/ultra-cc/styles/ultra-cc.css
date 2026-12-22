@@ -228,8 +228,8 @@
 .uc-card__icon { display: block; width: 2.8rem; height: 3.1rem; overflow: visible; color: rgba(10, 10, 10, 0.4); transition: color 0.3s var(--ease-out); }
 .uc-card__hex { transform-box: fill-box; transform-origin: center; transition: transform 0.7s var(--ease-io); }
 @media (hover: hover) {
-  .uc-card:hover .uc-card__icon { color: #0a0a0a; }
-  .uc-card:hover .uc-card__hex { transform: rotate(30deg); }
+  .uc-card:hover .uc-card__icon, .uc-reviews__quote:hover .uc-card__icon { color: #0a0a0a; }
+  .uc-card:hover .uc-card__hex, .uc-reviews__quote:hover .uc-card__hex { transform: rotate(30deg); }
 }
 @media (prefers-reduced-motion: reduce) { .uc-card__hex { transition: none; } }
 .uc-card__foot { display: flex; flex-direction: column; gap: 2.4rem; }
@@ -243,7 +243,8 @@
 .uc-reviews__score { display: flex; flex-direction: column; gap: 1.2rem; padding: 2.4rem 1.2rem; }
 .uc-reviews__score .btn { width: 100%; margin-top: 1.2rem; }
 .uc-reviews__figure { font: 400 calc(5.2rem * var(--ts, 1))/1 var(--f-sans); letter-spacing: calc(-0.208rem * var(--ts, 1)); color: #0a0a0a; white-space: nowrap; }
-.uc-reviews__quote { padding: 2.4rem 1.2rem; border-left: 1px solid var(--uc-line); font: 400 calc(2.4rem * var(--ts, 1))/1.2 var(--f-sans); letter-spacing: calc(-0.072rem * var(--ts, 1)); color: #0a0a0a; text-wrap: pretty; }
+/* the mark at the top, the quote at the foot, level with the score's button */
+.uc-reviews__quote { display: flex; flex-direction: column; justify-content: space-between; gap: 3.2rem; padding: 2.4rem 1.2rem; border-left: 1px solid var(--uc-line); font: 400 calc(2.4rem * var(--ts, 1))/1.2 var(--f-sans); letter-spacing: calc(-0.072rem * var(--ts, 1)); color: #0a0a0a; text-wrap: pretty; }
 
 /* a row: title | text | link (the upgrade line under the Essential plans) */
 .uc-row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.3fr) 21.6rem; column-gap: 2.4rem; align-items: start; padding: 2.4rem 1.2rem; border-top: 1px solid var(--line-soft); }

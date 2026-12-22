@@ -324,8 +324,9 @@ export function UltraCcSupport() {
           <ScrambleButton variant="ink" href={reviews.button.href} label={reviews.button.label} {...OUT} />
         </div>
         {reviews.quotes.map((q) => (
-          <blockquote className="uc-reviews__quote" key={q}>
-            <p>“{q}”</p>
+          <blockquote className="uc-reviews__quote" key={q.text}>
+            <CardIcon icon={q.icon} />
+            <p>“{q.text}”</p>
           </blockquote>
         ))}
       </div>

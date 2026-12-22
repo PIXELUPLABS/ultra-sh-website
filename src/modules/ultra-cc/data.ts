@@ -218,7 +218,9 @@ export const VPS = {
 /* ---------- 05 support and trust ---------- */
 
 /** icon: the card's mark (components/card-icon.tsx), in the home page's hexagon style */
-export type Card = { label: string; title: string; text: string; button: Link; icon: "docs" | "community" | "ticket" | "status" };
+/** the marks drawn in components/card-icon.tsx */
+export type CardMark = "docs" | "community" | "ticket" | "status" | "uptime" | "panel" | "move";
+export type Card = { label: string; title: string; text: string; button: Link; icon: CardMark };
 
 export const SUPPORT = {
   title: ["24/7 support,", "answered within the hour."],
@@ -241,7 +243,11 @@ export const SUPPORT = {
     button: { label: "Read the reviews", href: "https://www.trustpilot.com/review/ultra.cc" },
     /* short lines from public Trustpilot reviews, given in the copy. To come from Trustpilot's own widget (names and
        dates) once there is an account to load it with; skip any review that says "seedbox" */
-    quotes: ["Uptime and reliability have been excellent.", "Control panel makes everything easy to install and manage.", "Glad I migrated here."],
+    quotes: [
+      { icon: "uptime", text: "Uptime and reliability have been excellent." },
+      { icon: "panel", text: "Control panel makes everything easy to install and manage." },
+      { icon: "move", text: "Glad I migrated here." },
+    ] as { icon: CardMark; text: string }[],
   },
 };
 
