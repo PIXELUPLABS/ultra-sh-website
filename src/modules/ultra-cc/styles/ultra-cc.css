@@ -181,7 +181,9 @@
 .uc-apps__group ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .uc-apps__group li { padding: 0.8rem 1rem; border: 1px solid var(--line-soft); font: 400 calc(1.4rem * var(--ts, 1))/1 var(--f-mono); color: rgba(255, 255, 255, 0.85); white-space: nowrap; }
 .uc-perks { flex: 1; min-width: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.uc-perk { display: flex; flex-direction: column; justify-content: space-between; gap: 4.8rem; padding: 2.4rem 1.2rem; }
+.uc-perk { display: flex; flex-direction: column; gap: 1.2rem; padding: 2.4rem 1.2rem; }
+/* the label under its mark, over the title, all on the left edge (as the support cards) */
+.uc-perk .uc-point__top { flex-direction: column; gap: 3.2rem; }
 .uc-perk:not(:nth-child(3n)) { border-right: 1px solid var(--line-soft); }
 .uc-perk:nth-child(n + 4) { border-top: 1px solid var(--line-soft); }
 @media (hover: hover) { .uc-perk:hover .hv-proof__icon img:first-child { opacity: 0; } .uc-perk:hover .hv-proof__icon img + img { opacity: 1; } }
@@ -192,7 +194,7 @@
   .uc-perks__side { order: -1; }
   .uc-perk { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
   .uc-perk__copy { display: contents; }
-  .uc-perk .uc-point__title { margin-top: 4.8rem; }
+  .uc-perk .uc-point__title { margin-top: 1.2rem; }
 }
 
 /* ---------- 05 Ultra.cc or a VPS: the row's name | Ultra.cc, its column lit | a VPS ---------- */

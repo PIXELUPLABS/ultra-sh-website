@@ -36,7 +36,7 @@
   .uc-apps__group { grid-template-columns: 18rem minmax(0, 1fr); }
   .uc-perks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .uc-perks__side { padding: 1.6rem 1.2rem; border-top: 1px solid var(--line-soft); border-bottom: 0; }
-  .uc-perk:nth-child(n) { justify-content: flex-start; gap: 3.2rem; border-right: 0; }
+  .uc-perk:nth-child(n) { border-right: 0; }
   .uc-perk:nth-child(odd) { border-right: 1px solid var(--line-soft); }
   .uc-perk:nth-child(n + 3) { border-top: 1px solid var(--line-soft); }
   /* links in a line of text: a taller hit area */
@@ -95,7 +95,8 @@
 
   .uc-apps__group { grid-template-columns: minmax(0, 1fr); row-gap: 1.2rem; }
   .uc-perks { grid-template-columns: minmax(0, 1fr); }
-  .uc-perk:nth-child(n) { gap: 2.4rem; border-right: 0; }
+  .uc-perk:nth-child(n) { border-right: 0; }
+  .uc-perk .uc-point__top { gap: 2.4rem; }
   .uc-perk:nth-child(n + 2) { border-top: 1px solid var(--line-soft); }
 
   /* readable columns, scrolling sideways inside the frame, the feature column pinned */
