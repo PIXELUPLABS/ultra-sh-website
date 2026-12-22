@@ -360,9 +360,16 @@
 .hv-plan__meter i { flex: 1; height: 0.3rem; background: rgba(10, 10, 10, 0.12); }
 .hv-plan__meter i.is-on { background: #0a0a0a; }
 .hv-plan__count { margin-top: 0.9rem; font: 400 calc(1.2rem * var(--ts, 1))/normal var(--f-mono); text-transform: uppercase; color: rgba(10, 10, 10, 0.8); }
-.hv-plan.is-featured { background: var(--lime); }
-.is-featured .hv-plan__name::after { background: #0a0a0a; border-color: #0a0a0a; }
-.is-featured .hv-plan__foot { border-color: rgba(10, 10, 10, 0.3); }
+/* hovered: the card turns lime and its square fills (Figma draws Essentials in this state) */
+.hv-plan { transition: background-color 0.3s var(--ease-out); }
+.hv-plan__name::after { transition: background-color 0.3s var(--ease-out), border-color 0.3s var(--ease-out); }
+.hv-plan__foot { transition: border-color 0.3s var(--ease-out); }
+@media (hover: hover) {
+  .hv-plan:hover { background-color: var(--lime); }
+  .hv-plan:hover .hv-plan__name::after { background-color: #0a0a0a; border-color: #0a0a0a; }
+  .hv-plan:hover .hv-plan__foot { border-color: rgba(10, 10, 10, 0.3); }
+}
+@media (prefers-reduced-motion: reduce) { .hv-plan, .hv-plan__name::after, .hv-plan__foot { transition: none; } }
 
 /* ---------- 05 closing CTA: the inner pages' (components/sections/cta), 2.4rem down from the compare
    section, its right gutter kept, and shorter: a 22.7rem top row and 30.8rem for the headline ---------- */

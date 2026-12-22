@@ -137,7 +137,7 @@ export function CompareSection() {
         </div>
         <ul className="hv-plans__list">
           {PLANS.items.map((p, i) => (
-            <li className={cx("hv-plan", "featured" in p && "is-featured")} key={p.price}>
+            <li className="hv-plan" key={p.price}>
               <p className="hv-plan__name">{p.name}</p>
               <div>
                 <p className="hv-plan__price">{p.price}</p>

@@ -145,7 +145,7 @@ export const PLANS = {
   /** in order: each plan's meter fills one more of its six segments than the last's */
   items: [
     { name: "Starter", price: "$0", sandboxes: "10" },
-    { name: "Essentials", price: "$20", sandboxes: "100", featured: true },
+    { name: "Essentials", price: "$20", sandboxes: "100" },
     { name: "Pro", price: "$100", sandboxes: "200" },
     { name: "Pro", price: "$250", sandboxes: "500" },
     { name: "Pro", price: "$500", sandboxes: "1,000" },
