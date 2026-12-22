@@ -261,7 +261,10 @@
 
 /* ---------- 04 pricing (cream): 8rem between its blocks ---------- */
 .hv-cmp { padding-bottom: 12rem; background: var(--cream); }
-.hv-cmp .hv-head, .hv-cmp .hv-head__side { border-color: rgba(255, 255, 255, 0.15); }
+/* the heading is framed in the table's hairlines, its side column ruled off as in the other sections
+   (Figma has these lines in white, which cannot be seen on the cream) */
+.hv-cmp .hv-head, .hv-cmp .hv-head__side { border-color: rgba(10, 10, 10, 0.12); }
+@media (min-width: 901px) { .hv-cmp .hv-head__side { border-left: 1px solid rgba(10, 10, 10, 0.12); } }
 .hv-cmp .hv-title .ind { width: 2.66em; }
 .hv-cmp .split-dim { color: rgba(10, 10, 10, 0.45); }
 .hv-cmp__side { flex: none; width: 34.8rem; border-right: 1px solid rgba(10, 10, 10, 0.12); }
