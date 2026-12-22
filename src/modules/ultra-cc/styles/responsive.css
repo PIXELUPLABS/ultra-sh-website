@@ -35,6 +35,7 @@
   .uc-cards__side { width: auto; border-right: 0; border-bottom: 1px solid var(--line-soft); }
   .uc-apps__group { grid-template-columns: 18rem minmax(0, 1fr); }
   .uc-perks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .uc-perks__side { padding: 1.6rem 1.2rem; border-top: 1px solid var(--line-soft); border-bottom: 0; }
   .uc-perk:nth-child(n) { justify-content: flex-start; gap: 3.2rem; border-right: 0; }
   .uc-perk:nth-child(odd) { border-right: 1px solid var(--line-soft); }
   .uc-perk:nth-child(n + 3) { border-top: 1px solid var(--line-soft); }

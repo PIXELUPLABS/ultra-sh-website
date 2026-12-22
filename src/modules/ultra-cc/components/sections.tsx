@@ -197,28 +197,33 @@ export function UltraCcApps() {
           ))}
         </dl>
       </div>
-      <ul className="uc-perks">
-        {APPS.perks.map((p) => (
-          <li className="uc-perk" key={p.label}>
-            <p className="pv-label">{p.label}</p>
-            <div>
-              <h3 className="uc-point__title">{p.title}</h3>
-              <p className="pv-body">
-                {p.text}
-                {p.link && (
-                  <>
-                    {" "}
-                    <a className="uc-link" href={p.link.href} {...OUT}>
-                      {p.link.label}
-                    </a>
-                  </>
-                )}
-              </p>
-            </div>
-          </li>
-        ))}
-      </ul>
-      <p className="uc-note uc-note--row">{APPS.note}</p>
+      {/* what they share, at the foot of the left column (under the cards once stacked) | the six */}
+      <div className="hv-row">
+        <ul className="uc-perks">
+          {APPS.perks.map((p) => (
+            <li className="uc-perk" key={p.label}>
+              <p className="pv-label">{p.label}</p>
+              <div>
+                <h3 className="uc-point__title">{p.title}</h3>
+                <p className="pv-body">
+                  {p.text}
+                  {p.link && (
+                    <>
+                      {" "}
+                      <a className="uc-link" href={p.link.href} {...OUT}>
+                        {p.link.label}
+                      </a>
+                    </>
+                  )}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div className="uc-cards__side uc-perks__side">
+          <p className="uc-note">{APPS.note}</p>
+        </div>
+      </div>
     </section>
   );
 }

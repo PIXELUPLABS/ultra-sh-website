@@ -180,12 +180,15 @@
 .uc-apps__tag { color: var(--lime); }
 .uc-apps__group ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .uc-apps__group li { padding: 0.8rem 1rem; border: 1px solid var(--line-soft); font: 400 calc(1.4rem * var(--ts, 1))/1 var(--f-mono); color: rgba(255, 255, 255, 0.85); white-space: nowrap; }
-.uc-perks { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line-soft); border-top: 0; }
+.uc-perks { flex: 1; min-width: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .uc-perk { display: flex; flex-direction: column; justify-content: space-between; gap: 4.8rem; padding: 2.4rem 1.2rem; }
 .uc-perk:not(:nth-child(3n)) { border-right: 1px solid var(--line-soft); }
 .uc-perk:nth-child(n + 4) { border-top: 1px solid var(--line-soft); }
 /* on desktop a row's titles sit level: each row shares its tracks (label, title, text) */
 @media (min-width: 901px) {
+  /* the last column as wide as the head's text column, so their lines meet */
+  .uc-perks { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 34.8rem; }
+  .uc-perks__side { order: -1; }
   .uc-perk { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
   .uc-perk > div { display: contents; }
   .uc-perk .uc-point__title { margin-top: 4.8rem; }
