@@ -13,9 +13,9 @@ export function ProvidersSection() {
         className="cp-head cp-head--light"
         title={
           <SplitHeading id="prov-title" className="split-display hv-title" indent>
-            Pick a provider,
+            Pick a provider, <span className="split-dim">see the</span>
             <br />
-            <span className="split-dim">see the difference</span>
+            <span className="split-dim">difference.</span>
           </SplitHeading>
         }
         text={PROVIDERS_COPY.text}

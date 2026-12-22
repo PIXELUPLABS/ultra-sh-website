@@ -19,12 +19,12 @@ export function CalculatorSection() {
     <section className="hv-section cp-light cp-calc" aria-labelledby="calc-title" data-fleet="">
       <SectionHead
         light
-        className="cp-head cp-head--light"
+        className="cp-head cp-head--light cp-head--deep"
         title={
           <SplitHeading id="calc-title" className="split-display hv-title" indent>
             Your Annual Fleet
             <br />
-            <span className="split-dim">Savings</span>
+            <span className="split-dim">Savings.</span>
           </SplitHeading>
         }
         text={CALC_COPY.text}

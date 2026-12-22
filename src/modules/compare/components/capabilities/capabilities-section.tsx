@@ -7,12 +7,12 @@ import { CAPABILITIES_COPY, CAPABILITY_PROVIDERS, CAPABILITY_ROWS, type Cell } f
 /** the table's marks, in the hex style of the home and pricing pages' (a check, or a dash for none) */
 function HexMark({ on }: { on: boolean }) {
   return (
-    <svg className={cx("cp-hex", !on && "is-none")} viewBox="0 0 23 26" fill="none" role="img" aria-label={on ? "Yes" : "No"}>
-      <path d="M11.5.5l11 6.33v11.82l-11 6.33-11-6.33V6.83L11.5.5Z" stroke="currentColor" strokeLinejoin="round" className="cp-hex__frame" />
+    <svg className={cx("cp-hex", !on && "is-none")} viewBox="0 0 23 25.4812" fill="none" role="img" aria-label={on ? "Yes" : "No"}>
+      <path d="M11.5 0.5L22.5 6.82707V18.6541L11.5 24.9812L0.5 18.6541V6.82707L11.5 0.5Z" stroke="currentColor" strokeLinejoin="round" />
       {on ? (
         <path d="M10.42 14.46l4.98-4.98.77.77-5.75 5.74-3.45-3.45.77-.76 2.68 2.68Z" fill="currentColor" />
       ) : (
-        <path d="M7.71 12.2v1.08h7.58V12.2H7.71Z" fill="currentColor" className="cp-hex__dash" />
+        <path d="M7.71 12.2v1.08h7.58V12.2H7.71Z" fill="currentColor" />
       )}
     </svg>
   );
@@ -33,12 +33,12 @@ export function CapabilitiesSection() {
         <Notch src="notch-problem.svg" position="tl" />
       </div>
       <SectionHead
-        className="hv-head--tall cp-head"
+        className="cp-head"
         title={
           <SplitHeading id="cap-title" className="split-display hv-title" indent>
             Everything You Get
             <br />
-            <span className="split-dim">Inside the Box</span>
+            <span className="split-dim">Inside the Box.</span>
           </SplitHeading>
         }
         text={CAPABILITIES_COPY.text}

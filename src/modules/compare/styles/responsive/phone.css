@@ -1,18 +1,17 @@
 /* compare on phones */
 @media (max-width: 600px) {
-  .cp-band { --band-h: 24rem; }
-  .cp-band__art { --art-top: -34rem; right: auto; left: -48rem; }
   /* the chart's rows as the home page's on phones: the name and figure above the bar */
   .cp-perf .prow__name { width: auto; }
   .cp-perf .prow__name, .cp-perf .prow__val { font-size: 1.4rem; }
   /* figures one under another */
-  .cp-stats__list { flex-direction: column; }
-  .cp-stat { gap: 1.6rem; padding: 2rem 1.2rem; }
-  .cp-stat:not(:last-child) { border-right: 0; border-bottom: 1px solid var(--line-soft); }
-  .cp-stat__figure { font-size: calc(3.6rem * var(--ts, 1)); letter-spacing: calc(-0.12rem * var(--ts, 1)); }
+  .cp-stats { grid-template-columns: minmax(0, 1fr); }
+  .cp-stat { gap: 3.2rem; padding: 1.6rem 1.2rem; border-left: 0; }
+  .cp-stat:not(:last-child) { border-bottom: 1px solid rgba(255, 255, 255, 0.2); }
 
   .cp-calc__content, .cp-plans { padding: 1.6rem 1.2rem; }
-  .cp-plans__table thead th:nth-child(1) { width: 9.6rem; }
+  .cp-plans__table thead th:nth-child(1) { width: 8.8rem; }
+  .cp-plans__table tr > :first-child { padding-left: 1.2rem; }
+  .cp-plans__table tr > :last-child { padding-right: 1.2rem; }
   .cp-plans__table tbody th, .cp-plans__table tbody td { font-size: calc(1.4rem * var(--ts, 1)); }
   .cp-saving__value b { font-size: calc(3.6rem * var(--ts, 1)); letter-spacing: calc(-0.12rem * var(--ts, 1)); }
   .cp-saving__fleet { font-size: calc(1.4rem * var(--ts, 1)); }
@@ -33,7 +32,7 @@
 
   /* providers: one column */
   .cp-prov__grid { grid-template-columns: minmax(0, 1fr); }
-  .cp-prov__card, .cp-prov__card:nth-child(odd) { border-right: 0; border-bottom: 1px solid rgba(10, 10, 10, 0.12); }
+  .cp-prov__card:nth-child(n), .cp-prov__card:nth-child(odd) { border-right: 0; border-bottom: 1px solid rgba(10, 10, 10, 0.12); }
   .cp-prov__card:nth-child(odd):nth-last-child(2) { border-bottom: 1px solid rgba(10, 10, 10, 0.12); }
   .cp-prov__card:last-child { border-bottom: 0; }
   .cp-prov__title { font-size: calc(1.8rem * var(--ts, 1)); }

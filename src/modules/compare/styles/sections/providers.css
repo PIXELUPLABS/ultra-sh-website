@@ -1,5 +1,5 @@
 /* ---------- compare: 05 one by one (cream) ---------- */
-.cp-calc { padding-top: 2.4rem; }
+.cp-calc { padding-bottom: 8.4rem; }
 .cp-prov { padding-bottom: 0; }
 .cp-prov__count { display: flex; justify-content: space-between; gap: 1.2rem; font: 400 calc(1.2rem * var(--ts, 1))/normal var(--f-mono); text-transform: uppercase; color: rgba(10, 10, 10, 0.5); white-space: nowrap; }
 .cp-prov__wave-row { position: relative; flex: 1; min-width: 0; }

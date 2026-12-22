@@ -4,7 +4,7 @@ import { ScrollTrigger } from "@/lib/motion/gsap";
 import { originalText, scrambleIn } from "@/lib/motion/scramble";
 
 /**
- * The hero's figures (#1, 11×, 5) decode in, the site's text scramble, one after another once they are in
+ * The hero's figures (#1, 11X, 5) decode in, the site's text scramble, one after another once they are in
  * view (on screen as the page opens, so straight away). Each keeps its size meanwhile, so nothing moves.
  */
 export function initHeroFigures(scope: EffectScope): void {

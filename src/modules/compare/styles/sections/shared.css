@@ -3,31 +3,42 @@
    px / 10 at 1440, text sizes carry var(--ts) (exact Figma px from 1440 up). This page's own rules are .cp-*. */
 .cp-light { background: var(--cream); color: #0a0a0a; }
 
-/* ---------- section heads (no eyebrows), spaced as the home and pricing pages' (.pv-head): 22rem, the headline
-   3rem and its text 2rem up from the bottom ---------- */
-.cp-head { min-height: 22rem; }
-.cp-head .hv-head__main { justify-content: flex-end; padding: 4rem 6rem 3rem 1.2rem; }
+/* ---------- section heads (Figma 3549:4293 …): 28rem, the headline 4.1rem and its text 2rem up from the bottom ---------- */
+.cp-head { min-height: 28rem; }
+.cp-head .hv-head__main { justify-content: flex-end; gap: 0; padding: 4rem 6rem 4.1rem 1.2rem; }
 .cp-head .hv-head__side { padding: 4rem 1.2rem 2rem; }
-.cp-head--light .hv-head__main { gap: 0; }
 .cp-head--light .hv-head__side { border-left: 1px solid rgba(10, 10, 10, 0.12); }
-/* the indent before a headline's first line, 137px at 56px (2.45em); the dim line on cream #4e4e4e */
-.cp-head .hv-title .ind { width: 2.45em; }
-.cp-head--light .split-dim { color: #4e4e4e; }
-/* each line whole, as on the home and pricing heads */
-@media (min-width: 901px) { .cp-head .hv-title { white-space: nowrap; } }
+/* the indent before a headline's first line; the calculator's dim line is a darker grey, as drawn */
+.cp-head .hv-title .ind { width: 2.42em; }
+.cp-head--light .hv-title .ind { width: 2.63em; }
+.cp-head--deep .hv-title .ind { width: 2.59em; }
+.cp-prov .hv-title .ind { width: 2.42em; }
+.cp-head--deep .split-dim { color: #4e4e4e; }
+@media (min-width: 901px) {
+  /* each line whole, as drawn; a hair tighter than Figma's -4% (the browser sets the font wider) */
+  .cp-page .hv-title { white-space: nowrap; }
+  .cp-page .hv-section h1.hv-title { font-size: calc(5.6rem * var(--ts, 1)); letter-spacing: calc(-0.254rem * var(--ts, 1)); }
+  .cp-page .hv-section h2.hv-title.hv-title { font-size: calc(5.2rem * var(--ts, 1)); letter-spacing: calc(-0.234rem * var(--ts, 1)); }
+  .cp-page :is(.hv-head__text, .cp-text, .cp-incl li, .cta__text) { line-height: 1.3125; }
+}
 
 /* ---------- a body row's lead column (pricing's side columns): 34.8rem, its label at the top and its note or
    button at the bottom ---------- */
 .cp-lead {
   flex: none; width: 34.8rem; display: flex; flex-direction: column; justify-content: space-between; gap: 4rem;
-  padding: 2.4rem 1.2rem; border-right: 1px solid rgba(10, 10, 10, 0.12);
+  padding: 4rem 1.2rem; border-right: 1px solid rgba(10, 10, 10, 0.12);
 }
 .cp-lead--top { justify-content: flex-start; gap: 2.4rem; }
+.cp-lead__foot { display: flex; flex-direction: column; gap: 2.4rem; }
 .cp-mono { display: flex; flex-direction: column; font: 400 calc(1.2rem * var(--ts, 1))/normal var(--f-mono); text-transform: uppercase; color: #676767; }
 .cp-text { font: 400 calc(1.6rem * var(--ts, 1))/1.3 var(--f-sans); letter-spacing: calc(-0.016rem * var(--ts, 1)); color: rgba(10, 10, 10, 0.8); }
-/* the page's buttons, as on the home and pricing pages: 36px tall (home.css), in mono, the column's width */
+/* the page's buttons, as on the home and pricing pages: 32px tall, in mono, the column's width */
 .cp-page .btn--ink { font-family: var(--f-mono); padding-left: 1.4rem; padding-right: 1.4rem; }
 .cp-btn { width: 100%; }
+@media (min-width: 901px) {
+  .cp-page .btn { height: calc(3.2rem * var(--ts, 1)); }
+  .cp-page .hv-cta .cta__action .btn { width: 32.2rem; }
+}
 
 /* ---------- the cream corners (as pricing's .pv-notch): the hero's and the capabilities' reaching up from the cream
    section below (sliding in from the left: home-v2 effects initNotchSlide), the capabilities' top one reaching down
@@ -48,3 +59,17 @@
      heads' column line */
   html[data-scale="max-90"]:has(.cp-page) .nav--inner .nav__link--action { width: calc(12.4rem + 1px); }
 }
+
+/* the nav's three links at their drawn widths; the closing section (Figma 3549:5384): its label and text at the top of the
+   lead column, whose line runs on down, its headline at 52px */
+@media (min-width: 901px) {
+  body:has(.cp-page) .nav--inner .nav__links .nav__link { width: 12.4rem; }
+  body:has(.cp-page) .nav--inner .nav__links .nav__link:nth-child(1) { width: calc(12.4rem + 1px); }
+  body:has(.cp-page) .nav--inner .nav__links .nav__link:nth-child(3) { width: 11.5rem; }
+  .cp-page .hv-cta.cta--wide .cta__lead { justify-content: flex-start; gap: 2rem; }
+  .cp-page .hv-cta.cta--wide .cta__action { border-left: 1px solid #272727; }
+  .cp-page .hv-cta.cta--wide .cta__title { font-size: calc(5.2rem * var(--ts, 1)); line-height: 1.1; letter-spacing: calc(-0.234rem * var(--ts, 1)); }
+  .cp-page .hv-cta .cta__title .ind { width: 2.65em; }
+}
+/* the closing section's pattern ends on the frame's bottom line, as drawn (elsewhere it runs on into the footer's notch) */
+@media (min-width: 901px) { .cp-page .hv-cta.cta--wide .cta__field { clip-path: inset(1px 0 calc(100% - var(--h) + 1px) 1px); } }

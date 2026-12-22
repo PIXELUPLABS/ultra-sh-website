@@ -3,6 +3,7 @@ import type { BenchmarkRowData } from "@/components/sections/benchmark-row";
 export const PERF_COPY = {
   eyebrow: "CPU Performance",
   lines: ["Unmanaged VMs", "Managed hosts", "People on duty 24/7"],
+  text: "Same benchmark, same size, at every provider. Ultra.sh runs on hardware we tune ourselves, so the same job finishes sooner.",
   note: "Runs per second on the V8 Web Tooling Benchmark, 4 vCPU · 8 GB at every provider. Higher is better.",
   /* no benchmark page yet: the home page's chart */
   learnMore: { label: "Learn more", context: "about the CPU benchmark", href: "/#performance" },

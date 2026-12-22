@@ -5,7 +5,7 @@ import { route } from "@/lib/utils/route";
 import { SectionHead } from "@/modules/home-v2/components/section-head";
 import { PERF_COPY, PERF_ROWS } from "../../data/performance";
 
-/** 02 · CPU performance (cream): the head (headline | how it was measured), then the benchmark beside its notes, one bar
+/** 02 · CPU performance (cream): the head, then the benchmark beside its notes and how it was measured, one bar
     per provider with its fan handle; the bars roll out as the chart scrolls in (lib/effects/benchmark-chart.ts). */
 export function PerformanceSection() {
   return (
@@ -17,10 +17,10 @@ export function PerformanceSection() {
           <SplitHeading id="perf-title" className="split-display hv-title" indent>
             Cheap VMs do what
             <br />
-            they’re Told. <span className="split-dim">NOT more</span>
+            they’re Told. <span className="split-dim">NOT more.</span>
           </SplitHeading>
         }
-        text={PERF_COPY.note}
+        text={PERF_COPY.text}
       />
       <div className="hv-row hv-row--light">
         <div className="cp-lead">
@@ -29,7 +29,10 @@ export function PerformanceSection() {
               <span key={l}>{l}</span>
             ))}
           </p>
-          <ScrambleButton variant="ink" href={route(PERF_COPY.learnMore.href)} label={PERF_COPY.learnMore.label} srContext={PERF_COPY.learnMore.context} className="cp-btn" />
+          <div className="cp-lead__foot">
+            <p className="cp-text">{PERF_COPY.note}</p>
+            <ScrambleButton variant="ink" href={route(PERF_COPY.learnMore.href)} label={PERF_COPY.learnMore.label} srContext={PERF_COPY.learnMore.context} className="cp-btn" />
+          </div>
         </div>
         <ol className="cp-perf__chart" aria-label="V8 Web Tooling Benchmark, runs per second by provider" data-perf-chart="">
           {PERF_ROWS.map((row) => (

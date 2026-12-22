@@ -1,6 +1,6 @@
 /* ---------- compare: 02 CPU performance (cream) ---------- */
 .cp-perf__chart {
-  flex: 1; min-width: 0; list-style: none; background: #e5e6d9; padding: 2rem;
+  flex: 1; min-width: 0; list-style: none; background: #e5e6d9; padding: 4rem 1.2rem;
   display: flex; flex-direction: column; align-items: stretch;
 }
 /* the home chart's rows (components/sections/benchmark-row), across the column, with this design's wider name
@@ -14,3 +14,9 @@
   .cp-perf .prow--ultra .prow__bar { width: 59.4rem; }
   .cp-perf .prow__val { padding-left: 2rem; font-weight: 500; line-height: 1.3; }
 }
+/* room before the calculator */
+.cp-perf { padding-bottom: 8.4rem; }
+/* Ultra's row as drawn: no rail behind its fill, and the fan without the glow its file carries */
+.cp-perf .prow--ultra .prow__track { visibility: hidden; }
+.cp-perf .prow--ultra .prow__fill::after { mask-image: linear-gradient(90deg, transparent 3%, #000 32%); }
+.cp-perf .prow--ultra .prow__fan img { clip-path: circle(25.4%); }

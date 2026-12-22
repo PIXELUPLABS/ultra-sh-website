@@ -25,7 +25,7 @@ export function ComparePage() {
         <CalculatorSection />
         <CapabilitiesSection />
         <ProvidersSection />
-        <CtaSection {...INNER_PAGE_CTA} eyebrow="" className="hv-cta" noFill />
+        <CtaSection {...INNER_PAGE_CTA} cell={2.64} className="hv-cta" noFill />
         <CompareEffects />
       </main>
       <SiteFooter cta={FOOTER_CTA} columns={FOOTER_COLUMNS} className="hv-footer" />

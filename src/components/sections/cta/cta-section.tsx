@@ -36,6 +36,8 @@ interface CtaSectionProps {
   className?: string;
   /** show the text as it is (no scroll fill) */
   noFill?: boolean;
+  /** the live field's glyph cell on desktop, in rem */
+  cell?: number;
   /** drawn last, over the frame (the home page's cream corner) */
   corner?: ReactNode;
 }
@@ -65,6 +67,7 @@ export function CtaSection({
   art = HOME_ART,
   className,
   noFill,
+  cell = 2.2,
   corner,
 }: CtaSectionProps) {
   return (
@@ -108,8 +111,8 @@ export function CtaSection({
       {/* live glyph field: covers the CTA's art area and runs on through the black notch below it,
           clipped to that combined outline; the shade / fade / glow overlays travel with it */}
       <div className="cta__field" aria-hidden="true" data-glyph-host="">
-        {/* glyph cells 2.2rem (22px at 1440), a little smaller on tablets and phones */}
-        <GlyphField cell={2.2} cellTablet={1.8} cellPhone={1.6} exactCell color="#D0EF0E" interactive={false} />
+        {/* glyph cells 2.2rem (22px at 1440) unless the page sets its own, a little smaller on tablets and phones */}
+        <GlyphField cell={cell} cellTablet={1.8} cellPhone={1.6} exactCell color="#D0EF0E" interactive={false} />
         <CtaOverlays />
       </div>
       {/* the footer's top notch rides on the bottom edge of this black sheet */}
