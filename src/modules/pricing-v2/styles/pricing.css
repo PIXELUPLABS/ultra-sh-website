@@ -113,7 +113,8 @@
 .pv-hero__head .hv-head__main { position: relative; justify-content: flex-start; padding: 4rem 0 5.8rem 1.2rem; }
 .pv-hero__head .hv-head__main > .eyebrow, .pv-hero__title { position: relative; z-index: 1; }
 .pv-hero__title { margin-top: 7rem; }
-.pv-hero__head .hv-head__side { gap: 2.4rem; padding: 4rem 1.2rem 10.8rem; }
+/* the text and buttons at the bottom, as far from the frame's line as from its sides */
+.pv-hero__head .hv-head__side { gap: 2.4rem; padding: 4rem 1.2rem 1.2rem; }
 .pv-hero__ctas { display: flex; flex-direction: column; gap: 1.2rem; }
 .pv-hero__ctas .btn { width: 100%; }
 /* the pattern (shared, above) flush in the column's bottom-right corner, on the frame's line, under the headline;
