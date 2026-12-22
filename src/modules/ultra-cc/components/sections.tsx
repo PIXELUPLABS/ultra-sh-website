@@ -90,7 +90,7 @@ export function UltraCcHero() {
           <li className="hv-proof uc-point" key={p.label}>
             <CardTop icon={p.icon} label={p.label} />
             <div className="hv-proof__copy">
-              <p className="hv-proof__title" data-proof-title="">
+              <p className="hv-proof__title" data-proof-title="once">
                 {p.title}
               </p>
               <p className="hv-proof__text">{p.text}</p>
