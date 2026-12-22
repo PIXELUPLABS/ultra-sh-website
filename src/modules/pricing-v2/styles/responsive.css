@@ -1,5 +1,5 @@
 /* the pricing page below 900px (Figma has the desktop frame only: derived by the rules in CLAUDE.md, as on the home
-   page, whose responsive styles already stack the heads and rows and set the gutters). The hero's decorative strip
+   page, whose responsive styles already stack the heads and rows and set the gutters). The hero's decorative pattern
    and the cream corners drop; split rows stack, lead first; the comparison fits a tablet with its feature column at
    30% and scrolls sideways on phones, its first column pinned; the sizes table does the same on phones */
 @media (max-width: 900px) {
@@ -13,7 +13,7 @@
 
   /* ---- hero: eyebrow, headline, text, then the two buttons full width ---- */
   .pr-page .pv-hero { padding-bottom: 6rem; }
-  .pr-page .pv-hero .pv-hero__strip { display: none; }
+  .pr-page .pv-hero .pv-hero__pattern { display: none; }
   .pv-hero__head { min-height: 0; }
   .pv-hero__head .hv-head__main { gap: 0; padding: 4.8rem 1.2rem 3.2rem; }
   .pv-hero__title { margin-top: 4rem; }

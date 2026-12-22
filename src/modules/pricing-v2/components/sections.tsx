@@ -14,21 +14,19 @@ import { BALANCE, COMPARE, COMPARE_GROUPS, HERO, SIZES } from "../data";
  * (styles/pricing.css).
  */
 
-/** 01 · Head: the eyebrow over the headline, the glyph strip under it | the text over the two calls to action
+/** 01 · Head: the eyebrow over the headline, the glyph pattern in the corner under it | the text over the two calls to action
     (Figma 3279:4316). The comparison's cream reaches up into its bottom-left corner. */
 export function PricingHero() {
   return (
     <section className="hv-section pv-hero" aria-labelledby="pricing-title">
       <div className="hv-head pv-hero__head">
         <div className="hv-head__main">
-          {/* the glyph strip, fading in from the left: the picture as drawn until the live field starts
-              (lib/glyph-field), which answers the cursor */}
-          <div className="pv-hero__strip" data-glyph-host="" aria-hidden="true">
-            <img src={img("pricing-v2/hero-strip.webp")} alt="" width={1042} height={156} fetchPriority="high" />
-            <div className="pv-hero__field">
-              <GlyphField cell={1.1} exactCell color="#D0EF0E" hidden />
-              <span className="pv-hero__shade"></span>
-            </div>
+          {/* the home hero's glyph pattern in the bottom-right corner, fading out towards its top and its left */}
+          <div className="pv-hero__pattern" data-glyph-host="" aria-hidden="true">
+            <img src={img("home-v2/hero-pattern.webp")} alt="" width={598} height={257} fetchPriority="high" />
+            <GlyphField cell={1.1} color="#D0EF0E" hidden />
+            <span className="pv-hero__fade pv-hero__fade--y"></span>
+            <span className="pv-hero__fade pv-hero__fade--x"></span>
           </div>
           <Eyebrow label={HERO.eyebrow} bracket="lime" />
           <SplitHeading as="h1" id="pricing-title" className="split-display hv-title pv-hero__title">

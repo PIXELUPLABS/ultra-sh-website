@@ -116,15 +116,9 @@
 .pv-hero__head .hv-head__side { gap: 2.4rem; padding: 4rem 1.2rem 10.8rem; }
 .pv-hero__ctas { display: flex; flex-direction: column; gap: 1.2rem; }
 .pv-hero__ctas .btn { width: 100%; }
-/* the strip across the headline's column, 5.7rem above the frame's bottom line */
-.pr-page .pv-hero .pv-hero__strip { position: absolute; z-index: 0; left: 0; right: 0; bottom: 5.7rem; height: 15.6rem; overflow: hidden; background: #010101; }
-.pv-hero__strip img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; }
-/* the live field over the strip's right part (499 of its 1042px), dark towards the left as drawn */
-.pv-hero__field { position: absolute; top: 0; right: 0; bottom: 0; width: 47.89%; }
-.pv-hero__field .glyph-live { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.6; }
-.pv-hero__shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to right, #010101, rgba(1, 1, 1, 0.75) 40%, rgba(1, 1, 1, 0) 85%); }
-.pv-hero__strip:not(.is-live) .pv-hero__field { visibility: hidden; }
-.pv-hero__strip.is-live img { visibility: hidden; }
+/* the pattern (shared, above) flush in the column's bottom-right corner, on the frame's line, under the headline;
+   clipped, as the left fade would run over that line */
+.pr-page .pv-hero .pv-hero__pattern { position: absolute; z-index: 0; overflow: hidden; }
 
 /* ---------- 02 compare (Figma 3279:4426) ---------- */
 .pv-compare__frame { border-left: 1px solid rgba(10, 10, 10, 0.12); border-right: 1px solid rgba(10, 10, 10, 0.12); }
