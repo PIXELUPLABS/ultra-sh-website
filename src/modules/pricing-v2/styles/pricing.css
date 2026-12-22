@@ -108,7 +108,8 @@
 
 /* ---------- 01 hero (Figma 3279:4316) ---------- */
 /* the frame 46.2rem from the nav's bottom rule (which is its top edge), then black for the cream corner */
-.pr-page .pv-hero { padding-bottom: 9rem; }
+/* 2.4rem of black between the frame's line and the 8.4rem corner, the page's side gutter (Figma leaves 0.6rem) */
+.pr-page .pv-hero { padding-bottom: 10.8rem; }
 .pv-hero__head { min-height: 46.1rem; border-top: 0; }
 .pv-hero__head .hv-head__main { position: relative; justify-content: flex-start; padding: 4rem 0 5.8rem 1.2rem; }
 .pv-hero__head .hv-head__main > .eyebrow, .pv-hero__title { position: relative; z-index: 1; }
