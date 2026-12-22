@@ -24,6 +24,10 @@
 .uc-hero__box { display: flex; min-height: 46rem; border: 1px solid var(--line-soft); border-top: 0; }
 .uc-hero__main { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3.2rem; padding: 6.4rem 1.2rem 4rem; overflow: hidden; }
 .uc-hero__main > :not(.pv-hero__pattern) { position: relative; z-index: 1; }
+/* 72 x 32 glyph cells of 0.952rem. The mask is drawn on the same cells: they drop out and dim towards the top and
+   left, so the pattern has no straight edge there */
+.uc-hero__main .pv-hero__pattern { width: 68.544rem; height: 30.464rem; -webkit-mask: var(--uc-dissolve) 0 0 / 100% 100% no-repeat; mask: var(--uc-dissolve) 0 0 / 100% 100% no-repeat; }
+.uc-hero__main .pv-hero__pattern img { object-fit: cover; object-position: right bottom; }
 .uc-hero__title { line-height: 1.2; }
 @media (min-width: 901px) { .uc-hero__title { font-size: calc(5.6rem * var(--ts, 1)); letter-spacing: calc(-0.224rem * var(--ts, 1)); white-space: nowrap; } }
 .uc-hero__side { flex: none; width: 34.8rem; display: flex; flex-direction: column; justify-content: flex-end; gap: 2.4rem; padding: 4rem 1.2rem 1.2rem; border-left: 1px solid var(--line-soft); }

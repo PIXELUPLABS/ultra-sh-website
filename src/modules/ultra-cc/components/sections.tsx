@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { GlyphField } from "@/components/ui/glyph-field";
 import { Notch } from "@/components/ui/notch";
@@ -63,12 +63,10 @@ export function UltraCcHero() {
     <section className="hv-section pv-hero uc-hero" aria-labelledby="ultra-cc-title">
       <div className="uc-hero__box">
         <div className="uc-hero__main">
-          {/* the pricing hero's glyph pattern, in the bottom-right corner */}
-          <div className="pv-hero__pattern" data-glyph-host="" aria-hidden="true">
+          {/* the pricing hero's glyph pattern, in the bottom-right corner, breaking up towards the top and left */}
+          <div className="pv-hero__pattern" data-glyph-host="" aria-hidden="true" style={{ "--uc-dissolve": `url("${img("home-v2/ultra-cc-dissolve.svg")}")` } as CSSProperties}>
             <img src={img("home-v2/hero-pattern.webp")} alt="" width={598} height={257} fetchPriority="high" />
-            <GlyphField cell={1.1} color="#D0EF0E" hidden />
-            <span className="pv-hero__fade pv-hero__fade--y"></span>
-            <span className="pv-hero__fade pv-hero__fade--x"></span>
+            <GlyphField cell={0.952} color="#D0EF0E" hidden />
           </div>
           <Eyebrow as="h1" id="ultra-cc-title" label={HERO.eyebrow} bracket="lime" />
           <SplitHeading as="p" className="split-display uc-hero__title">
