@@ -169,7 +169,7 @@ export const PLAN_ROWS = { storage: "Storage", upload: "Monthly upload", price: 
 /* ---------- 03 apps ---------- */
 
 export const APPS = {
-  title: ["One-click apps:", "Plex, Jellyfin, Emby", "and 50+ more."],
+  title: ["One-click apps:", "Plex, Jellyfin, Emby", "50+ more."],
   text: "Pick an app in your control panel and it installs in one click. Restart, update or repair it from the same place. These are our official apps, and we support them.",
   groups: [
     { label: "Media servers", tag: "Metaliux and Bolt NVMe", apps: ["Plex", "Jellyfin", "Emby"] },
