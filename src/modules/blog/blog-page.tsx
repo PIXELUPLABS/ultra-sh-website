@@ -13,10 +13,10 @@ export function BlogPage() {
     <>
       <AnnouncementBar />
       <SiteNav links={SITE_NAV_LINKS} actions={SITE_NAV_ACTIONS} logoHref="/" />
-      <main id="top" className="inner-page">
+      <main id="top" className="inner-page b-page">
         <BlogHeroSection />
         <ArchiveSection />
-        <CtaSection {...INNER_PAGE_CTA} />
+        <CtaSection {...INNER_PAGE_CTA} className="hv-cta" noFill />
         <BlogEffects />
       </main>
       <SiteFooter cta={SITE_FOOTER_CTA} columns={SITE_FOOTER_COLUMNS} />

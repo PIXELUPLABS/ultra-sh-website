@@ -133,3 +133,21 @@
 .post:hover .pc-leader { stroke-dashoffset: 0; transition: stroke-dashoffset 0.45s var(--ease-out) 0.15s; }
 .post:hover .pc-callout__dot { opacity: 1; transition: opacity 0.25s var(--ease-out) 0.5s; }
 .post:hover .post__tag { opacity: 1; transition: opacity 0.2s var(--ease-out) 0.6s; }
+
+/* on a window wider than the 1494px frame, the cream runs on to the window's edges (styles/scale-modes.css copies
+   each section's background sideways in --bleed-bg, black by default), and so does the hero's cream corner */
+@media (min-width: 901px) {
+  html[data-scale^="max"] main > section.arch { --bleed-bg: var(--cream); }
+  html[data-scale^="max"] .b-hero::after { content: ""; position: absolute; right: 100%; bottom: 0; width: 100vw; height: 8.4rem; background: var(--cream); pointer-events: none; }
+}
+
+/* ---------- blog: 03 the closing section, the home page's size (modules/home-v2/styles/home.css, .hv-cta): its label
+   and line at the top of the lead column, as on the compare page, and the inner pages' 32.2rem button ---------- */
+.b-page .hv-cta .cta__action .btn { height: calc(3.6rem * var(--ts, 1)); padding-top: 0; padding-bottom: 0; }
+@media (min-width: 901px) {
+  .b-page .hv-cta .cta__action .btn { width: 32.2rem; height: calc(3.2rem * var(--ts, 1)); }
+  .b-page .hv-cta.cta--wide .cta__lead { justify-content: flex-start; gap: 2rem; }
+  .b-page .hv-cta.cta--wide .cta__title { letter-spacing: calc(-0.25rem * var(--ts, 1)); }
+  .b-page .hv-cta .cta__title .ind { width: 2.63em; }
+  .b-page .hv-cta .cta__text { line-height: 1.3125; }
+}
