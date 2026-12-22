@@ -1,6 +1,6 @@
 /* ---------- compare: 01 hero (Figma 3591:368, 3591:258) ---------- */
-/* room under the figures for the cream corner */
-.cp-hero { padding-bottom: 8.4rem; }
+/* 2.4rem of black under the figures (as the pricing hero; Figma leaves none), then room for the cream corner */
+.cp-hero { padding-bottom: 10.8rem; }
 /* 35.2rem from the nav's bottom rule (which is its top edge): the label at the top, the headline 10.6rem up */
 .cp-hero__head { min-height: 35.2rem; border-top: 0; }
 .cp-hero__head .hv-head__main { position: relative; overflow: hidden; justify-content: space-between; padding: 4rem 6rem 10.3rem 1.2rem; }
