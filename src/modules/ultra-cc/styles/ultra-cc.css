@@ -199,18 +199,18 @@
 
 /* ---------- 05 Ultra.cc or a VPS: the row's name | Ultra.cc, its column lit | a VPS ---------- */
 .uc-vps { padding-top: 2.4rem; padding-bottom: 2.4rem; }
-.uc-vps__frame { border: 1px solid var(--line-soft); border-top: 0; }
-.uc-vps__table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.uc-vps__frame { flex: 1; min-width: 0; }
+.uc-vps__table { width: 100%; height: 100%; border-collapse: collapse; table-layout: fixed; }
 .uc-vps__table tr > * { padding: 1.8rem 1.2rem; text-align: left; font: 400 calc(1.6rem * var(--ts, 1))/1.3 var(--f-sans); letter-spacing: calc(-0.016rem * var(--ts, 1)); color: rgba(255, 255, 255, 0.6); }
-.uc-vps__table tr > :first-child { width: 34.8rem; }
+.uc-vps__side .btn { width: 100%; }
+/* three columns, the last as wide as the head's text column, so their lines meet */
+@media (min-width: 901px) { .uc-vps__side { order: -1; } .uc-vps__table tr > :last-child { width: 34.8rem; } }
 .uc-vps__table tr > :not(:last-child) { border-right: 1px solid var(--line-soft); }
 .uc-vps__table tbody tr { border-top: 1px solid var(--line-soft); }
 .uc-vps__table thead th, .uc-vps__table tbody th { font: 400 calc(1.2rem * var(--ts, 1))/normal var(--f-mono); letter-spacing: 0; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
 .uc-vps__table tr > :nth-child(2) { background: #0d0d0d; }
 .uc-vps__table thead tr > :nth-child(2) { color: var(--lime); }
 .uc-vps__table tbody tr > :nth-child(2) { color: #fff; }
-.uc-vps__foot { display: flex; align-items: center; justify-content: space-between; gap: 2.4rem; padding: 2.4rem 1.2rem; border: 1px solid var(--line-soft); border-top: 0; }
-.uc-vps__foot .btn { flex: none; width: 34.8rem; }
 
 /* ---------- 06 support: four cards, a row of facts, the small print; then the score | three quotes ---------- */
 .uc-support { padding-top: 2.4rem; padding-bottom: 2.6rem; --uc-line: rgba(10, 10, 10, 0.12); }

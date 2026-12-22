@@ -239,32 +239,35 @@ export function UltraCcVps() {
   return (
     <section className="hv-section uc-vps" id="how-it-works" aria-labelledby="vps-title">
       <Head id="vps-title" lines={VPS.title} dim={1} text={VPS.text} />
-      <div className="uc-vps__frame">
-        <table className="uc-vps__table">
-          <thead>
-            <tr>
-              <td></td>
-              {VPS.columns.map((c) => (
-                <th scope="col" key={c}>
-                  {c}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {VPS.rows.map(([label, ours, theirs]) => (
-              <tr key={label}>
-                <th scope="row">{label}</th>
-                <td>{ours}</td>
-                <td>{theirs}</td>
+      {/* the note and its button at the foot of the left column (under the table once stacked) | the table */}
+      <div className="hv-row">
+        <div className="uc-vps__frame">
+          <table className="uc-vps__table">
+            <thead>
+              <tr>
+                <td></td>
+                {VPS.columns.map((c) => (
+                  <th scope="col" key={c}>
+                    {c}
+                  </th>
+                ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <div className="uc-vps__foot">
-        <p className="pv-body">{VPS.note}</p>
-        <ScrambleButton variant="light" href={VPS.link.href} label={VPS.link.label} {...OUT} />
+            </thead>
+            <tbody>
+              {VPS.rows.map(([label, ours, theirs]) => (
+                <tr key={label}>
+                  <th scope="row">{label}</th>
+                  <td>{ours}</td>
+                  <td>{theirs}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="uc-cards__side uc-vps__side">
+          <p className="pv-body">{VPS.note}</p>
+          <ScrambleButton variant="light" href={VPS.link.href} label={VPS.link.label} {...OUT} />
+        </div>
       </div>
     </section>
   );

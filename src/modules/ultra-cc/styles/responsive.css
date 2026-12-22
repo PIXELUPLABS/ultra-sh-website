@@ -45,8 +45,7 @@
   /* ---- Ultra.cc or a VPS: the feature column 30%; the guide under the line ---- */
   .uc-vps { padding-top: 1.6rem; padding-bottom: 1.6rem; }
   .uc-vps__table tr > :first-child { width: 30%; }
-  .uc-vps__foot { flex-direction: column; align-items: stretch; }
-  .uc-vps__foot .btn { width: 100%; }
+  .uc-vps__side { border-top: 1px solid var(--line-soft); border-bottom: 0; }
 
   /* ---- support: the cards two to a row; the score across, then the quotes side by side ---- */
   .uc-support { padding-top: 1.6rem; padding-bottom: 1.6rem; }
@@ -100,7 +99,7 @@
   .uc-perk:nth-child(n + 2) { border-top: 1px solid var(--line-soft); }
 
   /* readable columns, scrolling sideways inside the frame, the feature column pinned */
-  .uc-vps__frame { overflow-x: auto; overscroll-behavior-x: contain; }
+  .uc-vps__frame { flex: none; overflow-x: auto; overscroll-behavior-x: contain; }
   .uc-vps__table { width: 53rem; }
   .uc-vps__table tr > :first-child { position: sticky; left: 0; z-index: 1; width: 9.4rem; background: #000; }
 
