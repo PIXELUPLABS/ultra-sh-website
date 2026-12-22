@@ -180,27 +180,27 @@ export function PricingBalance() {
   return (
     <section className="hv-section pv-balance" aria-label={BALANCE.label}>
       <div className="hv-row pv-balance__row">
-        <div className="pv-balance__side">
-          <div className="pv-balance__lead">
-            <p className="pv-label">{BALANCE.label}</p>
-            <p className="pv-body">{BALANCE.text}</p>
-          </div>
-          <div className="pv-topup" data-top-up="">
-            <div className="pv-topup__amounts" role="group" aria-label="Top-up amount">
-              {BALANCE.amounts.map((a, i) => (
-                <button key={a} type="button" aria-pressed={i === 0} data-top-up-amount="">
-                  {a}
-                </button>
-              ))}
-            </div>
-            <button type="button" role="switch" aria-checked="true" className="pv-topup__auto" data-top-up-auto="">
-              {BALANCE.auto}
-              <span className="pv-topup__track" aria-hidden="true"></span>
-            </button>
-          </div>
-        </div>
         {/* a glyph glow follows the cursor over each card, as on the home page's performance points (lib/effects/glyph-hover.ts) */}
         <ul className="pv-balance__items" data-glyph-hover="#ffffff" data-glyph-follow="0.08">
+          <li className="pv-balance__item pv-balance__side">
+            <div className="pv-balance__lead">
+              <p className="pv-label">{BALANCE.label}</p>
+              <p className="pv-body">{BALANCE.text}</p>
+            </div>
+            <div className="pv-topup" data-top-up="">
+              <div className="pv-topup__amounts" role="group" aria-label="Top-up amount">
+                {BALANCE.amounts.map((a, i) => (
+                  <button key={a} type="button" aria-pressed={i === 0} data-top-up-amount="">
+                    {a}
+                  </button>
+                ))}
+              </div>
+              <button type="button" role="switch" aria-checked="true" className="pv-topup__auto" data-top-up-auto="">
+                {BALANCE.auto}
+                <span className="pv-topup__track" aria-hidden="true"></span>
+              </button>
+            </div>
+          </li>
           {BALANCE.items.map((it) => (
             <li className="pv-balance__item" key={it.label}>
               <p className="pv-label">{it.label}</p>

@@ -198,8 +198,8 @@
 
 /* ---------- 04 balance (Figma 3279:4705) ---------- */
 .pv-balance { padding-top: 8.4rem; }
-.pv-balance__row { min-height: 35.7rem; border-top: 1px solid var(--line-soft); }
-.pv-balance__side { flex: none; width: 34.8rem; display: flex; flex-direction: column; justify-content: space-between; gap: 4rem; padding: 2.4rem 1.2rem; border-right: 1px solid var(--line-soft); }
+/* a little shorter than drawn (35.7rem) */
+.pv-balance__row { min-height: 30rem; border-top: 1px solid var(--line-soft); }
 .pv-balance__lead { display: flex; flex-direction: column; gap: 0.8rem; }
 /* topping up: the amounts (the chosen one lime), then Auto top-up's toggle under a rule */
 .pv-topup { display: flex; flex-direction: column; gap: 1.6rem; }
@@ -217,17 +217,18 @@
   .pv-topup__amounts button[aria-pressed="false"]:hover { border-color: rgba(255, 255, 255, 0.5); color: #fff; }
   .pv-topup__auto:hover { color: #fff; }
 }
-.pv-balance__items { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; }
+.pv-balance__items { flex: 1; min-width: 0; display: grid; grid-template-columns: 34.8rem repeat(2, minmax(0, 1fr)); list-style: none; }
 .pv-balance__item { display: flex; flex-direction: column; justify-content: space-between; gap: 4rem; padding: 2.4rem 1.2rem; }
 .pv-balance__item:not(:last-child) { border-right: 1px solid var(--line-soft); }
 /* hover, as the home page's performance points: the card tints and a faint glyph field shows through a soft spot
-   that follows the cursor (lib/effects/glyph-hover.ts, styles/components/glyph-hover.css); mouse / pen only */
+   that follows the cursor (lib/effects/glyph-hover.ts, styles/components/glyph-hover.css), at full strength as these
+   cards are mostly empty black; mouse / pen only */
 .pv-balance__item { position: relative; overflow: hidden; transition: background-color 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
 .pv-balance__item > :not(.gglow) { position: relative; }
 .pv-balance__item .gglow { transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
 @media (hover: hover) {
-  .pv-balance__item:hover { background-color: rgba(255, 255, 255, 0.015); }
-  .pv-balance__item:hover .gglow { opacity: 0.55; }
+  .pv-balance__item:hover { background-color: rgba(255, 255, 255, 0.03); }
+  .pv-balance__item:hover .gglow { opacity: 1; }
 }
 .pv-balance__foot { display: flex; flex-direction: column; gap: 2.8rem; }
 .pv-balance__figure { display: flex; flex-direction: column; gap: 0.8rem; white-space: nowrap; }

@@ -39,8 +39,9 @@
   /* ---- balance: topping up, then the two figures side by side ---- */
   .pv-balance { padding-top: 6rem; }
   .pv-balance__row { min-height: 0; }
-  .pv-balance__side { width: auto; gap: 3.2rem; border-right: 0; border-bottom: 1px solid var(--line-soft); }
-  .pv-balance__item { min-height: 26rem; }
+  .pv-balance__items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pv-balance__item { min-height: 22rem; }
+  .pv-balance__item.pv-balance__side { grid-column: 1 / -1; min-height: 0; gap: 3.2rem; border-right: 0; border-bottom: 1px solid var(--line-soft); }
   .pv-topup__amounts button { min-height: 4.4rem; }
   .pv-topup button.pv-topup__auto { min-height: 4.4rem; }
 }
