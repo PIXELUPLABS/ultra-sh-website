@@ -30,11 +30,13 @@
 .uc-hero__ctas { display: flex; flex-direction: column; gap: 0.8rem; }
 .uc-hero__ctas .btn { width: 100%; }
 /* the home hero's proof cards (home.css, .hv-proof), four to a row and a little shorter (19rem to its 23.6rem), each
-   with its label across from its mark */
+   with its label */
 .uc-points { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line-soft); border-top: 0; }
 .uc-points .uc-point { grid-template-columns: minmax(0, 1fr); border: 0; }
 .uc-points .uc-point:not(:last-child) { border-right: 1px solid var(--line-soft); }
-.uc-point__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1.2rem; }
+/* the mark at the top; the label low in the card, over the title, on the same left edge */
+.uc-points .uc-point__top { display: contents; }
+.uc-points .pv-label { align-self: end; margin-bottom: 1.2rem; }
 @media (min-width: 901px) { .uc-points { min-height: 19rem; grid-template-rows: auto minmax(0, 1fr) auto auto; } }
 /* the apps section's points: a title */
 .uc-point__title { margin-bottom: 0.8rem; font: 400 calc(2.4rem * var(--ts, 1))/1.1 var(--f-sans); letter-spacing: calc(-0.072rem * var(--ts, 1)); color: #fff; }
@@ -183,7 +185,7 @@
 .uc-perks { flex: 1; min-width: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .uc-perk { display: flex; flex-direction: column; gap: 1.2rem; padding: 2.4rem 1.2rem; }
 /* the label under its mark, over the title, all on the left edge (as the support cards) */
-.uc-perk .uc-point__top { flex-direction: column; gap: 3.2rem; }
+.uc-perk .uc-point__top { display: flex; flex-direction: column; gap: 3.2rem; }
 .uc-perk:not(:nth-child(3n)) { border-right: 1px solid var(--line-soft); }
 .uc-perk:nth-child(n + 4) { border-top: 1px solid var(--line-soft); }
 @media (hover: hover) { .uc-perk:hover .hv-proof__icon img:first-child { opacity: 0; } .uc-perk:hover .hv-proof__icon img + img { opacity: 1; } }

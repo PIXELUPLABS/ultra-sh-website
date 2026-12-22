@@ -43,7 +43,7 @@ function Head({ id, lines, dim = lines.length, text, light }: { id: string; line
   );
 }
 
-/** a card's top line: its mark in the home hero's style, grey and turning lime while the card is hovered | its label */
+/** a card's mark in the home hero's style, grey and turning lime while the card is hovered, and its label */
 function CardTop({ icon, label }: { icon: string; label: string }) {
   return (
     <div className="uc-point__top">
