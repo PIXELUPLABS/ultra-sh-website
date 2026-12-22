@@ -42,7 +42,8 @@
 /* ---------- 02 / 03 plans: the range and the switches | its plans ---------- */
 .uc-plans { padding-top: 2.4rem; }
 .uc-hdd { padding-bottom: 12rem; }
-.uc-nvme { padding-top: 0; }
+/* a gutter under the frame: the next section's cream corner reaches 2px up and would cover its bottom line */
+.uc-nvme { padding-top: 0; padding-bottom: 2.4rem; }
 .uc-plans__side { flex: none; width: 34.8rem; padding: 2.4rem 1.2rem; border-right: 1px solid var(--line-soft); }
 .uc-plans__lead { display: flex; flex-direction: column; gap: 4rem; }
 /* the column keeps still: the range's name at its top, the switches at its foot */
@@ -132,6 +133,15 @@
 .uc-table__all { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); column-gap: 2.4rem; padding: 1.2rem 1.2rem 2.4rem; }
 .uc-table__all .uc-plan__row { border-bottom: 0; flex-direction: column; align-items: flex-start; gap: 0.8rem; }
 .uc-table__all .uc-plan__row dd { text-align: left; }
+/* on the NVMe plans these three are boxes, as the hero's cards: a hairline between them, the label at the top and the
+   value at the foot; the last is as wide as the head's text column, so their lines meet */
+@media (min-width: 601px) {
+  .uc-nvme .uc-table__all { flex: 1; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); column-gap: 0; padding: 0; }
+  .uc-nvme .uc-table__all .uc-plan__row { min-height: 14rem; justify-content: space-between; gap: 2.4rem; padding: 2.4rem 1.2rem; }
+  .uc-nvme .uc-table__all .uc-plan__row:not(:last-child) { border-right: 1px solid var(--tbl-line); }
+  .uc-nvme .uc-table__all .uc-plan__row:not(.uc-plan__row--where) dd { font: 500 calc(2.4rem * var(--ts, 1))/1.1 var(--f-sans); letter-spacing: calc(-0.072rem * var(--ts, 1)); color: var(--tbl-ink); }
+}
+@media (min-width: 901px) { .uc-nvme .uc-table__all { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 34.8rem; } }
 
 /* no rule over the first row or under the last: the box's own edges close them */
 .uc-pick__plan > .uc-plan__rows { border-top: 0; }
