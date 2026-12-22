@@ -5,7 +5,7 @@ import { HomePage } from "@/modules/home-v2/home-page";
 export const metadata: Metadata = {
   title: "Ultra.sh — Give every agent the fastest computer",
   description:
-    "The fastest, most affordable cloud computers your agents can spin up, pause, fork and throw away. Each one is an isolated microVM on servers we own, from $0.0151 an hour, billed per second.",
+    "Ultra.sh runs isolated Firecracker microVM sandboxes for AI agents and runners for GitHub Actions, on servers and a network we own. Works with the E2B SDK. From $0.0151 an hour, billed per second.",
 };
 
 /* The home page (Figma "LP V2"), drawn as it looks at 90% browser zoom on the 1660px scale (it stops growing

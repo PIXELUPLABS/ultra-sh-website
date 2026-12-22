@@ -11,18 +11,16 @@ const COMMAND_DECODE = 2.6;
 
 /**
  * The hero's intro as the page first opens, as on the first home page (modules/home/effects/hero-intro.ts): the
- * headline rises out of its mask word by word, the lime strip at the right draws down, and the sandbox's
- * status lines and the install command decode. Until the fonts are in these wait hidden (html.is-loading,
+ * headline rises out of its mask word by word, and the sandbox's status lines and the install command decode. Until the fonts are in these wait hidden (html.is-loading,
  * styles/home.css), so nothing shows and then jumps. With reduced motion the hero shows as it is.
  */
 export function initHeroIntro(scope: EffectScope): void {
   if (scope.reduceMotion) return;
   const hero = document.querySelector<HTMLElement>(".hv-hero");
   const title = hero?.querySelector<HTMLElement>(".hv-hero__title");
-  const strip = hero?.querySelector<HTMLElement>(".hv-hero__strip");
   if (!hero || !title) return;
 
-  // the start pose, set before the page shows: words below their masks, the strip undrawn, labels blank
+  // the start pose, set before the page shows: words below their masks, labels blank
   const { words, revert } = splitWords(title);
   scope.add(revert);
   const labels = [...hero.querySelectorAll<HTMLElement>(".hv-mono-status span")];
@@ -45,7 +43,6 @@ export function initHeroIntro(scope: EffectScope): void {
   );
   const tl = gsap.timeline({ paused: true, defaults: { ease: EXPO } });
   tl.fromTo(words, { yPercent: 115 }, { yPercent: 0, duration: 1.4, stagger: 0.04 }, 0.1);
-  if (strip) tl.fromTo(strip, { scaleY: 0, transformOrigin: "50% 0%" }, { scaleY: 1, duration: 1.2, ease: "expo.inOut" }, 0.15);
   tl.add(scope.safe(() => labels.forEach((el, i) => scrambleIn(scope, el, 0.3 + i * 0.12))), 0.5);
   // the command decodes slower than the labels (2.6s, not 1.2s), so it reads as it forms
   if (command) tl.add(scope.safe(() => scrambleIn(scope, command, 0, COMMAND_DECODE)), 0.35);
@@ -75,169 +72,151 @@ export function initFeatureTabs(scope: EffectScope): void {
   if (!root) return;
   const tabs = [...root.querySelectorAll<HTMLButtonElement>("[data-feature-tab]")];
   const panels = [...root.querySelectorAll<HTMLElement>("[data-feature-panel]")];
-  const list = root.querySelector<HTMLElement>(".hv-feat__side");
+  const list = root.querySelector<HTMLElement>("[data-feature-list]");
   const n = tabs.length;
   let current = Math.max(0, tabs.findIndex((t) => t.classList.contains("is-on")));
   let elapsed = 0, last = 0, raf = 0, inView = false;
 
-  // the open feature's illustration: its last two terminal lines type out, then its card rises in (CSS, on
-  // .is-typed). It plays when its feature opens with the section in view, or when the section comes into view
-  const arts = panels.map((p) =>
-    [...p.querySelectorAll<HTMLElement>("[data-type-line]")].map((line) => ({
-      line,
-      parts: [...line.querySelectorAll<HTMLElement>(":scope > span")].map((s) => ({ s, text: s.textContent ?? "" })),
-    })),
-  );
+  // the open feature's illustration plays through the steps its stage lists (data-art-play, components/feature-art.tsx)
+  // when its feature opens with the section in view, or when the section comes into view
+  const all = <T extends Element = HTMLElement>(p: Element, sel: string) => [...p.querySelectorAll<T>(sel)];
+  const arts = panels.map((panel) => {
+    const stage = panel.querySelector<HTMLElement>("[data-art-play]");
+    const reply = panel.querySelector<HTMLElement>("[data-card-type]");
+    const shown = reply?.querySelector<HTMLElement>("[data-typed]"), rest = reply?.querySelector<HTMLElement>("[data-rest]");
+    return {
+      panel,
+      stage,
+      play: (stage?.dataset.artPlay ?? "").split(" "),
+      lines: all(panel, "[data-type-line]").map((line) => ({ line, parts: all(line, ":scope > span").map((el) => ({ el, text: el.textContent ?? "" })) })),
+      pointer: panel.querySelector<HTMLElement>(".hv-pointer"),
+      target: panel.querySelector<HTMLElement>("[data-art-target]"),
+      reply: reply && shown && rest ? { box: reply, shown, rest, text: shown.textContent ?? "" } : null,
+      nums: all(panel, "[data-card-num]"),
+      swaps: all(panel, "[data-swap-after]"),
+    };
+  });
+  type Art = (typeof arts)[number];
+  arts.forEach((a) => a.nums.forEach(originalText));
   let typeTimer = 0, played = -1;
   const armed = !scope.reduceMotion;
-  // the chart hides its bars only under its own class, set here, so a page holding older script never shows a
-  // chart that waits for a grow that never comes
-  if (armed) root.classList.add("is-art-armed", "is-chart-armed");
-  // each card's pointer and the highlight it clicks
-  const pointers = panels.map((p) => ({
-    el: p.querySelector<HTMLElement>(".hv-pointer"),
-    card: p.querySelector<HTMLElement>(".hv-card"),
-    target: p.querySelector<HTMLElement>("[data-art-target]"),
-  }));
-  const hidePointer = (k: number) => {
-    const { el } = pointers[k];
-    if (!el) return;
-    el.classList.add("is-still");
-    el.classList.remove("is-shown", "is-click");
+  if (armed) root.classList.add("is-art-armed");
+  const STATES = ["is-carded", "is-pointed", "is-charted"];
+  const hidePointer = ({ pointer }: Art) => {
+    pointer?.classList.add("is-still");
+    pointer?.classList.remove("is-shown", "is-click");
   };
-  /** where the pointer's tip goes on its card: into the highlight, right of its middle (as % of the card) */
-  const spot = (k: number, dx = 0, dy = 0) => {
-    const { card, target } = pointers[k];
-    if (!card || !target) return null;
-    const c = card.getBoundingClientRect(), t = target.getBoundingClientRect();
-    return {
-      x: ((t.left + t.width * 0.62 - c.left) / c.width) * 100 + dx,
-      y: ((t.top + t.height * 0.58 - c.top) / c.height) * 100 + dy,
-    };
+  /** puts the pointer's tip in the target, right of its middle (as % of the stage), `dx` and `dy` away from it */
+  const point = ({ stage, pointer, target }: Art, dx = 0, dy = 0) => {
+    if (!stage || !pointer || !target) return;
+    const s = stage.getBoundingClientRect(), t = target.getBoundingClientRect();
+    pointer.style.left = `${((t.left + t.width * 0.62 - s.left) / s.width) * 100 + dx}%`;
+    pointer.style.top = `${((t.top + t.height * 0.58 - s.top) / s.height) * 100 + dy}%`;
   };
-  // a card's message that types out once the card is in (the support reply): the typed part, then the rest unseen
-  const replies = panels.map((p) => {
-    const box = p.querySelector<HTMLElement>("[data-card-type]");
-    const shown = box?.querySelector<HTMLElement>("[data-typed]");
-    const rest = box?.querySelector<HTMLElement>("[data-rest]");
-    return box && shown && rest ? { box, shown, rest, text: shown.textContent ?? "" } : null;
-  });
-  const setReply = (k: number, c: number) => {
-    const r = replies[k];
-    if (!r) return;
-    r.shown.textContent = r.text.slice(0, c);
-    r.rest.textContent = r.text.slice(c);
+  const setReply = ({ reply }: Art, chars: number) => {
+    if (!reply) return;
+    reply.shown.textContent = reply.text.slice(0, chars);
+    reply.rest.textContent = reply.text.slice(chars);
   };
-  // a card's chart that grows in once the card is in, its numbers morphing (the dashboard's overview)
-  const charts = panels.map((p) => p.querySelector<HTMLElement>("[data-card-chart]"));
-  const nums = panels.map((p) => [...p.querySelectorAll<HTMLElement>("[data-card-num]")]);
-  nums.flat().forEach(originalText);
-  // values that read one way until the card's highlight is clicked, then morph to another (the pause card's)
-  const swaps = panels.map((p) => [...p.querySelectorAll<HTMLElement>("[data-swap-after]")]);
-  const setSwaps = (k: number, which: "swapBefore" | "swapAfter") =>
-    swaps[k].forEach((el) => {
+  const setSwaps = (a: Art, which: "swapBefore" | "swapAfter") =>
+    a.swaps.forEach((el) => {
       gsap.killTweensOf(el);
       el.textContent = el.dataset[which] ?? "";
     });
-  const fillArt = (k: number) => {
-    setSwaps(k, "swapAfter");
-    charts[k]?.classList.add("is-charted");
-    nums[k].forEach((el) => {
+  /** the picture as drawn */
+  const finish = (a: Art) => {
+    setSwaps(a, "swapAfter");
+    a.nums.forEach((el) => {
       gsap.killTweensOf(el);
       el.textContent = originalText(el);
     });
-    setReply(k, replies[k]?.text.length ?? 0);
-    replies[k]?.box.classList.remove("is-typing");
-    arts[k].forEach(({ line, parts }) => {
+    setReply(a, a.reply?.text.length ?? 0);
+    a.reply?.box.classList.remove("is-typing");
+    a.lines.forEach(({ line, parts }) => {
       line.classList.remove("is-typing");
-      parts.forEach(({ s, text }) => (s.textContent = text));
+      parts.forEach(({ el, text }) => (el.textContent = text));
     });
-    panels[k].classList.add("is-typed", "is-pointed");
-    hidePointer(k);
+    a.panel.classList.add(...STATES);
+    hidePointer(a);
+  };
+  interface Step {
+    run: () => void;
+    /** ms before the next step */
+    wait: number;
+  }
+  /** the steps of each part a stage can list */
+  const PARTS: Record<string, (a: Art) => Step[]> = {
+    // the small card rises in
+    card: (a) => [{ run: () => a.panel.classList.add("is-carded"), wait: 600 }],
+    // one character at a time, each line in 0.7s at most (less when there are many, so they all fit the feature's time)
+    type: (a) =>
+      a.lines.flatMap(({ line, parts }) => {
+        const each = Math.min(30, Math.max(4, Math.min(700, 2600 / a.lines.length) / Math.max(1, parts.reduce((sum, p) => sum + p.text.length, 0))));
+        return [
+          { run: () => line.classList.add("is-typing"), wait: 90 },
+          ...parts.flatMap(({ el, text }) => [...text].map((_, c) => ({ run: () => (el.textContent = text.slice(0, c + 1)), wait: each }))),
+          { run: () => line.classList.remove("is-typing"), wait: 0 },
+        ];
+      }),
+    // the pointer comes in from below right, glides to its target and clicks it; the values it changes morph
+    pointer: (a) => [
+      {
+        run: () => {
+          point(a, 9, 18);
+          void a.pointer?.offsetWidth;
+          a.pointer?.classList.remove("is-still");
+          a.pointer?.classList.add("is-shown");
+        },
+        wait: 250,
+      },
+      { run: () => point(a), wait: 820 },
+      {
+        run: () => {
+          a.pointer?.classList.add("is-click");
+          a.panel.classList.add("is-pointed");
+          a.swaps.forEach((el, i) => {
+            const to = el.dataset.swapAfter ?? "";
+            scrambleOnce(el, to, 0.1 + i * 0.1, "lnvxkz");
+          });
+        },
+        wait: 160,
+      },
+      { run: () => a.pointer?.classList.remove("is-click"), wait: 700 },
+      { run: () => a.pointer?.classList.remove("is-shown"), wait: 0 },
+    ],
+    // the bars fill from the floor and the numbers morph in
+    chart: (a) => [
+      {
+        run: () => {
+          a.panel.classList.add("is-charted");
+          a.nums.forEach((el, i) => scrambleOnce(el, originalText(el), i * 0.06, "0123456789"));
+        },
+        wait: 1100,
+      },
+    ],
+    // the support reply types out
+    reply: (a) => [
+      { run: () => a.reply?.box.classList.add("is-typing"), wait: 150 },
+      ...[...(a.reply?.text ?? "")].map((_, c) => ({ run: () => setReply(a, c + 1), wait: 22 })),
+      { run: () => a.reply?.box.classList.remove("is-typing"), wait: 150 },
+    ],
   };
   const playArt = (k: number) => {
     window.clearTimeout(typeTimer);
     played = k;
-    panels.forEach((p, i) => i !== k && fillArt(i));
-    panels[k].classList.remove("is-typed", "is-pointed");
-    hidePointer(k);
-    setReply(k, 0);
-    charts[k]?.classList.remove("is-charted");
-    setSwaps(k, "swapBefore");
-    arts[k].forEach(({ line, parts }) => {
+    arts.forEach((a, i) => i !== k && finish(a));
+    const a = arts[k];
+    a.panel.classList.remove(...STATES);
+    hidePointer(a);
+    setReply(a, 0);
+    setSwaps(a, "swapBefore");
+    a.lines.forEach(({ line, parts }) => {
       line.classList.remove("is-typing");
-      parts.forEach(({ s }) => (s.textContent = ""));
+      parts.forEach(({ el }) => (el.textContent = ""));
     });
-    // one character at a time, each line in 0.9s at most (a long table row doesn't hold the card back), with a
-    // short pause between the two lines; then the prompt and the card
-    const steps: Array<{ run: () => void; wait: number }> = [];
-    arts[k].forEach(({ line, parts }) => {
-      const len = parts.reduce((n, p) => n + p.text.length, 0);
-      const each = Math.min(30, Math.max(12, 900 / Math.max(1, len)));
-      steps.push({ run: () => line.classList.add("is-typing"), wait: 120 });
-      parts.forEach(({ s, text }) => {
-        for (let c = 1; c <= text.length; c++) steps.push({ run: () => (s.textContent = text.slice(0, c)), wait: each });
-      });
-      steps.push({ run: () => line.classList.remove("is-typing"), wait: 0 });
-    });
-    // the card rises in (0.7s); then the pointer comes onto it from below right, glides to the highlight, clicks it
-    steps.push({ run: () => panels[k].classList.add("is-typed"), wait: 650 });
-    const { el } = pointers[k];
-    if (el && pointers[k].target) {
-      steps.push({
-        run: () => {
-          const from = spot(k, 16, 34);
-          if (!from) return;
-          el.style.left = `${from.x}%`;
-          el.style.top = `${from.y}%`;
-          void el.offsetWidth;
-          el.classList.remove("is-still");
-          el.classList.add("is-shown");
-        },
-        wait: 250,
-      });
-      steps.push({
-        run: () => {
-          const to = spot(k);
-          if (!to) return;
-          el.style.left = `${to.x}%`;
-          el.style.top = `${to.y}%`;
-        },
-        wait: 820,
-      });
-      steps.push({
-        run: () => {
-          el.classList.add("is-click");
-          panels[k].classList.add("is-pointed");
-          // the card's values morph to what the click did, one after another, through letters in their own case
-          swaps[k].forEach((s, i) => {
-            const to = s.dataset.swapAfter ?? "";
-            scrambleOnce(s, to, 0.1 + i * 0.12, /[a-z]/.test(to) ? "ultrash" : "ULTRASH");
-          });
-        },
-        wait: 160,
-      });
-      steps.push({ run: () => el.classList.remove("is-click"), wait: 0 });
-    } else {
-      steps.push({ run: () => panels[k].classList.add("is-pointed"), wait: 0 });
-    }
-    // the card's chart grows and its numbers morph (no pointer on that card)
-    if (charts[k]) {
-      steps.push({
-        run: () => {
-          charts[k]?.classList.add("is-charted");
-          nums[k].forEach((el, i) => scrambleOnce(el, originalText(el), i * 0.06, "0123456789"));
-        },
-        wait: 0,
-      });
-    }
-    // the card's message types out (no pointer on that card)
-    const reply = replies[k];
-    if (reply) {
-      steps.push({ run: () => reply.box.classList.add("is-typing"), wait: 150 });
-      for (let c = 1; c <= reply.text.length; c++) steps.push({ run: () => setReply(k, c), wait: 24 });
-      steps.push({ run: () => reply.box.classList.remove("is-typing"), wait: 0 });
-    }
+    const steps = a.play.flatMap((part) => PARTS[part]?.(a) ?? []);
+    // the states no step of this picture sets
+    steps.push({ run: () => a.panel.classList.add(...STATES), wait: 0 });
     let at = 0;
     const next = () => {
       const step = steps[at++];
@@ -245,7 +224,7 @@ export function initFeatureTabs(scope: EffectScope): void {
       step.run();
       typeTimer = window.setTimeout(next, step.wait);
     };
-    // after the terminal has faded in
+    // after the window has faded in
     typeTimer = window.setTimeout(next, 450);
   };
   const progress = (p: number) => tabs.forEach((t, i) => t.style.setProperty("--p", i === current ? p.toFixed(4) : "0"));
@@ -295,8 +274,8 @@ export function initFeatureTabs(scope: EffectScope): void {
   };
   scope.add(() => {
     window.clearTimeout(typeTimer);
-    panels.forEach((_, i) => fillArt(i));
-    root.classList.remove("is-art-armed", "is-chart-armed");
+    arts.forEach(finish);
+    root.classList.remove("is-art-armed");
     cancelAnimationFrame(raf);
     tabs.forEach((t) => t.style.removeProperty("--p"));
   });
@@ -326,6 +305,32 @@ export function initFeatureTabs(scope: EffectScope): void {
   run();
 }
 
+/**
+ * The switch over the price table ("Per hour" | "Running 24/7 for a month"): the figure beside the table morphs to its
+ * reading for that view (its sentence simply changes).
+ */
+export function initPriceSwitch(scope: EffectScope): void {
+  const root = document.querySelector<HTMLElement>("[data-price-switch]");
+  if (!root) return;
+  const buttons = [...root.querySelectorAll<HTMLButtonElement>("[data-price-view]")];
+  const values = [...root.querySelectorAll<HTMLElement>("[data-price-value]")];
+  const show = (view: string, morph: boolean) => {
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.priceView === view)));
+    values.forEach((el) => {
+      const to = (view === "1" ? el.dataset.month : el.dataset.hour) ?? "";
+      gsap.killTweensOf(el);
+      if (morph && !scope.reduceMotion && el.dataset.priceValue !== "text") scrambleOnce(el, to, 0, /\d/.test(to[1] ?? "") ? "0123456789" : "lnvxkz");
+      else el.textContent = to;
+    });
+  };
+  buttons.forEach((b) =>
+    scope.on(b, "click", () => {
+      if (b.getAttribute("aria-pressed") !== "true") show(b.dataset.priceView ?? "0", true);
+    }),
+  );
+  scope.add(() => show("0", false));
+}
+
 /** The price table's bars grow from nothing as it comes into view, one row after another (CSS does the motion). */
 export function initPriceBars(scope: EffectScope): void {
   if (scope.reduceMotion) return;
@@ -337,8 +342,8 @@ export function initPriceBars(scope: EffectScope): void {
 }
 
 /**
- * The cream corner at the bottom-left of the features section (the compare section reaching up into it) slides in
- * from the left, from beyond the window's edge, as it comes into view; back out if the page scrolls up past it.
+ * The cream corners where the pricing section reaches into the black ones around it (components/corner.tsx) slide in
+ * from the left, from beyond the window's edge, as each comes into view; back out if the page scrolls up past it.
  * The motion is CSS (styles/home.css): armed here (out of view), .is-in brings it in. With reduced motion it
  * simply stands in place.
  */

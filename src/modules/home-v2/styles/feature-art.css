@@ -1,0 +1,161 @@
+/* ---- the home page's feature illustrations (components/feature-art.tsx, Figma 3583:1535) ----
+   Sized in --u, one design px of the 1042 × 510 frame: the panel is a size container, so on desktop (the panel
+   104.2rem wide) --u is 0.1rem, and below 900px the whole picture scales down with the panel */
+.hv-art { position: relative; overflow: hidden; container-type: inline-size; background: var(--cream); }
+.hv-art__stage { --u: calc(100cqw / 1042); position: relative; display: flex; align-items: center; height: calc(510 * var(--u)); padding-left: calc(var(--left) * var(--u)); font: 400 calc(12 * var(--u))/normal var(--f-plex); color: rgba(255, 255, 255, 0.9); }
+.hv-art p { margin: 0; white-space: nowrap; }
+.hv-art__dither { position: absolute; left: 0; top: 0; width: calc(1049 * var(--u)); height: calc(509 * var(--u)); max-width: none; }
+.hv-art__block { position: absolute; left: calc(var(--l) * var(--u)); top: calc(var(--t) * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); background: var(--lime); }
+
+/* the app window */
+.hv-win { position: relative; flex: none; width: calc(600 * var(--u)); background: #0e0e0e; border: 1px solid rgba(255, 255, 255, 0.15); }
+.hv-win__bar { display: flex; align-items: center; justify-content: space-between; padding: calc(11 * var(--u)) calc(14 * var(--u)); border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+.hv-win__dots { display: flex; gap: calc(6 * var(--u)); }
+.hv-win__dots i { width: calc(7 * var(--u)); height: calc(7 * var(--u)); background: rgba(255, 255, 255, 0.22); }
+.hv-win__url { font-size: calc(11 * var(--u)); color: rgba(255, 255, 255, 0.5); }
+.hv-win__status { display: flex; align-items: center; gap: calc(6 * var(--u)); font-weight: 500; font-size: calc(10 * var(--u)); text-transform: uppercase; color: rgba(255, 255, 255, 0.85); }
+.hv-win__status::before { content: ""; flex: none; width: calc(6 * var(--u)); height: calc(6 * var(--u)); background: var(--lime); }
+.hv-win__body { display: flex; flex-direction: column; gap: calc(16 * var(--u)); padding: calc(20 * var(--u)); }
+.hv-win__head { display: flex; align-items: center; justify-content: space-between; }
+.hv-win__head > p { font: 500 calc(16 * var(--u))/normal var(--f-sans); color: #fff; }
+.hv-win__head--small > p { font: 500 calc(10 * var(--u))/normal var(--f-plex); text-transform: uppercase; color: rgba(255, 255, 255, 0.55); }
+.hv-win__btns { display: flex; gap: calc(8 * var(--u)); }
+
+/* tags and buttons */
+.hv-tag { padding: calc(3 * var(--u)) calc(8 * var(--u)); border: 1px solid rgba(255, 255, 255, 0.2); font: 500 calc(10 * var(--u))/normal var(--f-plex); text-transform: uppercase; color: rgba(255, 255, 255, 0.7); }
+.hv-tag.is-lime { background: var(--lime); border: 0; color: #0a0a0a; }
+.hv-artbtn { display: flex; align-items: center; gap: calc(8 * var(--u)); padding: calc(7 * var(--u)) calc(12 * var(--u)); border: 1px solid rgba(255, 255, 255, 0.2); font: 500 calc(11 * var(--u))/normal var(--f-plex); text-transform: uppercase; color: rgba(255, 255, 255, 0.8); white-space: nowrap; }
+.hv-artbtn::after { content: ""; width: calc(6 * var(--u)); height: calc(6 * var(--u)); background: rgba(255, 255, 255, 0.6); }
+.hv-artbtn.is-lime { background: var(--lime); border: 0; color: #0a0a0a; }
+.hv-artbtn.is-lime::after { background: #0a0a0a; }
+
+/* the small card over the window */
+.hv-card { position: absolute; left: calc(var(--l) * var(--u)); top: calc(var(--t) * var(--u)); width: calc(var(--w) * var(--u)); background: #0e0e0e; border: 1px solid rgba(255, 255, 255, 0.18); box-shadow: 0 calc(16 * var(--u)) calc(40 * var(--u)) rgba(0, 0, 0, 0.35); }
+.hv-card__head { display: flex; align-items: center; justify-content: space-between; padding: calc(12 * var(--u)) calc(16 * var(--u)); border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+.hv-card__head > p { font-weight: 500; font-size: calc(10 * var(--u)); text-transform: uppercase; color: rgba(255, 255, 255, 0.55); }
+.hv-card__rows { padding: calc(6 * var(--u)) calc(16 * var(--u)) calc(14 * var(--u)); }
+.hv-artrow { display: flex; align-items: center; justify-content: space-between; padding: calc(10 * var(--u)) 0; }
+.hv-artrow:not(:first-child) { border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.hv-artrow > span:first-child { font: 400 calc(13 * var(--u))/normal var(--f-sans); color: rgba(255, 255, 255, 0.65); }
+.hv-artrow__val { font-weight: 500; }
+.hv-artrow__val.is-lime { color: var(--lime); }
+.hv-artrow img { width: calc(23 * var(--u)); height: calc(25.48 * var(--u)); margin: calc(-0.74 * var(--u)) calc(-0.5 * var(--u)); }
+.hv-card__note { padding-top: calc(10 * var(--u)); border-top: 1px solid rgba(255, 255, 255, 0.08); font: 400 calc(12 * var(--u))/normal var(--f-sans); color: rgba(255, 255, 255, 0.5); }
+.hv-card__term { display: flex; flex-direction: column; gap: calc(6 * var(--u)); padding: calc(12 * var(--u)) calc(16 * var(--u)) calc(14 * var(--u)); }
+.hv-win .hv-card__term { gap: calc(10 * var(--u)); padding: 0; }
+.hv-term__line { min-height: calc(16 * var(--u)); }
+.hv-term__line .p { color: var(--lime); }
+.hv-term__line .m { color: rgba(255, 255, 255, 0.55); }
+
+/* isolation: the sandboxes */
+.hv-arttable p { display: flex; align-items: center; padding: calc(10 * var(--u)) 0; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.hv-arttable p:first-child { padding-top: 0; border-top: 0; font-size: calc(10 * var(--u)); text-transform: uppercase; color: rgba(255, 255, 255, 0.4); }
+.hv-arttable span { flex: none; width: calc(150 * var(--u)); min-height: calc(16 * var(--u)); }
+.hv-arttable span:last-child { flex: 1; width: auto; }
+.hv-arttable .hv-arttable__state { display: flex; align-items: center; gap: calc(8 * var(--u)); color: rgba(255, 255, 255, 0.55); }
+.hv-arttable__state::before { content: ""; width: calc(6 * var(--u)); height: calc(6 * var(--u)); background: rgba(255, 255, 255, 0.35); }
+.hv-arttable .hv-arttable__state.is-lime { color: var(--lime); }
+.hv-arttable__state.is-lime::before { background: var(--lime); }
+
+/* pause and resume: the run, the pause, the resume */
+.hv-steps { display: flex; gap: calc(4 * var(--u)); font-size: calc(10 * var(--u)); }
+.hv-steps > div { flex: none; width: calc(120 * var(--u)); }
+.hv-steps > div:nth-child(2) { flex: 1; width: auto; min-width: 0; }
+.hv-steps__step { padding: calc(10 * var(--u)) 0; background: var(--lime); font-weight: 500; text-align: center; text-transform: uppercase; color: #0a0a0a; }
+.hv-steps__step.is-pause { background: none; border: 1px dashed var(--lime); color: var(--lime); }
+.hv-steps__time { margin-top: calc(8 * var(--u)) !important; color: rgba(255, 255, 255, 0.45); }
+
+/* dashboard: the counts, then each sandbox's CPU as ten segments */
+.hv-stats { display: flex; border: 1px solid rgba(255, 255, 255, 0.1); }
+.hv-stats > div { flex: 1 1 0; min-width: 0; padding: calc(12 * var(--u)) calc(14 * var(--u)); }
+.hv-stats > div + div { border-left: 1px solid rgba(255, 255, 255, 0.1); }
+.hv-stats__n { font: 500 calc(28 * var(--u))/normal var(--f-sans); color: #fff; }
+.hv-stats__n.is-lime { color: var(--lime); }
+.hv-stats__label { margin-top: calc(4 * var(--u)) !important; font-size: calc(10 * var(--u)); text-transform: uppercase; color: rgba(255, 255, 255, 0.45); }
+.hv-cpu { display: flex; align-items: flex-end; gap: calc(24 * var(--u)); }
+.hv-cpu__col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: calc(8 * var(--u)); }
+.hv-cpu__value { font-weight: 500; font-size: calc(11 * var(--u)); color: rgba(255, 255, 255, 0.6); }
+.is-lime > .hv-cpu__value { color: var(--lime); }
+.hv-cpu__bar { display: flex; flex-direction: column; gap: calc(3 * var(--u)); width: 100%; }
+.hv-cpu__bar i { height: calc(8 * var(--u)); background: rgba(255, 255, 255, 0.06); }
+.hv-cpu__bar i.is-on { background: rgba(255, 255, 255, 0.35); }
+.is-lime > .hv-cpu__bar i.is-on { background: var(--lime); }
+.hv-cpu__name { font-size: calc(10 * var(--u)); text-transform: uppercase; color: rgba(255, 255, 255, 0.45); }
+.hv-cpu__name .hv-tag { display: block; }
+
+/* teams: the members, the ways to sign in, the keys */
+.hv-member { display: flex; align-items: center; gap: calc(12 * var(--u)); padding: calc(9 * var(--u)) 0; }
+.hv-member + .hv-member { border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.hv-member__email { flex: 1; font: 400 calc(13 * var(--u))/normal var(--f-sans); color: rgba(255, 255, 255, 0.85); }
+.hv-avatar { flex: none; display: flex; align-items: center; justify-content: center; width: calc(24 * var(--u)); height: calc(24 * var(--u)); border: 1px solid rgba(255, 255, 255, 0.25); font-weight: 500; font-size: calc(11 * var(--u)); color: rgba(255, 255, 255, 0.8); }
+.hv-avatar--big { width: calc(28 * var(--u)); height: calc(28 * var(--u)); font-size: calc(12 * var(--u)); color: #fff; }
+.hv-avatar.is-lime { background: var(--lime); border: 0; color: #0a0a0a; }
+.hv-signin { display: flex; align-items: center; gap: calc(8 * var(--u)); padding-top: calc(4 * var(--u)); }
+.hv-signin > span:first-child { font-size: calc(10 * var(--u)); text-transform: uppercase; color: rgba(255, 255, 255, 0.45); }
+.hv-keys { display: flex; flex-direction: column; gap: calc(10 * var(--u)); padding: calc(14 * var(--u)) calc(16 * var(--u)); }
+.hv-keys__key { display: flex; align-items: center; justify-content: space-between; padding: calc(8 * var(--u)) calc(8 * var(--u)) calc(8 * var(--u)) calc(10 * var(--u)); border: 1px solid rgba(255, 255, 255, 0.15); color: var(--lime); }
+.hv-keys__row { display: flex; justify-content: space-between; padding-top: calc(8 * var(--u)); border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.hv-keys__row > span:last-child { font-size: calc(11 * var(--u)); color: rgba(255, 255, 255, 0.45); }
+
+/* support: the ticket's two messages */
+.hv-chat { display: flex; align-items: flex-start; gap: calc(12 * var(--u)); }
+.hv-chat > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: calc(6 * var(--u)); }
+.hv-chat__who { display: flex; align-items: center; gap: calc(8 * var(--u)); }
+.hv-chat__who > span:first-child { font: 500 calc(13 * var(--u))/normal var(--f-sans); color: #fff; }
+.hv-chat__who > span:last-child { font-size: calc(10 * var(--u)); text-transform: uppercase; color: rgba(255, 255, 255, 0.45); }
+.hv-art .hv-chat__bubble { padding: calc(10 * var(--u)) calc(12 * var(--u)); border: 1px solid rgba(255, 255, 255, 0.12); font: 400 calc(13 * var(--u))/normal var(--f-sans); color: rgba(255, 255, 255, 0.85); white-space: normal; }
+.hv-art .hv-chat__bubble.is-reply { background: rgba(255, 255, 255, 0.06); border: 0; border-left: max(1px, calc(2 * var(--u))) solid rgba(208, 239, 14, 0.6); }
+.hv-duty { display: flex; align-items: center; gap: calc(8 * var(--u)); padding-top: calc(4 * var(--u)); font: 400 calc(12 * var(--u))/normal var(--f-sans); color: rgba(255, 255, 255, 0.6); }
+.hv-duty::before { content: ""; width: calc(6 * var(--u)); height: calc(6 * var(--u)); background: var(--lime); }
+
+/* ---- motion (effects.ts: initFeatureTabs arms the list with .is-art-armed and sets each panel's state) ---- */
+.hv-pointer {
+  position: absolute; z-index: 3; left: 0; top: 0; width: calc(16 * var(--u)); height: calc(20 * var(--u)); opacity: 0;
+  pointer-events: none; transform-origin: 0 0; filter: drop-shadow(0 calc(2 * var(--u)) calc(4 * var(--u)) rgba(0, 0, 0, 0.6));
+  transition: opacity 0.25s var(--ease-out), left 0.8s cubic-bezier(0.65, 0, 0.35, 1), top 0.8s cubic-bezier(0.65, 0, 0.35, 1), transform 0.15s var(--ease-out);
+}
+.hv-pointer svg { display: block; width: 100%; height: 100%; }
+.hv-pointer.is-shown { opacity: 1; }
+.hv-pointer.is-click { transform: scale(0.82); }
+.hv-pointer.is-still { transition: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .hv-feat__panel:not([hidden]) .hv-feat__copy { animation: hv-feat-in 0.5s var(--ease-out); }
+  .hv-feat__panel:not([hidden]) .hv-win { animation: hv-feat-in 0.6s var(--ease-out) both; }
+}
+@keyframes hv-feat-in { from { opacity: 0; transform: translateY(0.8rem); } }
+/* the small card rises in, then isolation's checks one after another */
+.is-art-armed .hv-card { transition: opacity 0.6s var(--ease-out), translate 0.6s var(--ease-out); }
+.is-art-armed .hv-feat__panel:not(.is-carded) .hv-card { opacity: 0; translate: 0 calc(12 * var(--u)); transition: none; }
+.is-art-armed .hv-artrow img { transition: opacity 0.3s var(--ease-out) calc(0.35s + var(--i) * 0.22s), scale 0.5s var(--ease-out) calc(0.35s + var(--i) * 0.22s); }
+.is-art-armed .hv-feat__panel:not(.is-carded) .hv-artrow img { opacity: 0; scale: 0.6; transition: none; }
+/* what the pointer's click lights up: the pause (its values white until then), a copied key's button for a moment */
+.is-art-armed .hv-steps__step.is-pause { transition: border-color 0.35s var(--ease-out), color 0.35s var(--ease-out); }
+.is-art-armed .hv-win .hv-artrow__val { transition: color 0.4s var(--ease-out); }
+.is-art-armed .hv-feat__panel:not(.is-pointed) .hv-steps__step.is-pause { border-color: rgba(255, 255, 255, 0.4); color: rgba(255, 255, 255, 0.7); }
+.is-art-armed .hv-feat__panel:not(.is-pointed) .hv-win .hv-artrow__val.is-lime { color: #fff; }
+.is-art-armed .hv-feat__panel.is-pointed .hv-keys .hv-artbtn { animation: hv-copied 1.4s var(--ease-out); }
+@keyframes hv-copied { 0%, 60% { background: var(--lime); border-color: var(--lime); color: #0a0a0a; } }
+/* the dashboard's bars fill from the floor, one sandbox after another */
+.is-art-armed .hv-cpu__bar i.is-on { transition: background-color 0.25s var(--ease-out) calc(var(--col) * 0.08s + var(--n) * 0.07s); }
+.is-art-armed .hv-feat__panel:not(.is-charted) .hv-cpu__bar i.is-on { background: rgba(255, 255, 255, 0.06); transition: none; }
+/* typing: a lime caret at the end of what has been typed */
+.hv-chat__bubble [data-rest] { visibility: hidden; }
+.hv-chat__bubble.is-typing [data-typed]::after, .hv-term__line.is-typing::after {
+  content: ""; display: inline-block; width: calc(5 * var(--u)); height: calc(14 * var(--u)); margin-right: calc(-5 * var(--u));
+  vertical-align: calc(-2 * var(--u)); background: var(--lime);
+}
+
+/* phones: at the whole picture's scale its text would be too small to read, so the window takes the panel's width and
+   the small card sits under it, over its corner */
+@media (max-width: 600px) {
+  .hv-art__stage { --u: calc(100cqw / 460); flex-direction: column; align-items: flex-start; height: auto; padding: calc(32 * var(--u)) calc(16 * var(--u)); overflow: hidden; }
+  .hv-art__dither { width: calc(1049 * var(--u)); height: 100%; object-fit: cover; }
+  .hv-art__block { width: calc(var(--w) * 0.6 * var(--u)); height: calc(var(--h) * 0.6 * var(--u)); }
+  .hv-art__block:nth-of-type(odd) { inset: 0 0 auto auto; }
+  .hv-art__block:nth-of-type(even) { inset: auto auto 0 0; }
+  .hv-win { width: 100%; }
+  .hv-card { position: relative; left: auto; top: auto; align-self: flex-end; margin-top: calc(-14 * var(--u)); }
+  .hv-steps > div { width: calc(90 * var(--u)); }
+  .hv-arttable span { width: calc(108 * var(--u)); }
+  .hv-cpu { gap: calc(12 * var(--u)); }
+}

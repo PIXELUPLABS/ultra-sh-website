@@ -1,16 +1,17 @@
-import { Notch } from "@/components/ui/notch";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { ScrambleButton } from "@/components/ui/scramble-button";
 import { SplitHeading } from "@/components/ui/split-heading";
 import { img } from "@/lib/utils/asset";
 import { cx } from "@/lib/utils/cx";
 import { route } from "@/lib/utils/route";
-import { COMING_SOON, FEATURE_ITEMS, FEATURES } from "../data";
+import { COMING_SOON, FEATURE_ITEMS, FEATURES, RUNNERS } from "../data";
+import { Corner } from "./corner";
 import { FEATURE_ART } from "./feature-art";
 import { SectionHead } from "./section-head";
 
 /**
- * 03 · Features: a list of features beside the open one's panel (effects/feature-tabs.ts switches them), a
- * grid backdrop, and what's coming (Figma 3213:19111). The cream section below reaches up into its corner.
+ * 03 · Features: a list of features (what's coming at its end) beside the open one's panel (effects.ts switches
+ * them), then the GitHub Actions row (Figma 3549:844). The cream section below reaches up into its corner.
  */
 export function FeaturesSection() {
   return (
@@ -28,7 +29,7 @@ export function FeaturesSection() {
       />
       <div className="hv-row hv-feat__body" data-feature-tabs="">
         <div className="hv-feat__side">
-          <div className="hv-feat__list" role="tablist" aria-label="Features" aria-orientation="vertical">
+          <div className="hv-feat__list" role="tablist" aria-label="Features" aria-orientation="vertical" data-feature-list="">
             {FEATURE_ITEMS.map((f, i) => (
               <button
                 key={f.label}
@@ -50,57 +51,56 @@ export function FeaturesSection() {
               </button>
             ))}
           </div>
-          {/* what's coming, under the list: on desktop the three share the column's remaining height; below 900px
-              they move under the open feature (styles/responsive.css) */}
+          {/* what's coming, as the list's last rows; below 900px they move under the open feature (styles/responsive.css) */}
           <ul className="hv-feat__soon">
             {COMING_SOON.map((c) => (
               <li className="hv-feat__soon-item" key={c.title}>
-                <div className="hv-feat__soon-top">
-                  <img src={img(`home-v2/feat-${c.icon}.svg`)} alt="" width={28} height={31} />
-                  <span className="hv-feat__tag">{FEATURES.coming}</span>
-                </div>
-                <div className="hv-feat__soon-copy">
-                  <p className="hv-feat__soon-title">
-                    <span>{c.title}</span>
-                  </p>
-                </div>
+                <img src={img(`home-v2/feat-${c.icon}.svg`)} alt="" width={28} height={31} />
+                <span>{c.title}</span>
+                <span className="hv-feat__tag">{FEATURES.coming}</span>
               </li>
             ))}
           </ul>
         </div>
         <div className="hv-feat__main">
-          <div className="hv-feat__panels">
-            {FEATURE_ITEMS.map((f, i) => (
-              <div
-                key={f.label}
-                className="hv-feat__panel"
-                role="tabpanel"
-                id={`feat-panel-${i}`}
-                aria-labelledby={`feat-tab-${i}`}
-                hidden={i !== FEATURES.active}
-                data-feature-panel=""
-              >
-                <div className="hv-feat__panel-head">
-                  <div className="hv-feat__copy">
-                    <h3 className="hv-feat__title">{f.title}</h3>
-                    <p className="hv-feat__text" data-fadein="">{f.text}</p>
-                  </div>
-                  <ScrambleButton variant="light" href={route(FEATURES.learnMore.href)} label={FEATURES.learnMore.label} srContext={`about ${f.label}`} className="hv-feat__btn" />
+          {FEATURE_ITEMS.map((f, i) => (
+            <div
+              key={f.label}
+              className="hv-feat__panel"
+              role="tabpanel"
+              id={`feat-panel-${i}`}
+              aria-labelledby={`feat-tab-${i}`}
+              hidden={i !== FEATURES.active}
+              data-feature-panel=""
+            >
+              <div className="hv-feat__panel-head">
+                <div className="hv-feat__copy">
+                  <h3 className="hv-feat__title">{f.title}</h3>
+                  <p className="hv-feat__text" data-fadein="">{f.text}</p>
                 </div>
-                {/* the feature's illustration on the grid (components/feature-art.tsx) */}
-                <div className="hv-feat__grid hv-art" aria-hidden="true">
-                  <div className="hv-art__stage">{FEATURE_ART[f.icon]?.()}</div>
-                </div>
+                <ScrambleButton variant="light" href={route(FEATURES.learnMore.href)} label={FEATURES.learnMore.label} srContext={`about ${f.label}`} className="hv-feat__btn" />
               </div>
-            ))}
-          </div>
+              {/* the feature's illustration (components/feature-art.tsx) */}
+              <div className="hv-art" aria-hidden="true">
+                {FEATURE_ART[f.icon]?.()}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
-      {/* the cream corner of the section below, with its band out to the window's left edge: it slides in from
-          the left as it comes into view (effects.ts) */}
-      <div className="hv-feat__notch" data-notch-slide="" aria-hidden="true">
-        <Notch src="notch-problem.svg" position="bl" />
+      <div className="hv-row hv-runners">
+        <div className="hv-runners__copy">
+          <Eyebrow label={RUNNERS.eyebrow} bracket="lime" />
+          <div className="hv-runners__text">
+            <h3 className="hv-runners__title">{RUNNERS.title}</h3>
+            <p>{RUNNERS.text}</p>
+          </div>
+        </div>
+        <div className="hv-runners__side">
+          <ScrambleButton variant="light" href={route(RUNNERS.cta.href)} label={RUNNERS.cta.label} className="hv-runners__btn" />
+        </div>
       </div>
+      <Corner position="bl" />
     </section>
   );
 }

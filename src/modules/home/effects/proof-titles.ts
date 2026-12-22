@@ -21,11 +21,11 @@ export function initProofTitles(scope: EffectScope): void {
     });
   });
   // on the home page's cards (.hv-proof) a title morphs through characters of its own kind, so it keeps its size:
-  // lowercase letters for a title with lowercase ("Pause and resume"), digits for a figure ("35,000+", "24/7")
+  // lowercase letters for a title with lowercase ("Pause and resume"; none that can spell a word with the title's own), digits for a figure ("35,000+", "24/7")
   const charsFor = (el: HTMLElement): string | undefined => {
     if (!el.closest(".hv-proof")) return undefined;
     const text = originalText(el);
-    return /[a-z]/.test(text) ? "ultrash" : /\d/.test(text) ? "0123456789" : undefined;
+    return /[a-z]/.test(text) ? "lnvxkz" : /\d/.test(text) ? "0123456789" : undefined;
   };
   ScrollTrigger.create({
     // the first card, not its title: a title sits low in its card, so a card can be on screen as the page opens

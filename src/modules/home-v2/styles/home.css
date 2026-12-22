@@ -1,4 +1,4 @@
-/* ---------- the home page (Figma "LP V2", 3213:17521): modules/home-v2 ----------
+/* ---------- the home page (Figma "LP V2", 3549:207): modules/home-v2 ----------
    rem = Figma px / 10 at 1440 (the root is scaled: styles/scale-modes.css, max-90). Text sizes carry
    var(--ts), the max-90 text multiplier, so text stays at Figma's px while the layout is drawn at 90%. */
 
@@ -39,16 +39,13 @@
 /* the intro (effects.ts): while the fonts load these wait hidden, so they don't show and then jump into their
    start pose; the rest of the hero shows at once */
 @media (prefers-reduced-motion: no-preference) {
-  html.is-loading :is(.hv-hero__title, .hv-hero__strip, .hv-mono-status, .hv-hero [data-install-command]) { visibility: hidden; }
+  html.is-loading :is(.hv-hero__title, .hv-hero .eyebrow > span, .hv-mono-status, .hv-hero [data-install-command]) { visibility: hidden; }
 }
 .hv-hero { position: relative; margin-top: -1px; padding: 0 2.4rem; background: #000; border-top: 1px solid var(--line); scroll-margin-top: 20rem; }
-/* the lime strip in the right gutter, from the hero's top line down to the rule under the headline row */
-.hv-hero__strip { position: absolute; left: 141.6rem; top: -1px; width: 2.4rem; height: 58.2rem; background: #dcff00; pointer-events: none; }
 .hv-hero__top { position: relative; display: flex; height: 58.2rem; border: 1px solid var(--line); border-top: 0; }
 .hv-hero__head {
   position: relative; flex: none; width: 104.4rem; display: flex; flex-direction: column; gap: 2.4rem;
-  /* the headline 13.2rem down, where Figma draws it (below the eyebrow the page no longer shows) */
-  padding: 13.2rem 1.2rem 4rem; border-right: 1px solid var(--line); overflow: hidden;
+  padding: 8rem 1.2rem 4rem; border-right: 1px solid var(--line); overflow: hidden;
 }
 /* the glyph pattern (as drawn, at half strength) under its two black fades */
 .hv-hero__pattern { position: absolute; left: 44.648rem; top: 32.596rem; width: 59.752rem; height: 25.704rem; pointer-events: none; }
@@ -68,6 +65,8 @@
 .hv-hero__ctas { display: flex; gap: 0.8rem; }
 .hv-hero__btn { width: 27.6rem; padding: 0.6rem 1.4rem; }
 .hv-hero__btn--outline { background: #000; }
+/* 14px on a 14px line under the buttons */
+.hv-hero__note { font: 400 calc(1.4rem * var(--ts, 1))/1.3 var(--f-sans); letter-spacing: calc(-0.014rem * var(--ts, 1)); color: rgba(255, 255, 255, 0.6); }
 .hv-hero__intro {
   flex: 1; min-width: 0; align-self: flex-end; padding: 2rem 1.2rem;
   font: 400 calc(1.6rem * var(--ts, 1))/1.3 var(--f-sans); letter-spacing: calc(-0.016rem * var(--ts, 1)); color: rgba(255, 255, 255, 0.85);
@@ -75,14 +74,14 @@
 /* the corner square where the head column's rule meets the row below, centred on both lines (the rule's 1px
    middle is half a pixel inside the column's edge) */
 .hv-hero__node {
-  position: absolute; z-index: 2; right: calc(34.8rem + 0.5px); bottom: calc(-0.35rem - 0.5px); width: 0.7rem; height: 0.7rem;
+  position: absolute; z-index: 2; right: calc(34.7rem + 0.5px); bottom: calc(-0.35rem - 0.5px); width: 0.7rem; height: 0.7rem;
   transform: translateX(50%); background: #d9d9d9; border: 1px solid #333;
 }
 @media (min-width: 901px) {
   /* the intro exactly one column wide (as the proofs' last column under it), so the head's rule continues the
      line between the proofs below instead of standing 2px to its right */
   .hv-hero__head { flex: 1 1 auto; width: auto; min-width: 0; }
-  .hv-hero__intro { flex: none; width: 34.8rem; }
+  .hv-hero__intro { flex: none; width: 34.7rem; }
 }
 .hv-hero__low { display: flex; justify-content: flex-end; height: 47.2rem; border: 1px solid var(--line); border-top: 0; }
 .hv-hero__status {
@@ -107,17 +106,21 @@
   .hv-proof:hover .hv-proof__icon img:first-child { opacity: 0; }
   .hv-proof:hover .hv-proof__icon img + img { opacity: 1; }
 }
+/* the home page's own icon: a small square node (Figma 3549:276) */
+.hv-home .hv-proof__icon { width: 2.532rem; height: 2.532rem; }
 .hv-proof__copy { display: flex; flex-direction: column; gap: 1.2rem; }
 .hv-proof__title { font: 500 calc(2.4rem * var(--ts, 1))/1.1 var(--f-sans); letter-spacing: calc(-0.072rem * var(--ts, 1)); color: #fff; white-space: nowrap; }
 .hv-proof__text { max-width: 30rem; font: 400 calc(1.4rem * var(--ts, 1))/1.3 var(--f-sans); letter-spacing: calc(-0.014rem * var(--ts, 1)); color: rgba(255, 255, 255, 0.6); }
 /* desktop: each row of three shares its tracks (icon, space, title, text), so the titles and texts of a row
    line up however many lines a text takes */
 @media (min-width: 901px) {
+  .hv-home .hv-proofs { width: 104.3rem; grid-template-columns: 34.8rem 34.8rem minmax(0, 1fr); }
   .hv-proofs { grid-template-rows: repeat(2, auto minmax(0, 1fr) auto auto); }
   .hv-proof { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
   .hv-proof__copy { display: contents; }
   .hv-proof__title { grid-row: 3; }
   .hv-proof__text { grid-row: 4; margin-top: 1.2rem; }
+  .hv-home .hv-proof__text { margin: 1rem 0 -0.1rem; }
 }
 
 /* ---------- 02 performance ---------- */
@@ -125,8 +128,6 @@
 /* the performance and features heads (Figma 3213:17627, 3263:3545): 28rem; the headline and the text at its
    bottom, a rule between them */
 .hv-head--tall { min-height: 28rem; }
-/* the performance, features and compare heads a little shorter (22rem): less room above their headlines and text */
-@media (min-width: 901px) { .hv-perf .hv-head--tall, .hv-feat .hv-head--tall, .hv-cmp .hv-head { min-height: 22rem; } }
 .hv-head--tall .hv-head__main { padding: 4rem 6rem 5.2rem 1.2rem; }
 .hv-head--tall .hv-head__side { padding: 4rem 1.2rem 5.2rem; }
 /* the performance, features and compare heads (Figma 3213:17627): the headline 3rem and its text 2rem up from the bottom */
@@ -134,6 +135,7 @@
   .hv-head--perf .hv-head__main { padding-bottom: 3rem; }
   .hv-head--perf .hv-head__side { padding-bottom: 2rem; }
 }
+@media (min-width: 901px) { .hv-perf .hv-row { min-height: 57.6rem; } }
 .hv-perf__points {
   flex: none; width: 34.8rem; display: grid; grid-template-rows: repeat(3, 1fr); padding: 3.2rem 0; list-style: none;
   border-right: 1px solid var(--line-soft);
@@ -168,46 +170,37 @@
 .hv-perf .prow__name, .hv-perf .prow__val { color: rgba(255, 255, 255, 0.4); }
 .hv-perf .prow--ultra .prow__name, .hv-perf .prow--ultra .prow__val { color: #fff; }
 .hv-perf .prow__val { text-transform: none; }
-/* each provider's mark before its name, in white at the name's strength (monochrome, as in the price table) */
-.hv-perf .prow__name { display: flex; align-items: center; gap: 1rem; }
-.hv-perf .prow__logo { flex: none; width: 2rem; height: 2rem; object-fit: contain; filter: brightness(0) invert(1); opacity: 0.4; }
-.hv-perf .prow--ultra .prow__logo { opacity: 1; }
 .hv-perf .prow__track { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.16); }
 .hv-perf .prow--ultra .prow__track { background: none; }
 .hv-perf .prow__fill { background: linear-gradient(90deg, rgba(11, 11, 11, 0.5), rgba(213, 213, 213, 0.5)); }
 .hv-perf .prow--ultra .prow__fill { background: linear-gradient(90deg, rgba(210, 241, 19, 0) 5.362%, #d2f113); }
 .hv-perf .prow__fill::after { background: repeating-linear-gradient(90deg, #161616 0 0.4063rem, transparent 0.4063rem 0.7914rem); }
-/* desktop: each row 86.1rem wide, centred in the column, its rule under it that wide (Figma 3213:17648); the
-   name (a little wider than drawn, for "Vercel Sandbox"), the bar, and the price in a column of its own so
-   every bar is the same length. The rows share the column's height, so when the points beside them run
-   taller the rows grow evenly and the last one still ends level with the last point */
+/* desktop: each row 86.1rem wide, centred in the column, its rule under it that wide (Figma 3549:382); the name, the
+   bar (59.6rem; Ultra's 59.4) and the rank */
 @media (min-width: 901px) {
-  .hv-perf .prow, .hv-perf .prow:last-child { flex: 1 1 auto; width: 86.1rem; height: auto; min-height: 6.2rem; padding: 0; }
-  .hv-perf .prow__name { width: 19.4rem; margin-right: 1.2rem; line-height: 1.3; white-space: nowrap; }
-  .hv-perf .prow__bar, .hv-perf .prow--ultra .prow__bar { flex: 1 1 auto; width: auto; min-width: 0; }
-  .hv-perf .prow__val { flex: none; width: 12.4rem; padding-left: 1.6rem; font-weight: 500; line-height: 1.3; }
-  .hv-perf .prow__name, .hv-perf .prow__val { font-size: calc(2rem * var(--ts, 1)); letter-spacing: calc(-0.06rem * var(--ts, 1)); }
+  .hv-perf .prow, .hv-perf .prow:last-child { flex: none; width: 86.1rem; height: 6.2rem; }
+  .hv-perf .prow__name { width: 12rem; line-height: 1.3; }
+  .hv-perf .prow__bar { width: 59.6rem; }
+  .hv-perf .prow--ultra .prow__bar { width: 59.4rem; }
+  .hv-perf .prow__val { padding-left: 1.99rem; font-weight: 500; line-height: 1.3; }
 }
 
 /* ---------- 03 features ---------- */
-/* the headline on its two lines as drawn ("Everything an agent" | "needs to do real work") at every desktop width */
+/* the headline on its two lines as drawn ("Everything an agent" | "needs in a sandbox") at every desktop width */
 @media (min-width: 901px) {
   .hv-feat__heading { white-space: nowrap; }
 }
-/* 4rem of black under the row before the cream corner (8.4rem tall) begins */
-.hv-feat { padding-top: 2.4rem; padding-bottom: 12.4rem; }
+/* the cream corner (8.4rem tall) begins right under the GitHub Actions row */
+.hv-feat { padding-top: 2.4rem; padding-bottom: 8.4rem; }
 .hv-feat__side { flex: none; width: 34.8rem; padding: 4.4rem 0; border-right: 1px solid var(--line-soft); }
-@media (min-width: 901px) {
-  /* the tabs, then what's coming filling the rest of the column down to the row's bottom line */
-  .hv-feat__side { display: flex; flex-direction: column; padding-bottom: 0; }
-}
 .hv-feat__list { display: flex; flex-direction: column; }
 .hv-feat__tab {
-  position: relative; display: flex; align-items: center; gap: 1.2rem; width: 100%; height: 6.4rem; padding: 1.2rem;
+  position: relative; display: flex; align-items: center; gap: 1.2rem; width: 100%; height: 6rem; padding: 1.2rem;
   border: 0; border-bottom: 1px solid var(--line-soft); background: none; cursor: pointer; text-align: left;
   font: 500 calc(1.6rem * var(--ts, 1))/1.3 var(--f-sans); letter-spacing: calc(-0.032rem * var(--ts, 1)); color: rgba(255, 255, 255, 0.6);
   transition: color 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
 }
+@media (min-width: 901px) { .hv-feat__tab:first-child { height: 7.2rem; } }
 .hv-feat__tab:hover { color: rgba(255, 255, 255, 0.85); }
 .hv-feat__tab.is-on { color: #fff; }
 /* the open feature's line, a progress loader: it fills with lime from the left over the feature's time
@@ -225,322 +218,138 @@
 .hv-feat__main { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 2rem 0 0; }
 .hv-feat__panel { display: flex; flex-direction: column; }
 /* the open feature's title, text and button over its illustration */
-/* the title and its line 5.2rem in, level with the tabs' labels; the button 4.8rem from the right (Figma 3213:19156) */
-.hv-feat__panel-head { display: flex; align-items: center; justify-content: space-between; gap: 2.4rem; height: calc(15.2rem - 1px); padding: 0 4.8rem 0 5.2rem; }
-/* the head's height puts the illustration's top rule on the same pixel as the second tab's bottom rule (the
-   list's 4.4rem padding + two 6.4rem tabs, less the main column's 2rem top padding and the rule itself) */
+/* the title and its text 5.2rem in; the button 4.8rem from the right */
+.hv-feat__panel-head { display: flex; align-items: center; justify-content: space-between; gap: 2.4rem; height: 15.7rem; padding: 0 4.8rem 0 5.2rem; }
 .hv-feat__panel[hidden] { display: none; }
 .hv-feat__copy { display: flex; flex-direction: column; gap: 1.2rem; }
 .hv-feat__title { font: 500 calc(2.4rem * var(--ts, 1))/1.1 var(--f-sans); letter-spacing: calc(-0.072rem * var(--ts, 1)); color: #fff; }
 /* 51rem: Figma's 500px box holds each line in two; the browser sets the pause one a hair wider, so 10px of room */
 .hv-feat__text { max-width: 51rem; font: 400 calc(1.6rem * var(--ts, 1))/1.3 var(--f-sans); letter-spacing: calc(-0.016rem * var(--ts, 1)); color: rgba(255, 255, 255, 0.7); }
 .hv-feat__btn { flex: none; width: 18rem; padding: 0.6rem 1.4rem; background: #000; }
-@media (prefers-reduced-motion: no-preference) {
-  .hv-feat__panel:not([hidden]) .hv-feat__copy { animation: hv-feat-in 0.5s var(--ease-out); }
-  /* its illustration: the terminal rises in, the card a beat after it */
-  .hv-feat__panel:not([hidden]) .hv-term { animation: hv-feat-in 0.6s var(--ease-out) both; }
+/* what's coming: the list's last rows, dimmed with a tag */
+.hv-feat__soon { list-style: none; }
+.hv-feat__soon-item {
+  display: flex; align-items: center; gap: 1.2rem; height: 6rem; padding: 1.2rem; border-bottom: 1px solid var(--line-soft);
+  font: 500 calc(1.6rem * var(--ts, 1))/1.3 var(--f-sans); letter-spacing: calc(-0.032rem * var(--ts, 1)); color: rgba(255, 255, 255, 0.6);
 }
-@keyframes hv-feat-in { from { opacity: 0; transform: translateY(0.8rem); } }
-/* the illustration's typing (effects.ts: initFeatureTabs arms the list with .is-art-armed): the last two lines type
-   out with a lime caret at their end, then the prompt shows and the card rises in */
-.hv-term__line { min-height: calc(20 * var(--u)); }
-.is-art-armed .hv-card { transition: opacity 0.7s var(--ease-out), translate 0.7s var(--ease-out); }
-.is-art-armed .hv-feat__panel:not(.is-typed) .hv-card { opacity: 0; translate: 0 1.2rem; transition: none; }
-.is-art-armed .hv-feat__panel:not(.is-typed) .hv-term__line--end { visibility: hidden; }
-/* the pointer: it comes onto the card once the card is in, glides to the card's highlight and clicks it; the
-   highlight is unlit until then (.is-pointed on the panel) */
-.hv-pointer {
-  position: absolute; z-index: 3; left: 0; top: 0; width: calc(16 * var(--u)); height: calc(20 * var(--u)); opacity: 0;
-  pointer-events: none; transform-origin: 0 0; filter: drop-shadow(0 calc(2 * var(--u)) calc(4 * var(--u)) rgba(0, 0, 0, 0.6));
-  transition: opacity 0.25s var(--ease-out), left 0.8s cubic-bezier(0.65, 0, 0.35, 1), top 0.8s cubic-bezier(0.65, 0, 0.35, 1), transform 0.15s var(--ease-out);
-}
-.hv-pointer svg { display: block; width: 100%; height: 100%; }
-.hv-pointer.is-shown { opacity: 1; }
-.hv-pointer.is-click { transform: scale(0.82); }
-.hv-pointer.is-still { transition: none; }
-.is-art-armed [data-art-target], .is-art-armed [data-art-target]::after, .is-art-armed .hv-card__vm-state::before {
-  transition: background-color 0.35s var(--ease-out), border-color 0.35s var(--ease-out), color 0.35s var(--ease-out), opacity 0.35s var(--ease-out);
-}
-.is-art-armed .hv-feat__panel:not(.is-pointed) .hv-card__vm.is-on { background: none; border-color: rgba(255, 255, 255, 0.3); }
-.is-art-armed .hv-feat__panel:not(.is-pointed) .hv-card__vm.is-on .hv-card__vm-state::before { background: #fff; }
-.is-art-armed .hv-feat__panel:not(.is-pointed) .hv-card__step.is-on { background: #7c7c7c; border-color: #7c7c7c; color: #0a0a0a; }
-/* the overview chart: each bar grows from the floor, its marker riding on top, one after another; the values fade in */
-.hv-stem__line { transform-origin: 50% 100%; }
-.is-chart-armed .hv-card__chart .hv-stem__line { transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 0.1s); }
-.is-chart-armed .hv-card__chart .hv-stem__marker { transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 0.1s), opacity 0.3s var(--ease-out) calc(var(--i) * 0.1s); }
-.is-chart-armed .hv-card__chart .hv-stem__value { transition: opacity 0.4s var(--ease-out) calc(var(--i) * 0.1s + 0.2s); }
-.is-chart-armed .hv-card__chart:not(.is-charted) .hv-stem__line { transform: scaleY(0); transition: none; }
-.is-chart-armed .hv-card__chart:not(.is-charted) .hv-stem__marker { transform: translateY(calc(var(--h) * var(--u))); opacity: 0; transition: none; }
-.is-chart-armed .hv-card__chart:not(.is-charted) .hv-stem__value { opacity: 0; transition: none; }
-.is-art-armed .hv-feat__panel:not(.is-pointed) .hv-card__log-row.is-on::after { opacity: 0; }
-.is-art-armed .hv-feat__panel:not(.is-pointed) .hv-card__tag.is-on { background: transparent; border-color: rgba(255, 255, 255, 0.3); color: #fff; }
-.hv-card__bubble [data-rest] { visibility: hidden; }
-.hv-card__bubble.is-typing [data-typed]::after {
-  content: ""; display: inline-block; width: calc(2 * var(--u)); height: calc(14 * var(--u)); margin-right: calc(-2 * var(--u));
-  vertical-align: calc(-2 * var(--u)); background: var(--lime);
-}
-.hv-term__line.is-typing::after {
-  content: ""; display: inline-block; width: calc(5 * var(--u)); height: calc(16 * var(--u)); vertical-align: calc(-3 * var(--u));
-  background: var(--lime);
-}
-/* the backdrop: a 9px grid of faint lines on near-black, fading to black at the bottom */
-.hv-feat__grid {
-  /* 44rem (Figma 51): a shorter section; the pictures drawn 3.7rem higher to stay centred (.hv-art__stage);
-     plus what the head gave up when its rule moved up to the second tab's, so the section keeps its height */
-  height: calc(45.6rem + 1px); border-top: 1px solid rgba(255, 255, 255, 0.1);
-  background:
-    linear-gradient(to bottom, rgba(0, 0, 0, 0) 39.904%, #000),
-    repeating-linear-gradient(to right, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 0.9rem),
-    repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 0.9rem),
-    #010101;
-  background-position: 0 0, 0.3rem 0, 0 0.85rem, 0 0;
-}
-/* ---- the feature illustrations (components/feature-art.tsx, Figma 3254:1804) ----
-   Sized in --u, one design px of the 1042px frame: the panel is a size container, so on desktop (the panel
-   104.2rem wide) --u is 0.1rem, and below 900px the whole picture scales down with the panel */
-.hv-art { position: relative; overflow: hidden; container-type: inline-size; }
-.hv-art__stage { --u: calc(100cqw / 1042); position: absolute; left: 0; top: calc(-37 * var(--u) + 0.8rem + 0.5px); width: 100%; height: calc(510 * var(--u)); font-family: var(--f-plex); }
-.hv-art p { margin: 0; }
-.hv-art__status { display: flex; align-items: center; gap: calc(6 * var(--u)); font-weight: 500; font-size: calc(10 * var(--u)); letter-spacing: calc(0.6 * var(--u)); text-transform: uppercase; color: rgba(255, 255, 255, 0.9); white-space: nowrap; }
-.hv-art__status::before { content: ""; flex: none; width: calc(6 * var(--u)); height: calc(6 * var(--u)); background: var(--lime); }
-.hv-art__status--term { font-weight: 400; letter-spacing: calc(0.4 * var(--u)); color: rgba(255, 255, 255, 0.85); }
-/* the terminal */
-.hv-term { position: absolute; left: calc(52 * var(--u)); width: calc(942 * var(--u)); background: #050505; border: 1px solid rgba(255, 255, 255, 0.15); }
-.hv-term__head { display: flex; align-items: center; justify-content: space-between; padding: calc(10 * var(--u)) calc(16 * var(--u)); border-bottom: 1px solid rgba(255, 255, 255, 0.15); }
-.hv-term__title { display: flex; align-items: center; gap: calc(12 * var(--u)); font-size: calc(10 * var(--u)); letter-spacing: calc(0.4 * var(--u)); color: rgba(255, 255, 255, 0.55); white-space: nowrap; }
-.hv-term__title img { width: calc(20.16 * var(--u)); height: calc(22.32 * var(--u)); }
-.hv-term__body { display: flex; flex-direction: column; gap: calc(2 * var(--u)); padding: calc(20 * var(--u)) calc(24 * var(--u)) calc(24 * var(--u)); }
-.hv-term__line { font-size: calc(13 * var(--u)); line-height: calc(20 * var(--u)); white-space: pre; color: rgba(255, 255, 255, 0.92); }
-.hv-term__gap { height: calc(20 * var(--u)); }
-.hv-term__line .p { color: var(--lime); }
-.hv-term__line .w { color: rgba(255, 255, 255, 0.92); }
-.hv-term__line .m { color: rgba(255, 255, 255, 0.5); }
-.hv-term__line .d { color: rgba(255, 255, 255, 0.3); }
-.hv-term__cursor { display: inline-block; width: calc(5 * var(--u)); height: calc(16 * var(--u)); vertical-align: calc(-3 * var(--u)); background: var(--lime); }
-@media (prefers-reduced-motion: no-preference) {
-  .hv-term__cursor { animation: hv-blink 1.1s steps(1) infinite; }
-}
-@keyframes hv-blink { 50% { opacity: 0; } }
-/* the product card over it, its middle where drawn */
-.hv-card {
-  position: absolute; width: calc(400 * var(--u)); transform: translateY(-50%);
-  background: #0e0e0e; border: 1px solid rgba(255, 255, 255, 0.15); box-shadow: 0 calc(24 * var(--u)) calc(48 * var(--u)) rgba(0, 0, 0, 0.7);
-}
-.hv-card__head { display: flex; align-items: center; justify-content: space-between; padding: calc(14 * var(--u)) calc(20 * var(--u)); border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
-.hv-card__head > p:first-child { font-weight: 500; font-size: calc(10 * var(--u)); letter-spacing: calc(0.6 * var(--u)); text-transform: uppercase; color: rgba(255, 255, 255, 0.55); white-space: nowrap; }
-.hv-card__body { display: flex; flex-direction: column; gap: calc(16 * var(--u)); padding: calc(20 * var(--u)); }
-.hv-card__rule { display: block; height: 1px; background: rgba(255, 255, 255, 0.1); }
-/* isolation */
-.hv-card__vms { display: flex; gap: calc(12 * var(--u)); }
-.hv-card__vm { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: calc(6 * var(--u)); padding: calc(16 * var(--u)); border: 1px dashed rgba(255, 255, 255, 0.3); }
-.hv-card__vm.is-on { background: rgba(208, 239, 14, 0.04); border-color: rgba(208, 239, 14, 0.8); }
-.hv-card__vm-state { display: flex; align-items: center; gap: calc(6 * var(--u)); font-size: calc(10 * var(--u)); letter-spacing: calc(0.6 * var(--u)); text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
-.hv-card__vm-state::before { content: ""; width: calc(6 * var(--u)); height: calc(6 * var(--u)); background: #fff; }
-.hv-card__vm.is-on .hv-card__vm-state::before { background: var(--lime); }
-.hv-card__vm-name { font: 500 calc(16 * var(--u))/normal var(--f-sans); color: #fff; }
-.hv-card__vm-kind { font-size: calc(11 * var(--u)); color: rgba(255, 255, 255, 0.55); }
-.hv-card__note { font: 400 calc(13 * var(--u))/normal var(--f-sans); color: rgba(255, 255, 255, 0.6); }
-/* pause and resume */
-.hv-card__steps { display: flex; gap: calc(4 * var(--u)); }
-.hv-card__steps > div { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: calc(8 * var(--u)); }
-.hv-card__steps > div.is-wide { flex-grow: 2; }
-.hv-card__step { padding: calc(10 * var(--u)) 0; text-align: center; background: #7c7c7c; font-weight: 500; font-size: calc(10 * var(--u)); letter-spacing: calc(0.6 * var(--u)); text-transform: uppercase; color: #0a0a0a; }
-.hv-card__step.is-on { background: none; border: 1px dashed var(--lime); padding: calc(10 * var(--u) - 1px) 0; color: var(--lime); }
-.hv-card__time { font-size: calc(10 * var(--u)); color: rgba(255, 255, 255, 0.45); white-space: nowrap; }
-.hv-card__rows { display: flex; flex-direction: column; }
-.hv-card__row { display: flex; align-items: center; justify-content: space-between; padding: calc(10 * var(--u)) 0; white-space: nowrap; }
-.hv-card__row + .hv-card__row { border-top: 1px solid rgba(255, 255, 255, 0.1); }
-.hv-card__row > span:first-child { font: 400 calc(13 * var(--u))/normal var(--f-sans); color: rgba(255, 255, 255, 0.6); }
-.hv-card__val { font-weight: 500; font-size: calc(12 * var(--u)); color: #fff; }
-.hv-card__val.is-lime { color: var(--lime); }
-/* the pause card's values are white while it runs, the kept ones lime once paused */
-.is-art-armed .hv-card__val { transition: color 0.4s var(--ease-out); }
-.is-art-armed .hv-feat__panel:not(.is-pointed) .hv-card__val.is-lime { color: #fff; }
-/* dashboard: the card drawn at 86.6% (its 400 × 397 box scaled about its left edge) */
-.hv-card--dash { height: calc(397 * var(--u)); transform: translateY(-50%) scale(0.866); transform-origin: right center; }
-.hv-card--dash .hv-card__body { gap: calc(8 * var(--u)); }
-.hv-card__stats { display: flex; border: 1px solid rgba(255, 255, 255, 0.1); }
-.hv-card__stats > div { flex: 1 1 0; display: flex; flex-direction: column; gap: calc(4 * var(--u)); padding: calc(14 * var(--u)); }
-.hv-card__stats > div + div { border-left: 1px solid rgba(255, 255, 255, 0.1); }
-.hv-card__stat { font: 500 calc(28 * var(--u))/normal var(--f-sans); color: #fff; }
-.hv-card__stat.is-lime { color: var(--lime); }
-.hv-card__stat-label { font-size: calc(10 * var(--u)); letter-spacing: calc(0.6 * var(--u)); text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
-.hv-card__chart-head { display: flex; align-items: center; gap: calc(10 * var(--u)); }
-.hv-card__chart-title { display: flex; align-items: center; gap: calc(6 * var(--u)); font-weight: 500; font-size: calc(10 * var(--u)); letter-spacing: calc(0.6 * var(--u)); text-transform: uppercase; color: rgba(255, 255, 255, 0.9); white-space: nowrap; }
-.hv-card__chart-title::before { content: ""; width: calc(7 * var(--u)); height: calc(7 * var(--u)); background: var(--lime); }
-.hv-card__chart-rule { flex: 1; height: 1px; background: rgba(255, 255, 255, 0.15); }
-.hv-card__chart-period { padding: calc(3 * var(--u)) calc(8 * var(--u)); border: 1px solid rgba(255, 255, 255, 0.3); font-weight: 500; font-size: calc(10 * var(--u)); letter-spacing: calc(0.6 * var(--u)); text-transform: uppercase; color: rgba(255, 255, 255, 0.9); }
-.hv-card__chart { position: relative; width: calc(358 * var(--u)); height: calc(196 * var(--u)); }
-.hv-card__chart > img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hv-stem__line { position: absolute; width: calc(1.5 * var(--u)); background: rgba(255, 255, 255, 0.9); }
-.hv-stem__marker { position: absolute; width: calc(7 * var(--u)); height: calc(7 * var(--u)); background: #fff; }
-.hv-stem.is-lime .hv-stem__line, .hv-stem.is-lime .hv-stem__marker { background: var(--lime); }
-.hv-stem.is-paused .hv-stem__marker { background: #0e0e0e; border: 1px solid rgba(255, 255, 255, 0.6); }
-.hv-stem__value {
-  position: absolute; top: calc(2.2 * var(--u)); width: calc(16 * var(--u)); height: calc(32 * var(--u));
-  display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; transform: rotate(180deg);
-  font-weight: 500; font-size: calc(11 * var(--u)); color: #fff; white-space: nowrap;
-}
-.hv-stem.is-lime .hv-stem__value { color: var(--lime); }
-.hv-stem.is-paused .hv-stem__value { color: rgba(255, 255, 255, 0.5); }
-.hv-stem__name { position: absolute; top: calc(162.2 * var(--u)); font-size: calc(10 * var(--u)); letter-spacing: calc(0.6 * var(--u)); text-transform: uppercase; color: rgba(255, 255, 255, 0.5); white-space: nowrap; }
-.hv-stem.is-paused .hv-stem__name { color: rgba(255, 255, 255, 0.35); }
-.hv-stem__name.is-selected { padding: calc(4 * var(--u)) calc(7 * var(--u)); background: var(--lime); font-weight: 500; color: #0a0a0a; }
-/* sdk */
-.hv-card--log .hv-card__body, .hv-card__log { display: flex; flex-direction: column; }
-.hv-card__log-row { display: flex; align-items: center; gap: calc(12 * var(--u)); padding: calc(11 * var(--u)) 0; white-space: nowrap; }
-.hv-card__log-row + .hv-card__log-row { border-top: 1px solid rgba(255, 255, 255, 0.1); }
-.hv-card__log-row { position: relative; }
-.hv-card__log-row.is-on::after { content: ""; position: absolute; inset: 0 calc(-8 * var(--u)); border: 1px dashed rgba(208, 239, 14, 0.8); background: rgba(208, 239, 14, 0.04); pointer-events: none; }
-.hv-card__log-dot { flex: none; width: calc(8 * var(--u)); height: calc(8 * var(--u)); background: var(--lime); }
-.hv-card__log-dot.is-open { background: none; border: 1px solid var(--lime); }
-.hv-card__log-n { font-size: calc(10 * var(--u)); color: rgba(255, 255, 255, 0.35); }
-.hv-card__log-call { flex: 1; font-weight: 500; font-size: calc(12 * var(--u)); color: #fff; }
-.hv-card__log-state { font-size: calc(11 * var(--u)); color: rgba(255, 255, 255, 0.6); }
-.hv-card__log-state.is-lime { color: var(--lime); }
-/* teams and api keys */
-.hv-card__key { display: flex; align-items: center; justify-content: space-between; padding: calc(10 * var(--u)) calc(12 * var(--u)); background: #080808; border: 1px solid rgba(255, 255, 255, 0.15); font-size: calc(12 * var(--u)); color: var(--lime); white-space: nowrap; }
-.hv-card__tag { padding: calc(3 * var(--u)) calc(8 * var(--u)); border: 1px solid rgba(255, 255, 255, 0.3); font-weight: 500; font-size: calc(10 * var(--u)); letter-spacing: calc(0.6 * var(--u)); text-transform: uppercase; color: #fff; text-align: center; }
-.hv-card__tag.is-owner { width: calc(56 * var(--u)); border-color: rgba(208, 239, 14, 0.8); color: var(--lime); }
-.hv-card__tag.is-member { color: rgba(255, 255, 255, 0.7); }
-.hv-card__tag.is-on { background: rgba(208, 239, 14, 0.08); border-color: var(--lime); color: var(--lime); }
-.hv-card__caption { font-size: calc(10 * var(--u)); letter-spacing: calc(0.6 * var(--u)); text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
-.hv-card__members { display: flex; flex-direction: column; }
-.hv-card__member { display: flex; align-items: center; gap: calc(12 * var(--u)); padding: calc(10 * var(--u)) 0; }
-.hv-card__member + .hv-card__member { border-top: 1px solid rgba(255, 255, 255, 0.1); }
-.hv-card__avatar { flex: none; display: flex; align-items: center; justify-content: center; width: calc(24 * var(--u)); height: calc(24 * var(--u)); border-radius: 50%; background: #171717; border: 1px solid rgba(255, 255, 255, 0.3); font-weight: 500; font-size: calc(10 * var(--u)); color: #fff; }
-.hv-card__avatar.is-lime { background: var(--lime); border: 0; color: #0a0a0a; }
-.hv-card__avatar.is-big { width: calc(32 * var(--u)); height: calc(32 * var(--u)); font-size: calc(12 * var(--u)); }
-.hv-card__email { flex: 1; font: 400 calc(13 * var(--u))/normal var(--f-sans); color: #fff; white-space: nowrap; }
-/* support */
-.hv-card__chat { display: flex; align-items: flex-start; gap: calc(12 * var(--u)); }
-.hv-card__chat-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: calc(8 * var(--u)); }
-.hv-card__who { display: flex; align-items: center; gap: calc(8 * var(--u)); white-space: nowrap; }
-.hv-card__who > span:first-child { font: 500 calc(14 * var(--u))/normal var(--f-sans); color: #fff; }
-.hv-card__who > span:last-child { font-size: calc(10 * var(--u)); letter-spacing: calc(0.6 * var(--u)); text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
-.hv-card__bubble { padding: calc(12 * var(--u)); background: #171717; border: 1px solid rgba(255, 255, 255, 0.1); font: 400 calc(13 * var(--u))/calc(20 * var(--u)) var(--f-sans); color: #fff; }
-.hv-card__duty { display: flex; align-items: center; gap: calc(8 * var(--u)); font: 400 calc(13 * var(--u))/normal var(--f-sans); color: rgba(255, 255, 255, 0.7); }
-.hv-card__duty::before { content: ""; width: calc(6 * var(--u)); height: calc(6 * var(--u)); background: var(--lime); }
-/* the three cards one page column each (348 of the 1392 grid), so their dividers continue the heads' and the hero's
-   column lines (Figma insets them 12px, 7px off those lines) */
-.hv-feat__soon { display: flex; padding: 0; border-top: 1px solid var(--line-soft); list-style: none; }
-/* the cards run down to the frame (their dividers with them), their text 1.2rem above it, as in the page's other
-   cards (the hero's proofs, the performance points) */
-.hv-feat__soon-item { flex: 1 1 0; min-width: 0; height: 19.8rem; display: flex; flex-direction: column; justify-content: space-between; padding: 2.4rem 1.2rem 1.2rem; }
-.hv-feat__soon-item:not(:last-child) { border-right: 1px solid var(--line-soft); }
-@media (min-width: 901px) {
-  /* in the list's column, under the tabs: three rows sharing its remaining height, each laid out as a tab
-     (icon, then the title and its line, the tag at the right) */
-  .hv-feat__side .hv-feat__soon { flex: 1 1 auto; flex-direction: column; border-top: 0; }
-  .hv-feat__side .hv-feat__soon-item {
-    flex: 1 1 0; height: auto; min-height: 6.4rem; flex-direction: row; align-items: center; justify-content: flex-start;
-    gap: 1.2rem; padding: 1.2rem;
-  }
-  .hv-feat__side .hv-feat__soon-item:not(:last-child) { border-right: 0; border-bottom: 1px solid var(--line-soft); }
-  .hv-feat__side .hv-feat__soon-top { display: contents; }
-  .hv-feat__side .hv-feat__soon-top img { flex: none; }
-  .hv-feat__side .hv-feat__soon-copy { order: 1; flex: 1; min-width: 0; gap: 0.4rem; }
-  .hv-feat__side .hv-feat__tag { order: 2; flex: none; }
-  .hv-feat__side .hv-feat__soon-title { font-size: calc(1.6rem * var(--ts, 1)); letter-spacing: calc(-0.032rem * var(--ts, 1)); line-height: 1.3; }
-  .hv-feat__side .hv-feat__soon-text { font-size: calc(1.4rem * var(--ts, 1)); line-height: 1.3; }
-}
-.hv-feat__soon-top { display: flex; align-items: center; justify-content: space-between; }
-.hv-feat__soon-top img { width: 2.8rem; height: 3.1rem; }
+.hv-feat__soon-item img { flex: none; width: 2.8rem; height: 3.1rem; }
 .hv-feat__tag {
-  padding: 0.2rem 0.6rem; border: 1px solid var(--line);
-  font: 400 calc(1rem * var(--ts, 1))/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.5);
+  margin-left: auto; padding: 0.2rem 0.6rem; border: 1px solid var(--line);
+  font: 400 calc(1rem * var(--ts, 1))/normal var(--f-mono); letter-spacing: 0; text-transform: uppercase; color: rgba(255, 255, 255, 0.5);
 }
-.hv-feat__soon-copy { display: flex; flex-direction: column; gap: 0.8rem; }
-.hv-feat__soon-title { font: 500 calc(2rem * var(--ts, 1))/1.3 var(--f-sans); letter-spacing: calc(-0.06rem * var(--ts, 1)); color: rgba(255, 255, 255, 0.9); white-space: nowrap; }
-.hv-feat__soon-text { font: 400 calc(1.4rem * var(--ts, 1))/normal var(--f-sans); color: rgba(255, 255, 255, 0.55); }
+/* the GitHub Actions row */
+.hv-runners__copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2.4rem; padding: 4rem 1.2rem; }
+.hv-runners__text { display: flex; flex-direction: column; gap: 1.2rem; font: 400 calc(1.6rem * var(--ts, 1))/1.3 var(--f-sans); letter-spacing: calc(-0.016rem * var(--ts, 1)); color: rgba(255, 255, 255, 0.8); }
+.hv-runners__title { font: 500 calc(3.2rem * var(--ts, 1))/1.1 var(--f-sans); letter-spacing: calc(-0.096rem * var(--ts, 1)); color: #fff; }
+.hv-runners__side { flex: none; width: 34.8rem; display: flex; align-items: flex-end; padding: 4rem 1.2rem; border-left: 1px solid var(--line-soft); }
+.hv-runners .hv-runners__btn { width: 100%; padding-left: 1.4rem; padding-right: 1.4rem; background: #000; }
 
-/* the cream corner at the section's bottom-left (the compare section reaching up), its band out to the window's
-   left edge drawn with it, so the two slide in from the left together (effects.ts) */
+/* the pricing section's cream corners (components/corner.tsx), each with its band out to the window's left edge, so the
+   two slide in from the left together (effects.ts) */
 /* no z-index: the compare section below (positioned, later in the page) paints over its 2px overhang, so the
    compare head's top line runs on unbroken under it */
-.hv-feat__notch { position: absolute; left: 0; bottom: -2px; pointer-events: none; }
-.hv-feat__notch .notch { position: static; display: block; }
-.hv-feat__notch::before { content: ""; position: absolute; top: 0; bottom: 0; right: 100%; width: 100vw; background: var(--cream); }
+.hv-corner { position: absolute; left: 0; bottom: -2px; pointer-events: none; }
+.hv-corner--tl { z-index: 3; top: -2px; bottom: auto; }
+.hv-corner .notch { position: static; display: block; }
+.hv-corner--tl .notch { transform: scaleY(-1); }
+.hv-corner::before { content: ""; position: absolute; top: 0; bottom: 0; right: 100%; width: 100vw; background: var(--cream); }
 /* armed (effects.ts): out past the window's left edge until it comes into view. It comes in on an expo ease-out
    (quick, then settling); it goes back out on the same curve mirrored (an ease-in: easing away, then quick), so
    leaving reads as its arrival played backwards rather than a snap */
-.hv-feat__notch.is-armed { transform: translateX(-100vw); transition: transform 1.2s cubic-bezier(0.7, 0, 0.84, 0); }
-.hv-feat__notch.is-armed.is-in { transform: none; transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+.hv-corner.is-armed { transform: translateX(-100vw); transition: transform 1.2s cubic-bezier(0.7, 0, 0.84, 0); }
+.hv-corner.is-armed.is-in { transform: none; transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
 
-/* ---------- 04 compare (cream) ---------- */
-.hv-cmp { padding-bottom: 0; background: var(--cream); }
+/* ---------- 04 pricing (cream): 8rem between its blocks ---------- */
+.hv-cmp { padding-bottom: 12rem; background: var(--cream); }
+.hv-cmp .hv-head, .hv-cmp .hv-head__side { border-color: rgba(255, 255, 255, 0.15); }
+.hv-cmp .hv-title .ind { width: 2.66em; }
+.hv-cmp .split-dim { color: rgba(10, 10, 10, 0.45); }
 .hv-cmp__side { flex: none; width: 34.8rem; border-right: 1px solid rgba(10, 10, 10, 0.12); }
-.hv-cmp__side--pad { padding: 4rem 1.2rem; }
-.hv-cmp__label {
-  font: 400 calc(1.2rem * var(--ts, 1))/1.4 var(--f-mono); letter-spacing: calc(-0.036rem * var(--ts, 1));
-  text-transform: uppercase; color: #676767; white-space: nowrap;
+.hv-cmp__side--label { display: flex; align-items: center; padding: 2rem 1.6rem; }
+.hv-cmp__label { font: 400 calc(1.2rem * var(--ts, 1))/normal var(--f-mono); text-transform: uppercase; color: rgba(10, 10, 10, 0.6); white-space: nowrap; }
+.hv-cmp__bar-row { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 2.4rem; padding: 1.6rem; }
+/* the switch */
+.hv-cmp__switch { flex: none; display: flex; border: 1px solid #0a0a0a; }
+.hv-cmp__switch button {
+  display: flex; align-items: center; gap: 0.8rem; padding: 0.9rem 1.4rem; border: 0; background: none; cursor: pointer;
+  font: 400 calc(1.2rem * var(--ts, 1))/normal var(--f-mono); text-transform: uppercase; color: rgba(10, 10, 10, 0.7); white-space: nowrap;
+  transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out);
 }
-.hv-cmp__side > .hv-cmp__label:first-child:not(:only-child) { display: flex; align-items: center; height: 5rem; padding: 0 1.2rem; border-bottom: 1px solid rgba(10, 10, 10, 0.08); }
-.hv-cmp__included { list-style: none; }
-.hv-cmp__included li {
-  display: flex; align-items: center; gap: 1.2rem; height: 10rem; padding: 0 1.2rem;
-  font: 400 calc(1.6rem * var(--ts, 1))/1.34 var(--f-sans); letter-spacing: calc(-0.016rem * var(--ts, 1)); color: rgba(10, 10, 10, 0.8);
-}
-.hv-cmp__included li:not(:last-child) { border-bottom: 1px solid rgba(10, 10, 10, 0.08); }
-.hv-cmp__inc-icon { flex: none; width: 2.8rem; height: 3.1rem; color: rgba(10, 10, 10, 0.8); }
-.hv-cmp__main { flex: 1; min-width: 0; }
+.hv-cmp__switch button::before { content: ""; flex: none; width: 0.6rem; height: 0.6rem; border: 1px solid rgba(10, 10, 10, 0.5); transition: background-color 0.3s var(--ease-out), border-color 0.3s var(--ease-out); }
+.hv-cmp__switch button:hover { color: #0a0a0a; }
+.hv-cmp__switch button[aria-pressed="true"] { background: #0a0a0a; color: var(--cream); }
+.hv-cmp__switch button[aria-pressed="true"]::before { background: var(--lime); border-color: var(--lime); }
+.hv-cmp__switch button:focus-visible { outline: 2px solid #0a0a0a; outline-offset: 2px; }
+/* Ultra.sh's own price beside the table */
+.hv-cmp__own { display: flex; flex-direction: column; justify-content: space-between; gap: 4rem; padding: 3.2rem 1.6rem 5.2rem; }
+.hv-cmp__own-top { display: flex; flex-direction: column; gap: 1.2rem; }
+.hv-cmp__figure { display: flex; align-items: baseline; gap: 1rem; font: 500 calc(6.4rem * var(--ts, 1))/normal var(--f-sans); letter-spacing: calc(-0.03rem * var(--ts, 1)); color: #0a0a0a; white-space: nowrap; }
+.hv-cmp__per { font: 400 calc(1.6rem * var(--ts, 1))/normal var(--f-sans); letter-spacing: calc(-0.016rem * var(--ts, 1)); color: rgba(10, 10, 10, 0.5); }
+.hv-cmp__own-text { font: 400 calc(1.6rem * var(--ts, 1))/1.3 var(--f-sans); color: rgba(10, 10, 10, 0.85); }
+.hv-cmp__median { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; min-height: 5.2rem; border: solid rgba(10, 10, 10, 0.2); border-width: 1px 0; white-space: nowrap; }
+.hv-cmp__median-value { font: 500 calc(1.6rem * var(--ts, 1))/normal var(--f-mono); color: #0a0a0a; }
+/* the table */
+.hv-cmp__scroll { flex: 1; min-width: 0; }
 .hv-cmp__table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-.hv-cmp__table th, .hv-cmp__table td { height: 5rem; padding: 0; text-align: left; font-weight: 400; white-space: nowrap; }
-.hv-cmp__table tr { border-bottom: 1px solid rgba(10, 10, 10, 0.08); }
-.hv-cmp__table tbody tr:last-child { border-bottom: 0; }
-.hv-cmp__col-name { width: 23.2rem; }
-.hv-cmp__col-hour { width: 14rem; }
-.hv-cmp__col-month { width: 17rem; }
-.hv-cmp__col-times { width: 8.4rem; }
-.hv-cmp__table tr > :first-child { padding-left: 1.2rem; }
-.hv-cmp__table tbody tr > :last-child { padding: 0 1.2rem 0 1.6rem; text-align: right; }
-/* desktop: 2.4rem in from the table's left and right edges (the first and last columns widened to match, so the
-   others keep their widths and the bars give up the difference) */
-@media (min-width: 901px) {
-  .hv-cmp__col-name { width: 24.4rem; }
-  .hv-cmp__col-times { width: 9.6rem; }
-  .hv-cmp__table tr > :first-child { padding-left: 2.4rem; }
-  .hv-cmp__table tbody tr > :last-child { padding-right: 2.4rem; }
-}
-.hv-cmp__table thead th { font: 400 calc(1.2rem * var(--ts, 1))/normal var(--f-sans); text-transform: uppercase; color: rgba(10, 10, 10, 0.6); }
+.hv-cmp__table th, .hv-cmp__table td { padding: 0; text-align: left; font-weight: 400; white-space: nowrap; }
+.hv-cmp__table thead th { height: 4.8rem; font: 400 calc(1.2rem * var(--ts, 1))/normal var(--f-sans); text-transform: uppercase; color: rgba(10, 10, 10, 0.6); }
+.hv-cmp__table tbody > tr > * { height: 5.2rem; }
+.hv-cmp__table tbody tr { transition: background-color 0.3s var(--ease-out); }
+.hv-cmp__table tbody tr:not(:last-child) { border-bottom: 1px solid rgba(10, 10, 10, 0.08); }
+.hv-cmp__col-name { width: 23.6rem; }
+.hv-cmp__col-hour { width: 12rem; }
+.hv-cmp__col-month { width: 21.6rem; }
+.hv-cmp__col-times { width: 7.2rem; }
+.hv-cmp__table tr > :first-child { padding-left: 1.6rem; }
+.hv-cmp__table tbody tr > :last-child { padding-right: 1.6rem; text-align: right; }
 .hv-cmp__table tbody th { font: 400 calc(1.6rem * var(--ts, 1))/normal var(--f-sans); color: rgba(10, 10, 10, 0.85); }
 .hv-cmp__table tbody td { font: 400 calc(1.6rem * var(--ts, 1))/normal var(--f-mono); color: #0a0a0a; }
-.hv-cmp__table tbody td:last-child { font-size: calc(1.4rem * var(--ts, 1)); color: rgba(10, 10, 10, 0.6); }
-/* each provider's mark before its name, in the table's dark grey (monochrome, so no brand colour competes with
-   the lime Ultra.sh row), as on the first home page */
-.hv-cmp__provider { display: inline-flex; align-items: center; gap: 1rem; vertical-align: middle; }
-.hv-cmp__provider img { flex: none; width: 2rem; height: 2rem; object-fit: contain; opacity: 0.8; }
-.is-ultra .hv-cmp__provider img { opacity: 1; }
+.hv-cmp__times { display: inline-block; padding: 0.3rem 0.8rem; border: 1px solid rgba(10, 10, 10, 0.2); font: 500 calc(1.2rem * var(--ts, 1))/normal var(--f-mono); vertical-align: middle; }
 .hv-cmp__table tbody tr.is-ultra { background: var(--lime); }
-.hv-cmp__table tbody tr.is-ultra > * { color: #141414; }
-.hv-cmp__table tbody tr.is-ultra th, .hv-cmp__table tbody tr.is-ultra td:nth-child(2) { font-weight: 500; }
-.hv-cmp__table tbody tr.is-ultra td:last-child { color: rgba(10, 10, 10, 0.85); }
+.hv-cmp__table tbody tr.is-ultra > * { font-weight: 500; color: #0a0a0a; }
+.hv-cmp__table tbody tr.is-ultra th::before { content: ""; display: inline-block; width: 0.8rem; height: 0.8rem; margin-right: 0.8rem; background: #0a0a0a; vertical-align: 0.1em; }
+.is-ultra .hv-cmp__times { background: #0a0a0a; border-color: #0a0a0a; color: var(--lime); }
 /* --grow (0–1) scales each bar: they grow from nothing as the table comes into view (effects.ts) */
 @property --grow { syntax: "<number>"; inherits: false; initial-value: 1; }
-.hv-cmp__bar { display: block; width: calc(var(--b) * var(--grow) * 100%); height: 0.8rem; background: rgba(10, 10, 10, 0.16); }
-.is-ultra .hv-cmp__bar { background: rgba(10, 10, 10, 0.85); }
+.hv-cmp__bar { display: block; width: calc(var(--b) * var(--grow) * 100%); height: 0.8rem; background: rgba(10, 10, 10, 0.18); }
+.is-ultra .hv-cmp__bar { background: #0a0a0a; }
 .hv-cmp__table.is-armed .hv-cmp__bar { --grow: 0; }
-.hv-cmp__table.is-grown .hv-cmp__bar { --grow: 1; transition: --grow 1.2s cubic-bezier(0.22, 1, 0.36, 1) calc(0.1s + var(--i, 0) * 0.08s); }
-/* how we checked */
-/* at least the design's 32rem, growing with its text (Figma's px on the max-90 scale) so the 4rem below it holds */
-.hv-cmp__checked { flex: 1; min-width: 0; display: flex; align-items: flex-start; gap: 2.4rem; min-height: 32rem; padding: 4rem 1.2rem; }
-/* the lead, the note and the button spread over 17.6rem (at least 2rem apart when the text runs longer) */
-.hv-cmp__notes { flex: 1; min-width: 0; min-height: 17.6rem; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; }
-.hv-cmp__lead { font: 400 calc(1.6rem * var(--ts, 1))/1.3 var(--f-sans); color: rgba(10, 10, 10, 0.85); }
-.hv-cmp__note { font: 400 calc(1.3rem * var(--ts, 1))/1.4 var(--f-sans); color: rgba(10, 10, 10, 0.55); }
-.hv-cmp__btn { align-self: flex-start; width: auto; min-width: 22rem; gap: 2.4rem; padding: 0.6rem 1.4rem; background: #0a0a0a; border-color: #0a0a0a; }
-/* 44rem as drawn, widened by the text multiplier with its text, so its rows keep the design's spacing */
-.hv-cmp__card { flex: none; width: calc(44rem * var(--ts, 1)); background: #e5e6d9; border: 1px solid rgba(10, 10, 10, 0.1); white-space: nowrap; }
-.hv-cmp__card-top { display: flex; flex-direction: column; gap: 1.2rem; padding: 2rem; border-bottom: 1px solid rgba(10, 10, 10, 0.08); }
-.hv-cmp__card-label { display: flex; align-items: center; justify-content: space-between; gap: 1.6rem; }
-.hv-cmp__card-label span:first-child { font: 500 calc(1.6rem * var(--ts, 1))/normal var(--f-sans); letter-spacing: calc(-0.016rem * var(--ts, 1)); color: #0a0a0a; }
-.hv-cmp__card-label span:last-child { font: 400 calc(1.4rem * var(--ts, 1))/normal var(--f-sans); color: rgba(10, 10, 10, 0.5); }
-.hv-cmp__card-value { display: flex; align-items: baseline; gap: 0.8rem; }
-.hv-cmp__card-value span:first-child { font: 500 calc(4rem * var(--ts, 1))/normal var(--f-sans); letter-spacing: calc(-0.12rem * var(--ts, 1)); color: #0a0a0a; }
-.hv-cmp__card-value span:last-child { font: 400 calc(1.6rem * var(--ts, 1))/normal var(--f-sans); color: rgba(10, 10, 10, 0.5); }
-.hv-cmp__card-foot { display: flex; align-items: center; justify-content: space-between; gap: 1.6rem; padding: 1.4rem 2rem; }
-.hv-cmp__card-foot span:first-child { font: 400 calc(1.6rem * var(--ts, 1))/normal var(--f-sans); letter-spacing: calc(-0.016rem * var(--ts, 1)); text-transform: uppercase; color: rgba(10, 10, 10, 0.85); }
-.hv-cmp__card-foot span:last-child { font: 400 calc(1.6rem * var(--ts, 1))/normal var(--f-mono); color: #0a0a0a; }
+.hv-cmp__table.is-grown .hv-cmp__bar { --grow: 1; transition: --grow 1.2s cubic-bezier(0.22, 1, 0.36, 1) calc(0.1s + var(--i, 0) * 0.08s), background-color 0.3s var(--ease-out); }
+/* a row under the pointer, as the design shows E2B's: a tint, its bar darker */
+@media (hover: hover) {
+  .hv-cmp__table tbody tr:not(.is-ultra):hover { background: rgba(10, 10, 10, 0.04); }
+  .hv-cmp__table tbody tr:not(.is-ultra):hover .hv-cmp__bar { background: rgba(10, 10, 10, 0.5); }
+}
+.hv-cmp__note { flex: 1; min-width: 0; align-self: center; padding: 2rem 1.6rem; font: 400 calc(1.3rem * var(--ts, 1))/1.3 var(--f-sans); color: rgba(10, 10, 10, 0.6); }
+/* how billing works */
+.hv-bill, .hv-plans { margin-top: 8rem; border-top: 1px solid rgba(10, 10, 10, 0.12); }
+.hv-bill__side { padding: 3.2rem 1.6rem; }
+.hv-bill__points { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; }
+.hv-bill__points li { display: flex; flex-direction: column; justify-content: space-between; gap: 4rem; padding: 3.2rem 1.6rem; }
+.hv-bill__points li:not(:last-child) { border-right: 1px solid rgba(10, 10, 10, 0.12); }
+.hv-bill__points img { width: 2.8rem; height: 3.1rem; }
+.hv-bill__points p, .hv-plans__side p:not(.eyebrow) { font: 400 calc(1.6rem * var(--ts, 1))/1.3 var(--f-sans); color: rgba(10, 10, 10, 0.85); }
+/* the plans */
+.hv-plans__side { display: flex; flex-direction: column; gap: 1.6rem; padding: 3.2rem 1.6rem; }
+.hv-plans__side p.hv-plans__note { color: rgba(10, 10, 10, 0.5); }
+.hv-plans__list { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); list-style: none; }
+.hv-plan { display: flex; flex-direction: column; padding: 2.4rem 1.6rem; color: #0a0a0a; }
+.hv-plan:not(:last-child) { border-right: 1px solid rgba(10, 10, 10, 0.12); }
+.hv-plan__name { display: flex; align-items: center; justify-content: space-between; font: 500 calc(1.6rem * var(--ts, 1))/normal var(--f-sans); }
+.hv-plan__name::after { content: ""; width: 1.2rem; height: 1.2rem; border: 1px solid rgba(10, 10, 10, 0.4); }
+.hv-plan__price { font: 400 calc(3.2rem * var(--ts, 1))/normal var(--f-sans); }
+/* the price sits with the meter at the bottom of its cell */
+.hv-plan > div:nth-child(2) { margin-top: auto; padding: 1.6rem 0 1.15rem; }
+.hv-plan:first-child .hv-plan__price { font-weight: 500; }
+.hv-plan__per { margin-top: 0.3rem; font: 400 calc(1.3rem * var(--ts, 1))/normal var(--f-sans); color: rgba(10, 10, 10, 0.55); }
+.hv-plan__foot { padding-top: 1.1rem; border-top: 1px solid rgba(10, 10, 10, 0.12); }
+.hv-plan__meter { display: flex; gap: 0.3rem; }
+.hv-plan__meter i { flex: 1; height: 0.3rem; background: rgba(10, 10, 10, 0.12); }
+.hv-plan__meter i.is-on { background: #0a0a0a; }
+.hv-plan__count { margin-top: 0.9rem; font: 400 calc(1.2rem * var(--ts, 1))/normal var(--f-mono); text-transform: uppercase; color: rgba(10, 10, 10, 0.8); }
+.hv-plan.is-featured { background: var(--lime); }
+.is-featured .hv-plan__name::after { background: #0a0a0a; border-color: #0a0a0a; }
+.is-featured .hv-plan__foot { border-color: rgba(10, 10, 10, 0.3); }
 
 /* ---------- 05 closing CTA: the inner pages' (components/sections/cta), 2.4rem down from the compare
    section, its right gutter kept, and shorter: a 22.7rem top row and 30.8rem for the headline ---------- */
@@ -554,6 +363,7 @@
   .hv-cta.cta--wide .cta__field { top: 2.4rem; right: 2.4rem; }
   .hv-cta .cta__title .ind { width: 2.66em; }
 }
+@media (min-width: 901px) { .hv-cta .cta__btns .btn { flex: none; } }
 /* the CTA's line under its eyebrow, as drawn (the site hides the side texts elsewhere: styles/components/split-head.css) */
 .hv-cta .cta__text { display: block !important; }
 
@@ -585,15 +395,36 @@
 /* ---------- buttons: 36px tall (the label centred), in the page and in the footer; the nav's lime call to
    action is a cell of the bar and keeps its height. Sized like the text (Figma px from 1440px up) ---------- */
 .hv-page .btn, .hv-footer .btn { height: calc(3.6rem * var(--ts, 1)); padding-top: 0; padding-bottom: 0; }
+/* the home page's as drawn: 32px */
+@media (min-width: 901px) { .hv-home .btn { height: calc(3.2rem * var(--ts, 1)); } }
 
-/* ---------- one button width (Figma 3316:5740, 3316:5716, 3316:5730): Learn more, the compare's, the CTA's and
+/* ---------- one button width (Figma 3316:5740, 3316:5716, 3316:5730): Learn more, the CTA's and
    the footer's 276px, as the hero's two (below 900px they go full width, as before) ---------- */
 @media (min-width: 901px) {
-  .hv-feat__btn, .hv-cmp__btn, .hv-cta .cta__action .btn, .hv-footer .footer__btn-wrap .btn { width: 27.6rem; padding-left: 1.4rem; padding-right: 1.4rem; }
+  .hv-feat__btn, .hv-cta .cta__action .btn, .hv-footer .footer__btn-wrap .btn { width: 27.6rem; padding-left: 1.4rem; padding-right: 1.4rem; }
 }
 
-/* ---------- the nav's Sign in cell 2px wider on the home page (only it runs the max-90 scale), so its left rule
-   continues the hero's column line (the hero's right column is one page column plus its two rules) ---------- */
+/* ---------- as drawn (Figma 3549:207), at 1440 ---------- */
+/* the Bounded headlines a hair tighter than Figma's -4%: the browser sets the font that much wider */
 @media (min-width: 901px) {
+  .hv-home .hv-hero__title { letter-spacing: calc(-0.27rem * var(--ts, 1)); }
+  main.hv-home .hv-section h2.hv-title, .hv-home .hv-cta.cta--wide .cta__title { letter-spacing: calc(-0.25rem * var(--ts, 1)); }
+  .hv-home .hv-title .ind, .hv-home .hv-cta .cta__title .ind { width: 2.63em; }
+  .hv-home .hv-cmp .hv-title .ind { width: 2.58em; }
+  /* 16px text on 21px lines */
+  .hv-home :is(.hv-hero__intro, .hv-head__text, .hv-feat__text, .hv-runners__text p, .hv-cmp__own-text, .hv-bill__points p, .hv-plans__side p:not(.eyebrow), .cta__text) { line-height: 1.3125; }
+  /* the install box's tabs at their drawn widths, the lime square in the chosen one only (its label stays centred, so
+     switching moves nothing) */
+  .hv-home .hp-install__tab { justify-content: center; padding: 0; }
+  .hv-home .hp-install__tab:not(.is-on)::before { display: none; }
+  .hv-home .hp-install__tab:nth-child(1) { width: 6.9rem; }
+  .hv-home .hp-install__tab:nth-child(2) { width: 8.3rem; }
+  .hv-home .hp-install__tab:nth-child(3) { width: 8.4rem; }
+  .hv-home .hp-install__copy { width: 6.1rem; padding: 0; }
+  /* the nav: its two links and Sign in at their drawn widths, Sign in's left rule on the hero's column line
+     (2px wider on the other pages of this scale, whose hero column is a pixel further left) */
   html[data-scale="max-90"] .nav--inner .nav__link--action { width: calc(12.4rem + 2px); }
+  html[data-scale="max-90"] body:has(.hv-home) .nav--inner .nav__link--action { width: calc(12.4rem + 1px); }
+  body:has(.hv-home) .nav--inner .nav__links .nav__link:nth-child(1) { width: calc(12.4rem + 1px); }
+  body:has(.hv-home) .nav--inner .nav__links .nav__link:nth-child(2) { width: 11.5rem; }
 }

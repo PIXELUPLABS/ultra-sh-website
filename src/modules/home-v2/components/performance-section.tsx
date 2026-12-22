@@ -4,7 +4,7 @@ import { PERF, PERF_ROWS } from "../data";
 import { SectionHead } from "./section-head";
 
 /** 02 · Performance: the head (headline | its text), then three points beside the benchmark, each bar
-    ending in its price an hour and rolling out as it scrolls in (Figma 3213:9718). */
+    ending in its rank and rolling out as it scrolls in (Figma 3549:352). */
 export function PerformanceSection() {
   return (
     <section className="hv-section hv-perf" id="performance" aria-labelledby="perf-title" data-perf="">
@@ -38,7 +38,7 @@ export function PerformanceSection() {
             </li>
           ))}
         </ol>
-        <ol className="hv-perf__chart" aria-label="CPU benchmark, single-core speed: each provider's bar and its price an hour" data-perf-chart="">
+        <ol className="hv-perf__chart" aria-label="CPU benchmark, single-core speed: each provider's bar and its rank" data-perf-chart="">
           {PERF_ROWS.map((row) => (
             <BenchmarkRow key={row.name} {...row} />
           ))}

@@ -36,6 +36,8 @@ interface CtaSectionProps {
   className?: string;
   /** show the text as it is (no scroll fill) */
   noFill?: boolean;
+  /** drawn last, over the frame (the home page's cream corner) */
+  corner?: ReactNode;
 }
 
 const HOME_ART: CtaArtLayer[] = [
@@ -63,6 +65,7 @@ export function CtaSection({
   art = HOME_ART,
   className,
   noFill,
+  corner,
 }: CtaSectionProps) {
   return (
     <section className={cx("cta", layout === "wide" && "cta--wide", className)} id="get-started" data-no-fill={noFill ? "" : undefined}>
@@ -116,6 +119,7 @@ export function CtaSection({
           <BleedImage src={img("notch-footer-b.svg")} inset="-0.52% -0.13%" loading="lazy" />
         </span>
       </div>
+      {corner}
     </section>
   );
 }
