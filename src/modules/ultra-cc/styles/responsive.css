@@ -18,7 +18,7 @@
   .uc-hdd { padding-bottom: 10rem; }
   .uc-plans__side { width: auto; border-right: 0; border-bottom: 1px solid var(--line-soft); }
   .uc-plans--light .uc-plans__side { border-bottom-color: rgba(10, 10, 10, 0.12); }
-  .uc-plans__stick { gap: 2.4rem; }
+  .uc-plans__lead { gap: 2.4rem; }
   .uc-switch__opt { height: max(4.4rem, 44px); }
   /* the plan table on tablet: headings wrap, names and prices a size down, the button column narrower */
   .uc-table__grid thead th { white-space: normal; overflow: visible; vertical-align: bottom; }

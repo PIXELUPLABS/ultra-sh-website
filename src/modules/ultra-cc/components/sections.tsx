@@ -103,7 +103,7 @@ function PlanRow({ group, named, light, switches, children }: { group: PlanGroup
   return (
     <div className={cx("hv-row", light && "hv-row--light")}>
       <div className="uc-plans__side">
-        <div className="uc-plans__stick">
+        <div className="uc-plans__lead">
           <div className="uc-range">
             {named && <h3 className="uc-card__title">{group.name}</h3>}
             <p className="pv-body">

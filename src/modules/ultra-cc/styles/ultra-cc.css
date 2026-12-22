@@ -44,8 +44,9 @@
 .uc-hdd { padding-bottom: 12rem; }
 .uc-nvme { padding-top: 0; }
 .uc-plans__side { flex: none; width: 34.8rem; padding: 2.4rem 1.2rem; border-right: 1px solid var(--line-soft); }
-.uc-plans__stick { display: flex; flex-direction: column; gap: 4rem; }
-@media (min-width: 901px) { .uc-plans__stick { position: sticky; top: 9.6rem; } }
+.uc-plans__lead { display: flex; flex-direction: column; gap: 4rem; }
+/* the column keeps still: the range's name at its top, the switches at its foot */
+@media (min-width: 901px) { .uc-plans__lead { height: 100%; justify-content: space-between; } }
 .uc-plans--light .uc-plans__side { border-right-color: rgba(10, 10, 10, 0.12); }
 .uc-plans__main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .uc-range { display: flex; flex-direction: column; gap: 1.2rem; }
