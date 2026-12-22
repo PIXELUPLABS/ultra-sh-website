@@ -51,6 +51,8 @@
   /* ---- support: the cards two to a row; the score across, then the quotes side by side ---- */
   .uc-support { padding-top: 1.6rem; padding-bottom: 1.6rem; }
   .uc-cards__items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .uc-facts { display: block; }
+  .uc-facts__note { padding: 1.6rem 1.2rem; border-top: 1px solid var(--uc-line); }
   .uc-card { min-height: 28rem; }
   .uc-card:nth-child(2) { border-right: 0; }
   .uc-card:nth-child(n + 3) { border-top: 1px solid var(--uc-line); }
@@ -104,7 +106,7 @@
   .uc-vps__table { width: 53rem; }
   .uc-vps__table tr > :first-child { position: sticky; left: 0; z-index: 1; width: 9.4rem; background: #000; }
 
-  .uc-cards__items, .uc-facts, .uc-reviews { grid-template-columns: minmax(0, 1fr); }
+  .uc-cards__items, .uc-facts__list, .uc-reviews { grid-template-columns: minmax(0, 1fr); }
   .uc-card { min-height: 0; border-right: 0; }
   .uc-card:not(:last-child), .uc-facts li:not(:last-child) { border-right: 0; }
   .uc-card:nth-child(n + 2), .uc-facts li:nth-child(n + 2) { border-top: 1px solid var(--uc-line); }

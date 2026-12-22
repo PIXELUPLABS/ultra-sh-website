@@ -298,23 +298,26 @@ export function UltraCcSupport() {
           <InfoCard key={c.label} card={c} />
         ))}
       </ul>
-      <ul className="uc-facts">
-        {SUPPORT.facts.map((f) => (
-          <li className="pv-body" key={f.strong}>
-            <strong>{f.strong}</strong> {f.text}
-            {f.link && (
-              <>
-                {" "}
-                <a className="uc-link" href={f.link.href} {...OUT}>
-                  {f.link.label}
-                </a>
-                .
-              </>
-            )}
-          </li>
-        ))}
-      </ul>
-      <p className="uc-note uc-note--row">{SUPPORT.note}</p>
+      {/* the note in the left column (under the facts once stacked) | the three facts, in the cards' columns */}
+      <div className="uc-facts">
+        <ul className="uc-facts__list">
+          {SUPPORT.facts.map((f) => (
+            <li className="pv-body" key={f.strong}>
+              <strong>{f.strong}</strong> {f.text}
+              {f.link && (
+                <>
+                  {" "}
+                  <a className="uc-link" href={f.link.href} {...OUT}>
+                    {f.link.label}
+                  </a>
+                  .
+                </>
+              )}
+            </li>
+          ))}
+        </ul>
+        <p className="pv-body uc-facts__note">{SUPPORT.note}</p>
+      </div>
       <div className="uc-reviews">
         <div className="uc-reviews__score">
           <p className="uc-reviews__figure">{reviews.score}</p>

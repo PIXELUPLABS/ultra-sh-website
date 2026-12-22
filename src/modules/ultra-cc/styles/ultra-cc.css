@@ -240,7 +240,10 @@
 /* every card's text takes three lines' room, so the texts start level and the buttons sit level */
 .uc-card__foot .pv-body { min-height: 3.9em; }
 .uc-card__btn { width: 100%; }
-.uc-facts { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--uc-line); border-top: 0; }
+.uc-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--uc-line); border-top: 0; }
+.uc-facts__list { grid-column: span 3; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.uc-facts__note { padding: 2rem 1.2rem; }
+@media (min-width: 901px) { .uc-facts__note { order: -1; border-right: 1px solid var(--uc-line); } }
 .uc-facts li { padding: 2rem 1.2rem; }
 .uc-facts li:not(:last-child) { border-right: 1px solid var(--uc-line); }
 .uc-reviews { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 2.4rem; border: 1px solid var(--uc-line); }
