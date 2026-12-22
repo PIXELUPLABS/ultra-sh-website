@@ -11,7 +11,6 @@ import { SectionHead } from "@/modules/home-v2/components/section-head";
 import { APPS, type Card, ESSENTIAL, FAQ, HERO, METALIUX, NVME, PLANS, type PlanGroupData, POINTS, SUPPORT, UPGRADE, VPS } from "../data";
 import { BillingSwitches, PriceDifference } from "./billing";
 import { CardIcon } from "./card-icon";
-import { Stars } from "./stars";
 import { PlanPicker } from "./plan-picker";
 import { PlanTable } from "./plan-table";
 
@@ -323,7 +322,6 @@ export function UltraCcSupport() {
       <div className="uc-reviews">
         <div className="uc-reviews__score">
           <p className="uc-reviews__figure">{reviews.score}</p>
-          <Stars rating={reviews.rating} />
           <p className="pv-body">{reviews.text}</p>
           <ScrambleButton variant="ink" href={reviews.button.href} label={reviews.button.label} {...OUT} />
         </div>

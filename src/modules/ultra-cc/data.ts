@@ -239,8 +239,6 @@ export const SUPPORT = {
   note: "Official support is by ticket. Discord is our community, not a support channel.",
   reviews: {
     score: "4.8 / 5",
-    /** the same score, for the five stars */
-    rating: 4.8,
     text: "Rated Excellent on Trustpilot from 1,100+ reviews.",
     button: { label: "Read the reviews", href: "https://www.trustpilot.com/review/ultra.cc" },
     /* short lines from public Trustpilot reviews, given in the copy. To come from Trustpilot's own widget (names and
