@@ -64,11 +64,12 @@ export const HERO = {
   trust: ["7-day money-back guarantee.", "4.8 out of 5 on Trustpilot from 1,100+ reviews. 35,000+ active customers on the Ultra network. Hosting since 2011."],
 };
 
+/** icon: the home page hero's marks (public/assets/img/home-v2/proof-*.svg) */
 export const POINTS = [
-  { label: "Apps", title: "50+ apps", text: "One click to install, restart or repair." },
-  { label: "Network", title: "50 Gbps shared", text: "Unmetered downloads and FTP uploads." },
-  { label: "Support", title: "Within the hour", text: "Real people, 24/7." },
-  { label: "No risk", title: "7-day money-back", text: "Guarantee on your first order." },
+  { icon: "apps", label: "Apps", title: "50+ apps", text: "One click to install, restart or repair." },
+  { icon: "network", label: "Network", title: "50 Gbps shared", text: "Unmetered downloads and FTP uploads." },
+  { icon: "support", label: "Support", title: "Within the hour", text: "Real people, 24/7." },
+  { icon: "guarantee", label: "No risk", title: "7-day money-back", text: "Guarantee on your first order." },
 ];
 
 /* ---------- 02 plans ---------- */

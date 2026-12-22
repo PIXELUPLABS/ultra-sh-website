@@ -10,9 +10,9 @@
   .uc-hero__side { width: auto; padding: 2.4rem 1.2rem; border-left: 0; border-top: 1px solid var(--line-soft); }
   .uc-hero__side > p { max-width: 56rem; }
   .uc-points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .uc-point { justify-content: flex-start; }
-  .uc-point:nth-child(2) { border-right: 0; }
-  .uc-point:nth-child(n + 3) { border-top: 1px solid var(--line-soft); }
+  .uc-points .uc-point:nth-child(n) { min-height: 16rem; border-bottom: 0; }
+  .uc-points .uc-point:nth-child(2) { border-right: 0; }
+  .uc-points .uc-point:nth-child(n + 3) { border-top: 1px solid var(--line-soft); }
 
   /* ---- plans: the range and switches, then the storage scale and the chosen plan ---- */
   .uc-hdd { padding-bottom: 10rem; }
@@ -90,7 +90,6 @@
   .uc-hero__main .eyebrow { align-items: flex-start; line-height: 2rem; white-space: normal; }
   .uc-hero__main .eyebrow img { flex: none; }
   .uc-hero__title { font-size: 2.4rem; letter-spacing: -0.08rem; }
-  .uc-point { gap: 2.4rem; }
   .uc-point__title { font-size: 2rem; letter-spacing: -0.06rem; }
 
   .uc-apps__group { grid-template-columns: minmax(0, 1fr); row-gap: 1.2rem; }
@@ -113,4 +112,7 @@
 
   /* the footer's longer links wrap in their half of the row */
   .uc-footer .flink { height: auto; min-height: max(4.4rem, 44px); padding: 0.6rem 0; font-size: 1.4rem; line-height: 1.2; white-space: normal; }
+
+  /* the hero cards' titles on one line ("7-day money-back" in half the row) */
+  .uc-points .hv-proof__title { font-size: 1.8rem; white-space: nowrap; }
 }

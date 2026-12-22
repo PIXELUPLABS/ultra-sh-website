@@ -44,7 +44,7 @@ function Head({ id, lines, dim = lines.length, text, light }: { id: string; line
 }
 
 /** 01 · The page's h1 (small) over the display headline, the glyph pattern under them; beside them the text, the two
-    buttons and the trust line. Then four points in a row. */
+    buttons and the trust line. Then four points in a row, as the home hero's proof cards. */
 export function UltraCcHero() {
   return (
     <section className="hv-section pv-hero uc-hero" aria-labelledby="ultra-cc-title">
@@ -79,11 +79,20 @@ export function UltraCcHero() {
       </div>
       <ul className="uc-points">
         {POINTS.map((p) => (
-          <li className="uc-point" key={p.label}>
-            <p className="pv-label">{p.label}</p>
-            <div>
-              <p className="uc-point__title">{p.title}</p>
-              <p className="pv-body">{p.text}</p>
+          <li className="hv-proof uc-point" key={p.label}>
+            <div className="uc-point__top">
+              {/* the mark in grey, turning lime while its card is hovered */}
+              <span className="hv-proof__icon">
+                <img src={img(`home-v2/proof-${p.icon}.svg`)} alt="" width={28} height={31} />
+                <img src={img(`home-v2/proof-${p.icon}-on.svg`)} alt="" width={28} height={31} />
+              </span>
+              <p className="pv-label">{p.label}</p>
+            </div>
+            <div className="hv-proof__copy">
+              <p className="hv-proof__title" data-proof-title="">
+                {p.title}
+              </p>
+              <p className="hv-proof__text">{p.text}</p>
             </div>
           </li>
         ))}
