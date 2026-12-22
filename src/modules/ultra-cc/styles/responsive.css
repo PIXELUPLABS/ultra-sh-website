@@ -27,7 +27,7 @@
   .uc-table__grid thead th:first-child { width: 20%; }
   .uc-table__grid thead th:nth-child(4) { width: 20%; }
   .uc-table__grid thead th:last-child { width: 21rem; }
-  .uc-table__name, .uc-table__price .uc-plan__amount > span:first-child { font-size: calc(2.2rem * var(--ts, 1)); letter-spacing: calc(-0.066rem * var(--ts, 1)); }
+  .uc-table__name, .uc-table__price .uc-plan__amount > span:first-child { font-size: calc(2rem * var(--ts, 1)); letter-spacing: calc(-0.06rem * var(--ts, 1)); }
   .uc-table__price .uc-plan__amount { gap: 0.4rem; }
 
   .uc-row { grid-template-columns: minmax(0, 1fr); row-gap: 1.6rem; }
@@ -61,7 +61,6 @@
   .uc-reviews__score { width: auto; border-right: 0; border-bottom: 1px solid var(--uc-line); }
   .uc-reviews__score .btn { margin-top: 0.8rem; }
   .uc-review { grid-template-columns: 30% minmax(0, 1fr); min-height: 0; }
-  .uc-review__quote { font-size: calc(2.4rem * var(--ts, 1)); letter-spacing: calc(-0.072rem * var(--ts, 1)); }
 
   .uc-faq { padding-top: 1.6rem; }
   .uc-footer .flink { height: max(4.4rem, 44px); align-items: center; padding-top: 0; }
@@ -95,6 +94,7 @@
   .uc-hero__main .eyebrow img { flex: none; }
   .uc-hero__title { font-size: 2.4rem; letter-spacing: -0.08rem; }
   .uc-point__title { font-size: 2rem; letter-spacing: -0.06rem; }
+  .uc-plan__amount > span:first-child, .uc-reviews__figure { font-size: 3.2rem; letter-spacing: -0.1rem; }
 
   .uc-apps__group { grid-template-columns: minmax(0, 1fr); row-gap: 1.2rem; }
   .uc-perks { grid-template-columns: minmax(0, 1fr); }
