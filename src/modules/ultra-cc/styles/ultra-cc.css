@@ -251,8 +251,14 @@
 .uc-reviews__score { display: flex; flex-direction: column; gap: 1.2rem; padding: 2.4rem 1.2rem; }
 .uc-reviews__score .btn { width: 100%; margin-top: 1.2rem; }
 .uc-reviews__figure { font: 400 calc(5.2rem * var(--ts, 1))/1 var(--f-sans); letter-spacing: calc(-0.208rem * var(--ts, 1)); color: #0a0a0a; white-space: nowrap; }
-/* the mark at the top, the quote at the foot, level with the score's button */
+/* the mark at the top, the quote low in the card */
 .uc-reviews__quote { display: flex; flex-direction: column; justify-content: space-between; gap: 3.2rem; padding: 2.4rem 1.2rem; border-left: 1px solid var(--uc-line); font: 400 calc(2.4rem * var(--ts, 1))/1.2 var(--f-sans); letter-spacing: calc(-0.072rem * var(--ts, 1)); color: #0a0a0a; text-wrap: pretty; }
+/* side by side, the three share their rows: the longest quote sits at the foot and the others start on its first line */
+@media (min-width: 601px) {
+  .uc-reviews { grid-template-rows: 1fr auto; }
+  .uc-reviews__score { grid-row: span 2; }
+  .uc-reviews__quote { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 3.2rem; align-items: start; }
+}
 
 /* a row: title | text | link (the upgrade line under the Essential plans) */
 .uc-row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.3fr) 21.6rem; column-gap: 2.4rem; align-items: start; padding: 2.4rem 1.2rem; border-top: 1px solid var(--line-soft); }

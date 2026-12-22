@@ -57,8 +57,8 @@
   .uc-card:nth-child(2) { border-right: 0; }
   .uc-card:nth-child(n + 3) { border-top: 1px solid var(--uc-line); }
   .uc-card__foot .pv-body { min-height: 2.6em; }
-  .uc-reviews { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 1.6rem; }
-  .uc-reviews__score { grid-column: 1 / -1; border-bottom: 1px solid var(--uc-line); }
+  .uc-reviews { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: none; margin-top: 1.6rem; }
+  .uc-reviews__score { grid-column: 1 / -1; grid-row: auto; border-bottom: 1px solid var(--uc-line); }
   .uc-reviews__quote { font-size: calc(2rem * var(--ts, 1)); }
   .uc-reviews__quote:nth-child(2) { border-left: 0; }
 
