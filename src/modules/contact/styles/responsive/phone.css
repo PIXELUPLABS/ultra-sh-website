@@ -5,17 +5,13 @@
   .cform__foot { flex-direction: column-reverse; align-items: stretch; gap: 1.6rem; }
   .cform__btns { flex-direction: column-reverse; }
   .cform .cform__back, .cform .cform__next { width: 100%; }
-  /* the cities sit a few px apart at this size: only the selected one is named (the list names it too);
-     the readout and legend get a strip of their own under the dots, clear of them */
-  .loc__marker:not(.is-active) .loc__name { display: none; }
-  .loc__lat, .loc__lon { display: none; }
-  .loc__hair--v { height: calc(470 * var(--u)); }
-  .loc__panel { aspect-ratio: auto; }
-  .loc__panel::after { content: ""; display: block; padding-top: calc(510 / 1042 * 100%); height: 6.4rem; }
-  .loc__readout { left: 1.2rem; bottom: 1.2rem; }
-  .loc__legend { right: 1.2rem; bottom: 1.2rem; }
-  .loc__facts { grid-template-columns: minmax(0, 1fr); }
-  .loc__fact + .loc__fact { border-left: 0; border-top: 1px solid var(--line-soft); }
-  .loc__fact:nth-child(2) { border-top: 0; }
-  .loc__fact { min-height: 12rem; }
+  /* the figures two by two */
+  .loc__network { grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: stretch; align-items: end; gap: 3.2rem 1.6rem; }
+  /* on the globe only the picked city is named (the list names them all), at a size to read, on the side with room */
+  .loc__stage-globe { padding: 4.8rem 1.2rem 3.2rem; }
+  .globe__pin { --lu: 0.1rem; }
+  .globe__tag { display: none; }
+  .globe__dms { font-size: 0.8rem; }
+  .globe__pin--flip-phone .globe__label { left: auto; right: calc(50% + 16.58 * var(--lu)); clip-path: inset(0 0 0 100%); }
+  .globe__pin--flip-phone.is-active .globe__label { clip-path: inset(0); }
 }

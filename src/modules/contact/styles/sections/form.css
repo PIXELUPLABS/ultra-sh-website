@@ -1,7 +1,10 @@
 /* ---------- contact: the form ---------- */
-.cform { flex: 1; min-width: 0; background: #0d0d0d; padding: 5.6rem 4rem; }
-.cform__panel:not([hidden]) { display: flex; flex-direction: column; gap: 4.8rem; }
-.cform__head { display: flex; flex-direction: column; gap: 1.4rem; }
+/* each step: its fields and buttons on a lifted panel | its number and heading at the bottom of the side column */
+.cform { border: 1px solid var(--line-soft); border-top: 0; }
+.cform__panel:not([hidden]) { display: flex; }
+.cform__main { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 4.8rem; padding: 4rem; background: #0d0d0d; }
+.cform__head { order: 1; flex: none; width: 34.8rem; display: flex; flex-direction: column; justify-content: flex-end; gap: 1.4rem; padding: 4rem 1.2rem; }
+.cform__outcome { display: flex; flex-direction: column; gap: 1.4rem; }
 .cform__meta { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
 .cform__count { font: 400 calc(1.2rem * var(--ts, 1))/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.55); white-space: nowrap; }
 .cform__count--done { color: var(--lime); }
@@ -12,10 +15,9 @@
 .cform__title:focus { outline: none; }
 /* steps 2–3, Sent and Submission error are drawn with a looser title than step 1 */
 .cform__panel:not([data-step="0"]) .cform__title { line-height: 1.2; letter-spacing: calc(-0.096rem * var(--ts, 1)); }
-.cform__text { font: 400 calc(1.6rem * var(--ts, 1))/1.3 var(--f-sans); letter-spacing: calc(-0.016rem * var(--ts, 1)); color: rgba(255, 255, 255, 0.6); }
-/* Sent and Submission error: the head at the top, the note and buttons at the bottom of a panel as tall as
-   drawn (460 with the form's padding) */
-.cform__panel--end:not([hidden]) { justify-content: space-between; min-height: 34.8rem; }
+.cform__text { text-wrap: pretty; font: 400 calc(1.6rem * var(--ts, 1))/1.3 var(--f-sans); letter-spacing: calc(-0.016rem * var(--ts, 1)); color: rgba(255, 255, 255, 0.6); }
+/* Sent and Submission error keep the first step's height */
+.cform__panel--end:not([hidden]) { min-height: 37.7rem; }
 
 .cform__fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.2rem 2.4rem; }
 .cfield { display: flex; flex-direction: column; gap: 0.8rem; min-width: 0; }
@@ -97,8 +99,3 @@
 .cform__back { width: 16rem; }
 .cform__next { width: 27.6rem; }
 .cform .btn[aria-busy] { cursor: progress; opacity: 0.7; }
-
-/* the updated frame (Figma 2442:4693): 4rem above and below the form (was 5.6rem) */
-@media (min-width: 901px) {
-  .cform { padding-top: 4rem; padding-bottom: 4rem; }
-}
