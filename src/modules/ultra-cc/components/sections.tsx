@@ -11,6 +11,7 @@ import { SectionHead } from "@/modules/home-v2/components/section-head";
 import { APPS, type Card, ESSENTIAL, FAQ, HERO, METALIUX, NVME, PLANS, type PlanGroupData, POINTS, SUPPORT, UPGRADE, VPS } from "../data";
 import { BillingSwitches, PriceDifference } from "./billing";
 import { CardIcon } from "./card-icon";
+import { Stars } from "./stars";
 import { PlanPicker } from "./plan-picker";
 import { PlanTable } from "./plan-table";
 
@@ -318,18 +319,27 @@ export function UltraCcSupport() {
         </ul>
         <p className="pv-body uc-facts__note">{SUPPORT.note}</p>
       </div>
+      {/* the score, its button at the foot | what reviewers say, a line each: the topic, then the quote */}
       <div className="uc-reviews">
         <div className="uc-reviews__score">
           <p className="uc-reviews__figure">{reviews.score}</p>
+          <Stars rating={reviews.rating} />
           <p className="pv-body">{reviews.text}</p>
           <ScrambleButton variant="ink" href={reviews.button.href} label={reviews.button.label} {...OUT} />
         </div>
-        {reviews.quotes.map((q) => (
-          <blockquote className="uc-reviews__quote" key={q.text}>
-            <CardIcon icon={q.icon} />
-            <p>“{q.text}”</p>
-          </blockquote>
-        ))}
+        <ul className="uc-reviews__list">
+          {reviews.quotes.map((q) => (
+            <li className="uc-review" key={q.text}>
+              <div className="uc-review__topic">
+                <CardIcon icon={q.icon} />
+                <span className="pv-label">{q.label}</span>
+              </div>
+              <blockquote className="uc-review__quote">
+                <p>“{q.text}”</p>
+              </blockquote>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

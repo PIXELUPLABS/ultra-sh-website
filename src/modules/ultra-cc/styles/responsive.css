@@ -57,10 +57,11 @@
   .uc-card:nth-child(2) { border-right: 0; }
   .uc-card:nth-child(n + 3) { border-top: 1px solid var(--uc-line); }
   .uc-card__foot .pv-body { min-height: 2.6em; }
-  .uc-reviews { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: none; margin-top: 1.6rem; }
-  .uc-reviews__score { grid-column: 1 / -1; grid-row: auto; border-bottom: 1px solid var(--uc-line); }
-  .uc-reviews__quote { font-size: calc(2rem * var(--ts, 1)); }
-  .uc-reviews__quote:nth-child(2) { border-left: 0; }
+  .uc-reviews { flex-direction: column; margin-top: 1.6rem; }
+  .uc-reviews__score { width: auto; border-right: 0; border-bottom: 1px solid var(--uc-line); }
+  .uc-reviews__score .btn { margin-top: 0.8rem; }
+  .uc-review { grid-template-columns: 30% minmax(0, 1fr); min-height: 0; }
+  .uc-review__quote { font-size: calc(2.4rem * var(--ts, 1)); letter-spacing: calc(-0.072rem * var(--ts, 1)); }
 
   .uc-faq { padding-top: 1.6rem; }
   .uc-footer .flink { height: max(4.4rem, 44px); align-items: center; padding-top: 0; }
@@ -106,13 +107,15 @@
   .uc-vps__table { width: 53rem; }
   .uc-vps__table tr > :first-child { position: sticky; left: 0; z-index: 1; width: 9.4rem; background: #000; }
 
-  .uc-cards__items, .uc-facts__list, .uc-reviews { grid-template-columns: minmax(0, 1fr); }
+  .uc-cards__items, .uc-facts__list { grid-template-columns: minmax(0, 1fr); }
   .uc-card { min-height: 0; border-right: 0; }
   .uc-card:not(:last-child), .uc-facts li:not(:last-child) { border-right: 0; }
   .uc-card:nth-child(n + 2), .uc-facts li:nth-child(n + 2) { border-top: 1px solid var(--uc-line); }
   .uc-card__foot .pv-body { min-height: 0; }
-  .uc-reviews__quote { gap: 2.4rem; border-left: 0; }
-  .uc-reviews__quote:nth-child(n + 3) { border-top: 1px solid var(--uc-line); }
+  .uc-reviews__list { grid-auto-rows: auto; }
+  .uc-review { grid-template-columns: minmax(0, 1fr); }
+  .uc-review__topic { padding-bottom: 0; }
+  .uc-review__quote { padding-top: 1.6rem; }
 
   /* the footer's longer links wrap in their half of the row */
   .uc-footer .flink { height: auto; min-height: max(4.4rem, 44px); padding: 0.6rem 0; font-size: 1.4rem; line-height: 1.2; white-space: normal; }
