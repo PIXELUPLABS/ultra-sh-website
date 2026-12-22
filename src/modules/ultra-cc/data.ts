@@ -61,7 +61,6 @@ export const HERO = {
   text: "Ultra.cc is specialized apps hosting: your own slice of a powerful shared server. Install Plex, Jellyfin, Emby, Sonarr, Radarr, qBittorrent, SABnzbd and 50+ more apps in one click, in the Netherlands, Canada and Singapore. Plans from $7.95 a month. Plex, Jellyfin and Emby included from $16.95.",
   primary: { label: "See plans", href: LINKS.plans },
   secondary: { label: "Browse the apps", href: LINKS.apps },
-  trust: ["7-day money-back guarantee.", "4.8 out of 5 on Trustpilot from 1,100+ reviews. 35,000+ active customers on the Ultra network. Hosting since 2011."],
 };
 
 /** icon: the home page hero's marks (public/assets/img/home-v2/proof-*.svg) */

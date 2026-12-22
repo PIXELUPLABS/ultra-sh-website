@@ -2,7 +2,7 @@
    pricing-v2/styles/responsive.css). Split rows stack, lead first; grids go two to a row, then one; the VPS table
    scrolls sideways on phones; the switches' options grow to tap size */
 @media (max-width: 900px) {
-  /* ---- hero: the h1 and headline, then the text, buttons and trust line; the points two to a row ---- */
+  /* ---- hero: the h1 and headline, then the text and buttons; the points two to a row ---- */
   .uc-hero__box { flex-direction: column; min-height: 0; }
   .uc-hero__main { gap: 2.4rem; padding: 4.8rem 1.2rem 3.2rem; }
   .uc-hero__main .pv-hero__pattern { display: none; }

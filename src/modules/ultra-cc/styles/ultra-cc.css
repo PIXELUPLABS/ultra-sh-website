@@ -7,7 +7,6 @@
 
 /* small print: 13px, in the hero's side column or as a section's last row */
 .uc-note { font: 400 calc(1.3rem * var(--ts, 1))/1.4 var(--f-sans); color: rgba(255, 255, 255, 0.55); text-wrap: pretty; }
-.uc-note strong { font-weight: 500; color: rgba(255, 255, 255, 0.85); }
 .uc-note--row { padding: 1.6rem 1.2rem; border: 1px solid var(--line-soft); border-top: 0; }
 .pv-light .uc-note { color: rgba(10, 10, 10, 0.6); border-color: rgba(10, 10, 10, 0.12); }
 .uc-page .pv-body strong { font-weight: 500; color: #fff; }
@@ -20,7 +19,7 @@
 .pv-light .uc-link { color: #0a0a0a; }
 .pv-light .uc-link:hover { color: rgba(10, 10, 10, 0.55); }
 
-/* ---------- 01 hero: the small h1 over the headline, the pattern in the corner | text, buttons, trust line; then
+/* ---------- 01 hero: the small h1 over the headline, the pattern in the corner | text and buttons; then
    the four points, one page column each ---------- */
 .uc-hero__box { display: flex; min-height: 46rem; border: 1px solid var(--line-soft); border-top: 0; }
 .uc-hero__main { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3.2rem; padding: 6.4rem 1.2rem 4rem; overflow: hidden; }
