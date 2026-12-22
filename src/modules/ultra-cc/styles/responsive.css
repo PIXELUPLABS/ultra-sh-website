@@ -20,7 +20,6 @@
   .uc-plans--light .uc-plans__side { border-bottom-color: rgba(10, 10, 10, 0.12); }
   .uc-plans__stick { gap: 2.4rem; }
   .uc-switch__opt { height: max(4.4rem, 44px); }
-  .uc-pick__scale { padding-top: 1.6rem; }
   /* the plan table on tablet: headings wrap, names and prices a size down, the button column narrower */
   .uc-table__grid thead th { white-space: normal; overflow: visible; vertical-align: bottom; }
   .uc-table__grid thead th:first-child { width: 20%; }
@@ -115,4 +114,9 @@
 
   /* the hero cards' titles on one line ("7-day money-back" in half the row) */
   .uc-points .hv-proof__title { font-size: 1.8rem; white-space: nowrap; }
+
+  /* the storage slider: its label and figure on one line, the slider full width under them */
+  .uc-pick .slider { display: grid; grid-template-columns: 1fr auto; gap: 2.4rem 1.2rem; }
+  .uc-pick .slider__row { display: contents; }
+  .uc-pick .slider__ctl { grid-row: 2; grid-column: 1 / -1; }
 }

@@ -19,6 +19,8 @@ export interface SteppedSliderProps {
   output: string;
   /** the mark after the label (default: the drawn "i") */
   info?: ReactNode;
+  /** the playhead's drawing (default: the light one, for cream sections) */
+  playhead?: string;
 }
 
 /**
@@ -26,7 +28,7 @@ export interface SteppedSliderProps {
  * playhead (--p) is driven by lib/effects/stepped-slider.ts; the native range input stays, invisible,
  * for keyboard and screen readers.
  */
-export function SteppedSlider({ name, label, ariaLabel, marks, min, max, value, output, info }: SteppedSliderProps) {
+export function SteppedSlider({ name, label, ariaLabel, marks, min, max, value, output, info, playhead = "playhead.svg" }: SteppedSliderProps) {
   return (
     <div className="slider" data-slider={name}>
       <p className="slider__label">
@@ -50,7 +52,7 @@ export function SteppedSlider({ name, label, ariaLabel, marks, min, max, value, 
           <span className="slider__track" aria-hidden="true">
             <span className="slider__fill"></span>
           </span>
-          <img className="slider__head" src={img("playhead.svg")} alt="" loading="lazy" width={30} height={56} />
+          <img className="slider__head" src={img(playhead)} alt="" loading="lazy" width={30} height={56} />
           <input type="range" min={min} max={max} step={1} defaultValue={value} aria-label={ariaLabel} />
         </div>
         <p className="slider__out">{output}</p>

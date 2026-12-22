@@ -1,56 +1,51 @@
 "use client";
 
-import { type CSSProperties, useId, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ScrambleButton } from "@/components/ui/scramble-button";
-import { cx } from "@/lib/utils/cx";
+import { SteppedSlider } from "@/components/ui/stepped-slider";
+import { createEffectScope } from "@/lib/effects/effect-scope";
+import { createCalculatorSlider } from "@/lib/effects/stepped-slider";
+import { cssVars } from "@/lib/utils/css-vars";
 import { type Plan, PLAN_ROWS } from "../data";
 import { PlanPrice } from "./billing";
 
 /*
- * A range's plans as one storage scale and one readout (in place of a card per plan): the slider steps through the
- * plans by storage, the ticks under it are the same stops as buttons, and the readout shows the chosen plan's name,
- * price, rows and order button. Every plan's readout is in the page and only the chosen one shown, so search engines
+ * A range's plans as one storage scale and one readout (in place of a card per plan): the site's stepped slider, in its
+ * dark drawing (Figma 2274:2661), steps through the plans by storage, one stop per plan, and the readout shows the
+ * chosen plan's name, price, rows and order button. The slider moves its own playhead and marks
+ * (lib/effects/stepped-slider.ts) and only tells this component which plan it is on. Every plan's readout is in the page and only the chosen one shown, so search engines
  * read them all, and each button keeps the hover scramble bound to it at start-up (lib/motion/scramble.ts).
  */
 export function PlanPicker({ plans }: { plans: Plan[] }) {
   const [index, setIndex] = useState(0);
-  const id = useId();
-  const plan = plans[index];
+  const scaleRef = useRef<HTMLDivElement>(null);
   const last = plans.length - 1;
 
+  useEffect(() => {
+    const slider = scaleRef.current?.querySelector<HTMLElement>("[data-slider]");
+    if (!slider) return;
+    const scope = createEffectScope();
+    createCalculatorSlider(scope, slider, { format: (v) => plans[v].storage, onChange: setIndex });
+    return () => scope.dispose();
+  }, [plans]);
+
   return (
-    <div className="uc-pick" style={{ "--n": plans.length, "--p": `${(index / last) * 100}%` } as CSSProperties}>
-      <div className="uc-pick__scale">
-        <div className="uc-pick__label">
-          <label htmlFor={`${id}-range`} className="uc-unit">
-            {PLAN_ROWS.storage}
-          </label>
-          <span className="uc-unit">
-            {plans[0].storage} – {plans[last].storage}
-          </span>
-        </div>
-        <input
-          id={`${id}-range`}
-          className="uc-pick__range"
-          type="range"
+    <div className="uc-pick">
+      <div className="uc-pick__scale" ref={scaleRef} style={cssVars({ "--stops": last })}>
+        <SteppedSlider
+          name="storage"
+          label={PLAN_ROWS.storage}
+          ariaLabel={PLAN_ROWS.storage}
+          marks={plans.map((p, i) => ({ label: p.storage, value: i }))}
           min={0}
           max={last}
-          step={1}
-          value={index}
-          aria-valuetext={`${plan.storage}, ${plan.name}`}
-          aria-controls={`${id}-plan`}
-          onChange={(e) => setIndex(Number(e.target.value))}
+          value={0}
+          output={plans[0].storage}
+          playhead="playhead-dark.svg"
         />
-        <div className="uc-pick__ticks" role="group" aria-label={PLAN_ROWS.storage}>
-          {plans.map((p, i) => (
-            <button key={p.id} type="button" className={cx("uc-pick__tick", i === index && "is-on")} aria-pressed={i === index} aria-label={`${p.storage}, ${p.name}`} onClick={() => setIndex(i)}>
-              {p.storage}
-            </button>
-          ))}
-        </div>
       </div>
 
-      <div id={`${id}-plan`} aria-live="polite">
+      <div aria-live="polite">
         {plans.map((p, i) => (
           <div className="uc-pick__plan" key={p.id} hidden={i !== index}>
             <div className="uc-pick__main">

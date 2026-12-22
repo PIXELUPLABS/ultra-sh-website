@@ -72,35 +72,30 @@
 @media (hover: hover) { .uc-plans--light .uc-switch__opt:not(.is-on):hover { color: #0a0a0a; background: #e5e6d9; } }
 .uc-plans--light .uc-switch__opt:focus-visible { outline-color: #0a0a0a; }
 
-/* the plan picker (components/plan-picker.tsx): the storage scale, then the chosen plan, its name, price and button
-   beside its rows. --n is the number of plans, --p the chosen stop along the track */
-.uc-pick { min-width: 0; display: flex; flex-direction: column; --pick-line: var(--line-soft); --pick-ink: var(--lime); }
-.uc-pick__scale { padding: 2.4rem 1.2rem 1.2rem; border-bottom: 1px solid var(--pick-line); }
-.uc-pick__label { display: flex; justify-content: space-between; gap: 1.2rem; margin-bottom: 1.2rem; }
-/* the track runs from the first tick's centre to the last one's (widened by the thumb, so every stop sits over its
-   tick); a hairline, filled up to the thumb, and a square thumb as the buttons' icon squares */
-.uc-pick__range {
-  --thumb: 1.6rem;
-  display: block; width: calc(100% - 100% / var(--n) + var(--thumb)); margin: 0 0 0 calc(50% / var(--n) - var(--thumb) / 2);
-  height: max(4.4rem, 44px); background: transparent; cursor: pointer; appearance: none; -webkit-appearance: none;
+/* the plan picker (components/plan-picker.tsx): the storage slider, then the chosen plan, its name, price and button
+   beside its rows */
+.uc-pick { min-width: 0; display: flex; flex-direction: column; --pick-line: var(--line-soft); }
+/* the site's stepped slider (styles/components/slider.css) on black, as drawn in Figma 2274:2661: label | ruler, track
+   and playhead | the chosen figure. It runs the column's width; --stops is the number of steps, four ticks to each */
+.uc-pick__scale { border-bottom: 1px solid var(--pick-line); }
+.uc-pick .slider { flex-direction: row; align-items: center; gap: 4rem; padding: 2.4rem 1.2rem; border-bottom: 0; }
+.uc-pick .slider__label { font-weight: 400; font-size: calc(1.4rem * var(--ts, 1)); line-height: normal; text-transform: none; color: rgba(255, 255, 255, 0.75); }
+.uc-pick .info { border-color: rgba(255, 255, 255, 0.4); color: rgba(255, 255, 255, 0.6); }
+.uc-pick .slider__row { flex: 1; min-width: 0; gap: 2.4rem; }
+.uc-pick .slider__ctl { --w: 100%; flex: 1; min-width: 0; width: auto; }
+.uc-pick .slider__lbls i { color: rgba(255, 255, 255, 0.45); }
+.uc-pick .slider__lbls i.is-on { color: #fff; }
+.uc-pick .slider__ruler {
+  width: 100%;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.18)) 0 0.6rem / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.4) 0 1px, transparent 1px calc((100% - 1px) / var(--stops))) 0 0 / 100% 0.6rem no-repeat,
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.22) 0 1px, transparent 1px calc((100% - 1px) / var(--stops) / 4)) 0 0.3rem / 100% 0.3rem no-repeat;
 }
-.uc-pick__range::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(to right, var(--pick-ink) var(--p), var(--pick-line) var(--p)); }
-.uc-pick__range::-moz-range-track { height: 2px; background: linear-gradient(to right, var(--pick-ink) var(--p), var(--pick-line) var(--p)); }
-.uc-pick__range::-webkit-slider-thumb { -webkit-appearance: none; width: var(--thumb); height: var(--thumb); margin-top: calc(1px - var(--thumb) / 2); border: 0; border-radius: 0; background: var(--pick-ink); }
-.uc-pick__range::-moz-range-thumb { width: var(--thumb); height: var(--thumb); border: 0; border-radius: 0; background: var(--pick-ink); }
-.uc-pick__range:focus-visible { outline: 0; }
-.uc-pick__range:focus-visible::-webkit-slider-thumb { outline: 1px solid var(--pick-ink); outline-offset: 3px; }
-.uc-pick__range:focus-visible::-moz-range-thumb { outline: 1px solid var(--pick-ink); outline-offset: 3px; }
-/* the stops as buttons, one column each, under their stops */
-.uc-pick__ticks { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
-.uc-pick__tick {
-  min-width: 0; height: max(4.4rem, 44px); padding: 0; border: 0; background: none; cursor: pointer;
-  font: 400 calc(1.2rem * var(--ts, 1))/1 var(--f-mono); text-transform: uppercase; white-space: nowrap; color: rgba(255, 255, 255, 0.5);
-  transition: color 0.3s var(--ease-out);
-}
-.uc-pick__tick.is-on { color: var(--lime); }
-@media (hover: hover) { .uc-pick__tick:not(.is-on):hover { color: #fff; } }
-.uc-pick__tick:focus-visible { outline: 1px solid var(--pick-ink); outline-offset: -3px; }
+.uc-pick .slider__track { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.16); border-radius: 0.3rem; box-shadow: none; }
+.uc-pick .slider__fill { inset: -1px auto -1px -1px; width: calc(var(--p) * (100% + 2px)); border-radius: 0.3rem; background: rgba(255, 255, 255, 0.09); box-shadow: none; }
+.uc-pick .slider__fill::after { background-image: linear-gradient(100deg, transparent 0 35%, rgba(255, 255, 255, 0.14) 50%, transparent 65%); }
+.uc-pick .slider__out { width: 4.8rem; color: rgba(255, 255, 255, 0.6); }
 
 /* the chosen plan: name, price and button | its rows */
 .uc-pick__plan { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
