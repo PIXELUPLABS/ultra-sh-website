@@ -26,6 +26,8 @@ interface CtaSectionProps {
   /** leading indent on the headline's first line */
   titleIndent?: boolean;
   button?: { label: string; href: string };
+  /** a second, outlined button beside it */
+  secondary?: { label: string; href: string };
   /** "home": headline at the bottom of the art column; "wide": a wider headline column, centred, with the
       grid running to the page's right edge (inner pages) */
   layout?: "home" | "wide";
@@ -56,6 +58,7 @@ export function CtaSection({
   ),
   titleIndent,
   button = { label: "Choose your plan", href: "#pricing" },
+  secondary,
   layout = "home",
   art = HOME_ART,
   className,
@@ -86,7 +89,14 @@ export function CtaSection({
             <SplitHeading className="cta__title" indent={titleIndent}>
               {title}
             </SplitHeading>
-            <ScrambleButton variant="light" href={route(button.href)} label={button.label} reveal />
+            {secondary ? (
+              <div className="cta__btns">
+                <ScrambleButton variant="lime" href={route(button.href)} label={button.label} reveal />
+                <ScrambleButton variant="light" href={route(secondary.href)} label={secondary.label} reveal />
+              </div>
+            ) : (
+              <ScrambleButton variant="light" href={route(button.href)} label={button.label} reveal />
+            )}
           </div>
         </div>
       </div>

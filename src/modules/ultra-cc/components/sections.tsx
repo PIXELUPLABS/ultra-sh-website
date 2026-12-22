@@ -5,194 +5,334 @@ import { ScrambleButton } from "@/components/ui/scramble-button";
 import { SplitHeading } from "@/components/ui/split-heading";
 import { img } from "@/lib/utils/asset";
 import { cx } from "@/lib/utils/cx";
+import { FaqList } from "@/modules/compare-e2b/components/faq-list";
 import { SectionHead } from "@/modules/home-v2/components/section-head";
-import { type Card, HDD, HERO, NVME, SECURITY, SUPPORT } from "../data";
-import { BillingSwitches } from "./billing";
+import { APPS, type Card, ESSENTIAL, FAQ, HERO, METALIUX, NVME, PLANS, type PlanGroupData, POINTS, SUPPORT, UPGRADE, VPS } from "../data";
+import { BillingSwitches, PriceDifference } from "./billing";
 import { CardIcon } from "./card-icon";
 import { PlanPicker } from "./plan-picker";
 import { PlanTable } from "./plan-table";
 
 /*
- * The Ultra.cc page's sections, with ultra.cc's copy, on the pricing page's system: the home page's heads, rows and
- * buttons (modules/home-v2/styles/home.css) and the pricing page's heads, labels, hero strip and cream corners
+ * The Ultra.cc page's sections (copy: ../data.ts), on the pricing page's system: the home page's heads, rows and
+ * buttons (modules/home-v2/styles/home.css) and the pricing page's heads, labels, hero pattern and cream corners
  * (modules/pricing-v2/styles/pricing.css, .pv-*). This page's own rules are .uc-* (styles/ultra-cc.css).
  */
 
-/** 01 · Head (the headline; its side cell left empty), then the glyph strip beside the text and the latest news, so the
-    text sits just over the news at the hero's foot. */
+const OUT = { target: "_blank", rel: "noopener noreferrer" };
+
+/** a section's head: the headline's lines, the ones from `dim` on in grey, and its text */
+function Head({ id, lines, dim = lines.length, text, light }: { id: string; lines: string[]; dim?: number; text: ReactNode; light?: boolean }) {
+  return (
+    <SectionHead
+      light={light}
+      className={cx("pv-head", light ? "pv-head--light" : "hv-head--tall")}
+      title={
+        <SplitHeading id={id} className="split-display hv-title">
+          {lines.map((line, i) => (
+            <span key={line} className={cx(i >= dim && "split-dim")}>
+              {i > 0 && <br />}
+              {line}
+            </span>
+          ))}
+        </SplitHeading>
+      }
+      text={text}
+    />
+  );
+}
+
+/** 01 · The page's h1 (small) over the display headline, the glyph pattern under them; beside them the text, the two
+    buttons and the trust line. Then four points in a row. */
 export function UltraCcHero() {
   return (
     <section className="hv-section pv-hero uc-hero" aria-labelledby="ultra-cc-title">
-      <SectionHead
-        className="hv-head--tall pv-head"
-        title={
-          <SplitHeading as="h1" id="ultra-cc-title" className="split-display hv-title">
-            {HERO.title[0]}
-            <br />
-            {HERO.title[1]}
-          </SplitHeading>
-        }
-      />
-      <div className="hv-row">
-        {/* the pricing hero's glyph pattern, in the strip's bottom-right corner and reaching up into the head */}
-        <div className="pv-hero__strip">
+      <div className="uc-hero__box">
+        <div className="uc-hero__main">
+          {/* the pricing hero's glyph pattern, in the bottom-right corner */}
           <div className="pv-hero__pattern" data-glyph-host="" aria-hidden="true">
             <img src={img("home-v2/hero-pattern.webp")} alt="" width={598} height={257} fetchPriority="high" />
             <GlyphField cell={1.1} color="#D0EF0E" hidden />
             <span className="pv-hero__fade pv-hero__fade--y"></span>
             <span className="pv-hero__fade pv-hero__fade--x"></span>
           </div>
+          <h1 className="uc-hero__h1" id="ultra-cc-title">
+            {HERO.eyebrow}
+          </h1>
+          <SplitHeading as="p" className="split-display uc-hero__title">
+            {HERO.title[0]}
+            <br />
+            <span className="split-dim">{HERO.title[1]}</span>
+          </SplitHeading>
         </div>
-        <div className="uc-hero__news">
-          <p className="hv-head__text uc-hero__text" data-fadein="">
+        <div className="uc-hero__side">
+          <p className="hv-head__text" data-fadein="">
             {HERO.text}
           </p>
-          <p className="pv-label">{HERO.news.label}</p>
-          <ScrambleButton variant="light" href={HERO.news.href} label={HERO.news.title} target="_blank" rel="noopener noreferrer" />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/** a group of plans: head (title | text), then the features and switches beside the storage scale and the chosen plan,
-    or (table) beside a table of the plans */
-function PlanGroup({ id, group, light, table, initial, className, children }: { id: string; group: typeof HDD; light?: boolean; table?: boolean; initial?: number; className?: string; children?: ReactNode }) {
-  return (
-    <section className={cx("hv-section uc-plans", light && "pv-light uc-plans--light", className)} id={id} aria-labelledby={`${id}-title`}>
-      <SectionHead
-        light={light}
-        className={cx("pv-head", light ? "pv-head--light" : "hv-head--tall")}
-        title={
-          <SplitHeading id={`${id}-title`} className="split-display hv-title">
-            {group.title}
-          </SplitHeading>
-        }
-        text={group.text}
-      />
-      <div className={cx("hv-row", light && "hv-row--light")}>
-        {/* the features and the switches beside the plan picker, held in view on desktop */}
-        <div className="uc-plans__side">
-          <div className="uc-plans__stick">
-            <ul className="uc-features">
-              {group.features.map((f) => (
-                <li key={f}>{f}</li>
-              ))}
-            </ul>
-            <BillingSwitches />
+          <div className="uc-hero__ctas">
+            <ScrambleButton variant="lime" href={HERO.primary.href} label={HERO.primary.label} />
+            <ScrambleButton variant="light" href={HERO.secondary.href} label={HERO.secondary.label} />
           </div>
+          <p className="uc-note">
+            <strong>{HERO.trust[0]}</strong> {HERO.trust[1]}
+          </p>
         </div>
-        {table ? (
-          <PlanTable plans={group.plans} storageLabel={group.storageLabel} light={light} />
-        ) : (
-          <PlanPicker plans={group.plans} storageLabel={group.storageLabel} light={light} initial={initial} />
-        )}
       </div>
-      {children}
+      <ul className="uc-points">
+        {POINTS.map((p) => (
+          <li className="uc-point" key={p.label}>
+            <p className="pv-label">{p.label}</p>
+            <div>
+              <p className="uc-point__title">{p.title}</p>
+              <p className="pv-body">{p.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
 
-/** 02 · The HDD plans (Steel chosen at first, the middle of the scale). Cream reaches up into its bottom-left corner. */
-export function UltraCcHdd() {
+/** a range of plans beside its name (unless the section's headline already says it), what it is, and the switches */
+function PlanRow({ group, named, light, switches, children }: { group: PlanGroupData; named?: boolean; light?: boolean; switches?: boolean; children: ReactNode }) {
   return (
-    <PlanGroup id="hdd" group={HDD} initial={4} className="uc-hdd">
+    <div className={cx("hv-row", light && "hv-row--light")}>
+      <div className="uc-plans__side">
+        <div className="uc-plans__stick">
+          <div className="uc-range">
+            {named && <h3 className="uc-card__title">{group.name}</h3>}
+            <p className="pv-body">
+              <strong>{group.lead}</strong>
+              {named && ` ${group.text}`}
+            </p>
+          </div>
+          {switches && <BillingSwitches />}
+        </div>
+      </div>
+      <div className="uc-plans__main">{children}</div>
+    </div>
+  );
+}
+
+/** 02 · Plans: Metaliux first (the range to pick) on the storage scale, then Essential as a table, what a little more
+    buys, and how upgrading works. Cream reaches up into its bottom-left corner. */
+export function UltraCcPlans() {
+  return (
+    <section className="hv-section uc-plans uc-hdd" id="plans" aria-labelledby="plans-title">
+      <Head id="plans-title" lines={[PLANS.title]} text={PLANS.text} />
+      <PlanRow group={METALIUX} named switches>
+        <PlanPicker plans={METALIUX.plans} />
+      </PlanRow>
+      <PlanRow group={ESSENTIAL} named>
+        <PlanTable plans={ESSENTIAL.plans} />
+        <p className="uc-nudge">
+          {ESSENTIAL.nudge.text[0]}
+          <PriceDifference from={ESSENTIAL.nudge.from} to={ESSENTIAL.nudge.to} />
+          {ESSENTIAL.nudge.text[1]}
+        </p>
+        <div className="uc-row">
+          <h3 className="uc-card__title">{UPGRADE.title}</h3>
+          <p className="pv-body uc-row__text">{UPGRADE.text}</p>
+          <ScrambleButton variant="light" href={UPGRADE.button.href} label={UPGRADE.button.label} {...OUT} className="uc-row__btn" />
+        </div>
+      </PlanRow>
       <div className="pv-notch pv-notch--bl" data-notch-slide="" aria-hidden="true">
         <Notch src="notch-problem.svg" position="bl" />
       </div>
-    </PlanGroup>
+    </section>
   );
 }
 
-/** 03 · The NVMe plans, on cream, as a table. */
+/** 03 · The NVMe plans, on cream, as a table; every plan's small print under it. */
 export function UltraCcNvme() {
-  return <PlanGroup id="nvme" group={NVME} light table className="uc-nvme" />;
+  return (
+    <section className="hv-section uc-plans pv-light uc-plans--light uc-nvme" id="nvme" aria-labelledby="nvme-title">
+      <Head id="nvme-title" lines={[NVME.name]} text={NVME.text} light />
+      <PlanRow group={NVME} light switches>
+        <PlanTable plans={NVME.plans} light />
+      </PlanRow>
+      <p className="uc-note uc-note--row">{PLANS.note}</p>
+    </section>
+  );
 }
 
-/** a section of three cards: head (title), then its label and text beside the cards, or (rows) beside one hairline row
-    per item */
-function CardsSection({ id, data, light, rows, className, before }: { id: string; data: typeof SUPPORT; light?: boolean; rows?: boolean; className?: string; before?: ReactNode }) {
+/** 04 · The apps by name, grouped, then the six things that come with them. Cream reaches down into its top-left corner. */
+export function UltraCcApps() {
   return (
-    <section className={cx("hv-section uc-cards", light && "pv-light uc-cards--light", className)} aria-labelledby={`${id}-title`}>
-      {before}
-      <SectionHead
-        light={light}
-        className={cx("pv-head", light ? "pv-head--light" : "hv-head--tall")}
-        title={
-          <SplitHeading id={`${id}-title`} className="split-display hv-title">
-            {data.title[0]}
-            <br />
-            <span className="split-dim">{data.title[1]}</span>
-          </SplitHeading>
-        }
-      />
-      <div className={cx("hv-row", light && "hv-row--light")}>
+    <section className="hv-section uc-apps" id="apps" aria-labelledby="apps-title">
+      <div className="pv-notch pv-notch--tl" aria-hidden="true">
+        <Notch src="notch-problem.svg" position="tl" />
+      </div>
+      <Head id="apps-title" lines={APPS.title} dim={2} text={APPS.text} />
+      <div className="hv-row">
         <div className="uc-cards__side">
-          <p className="pv-label">{data.label}</p>
-          <p className="pv-body">{data.text}</p>
+          <ScrambleButton variant="light" href={APPS.all.href} label={APPS.all.label} {...OUT} />
+          <p className="pv-body">
+            {APPS.missing.text}{" "}
+            <a className="uc-link" href={APPS.missing.link.href} {...OUT}>
+              {APPS.missing.link.label}
+            </a>
+          </p>
         </div>
-        {rows ? (
-          <ul className="uc-rows">
-            {data.cards.map((c) => (
-              <InfoRow key={c.title} card={c} light={light} />
+        <dl className="uc-apps__groups">
+          {APPS.groups.map((g) => (
+            <div className="uc-apps__group" key={g.label}>
+              <dt>
+                {g.label}
+                {g.tag && <span className="uc-apps__tag">{g.tag}</span>}
+              </dt>
+              <dd>
+                <ul>
+                  {g.apps.map((a) => (
+                    <li key={a}>{a}</li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <ul className="uc-perks">
+        {APPS.perks.map((p) => (
+          <li className="uc-perk" key={p.label}>
+            <p className="pv-label">{p.label}</p>
+            <div>
+              <h3 className="uc-point__title">{p.title}</h3>
+              <p className="pv-body">
+                {p.text}
+                {p.link && (
+                  <>
+                    {" "}
+                    <a className="uc-link" href={p.link.href} {...OUT}>
+                      {p.link.label}
+                    </a>
+                  </>
+                )}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p className="uc-note uc-note--row">{APPS.note}</p>
+    </section>
+  );
+}
+
+/** 05 · Ultra.cc beside a VPS, in five rows. */
+export function UltraCcVps() {
+  return (
+    <section className="hv-section uc-vps" id="how-it-works" aria-labelledby="vps-title">
+      <Head id="vps-title" lines={VPS.title} dim={1} text={VPS.text} />
+      <div className="uc-vps__frame">
+        <table className="uc-vps__table">
+          <thead>
+            <tr>
+              <td></td>
+              {VPS.columns.map((c) => (
+                <th scope="col" key={c}>
+                  {c}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {VPS.rows.map(([label, ours, theirs]) => (
+              <tr key={label}>
+                <th scope="row">{label}</th>
+                <td>{ours}</td>
+                <td>{theirs}</td>
+              </tr>
             ))}
-          </ul>
-        ) : (
-          <ul className="uc-cards__items">
-            {data.cards.map((c) => (
-              <InfoCard key={c.title} card={c} light={light} />
-            ))}
-          </ul>
-        )}
+          </tbody>
+        </table>
+      </div>
+      <div className="uc-vps__foot">
+        <p className="pv-body">{VPS.note}</p>
+        <ScrambleButton variant="light" href={VPS.link.href} label={VPS.link.label} {...OUT} />
       </div>
     </section>
   );
 }
 
-function InfoCard({ card, light }: { card: Card; light?: boolean }) {
+function InfoCard({ card }: { card: Card }) {
   return (
     <li className="uc-card">
       <div className="uc-card__top">
-        {card.icon && <CardIcon icon={card.icon} />}
+        <CardIcon icon={card.icon} />
+        <p className="pv-label">{card.label}</p>
         <h3 className="uc-card__title">{card.title}</h3>
       </div>
       <div className="uc-card__foot">
         <p className="pv-body">{card.text}</p>
-        <ScrambleButton variant={light ? "ink" : "light"} href={card.button.href} label={card.button.label} target="_blank" rel="noopener noreferrer" className="uc-card__btn" />
+        <ScrambleButton variant="ink" href={card.button.href} label={card.button.label} {...OUT} className="uc-card__btn" />
       </div>
     </li>
   );
 }
 
-/** an item as a row: title | text | its link */
-function InfoRow({ card, light }: { card: Card; light?: boolean }) {
+/** 06 · Support, on cream: four ways to get help, a row of facts, then the reviews. */
+export function UltraCcSupport() {
+  const { reviews } = SUPPORT;
   return (
-    <li className="uc-row">
-      <h3 className="uc-card__title uc-row__title">{card.title}</h3>
-      <p className="pv-body uc-row__text">{card.text}</p>
-      <ScrambleButton variant={light ? "ink" : "light"} href={card.button.href} label={card.button.label} target="_blank" rel="noopener noreferrer" className="uc-row__btn" />
-    </li>
+    <section className="hv-section pv-light uc-cards--light uc-support" id="support" aria-labelledby="support-title">
+      <Head id="support-title" lines={SUPPORT.title} dim={1} text={SUPPORT.text} light />
+      <ul className="uc-cards__items">
+        {SUPPORT.cards.map((c) => (
+          <InfoCard key={c.label} card={c} />
+        ))}
+      </ul>
+      <ul className="uc-facts">
+        {SUPPORT.facts.map((f) => (
+          <li className="pv-body" key={f.strong}>
+            <strong>{f.strong}</strong> {f.text}
+            {f.link && (
+              <>
+                {" "}
+                <a className="uc-link" href={f.link.href} {...OUT}>
+                  {f.link.label}
+                </a>
+                .
+              </>
+            )}
+          </li>
+        ))}
+      </ul>
+      <p className="uc-note uc-note--row">{SUPPORT.note}</p>
+      <div className="uc-reviews">
+        <div className="uc-reviews__score">
+          <p className="uc-reviews__figure">{reviews.score}</p>
+          <p className="pv-body">{reviews.text}</p>
+          <ScrambleButton variant="ink" href={reviews.button.href} label={reviews.button.label} {...OUT} />
+        </div>
+        {reviews.quotes.map((q) => (
+          <blockquote className="uc-reviews__quote" key={q}>
+            <p>“{q}”</p>
+          </blockquote>
+        ))}
+      </div>
+    </section>
   );
 }
 
-/** 04 · Support, on cream. */
-export function UltraCcSupport() {
-  return <CardsSection id="support" data={SUPPORT} light className="uc-support" />;
-}
-
-/** 05 · Security and privacy, as rows. Cream reaches down into its top-left corner. */
-export function UltraCcSecurity() {
+/** 07 · The questions, as the compare pages' accordion: every answer is in the page, closed ones hidden by CSS. */
+export function UltraCcFaq() {
   return (
-    <CardsSection
-      id="security"
-      data={SECURITY}
-      rows
-      className="uc-security"
-      before={
-        <div className="pv-notch pv-notch--tl" aria-hidden="true">
-          <Notch src="notch-problem.svg" position="tl" />
-        </div>
-      }
-    />
+    <section className="hv-section uc-faq" id="faq" aria-labelledby="faq-title">
+      <Head
+        id="faq-title"
+        lines={FAQ.title}
+        dim={1}
+        text={
+          <>
+            {FAQ.text}{" "}
+            <a className="uc-link" href={FAQ.link.href} {...OUT}>
+              {FAQ.link.label}
+            </a>
+            .
+          </>
+        }
+      />
+      <FaqList items={FAQ.items} />
+    </section>
   );
 }

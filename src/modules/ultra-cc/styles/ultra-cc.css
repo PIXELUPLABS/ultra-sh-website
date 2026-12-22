@@ -1,21 +1,42 @@
-/* ---------- the Ultra.cc page (copy from ultra.cc): modules/ultra-cc ----------
+/* ---------- the Ultra.cc page (modules/ultra-cc) ----------
    On the pricing page's system (its main carries .pv-page): the home page's heads, rows and buttons
    (modules/home-v2/styles/home.css) and the pricing page's heads, labels, hero strip and cream corners
    (modules/pricing-v2/styles/pricing.css). rem = Figma px / 10 at 1440; text sizes carry var(--ts). */
 
 .uc-unit { font: 400 calc(1.2rem * var(--ts, 1))/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.5); letter-spacing: 0; }
 
-/* ---------- 01 hero: as the pricing hero, the latest news in the buttons' place ---------- */
-.uc-hero__news { flex: none; width: 34.8rem; display: flex; flex-direction: column; justify-content: flex-end; gap: 1.6rem; padding: 4rem 1.2rem 1.2rem; border-left: 1px solid var(--line-soft); }
-/* the news cell's foot as its sides (1.2rem), so the text and button sit at the hero's bottom edge */
-.uc-hero__news .btn { width: 100%; }
-/* the strip grows with the news cell (its text makes the row taller than the strip's 15.6rem), so the pattern
-   meets the hero's bottom edge */
-.uc-hero .pv-hero__strip { height: auto; min-height: 15.6rem; align-self: stretch; }
-/* the text over the news, 2.4rem clear of its label */
-.uc-hero__text { margin-bottom: 0.8rem; }
+/* small print: 13px, in the hero's side column or as a section's last row */
+.uc-note { font: 400 calc(1.3rem * var(--ts, 1))/1.4 var(--f-sans); color: rgba(255, 255, 255, 0.55); text-wrap: pretty; }
+.uc-note strong { font-weight: 500; color: rgba(255, 255, 255, 0.85); }
+.uc-note--row { padding: 1.6rem 1.2rem; border: 1px solid var(--line-soft); border-top: 0; }
+.pv-light .uc-note { color: rgba(10, 10, 10, 0.6); border-color: rgba(10, 10, 10, 0.12); }
+.uc-page .pv-body strong { font-weight: 500; color: #fff; }
+.uc-page .pv-light .pv-body strong { color: #0a0a0a; }
+.uc-page .pv-light .pv-label { color: rgba(10, 10, 10, 0.5); }
+/* a link in a line of text */
+.uc-link { color: #fff; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3rem; transition: color 0.3s var(--ease-out); }
+.uc-link:hover { color: var(--lime); }
+.uc-link:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
+.pv-light .uc-link { color: #0a0a0a; }
+.pv-light .uc-link:hover { color: rgba(10, 10, 10, 0.55); }
 
-/* ---------- 02 / 03 plans: features and switches | the cards ---------- */
+/* ---------- 01 hero: the small h1 over the headline, the pattern in the corner | text, buttons, trust line; then
+   the four points, one page column each ---------- */
+.uc-hero__box { display: flex; min-height: 46rem; border: 1px solid var(--line-soft); border-top: 0; }
+.uc-hero__main { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3.2rem; padding: 6.4rem 1.2rem 4rem; overflow: hidden; }
+.uc-hero__main > :not(.pv-hero__pattern) { position: relative; z-index: 1; }
+.uc-hero__h1 { font: 400 calc(1.4rem * var(--ts, 1))/1.3 var(--f-mono); text-transform: uppercase; color: var(--lime); }
+.uc-hero__title { line-height: 1.2; }
+@media (min-width: 901px) { .uc-hero__title { font-size: calc(5.6rem * var(--ts, 1)); letter-spacing: calc(-0.224rem * var(--ts, 1)); white-space: nowrap; } }
+.uc-hero__side { flex: none; width: 34.8rem; display: flex; flex-direction: column; justify-content: flex-end; gap: 2.4rem; padding: 4rem 1.2rem 1.2rem; border-left: 1px solid var(--line-soft); }
+.uc-hero__ctas { display: flex; flex-direction: column; gap: 0.8rem; }
+.uc-hero__ctas .btn { width: 100%; }
+.uc-points { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line-soft); border-top: 0; }
+.uc-point { display: flex; flex-direction: column; justify-content: space-between; gap: 3.2rem; padding: 2.4rem 1.2rem; }
+.uc-point:not(:last-child) { border-right: 1px solid var(--line-soft); }
+.uc-point__title { margin-bottom: 0.8rem; font: 400 calc(2.4rem * var(--ts, 1))/1.1 var(--f-sans); letter-spacing: calc(-0.072rem * var(--ts, 1)); color: #fff; }
+
+/* ---------- 02 / 03 plans: the range and the switches | its plans ---------- */
 .uc-plans { padding-top: 2.4rem; }
 .uc-hdd { padding-bottom: 12rem; }
 .uc-nvme { padding-top: 0; }
@@ -23,9 +44,10 @@
 .uc-plans__stick { display: flex; flex-direction: column; gap: 4rem; }
 @media (min-width: 901px) { .uc-plans__stick { position: sticky; top: 9.6rem; } }
 .uc-plans--light .uc-plans__side { border-right-color: rgba(10, 10, 10, 0.12); }
-/* the plans' features, as the pricing sizes' facts: small mono caps, one to a line */
-.uc-features { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; font: 400 calc(1.2rem * var(--ts, 1))/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
-.uc-plans--light .uc-features { color: #676767; }
+.uc-plans__main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.uc-range { display: flex; flex-direction: column; gap: 1.2rem; }
+/* what a little more buys, under the Essential plans: a lime bar beside it */
+.uc-nudge { margin: 0 1.2rem 2.4rem; padding: 0.4rem 0 0.4rem 1.2rem; border-left: 2px solid var(--lime); font: 400 calc(1.8rem * var(--ts, 1))/1.3 var(--f-sans); letter-spacing: calc(-0.036rem * var(--ts, 1)); color: var(--lime); text-wrap: pretty; }
 
 /* the switches: two segmented rows of mono options, the chosen one filled */
 .uc-switches { display: flex; flex-direction: column; gap: 0.8rem; }
@@ -38,6 +60,7 @@
   transition: color 0.3s var(--ease-out), background-color 0.3s var(--ease-out);
 }
 .uc-switch__opt.is-on { background: var(--lime); color: #0a0a0a; }
+.uc-switch__save { margin-left: 0.6rem; font-size: calc(1rem * var(--ts, 1)); }
 @media (hover: hover) { .uc-switch__opt:not(.is-on):hover { color: #fff; background: #0d0d0d; } }
 .uc-switch__opt:focus-visible { outline: 1px solid var(--lime); outline-offset: -3px; }
 .uc-plans--light .uc-switch { background: rgba(10, 10, 10, 0.12); border-color: rgba(10, 10, 10, 0.12); }
@@ -48,8 +71,7 @@
 
 /* the plan picker (components/plan-picker.tsx): the storage scale, then the chosen plan, its name, price and button
    beside its rows. --n is the number of plans, --p the chosen stop along the track */
-.uc-pick { flex: 1; min-width: 0; display: flex; flex-direction: column; --pick-line: var(--line-soft); --pick-ink: var(--lime); }
-.uc-plans--light .uc-pick { --pick-line: rgba(10, 10, 10, 0.12); --pick-ink: #0a0a0a; }
+.uc-pick { min-width: 0; display: flex; flex-direction: column; --pick-line: var(--line-soft); --pick-ink: var(--lime); }
 .uc-pick__scale { padding: 2.4rem 1.2rem 1.2rem; border-bottom: 1px solid var(--pick-line); }
 .uc-pick__label { display: flex; justify-content: space-between; gap: 1.2rem; margin-bottom: 1.2rem; }
 /* the track runs from the first tick's centre to the last one's (widened by the thumb, so every stop sits over its
@@ -74,27 +96,21 @@
   transition: color 0.3s var(--ease-out);
 }
 .uc-pick__tick.is-on { color: var(--lime); }
-.uc-pick__tick.is-out:not(.is-on) { text-decoration: line-through; color: rgba(255, 255, 255, 0.25); }
 @media (hover: hover) { .uc-pick__tick:not(.is-on):hover { color: #fff; } }
 .uc-pick__tick:focus-visible { outline: 1px solid var(--pick-ink); outline-offset: -3px; }
-.uc-plans--light .uc-pick__tick { color: rgba(10, 10, 10, 0.5); }
-.uc-plans--light .uc-pick__tick.is-on { color: #0a0a0a; }
-.uc-plans--light .uc-pick__tick.is-out:not(.is-on) { color: rgba(10, 10, 10, 0.3); }
-@media (hover: hover) { .uc-plans--light .uc-pick__tick:not(.is-on):hover { color: #0a0a0a; } }
 
 /* the chosen plan: name, price and button | its rows */
 .uc-pick__plan { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .uc-pick__main { display: flex; flex-direction: column; justify-content: space-between; gap: 4rem; padding: 2.4rem 1.2rem; border-right: 1px solid var(--pick-line); }
 .uc-pick__head { display: flex; align-items: baseline; justify-content: space-between; gap: 1.2rem; }
 .uc-pick__name { font: 400 calc(2.8rem * var(--ts, 1))/1.1 var(--f-sans); letter-spacing: calc(-0.084rem * var(--ts, 1)); color: #fff; }
-.uc-plans--light .uc-pick__name { color: #0a0a0a; }
-.uc-pick__btns > [hidden] { display: none; }
+.uc-pick__plan[hidden] { display: none; }
 .uc-pick__plan > .uc-plan__rows { display: flex; flex-direction: column; margin: 2.4rem 1.2rem; }
 /* the availability row sits at the foot of the column, its tags level with the order button's bottom edge */
 .uc-pick__plan .uc-plan__row--where { margin-top: auto; padding-bottom: 0; }
-/* the plan table (components/plan-table.tsx, the NVMe plans): name | storage | upload | price | button, a hairline under
+/* the plan table (components/plan-table.tsx): name | storage | upload | price | button, a hairline under
    each row; the rows every plan shares under it */
-.uc-table { flex: 1; min-width: 0; display: flex; flex-direction: column; --tbl-line: var(--line-soft); --tbl-dim: rgba(255, 255, 255, 0.5); --tbl-ink: #fff; }
+.uc-table { min-width: 0; display: flex; flex-direction: column; --tbl-line: var(--line-soft); --tbl-dim: rgba(255, 255, 255, 0.5); --tbl-ink: #fff; }
 .uc-plans--light .uc-table { --tbl-line: rgba(10, 10, 10, 0.12); --tbl-dim: rgba(10, 10, 10, 0.5); --tbl-ink: #0a0a0a; }
 .uc-table__grid { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .uc-table__grid thead th { padding: 2.4rem 1.2rem 1.2rem; border-bottom: 1px solid var(--tbl-line); text-align: left; font: 400 calc(1.2rem * var(--ts, 1))/normal var(--f-mono); text-transform: uppercase; color: var(--tbl-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -145,42 +161,103 @@
 .uc-plans--light .uc-plan__row dt { color: rgba(10, 10, 10, 0.5); }
 .uc-plans--light .uc-plan__row dd { color: rgba(10, 10, 10, 0.85); }
 
-/* ---------- 04 / 05 support and security: label and text | three cards ---------- */
-.uc-support { padding-top: 2.4rem; padding-bottom: 2.6rem; }
-.uc-security { padding-top: 8.4rem; padding-bottom: 1.1rem; }
-.uc-cards__side { flex: none; width: 34.8rem; display: flex; flex-direction: column; justify-content: space-between; gap: 4rem; padding: 2.4rem 1.2rem; border-right: 1px solid var(--line-soft); }
-.uc-cards--light .uc-cards__side { border-right-color: rgba(10, 10, 10, 0.12); }
-.uc-cards--light .pv-label { color: rgba(10, 10, 10, 0.5); }
-.uc-cards__items { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; }
-.uc-card { display: flex; flex-direction: column; justify-content: space-between; gap: 4rem; min-height: 35.4rem; padding: 2.4rem 1.2rem; }
-.uc-card:not(:last-child) { border-right: 1px solid var(--line-soft); }
-.uc-cards--light .uc-card:not(:last-child) { border-right-color: rgba(10, 10, 10, 0.12); }
+/* ---------- 04 apps: the links | the apps by name, a row per group; the six points; small print ---------- */
+.uc-apps { padding-top: 8.4rem; }
+.uc-cards__side { flex: none; width: 34.8rem; display: flex; flex-direction: column; justify-content: flex-end; gap: 1.6rem; padding: 2.4rem 1.2rem; border-right: 1px solid var(--line-soft); }
+.uc-apps__groups { flex: 1; min-width: 0; }
+.uc-apps__group { display: grid; grid-template-columns: 24rem minmax(0, 1fr); column-gap: 2.4rem; align-items: center; padding: 1.6rem 1.2rem; }
+.uc-apps__group:not(:last-child) { border-bottom: 1px solid var(--line-soft); }
+.uc-apps__group dt { display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; font: 400 calc(1.2rem * var(--ts, 1))/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
+.uc-apps__tag { color: var(--lime); }
+.uc-apps__group ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.uc-apps__group li { padding: 0.8rem 1rem; border: 1px solid var(--line-soft); font: 400 calc(1.4rem * var(--ts, 1))/1 var(--f-mono); color: rgba(255, 255, 255, 0.85); white-space: nowrap; }
+.uc-perks { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line-soft); border-top: 0; }
+.uc-perk { display: flex; flex-direction: column; justify-content: space-between; gap: 4.8rem; padding: 2.4rem 1.2rem; }
+.uc-perk:not(:nth-child(3n)) { border-right: 1px solid var(--line-soft); }
+.uc-perk:nth-child(n + 4) { border-top: 1px solid var(--line-soft); }
+/* on desktop a row's titles sit level: each row shares its tracks (label, title, text) */
+@media (min-width: 901px) {
+  .uc-perk { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
+  .uc-perk > div { display: contents; }
+  .uc-perk .uc-point__title { margin-top: 4.8rem; }
+}
+
+/* ---------- 05 Ultra.cc or a VPS: the row's name | Ultra.cc, its column lit | a VPS ---------- */
+.uc-vps { padding-top: 2.4rem; padding-bottom: 2.4rem; }
+.uc-vps__frame { border: 1px solid var(--line-soft); border-top: 0; }
+.uc-vps__table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.uc-vps__table tr > * { padding: 1.8rem 1.2rem; text-align: left; font: 400 calc(1.6rem * var(--ts, 1))/1.3 var(--f-sans); letter-spacing: calc(-0.016rem * var(--ts, 1)); color: rgba(255, 255, 255, 0.6); }
+.uc-vps__table tr > :first-child { width: 34.8rem; }
+.uc-vps__table tr > :not(:last-child) { border-right: 1px solid var(--line-soft); }
+.uc-vps__table tbody tr { border-top: 1px solid var(--line-soft); }
+.uc-vps__table thead th, .uc-vps__table tbody th { font: 400 calc(1.2rem * var(--ts, 1))/normal var(--f-mono); letter-spacing: 0; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
+.uc-vps__table tr > :nth-child(2) { background: #0d0d0d; }
+.uc-vps__table thead tr > :nth-child(2) { color: var(--lime); }
+.uc-vps__table tbody tr > :nth-child(2) { color: #fff; }
+.uc-vps__foot { display: flex; align-items: center; justify-content: space-between; gap: 2.4rem; padding: 2.4rem 1.2rem; border: 1px solid var(--line-soft); border-top: 0; }
+.uc-vps__foot .btn { flex: none; width: 34.8rem; }
+
+/* ---------- 06 support: four cards, a row of facts, the small print; then the score | three quotes ---------- */
+.uc-support { padding-top: 2.4rem; padding-bottom: 2.6rem; --uc-line: rgba(10, 10, 10, 0.12); }
+.uc-cards__items { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; border: 1px solid var(--uc-line); border-top: 0; }
+.uc-card { display: flex; flex-direction: column; justify-content: space-between; gap: 4rem; min-height: 32rem; padding: 2.4rem 1.2rem; }
+.uc-card:not(:last-child) { border-right: 1px solid var(--uc-line); }
 .uc-card__title { font: 400 calc(2.8rem * var(--ts, 1))/1.1 var(--f-sans); letter-spacing: calc(-0.084rem * var(--ts, 1)); color: #fff; }
 .uc-cards--light .uc-card__title { color: #0a0a0a; }
 /* the card's mark over its title, in the home page's hexagon style (components/card-icon.tsx): grey, and on hover
-   the hexagon turns 30° and the mark takes the title's colour (lime on black, ink on cream) */
-.uc-card__top { display: flex; flex-direction: column; align-items: flex-start; gap: 2.4rem; }
-.uc-card__icon { display: block; width: 2.8rem; height: 3.1rem; overflow: visible; color: rgba(255, 255, 255, 0.45); transition: color 0.3s var(--ease-out); }
-.uc-cards--light .uc-card__icon { color: rgba(10, 10, 10, 0.4); }
+   the hexagon turns 30° and the mark darkens to ink */
+.uc-card__top { display: flex; flex-direction: column; align-items: flex-start; }
+.uc-card__top .pv-label { margin: 2.4rem 0 0.8rem; }
+.uc-card__icon { display: block; width: 2.8rem; height: 3.1rem; overflow: visible; color: rgba(10, 10, 10, 0.4); transition: color 0.3s var(--ease-out); }
 .uc-card__hex { transform-box: fill-box; transform-origin: center; transition: transform 0.7s var(--ease-io); }
 @media (hover: hover) {
-  .uc-card:hover .uc-card__icon { color: var(--lime); }
-  .uc-cards--light .uc-card:hover .uc-card__icon { color: #0a0a0a; }
+  .uc-card:hover .uc-card__icon { color: #0a0a0a; }
   .uc-card:hover .uc-card__hex { transform: rotate(30deg); }
 }
 @media (prefers-reduced-motion: reduce) { .uc-card__hex { transition: none; } }
 .uc-card__foot { display: flex; flex-direction: column; gap: 2.4rem; }
-/* every card's text takes three lines' room, so the buttons sit level */
+/* every card's text takes three lines' room, so the texts start level and the buttons sit level */
 .uc-card__foot .pv-body { min-height: 3.9em; }
 .uc-card__btn { width: 100%; }
+.uc-facts { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--uc-line); border-top: 0; }
+.uc-facts li { padding: 2rem 1.2rem; }
+.uc-facts li:not(:last-child) { border-right: 1px solid var(--uc-line); }
+.uc-reviews { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 2.4rem; border: 1px solid var(--uc-line); }
+.uc-reviews__score { display: flex; flex-direction: column; gap: 1.2rem; padding: 2.4rem 1.2rem; }
+.uc-reviews__score .btn { width: 100%; margin-top: 1.2rem; }
+.uc-reviews__figure { font: 400 calc(5.2rem * var(--ts, 1))/1 var(--f-sans); letter-spacing: calc(-0.208rem * var(--ts, 1)); color: #0a0a0a; white-space: nowrap; }
+.uc-reviews__quote { padding: 2.4rem 1.2rem; border-left: 1px solid var(--uc-line); font: 400 calc(2.4rem * var(--ts, 1))/1.2 var(--f-sans); letter-spacing: calc(-0.072rem * var(--ts, 1)); color: #0a0a0a; text-wrap: pretty; }
 
-/* the items as rows (security): title | text | link, a hairline between them; the title turns lime on hover */
-.uc-rows { flex: 1; min-width: 0; list-style: none; display: flex; flex-direction: column; }
-.uc-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) 26rem; column-gap: 2.4rem; align-items: start; padding: 2.4rem 1.2rem; }
-.uc-row:not(:last-child) { border-bottom: 1px solid var(--line-soft); }
-.uc-cards--light .uc-row:not(:last-child) { border-bottom-color: rgba(10, 10, 10, 0.12); }
-.uc-row__title { transition: color 0.35s var(--ease-out); }
-@media (hover: hover) { .uc-row:hover .uc-row__title { color: var(--lime); } .uc-cards--light .uc-row:hover .uc-row__title { color: #0a0a0a; } }
+/* a row: title | text | link (the upgrade line under the Essential plans) */
+.uc-row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.3fr) 21.6rem; column-gap: 2.4rem; align-items: start; padding: 2.4rem 1.2rem; border-top: 1px solid var(--line-soft); }
 .uc-row__btn { width: 100%; }
 
-/* the nav's Sign in cell, as on the pricing page (pricing.css, :has(.pv-page)), already applies: this main is .pv-page */
+/* ---------- 07 FAQ: the compare pages' accordion (modules/compare-e2b, .ve-faq), on black ---------- */
+.uc-faq { padding-top: 2.4rem; }
+.uc-faq .ve-faq, .uc-faq .ve-faq__item, .uc-faq .ve-faq__num { border-color: var(--line-soft); }
+.uc-faq .ve-faq__num { font-size: calc(1.2rem * var(--ts, 1)); color: rgba(255, 255, 255, 0.5); }
+.uc-faq .ve-faq__q button { color: #fff; }
+@media (min-width: 901px) { .uc-faq .ve-faq__q button { font-size: calc(2rem * var(--ts, 1)); } .uc-faq .ve-faq__a p { font-size: calc(1.6rem * var(--ts, 1)); } }
+.uc-faq .ve-faq__q button:hover { color: var(--lime); }
+.uc-faq .ve-faq__q button:focus-visible { outline-color: var(--lime); }
+.uc-faq .ve-faq__icon::before, .uc-faq .ve-faq__icon::after { background: currentColor; }
+.uc-faq .ve-faq__a p { color: rgba(255, 255, 255, 0.7); }
+
+/* ---------- the nav and the footer ---------- */
+/* Ultra.cc's nav has five links and two plain actions: Control Panel's left rule continues the sections' column line
+   (its cell and the call to action make one page column), Client Area before it */
+@media (min-width: 901px) {
+  html:has(.uc-page) .nav__links .nav__link:nth-child(n + 3) { width: 12.4rem; }
+  html:has(.uc-page) .nav--inner .nav__link--action:nth-child(n) { width: 14.8rem; }
+  html:has(.uc-page) .nav--inner .nav__row .nav__link--action:last-child { width: calc(16rem + 1px); }
+  html:has(.uc-page) .nav__cta { width: 18.8rem; }
+}
+/* the footer's links in four labelled groups, two to a row */
+.footer__label { font: 400 calc(1.2rem * var(--ts, 1))/normal var(--f-mono); text-transform: uppercase; color: rgba(17, 17, 17, 0.65); }
+.uc-footer .footer__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.2rem 2.4rem; }
+.uc-footer .footer__col { gap: 0.4rem; }
+.uc-footer .flink { font-size: calc(1.6rem * var(--ts, 1)); }
+@media (min-width: 901px) {
+  .uc-footer .footer__nav { padding-top: 2.4rem; }
+  .uc-footer .footer__col:first-child { width: auto; }
+}

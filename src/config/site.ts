@@ -45,12 +45,17 @@ export const FOOTER_COLUMNS: SiteLink[][] = [
    There are no Pricing, Docs, Status, Blog, Careers, sign-in or dashboard pages yet, so these
    point at the closest part of the home page; change them here when those pages exist. */
 
-/** The thin bar above the nav. */
-export const ANNOUNCEMENT = {
-  text: "Introducing Ultra.sh sandboxes for AI agents.",
+export interface Announcement {
+  text: string;
   /** `context` is read out by screen readers after the label (the link on its own says only "Learn more") */
+  link: { label: string; context?: string; href: string };
+}
+
+/** The thin bar above the nav. */
+export const ANNOUNCEMENT: Announcement = {
+  text: "Introducing Ultra.sh sandboxes for AI agents.",
   link: { label: "Learn more", context: "about Ultra.sh sandboxes", href: "/" },
-} as const;
+};
 
 export const SITE_NAV_LINKS: SiteLink[] = [
   { label: "Pricing", href: "/pricing" },
@@ -58,20 +63,25 @@ export const SITE_NAV_LINKS: SiteLink[] = [
   { label: "Docs", href: "/#hero", external: true },
 ];
 
+export interface SiteMenu {
+  pages: SiteLink[];
+  more: SiteLink[];
+}
+
 /** The phone menu (opened from the nav's menu button): the site's pages, then smaller links. */
-export const SITE_MENU = {
+export const SITE_MENU: SiteMenu = {
   pages: [
     { label: "Pricing", href: "/pricing" },
     { label: "Compare", href: "/compare" },
     { label: "Company", href: "/company" },
     { label: "Blog", href: "/blog" },
     { label: "Contact", href: "/contact" },
-  ] satisfies SiteLink[],
+  ],
   more: [
     { label: "Docs", href: "/#hero", external: true },
     { label: "Careers", href: "/company" },
-  ] satisfies SiteLink[],
-} as const;
+  ],
+};
 
 /** Right side of the nav: a plain link, then the lime call to action. */
 export const SITE_NAV_ACTIONS = {

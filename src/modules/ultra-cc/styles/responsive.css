@@ -1,12 +1,20 @@
-/* the Ultra.cc page below 900px, by the rules in CLAUDE.md (the pricing page's heads, hero strip and gutters already
-   follow them: pricing-v2/styles/responsive.css). Split rows stack, lead first; the plan picker's chosen plan stacks on
-   phones; the info cards go two to a row, a card left alone across both on its side, then one column; the switches' options grow to tap size */
+/* the Ultra.cc page below 900px, by the rules in CLAUDE.md (the pricing page's heads and gutters already follow them:
+   pricing-v2/styles/responsive.css). Split rows stack, lead first; grids go two to a row, then one; the VPS table
+   scrolls sideways on phones; the switches' options grow to tap size */
 @media (max-width: 900px) {
-  /* ---- hero: head, text, then the latest news ---- */
-  .uc-hero .hv-head__side:empty { display: none; }
-  .uc-hero__news { width: auto; padding: 2.4rem 1.2rem; border-left: 0; }
+  /* ---- hero: the h1 and headline, then the text, buttons and trust line; the points two to a row ---- */
+  .uc-hero__box { flex-direction: column; min-height: 0; }
+  .uc-hero__main { gap: 2.4rem; padding: 4.8rem 1.2rem 3.2rem; }
+  .uc-hero__main .pv-hero__pattern { display: none; }
+  .uc-hero__title { font-size: 3rem; letter-spacing: -0.1rem; }
+  .uc-hero__side { width: auto; padding: 2.4rem 1.2rem; border-left: 0; border-top: 1px solid var(--line-soft); }
+  .uc-hero__side > p { max-width: 56rem; }
+  .uc-points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .uc-point { justify-content: flex-start; }
+  .uc-point:nth-child(2) { border-right: 0; }
+  .uc-point:nth-child(n + 3) { border-top: 1px solid var(--line-soft); }
 
-  /* ---- plans: the features and switches, then the storage scale and the chosen plan ---- */
+  /* ---- plans: the range and switches, then the storage scale and the chosen plan ---- */
   .uc-hdd { padding-bottom: 10rem; }
   .uc-plans__side { width: auto; border-right: 0; border-bottom: 1px solid var(--line-soft); }
   .uc-plans--light .uc-plans__side { border-bottom-color: rgba(10, 10, 10, 0.12); }
@@ -21,21 +29,40 @@
   .uc-table__name, .uc-table__price .uc-plan__amount > span:first-child { font-size: calc(2.2rem * var(--ts, 1)); letter-spacing: calc(-0.066rem * var(--ts, 1)); }
   .uc-table__price .uc-plan__amount { gap: 0.4rem; }
 
-  /* ---- support and security: the head (no side text: its empty cell drops), the label and text, then the cards ---- */
-  .uc-cards .hv-head__side:empty { display: none; }
+  .uc-row { grid-template-columns: minmax(0, 1fr); row-gap: 1.6rem; }
+
+  /* ---- apps: the links, then the groups; the six points two to a row ---- */
+  .uc-cards__side { width: auto; border-right: 0; border-bottom: 1px solid var(--line-soft); }
+  .uc-apps__group { grid-template-columns: 18rem minmax(0, 1fr); }
+  .uc-perks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .uc-perk:nth-child(n) { justify-content: flex-start; gap: 3.2rem; border-right: 0; }
+  .uc-perk:nth-child(odd) { border-right: 1px solid var(--line-soft); }
+  .uc-perk:nth-child(n + 3) { border-top: 1px solid var(--line-soft); }
+  /* links in a line of text: a taller hit area */
+  .uc-link { padding: 1.2rem 0; }
+
+  /* ---- Ultra.cc or a VPS: the feature column 30%; the guide under the line ---- */
+  .uc-vps { padding-top: 1.6rem; padding-bottom: 1.6rem; }
+  .uc-vps__table tr > :first-child { width: 30%; }
+  .uc-vps__foot { flex-direction: column; align-items: stretch; }
+  .uc-vps__foot .btn { width: 100%; }
+
+  /* ---- support: the cards two to a row; the score across, then the quotes side by side ---- */
   .uc-support { padding-top: 1.6rem; padding-bottom: 1.6rem; }
-  .uc-security { padding-bottom: 1.6rem; }
-  .uc-cards__side { width: auto; gap: 2.4rem; justify-content: flex-start; border-right: 0; border-bottom: 1px solid var(--line-soft); }
-  .uc-cards--light .uc-cards__side { border-bottom-color: rgba(10, 10, 10, 0.12); }
   .uc-cards__items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .uc-card { min-height: 28rem; }
   .uc-card:nth-child(2) { border-right: 0; }
-  .uc-card:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 2.4rem; min-height: 0; border-top: 1px solid var(--line-soft); }
-  /* rows: the title and its link on one line, the text under them */
-  .uc-row { grid-template-columns: minmax(0, 1fr) 26rem; row-gap: 1.6rem; }
-  .uc-row__text { grid-column: 1; grid-row: 2; }
-  .uc-row__btn { grid-column: 2; grid-row: 1; }
-  .uc-cards--light .uc-card:last-child:nth-child(odd) { border-top-color: rgba(10, 10, 10, 0.12); }
+  .uc-card:nth-child(n + 3) { border-top: 1px solid var(--uc-line); }
+  .uc-card__foot .pv-body { min-height: 2.6em; }
+  .uc-reviews { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 1.6rem; }
+  .uc-reviews__score { grid-column: 1 / -1; border-bottom: 1px solid var(--uc-line); }
+  .uc-reviews__quote { font-size: calc(2rem * var(--ts, 1)); }
+  .uc-reviews__quote:nth-child(2) { border-left: 0; }
+
+  .uc-faq { padding-top: 1.6rem; }
+  .uc-footer .flink { height: max(4.4rem, 44px); align-items: center; padding-top: 0; }
+  /* the nav's two plain actions stay together at the row's end */
+  .nav__row .nav__link--action + .nav__link--action { margin-left: 0; }
 }
 
 @media (max-width: 600px) {
@@ -59,11 +86,28 @@
   .uc-pick__main { gap: 2.4rem; border-right: 0; border-bottom: 1px solid var(--pick-line); }
   .uc-pick__plan > .uc-plan__rows { margin: 1.2rem 1.2rem 2.4rem; }
 
-  .uc-cards__items { grid-template-columns: minmax(0, 1fr); }
-  .uc-card, .uc-card:last-child:nth-child(odd) { display: flex; min-height: 0; gap: 4rem; border-right: 0; border-top: 0; }
-  .uc-card:not(:last-child) { border-right: 0; border-bottom: 1px solid var(--line-soft); }
-  .uc-cards--light .uc-card:not(:last-child) { border-bottom-color: rgba(10, 10, 10, 0.12); }
+  .uc-hero__title { font-size: 2.4rem; letter-spacing: -0.08rem; }
+  .uc-point { gap: 2.4rem; }
+  .uc-point__title { font-size: 2rem; letter-spacing: -0.06rem; }
+
+  .uc-apps__group { grid-template-columns: minmax(0, 1fr); row-gap: 1.2rem; }
+  .uc-perks { grid-template-columns: minmax(0, 1fr); }
+  .uc-perk:nth-child(n) { gap: 2.4rem; border-right: 0; }
+  .uc-perk:nth-child(n + 2) { border-top: 1px solid var(--line-soft); }
+
+  /* readable columns, scrolling sideways inside the frame, the feature column pinned */
+  .uc-vps__frame { overflow-x: auto; overscroll-behavior-x: contain; }
+  .uc-vps__table { width: 53rem; }
+  .uc-vps__table tr > :first-child { position: sticky; left: 0; z-index: 1; width: 9.4rem; background: #000; }
+
+  .uc-cards__items, .uc-facts, .uc-reviews { grid-template-columns: minmax(0, 1fr); }
+  .uc-card { min-height: 0; border-right: 0; }
+  .uc-card:not(:last-child), .uc-facts li:not(:last-child) { border-right: 0; }
+  .uc-card:nth-child(n + 2), .uc-facts li:nth-child(n + 2) { border-top: 1px solid var(--uc-line); }
   .uc-card__foot .pv-body { min-height: 0; }
-  .uc-row { grid-template-columns: minmax(0, 1fr); }
-  .uc-row__btn { grid-column: 1; grid-row: 3; }
+  .uc-reviews__quote { border-left: 0; }
+  .uc-reviews__quote:nth-child(n + 3) { border-top: 1px solid var(--uc-line); }
+
+  /* the footer's longer links wrap in their half of the row */
+  .uc-footer .flink { height: auto; min-height: max(4.4rem, 44px); padding: 0.6rem 0; font-size: 1.4rem; line-height: 1.2; white-space: normal; }
 }

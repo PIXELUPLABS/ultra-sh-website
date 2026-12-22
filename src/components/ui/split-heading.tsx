@@ -1,7 +1,8 @@
 import type { CSSProperties, ReactNode } from "react";
 
 interface SplitHeadingProps {
-  as?: "h1" | "h2";
+  /** "p" for display text that isn't the page's heading */
+  as?: "h1" | "h2" | "p";
   id?: string;
   className: string;
   /** leading indent (the design's run of spaces); a width overrides the default 2.475em */

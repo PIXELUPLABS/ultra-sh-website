@@ -5,8 +5,8 @@ import { cx } from "@/lib/utils/cx";
 import { CURRENCIES, CYCLES, type Currency, type Cycle, type PlanId, PRICES } from "../data";
 
 /*
- * The plans' currency and billing cycle, as ultra.cc's switches: one choice for the whole page, so the HDD and
- * NVMe plans' switches move together. Each card's price reads it.
+ * The plans' currency and billing cycle, one choice for the whole page, so the two sets of switches move together.
+ * Each plan's price reads it. It opens in US dollars, the currency of the prices in the page's text.
  */
 
 type Billing = { currency: Currency; cycle: Cycle; setCurrency: (c: Currency) => void; setCycle: (c: Cycle) => void };
@@ -20,7 +20,7 @@ function useBilling(): Billing {
 }
 
 export function BillingProvider({ children }: { children: ReactNode }) {
-  const [currency, setCurrency] = useState<Currency>("eur");
+  const [currency, setCurrency] = useState<Currency>("usd");
   const [cycle, setCycle] = useState<Cycle>("monthly");
   return <BillingContext.Provider value={{ currency, cycle, setCurrency, setCycle }}>{children}</BillingContext.Provider>;
 }
@@ -41,6 +41,7 @@ export function BillingSwitches() {
         {CYCLES.map((c) => (
           <button key={c.id} type="button" className={cx("uc-switch__opt", c.id === cycle && "is-on")} aria-pressed={c.id === cycle} title={c.title} onClick={() => setCycle(c.id)}>
             {c.label}
+            {c.save && <span className="uc-switch__save">{c.save}</span>}
           </button>
         ))}
       </div>
@@ -61,4 +62,11 @@ export function PlanPrice({ id }: { id: PlanId }) {
       <p className="uc-unit uc-plan__billed">{billed}</p>
     </div>
   );
+}
+
+/** what one plan costs over another per month, in the chosen currency and cycle: "$4", "€3", "$0.21" */
+export function PriceDifference({ from, to }: { from: PlanId; to: PlanId }) {
+  const { currency, cycle } = useBilling();
+  const [a, b] = [PRICES[from][currency][cycle][0], PRICES[to][currency][cycle][0]];
+  return b[0] + (Number(b.slice(1)) - Number(a.slice(1))).toFixed(2).replace(".00", "");
 }

@@ -4,11 +4,11 @@ import { type Plan, PLAN_ROWS } from "../data";
 import { PlanPrice } from "./billing";
 
 /*
- * A group's plans as a table (the NVMe plans): one row per plan, its name, storage, upload, price and order button;
+ * A range's plans as a table (Essential and Bolt NVMe): one row per plan, its name, storage, upload, price and order button;
  * the rows every plan shares (upload speed, media servers, where it runs) once, under the table. On phones each row
  * becomes a block, its cells labelled (data-label).
  */
-export function PlanTable({ plans, storageLabel, light }: { plans: Plan[]; storageLabel: string; light?: boolean }) {
+export function PlanTable({ plans, light }: { plans: Plan[]; light?: boolean }) {
   const first = plans[0];
   return (
     <div className="uc-table">
@@ -16,9 +16,9 @@ export function PlanTable({ plans, storageLabel, light }: { plans: Plan[]; stora
         <thead>
           <tr>
             <th scope="col">Plan</th>
-            <th scope="col">{storageLabel}</th>
+            <th scope="col">{PLAN_ROWS.storage}</th>
             <th scope="col">{PLAN_ROWS.upload}</th>
-            <th scope="col">Price</th>
+            <th scope="col">{PLAN_ROWS.price}</th>
             <th scope="col">
               <span className="sr-only">Order</span>
             </th>
@@ -26,14 +26,14 @@ export function PlanTable({ plans, storageLabel, light }: { plans: Plan[]; stora
         </thead>
         <tbody>
           {plans.map((p) => {
-            const soldOut = p.action === "No Stock";
+            const soldOut = p.action === "No stock";
             return (
               <tr key={p.id} className={cx(soldOut && "is-sold-out")}>
                 <th scope="row" className="uc-table__plan">
                   <span className="uc-table__name">{p.name}</span>
-                  <span className="uc-plan__series">{soldOut ? "No Stock" : p.series}</span>
+                  <span className="uc-plan__series">{soldOut ? "No stock" : p.series}</span>
                 </th>
-                <td data-label={storageLabel}>{p.storage}</td>
+                <td data-label={PLAN_ROWS.storage}>{p.storage}</td>
                 <td data-label={PLAN_ROWS.upload}>{p.upload}</td>
                 <td className="uc-table__price">
                   <PlanPrice id={p.id} />
@@ -54,7 +54,7 @@ export function PlanTable({ plans, storageLabel, light }: { plans: Plan[]; stora
         </div>
         <div className="uc-plan__row">
           <dt>{PLAN_ROWS.media}</dt>
-          <dd>{first.media}</dd>
+          <dd className={cx(first.media === "Not included" && "is-none")}>{first.media}</dd>
         </div>
         <div className="uc-plan__row uc-plan__row--where">
           <dt>{PLAN_ROWS.locations}</dt>

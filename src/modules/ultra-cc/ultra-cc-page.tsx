@@ -3,32 +3,48 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteNav } from "@/components/layout/site-nav";
 import { CtaSection } from "@/components/sections/cta/cta-section";
 import { INNER_PAGE_CTA } from "@/components/sections/cta/inner-page-cta";
-import { SITE_NAV_ACTIONS, SITE_NAV_LINKS } from "@/config/site";
-import { FOOTER_COLUMNS, FOOTER_CTA } from "@/modules/home-v2/data";
 import { BillingProvider } from "./components/billing";
-import { UltraCcHdd, UltraCcHero, UltraCcNvme, UltraCcSecurity, UltraCcSupport } from "./components/sections";
+import { UltraCcApps, UltraCcFaq, UltraCcHero, UltraCcNvme, UltraCcPlans, UltraCcSupport, UltraCcVps } from "./components/sections";
+import { CLOSE, UC_ANNOUNCEMENT, UC_FOOTER, UC_MENU, UC_NAV_ACTIONS, UC_NAV_LINKS } from "./data";
 import { UltraCcEffects } from "./ultra-cc-effects";
 
-/** The Ultra.cc page: ultra.cc's apps-hosting plans, support and security, on the pricing page's grid, type and parts
-    (its main carries .pv-page for the pricing page's buttons and nav cell). */
+/** The Ultra.cc page (copy: data.ts), on the pricing page's grid, type and parts (its main carries .pv-page for the
+    pricing page's buttons and nav cell), with Ultra.cc's own announcement, nav links and footer. */
 export function UltraCcPage() {
   return (
     <>
-      <AnnouncementBar />
-      <SiteNav links={SITE_NAV_LINKS} actions={SITE_NAV_ACTIONS} logoHref="/" />
+      <AnnouncementBar announcement={UC_ANNOUNCEMENT} />
+      <SiteNav links={UC_NAV_LINKS} actions={UC_NAV_ACTIONS} menu={UC_MENU} logoHref="/" />
       {/* as on the home page, no paragraph fills in on scroll; the headlines rise and the labels decode */}
       <main id="top" className="inner-page hv-page pv-page uc-page" data-no-fill="">
         <UltraCcHero />
         <BillingProvider>
-          <UltraCcHdd />
+          <UltraCcPlans />
           <UltraCcNvme />
         </BillingProvider>
+        <UltraCcApps />
+        <UltraCcVps />
         <UltraCcSupport />
-        <UltraCcSecurity />
-        <CtaSection {...INNER_PAGE_CTA} eyebrow="" className="hv-cta" noFill />
+        <UltraCcFaq />
+        <CtaSection
+          {...INNER_PAGE_CTA}
+          eyebrow=""
+          title={
+            <>
+              {CLOSE.title[0]}
+              <br />
+              <span className="cta__dim">{CLOSE.title[1]}</span>
+            </>
+          }
+          text={CLOSE.text}
+          button={CLOSE.primary}
+          secondary={CLOSE.secondary}
+          className="hv-cta"
+          noFill
+        />
         <UltraCcEffects />
       </main>
-      <SiteFooter cta={FOOTER_CTA} columns={FOOTER_COLUMNS} className="hv-footer" />
+      <SiteFooter title={UC_FOOTER.title} cta={null} groups={UC_FOOTER.groups} legal={UC_FOOTER.legal} className="hv-footer uc-footer" />
     </>
   );
 }

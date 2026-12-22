@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { SITE_MENU, site, type SiteLink } from "@/config/site";
+import { SITE_MENU, site, type SiteLink, type SiteMenu } from "@/config/site";
 import { img } from "@/lib/utils/asset";
 import { cx } from "@/lib/utils/cx";
 import { route } from "@/lib/utils/route";
@@ -16,7 +16,7 @@ const samePage = (a: string, b: string) => a.replace(/\/+$/, "") === b.replace(/
  * dimmed), smaller links and the lime call to action below. A modal <dialog>, so focus stays in it, Escape
  * closes it and the page behind is inert; the page doesn't scroll while it is open.
  */
-export function NavMenu({ signIn, cta }: { signIn: SiteLink; cta: SiteLink }) {
+export function NavMenu({ signIn, cta, menu = SITE_MENU }: { signIn: SiteLink; cta: SiteLink; menu?: SiteMenu }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const sheet = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
@@ -111,14 +111,14 @@ export function NavMenu({ signIn, cta }: { signIn: SiteLink; cta: SiteLink }) {
             </button>
           </div>
           <nav className="nav-m__pages" aria-label="Pages">
-            {SITE_MENU.pages.map((l) => (
+            {menu.pages.map((l) => (
               <div className="nav-m__row" key={l.label}>
                 {item(l, "nav-m__page", true)}
               </div>
             ))}
           </nav>
           <div className="nav-m__foot">
-            <div className="nav-m__more">{SITE_MENU.more.map((l) => <div key={l.label}>{item(l, "nav-m__small")}</div>)}</div>
+            <div className="nav-m__more">{menu.more.map((l) => <div key={l.label}>{item(l, "nav-m__small")}</div>)}</div>
             <div className="nav-m__act">
               <a className="nav-m__small" href={route(signIn.href)} onClick={close}>
                 {signIn.label}
