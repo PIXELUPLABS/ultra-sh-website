@@ -6,7 +6,7 @@ import { originalText, scrambleIn, scrambleOnce } from "@/lib/motion/scramble";
 /**
  * The hero's proof cards ("Pause and resume" and the others; on either home page): each title starts blank and decodes in as the
  * cards scroll into view (one after another), then morphs again when the pointer comes onto its card
- * (not with data-proof-title="once": the Ultra.cc page's cards).
+ * (not with data-proof-title="once": the home page's and the Ultra.cc page's cards).
  */
 export function initProofTitles(scope: EffectScope): void {
   if (scope.reduceMotion) return;
