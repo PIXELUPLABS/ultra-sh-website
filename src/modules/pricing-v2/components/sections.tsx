@@ -1,12 +1,12 @@
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { GlyphField } from "@/components/ui/glyph-field";
-import { Notch } from "@/components/ui/notch";
 import { ScrambleButton } from "@/components/ui/scramble-button";
 import { SplitHeading } from "@/components/ui/split-heading";
 import { img } from "@/lib/utils/asset";
-import { cx } from "@/lib/utils/cx";
 import { route } from "@/lib/utils/route";
+import { Corner } from "@/modules/home-v2/components/corner";
 import { SectionHead } from "@/modules/home-v2/components/section-head";
-import { BALANCE, COMPARE, COMPARE_GROUPS, type CompareCell, HERO, PLAN_CARDS, PLANS, PRO, SIZES } from "../data";
+import { BALANCE, COMPARE, COMPARE_GROUPS, HERO, SIZES } from "../data";
 
 /*
  * The pricing page's sections (Figma "Pricing", 3279:4290), on the home page's grid and type: its section heads
@@ -14,131 +14,56 @@ import { BALANCE, COMPARE, COMPARE_GROUPS, type CompareCell, HERO, PLAN_CARDS, P
  * (styles/pricing.css).
  */
 
-/** 01 · Head (eyebrow, headline | text), then the glyph strip beside the two calls to action (Figma 3279:4316). */
+/** 01 · Head: the eyebrow over the headline, the glyph strip under it | the text over the two calls to action
+    (Figma 3279:4316). The comparison's cream reaches up into its bottom-left corner. */
 export function PricingHero() {
   return (
     <section className="hv-section pv-hero" aria-labelledby="pricing-title">
-      <SectionHead
-        className="hv-head--tall pv-head"
-        title={
+      <div className="hv-head pv-hero__head">
+        <div className="hv-head__main">
+          {/* the glyph strip, fading in from the left: the picture as drawn until the live field starts
+              (lib/glyph-field), which answers the cursor */}
+          <div className="pv-hero__strip" data-glyph-host="" aria-hidden="true">
+            <img src={img("pricing-v2/hero-strip.webp")} alt="" width={1042} height={156} fetchPriority="high" />
+            <div className="pv-hero__field">
+              <GlyphField cell={1.1} exactCell color="#D0EF0E" hidden />
+              <span className="pv-hero__shade"></span>
+            </div>
+          </div>
+          <Eyebrow label={HERO.eyebrow} bracket="lime" />
           <SplitHeading as="h1" id="pricing-title" className="split-display hv-title pv-hero__title">
             {HERO.title[0]}
             <br />
             {HERO.title[1]}
           </SplitHeading>
-        }
-        text={HERO.text}
-      />
-      <div className="hv-row">
-        {/* the home hero's glyph pattern, at its size (598 × 257) in the strip's bottom-right corner and reaching up
-            into the head, fading out towards its top and its left: the picture until the live field starts
-            (lib/glyph-field), which answers the cursor */}
-        <div className="pv-hero__strip">
-          <div className="pv-hero__pattern" data-glyph-host="" aria-hidden="true">
-            <img src={img("home-v2/hero-pattern.webp")} alt="" width={598} height={257} fetchPriority="high" />
-            <GlyphField cell={1.1} color="#D0EF0E" hidden />
-            <span className="pv-hero__fade pv-hero__fade--y"></span>
-            <span className="pv-hero__fade pv-hero__fade--x"></span>
+        </div>
+        <div className="hv-head__side">
+          <p className="hv-head__text" data-fadein="">
+            {HERO.text}
+          </p>
+          <div className="pv-hero__ctas">
+            <ScrambleButton variant="lime" href={route(HERO.primary.href)} label={HERO.primary.label} />
+            <ScrambleButton variant="light" href={route(HERO.secondary.href)} label={HERO.secondary.label} />
           </div>
         </div>
-        <div className="pv-hero__ctas">
-          <ScrambleButton variant="lime" href={route(HERO.primary.href)} label={HERO.primary.label} />
-          <ScrambleButton variant="light" href={route(HERO.secondary.href)} label={HERO.secondary.label} />
-        </div>
       </div>
+      <Corner position="bl" />
     </section>
   );
 }
 
-/** 02 · The plans: what a fee buys | Starter, Essentials and Pro's tiers (Figma 3279:4338). Cream reaches up into its
-    bottom-left corner. */
-export function PricingPlans() {
+/** the comparison table's mark for none: a dash in a hexagon (Figma "Hex icon / none") */
+function NoneMark() {
   return (
-    <section className="hv-section pv-plans" id="plans" aria-label="Plans">
-      <div className="pv-plans__row">
-        <div className="pv-plans__side">
-          <p className="pv-label">{PLANS.label}</p>
-          <p className="pv-body">{PLANS.note}</p>
-        </div>
-        {PLAN_CARDS.map((p) => (
-          <article className="pv-plan" key={p.name}>
-            <div className="pv-plan__top">
-              <PlanHead name={p.name} price={p.price} />
-              <dl className="pv-plan__rows">
-                {p.rows.map((r) => (
-                  <div className="pv-plan__row" key={r.label}>
-                    <dt>{r.label}</dt>
-                    <dd className={cx(r.none && "is-none")}>{r.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-            <ScrambleButton variant="light" label={p.button} className="pv-plan__btn" />
-          </article>
-        ))}
-        <article className="pv-plan pv-plan--pro">
-          <div className="pv-plan__top">
-            <PlanHead name={PRO.name} price={PRO.price} />
-            <table className="pv-plan__tiers">
-              <thead>
-                <tr>
-                  {PRO.columns.map((c) => (
-                    <th key={c} scope="col">
-                      {c}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {PRO.tiers.map((t) => (
-                  <tr key={t[0]}>
-                    {t.map((v, i) => (
-                      <td key={i}>{v}</td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <ScrambleButton variant="light" label={PRO.button} className="pv-plan__btn" />
-        </article>
-      </div>
-      <div className="pv-notch pv-notch--bl" data-notch-slide="" aria-hidden="true">
-        <Notch src="notch-problem.svg" position="bl" />
-      </div>
-    </section>
-  );
-}
-
-function PlanHead({ name, price }: { name: string; price: string }) {
-  return (
-    <div className="pv-plan__head">
-      <h3 className="pv-plan__name">{name}</h3>
-      <p className="pv-plan__price">
-        <span>{price}</span>
-        <span className="pv-unit">/ month</span>
-      </p>
-    </div>
-  );
-}
-
-/** the comparison table's marks: a check, or a dash for none (Figma "Hex icon / check", "/ none") */
-function HexMark({ on }: { on: boolean }) {
-  return (
-    <svg className={cx("pv-hex", !on && "is-none")} viewBox="0 0 23 26" fill="none" role="img" aria-label={on ? "Included" : "Not included"}>
+    <svg className="pv-hex" viewBox="0 0 23 26" fill="none" role="img" aria-label="Not included">
       <path d="M11.5.5l11 6.33v11.82l-11 6.33-11-6.33V6.83L11.5.5Z" stroke="currentColor" strokeLinejoin="round" className="pv-hex__frame" />
-      {on ? (
-        <path d="M10.42 14.46l4.98-4.98.77.77-5.75 5.74-3.45-3.45.77-.76 2.68 2.68Z" fill="currentColor" />
-      ) : (
-        <path d="M7.71 12.2v1.08h7.58V12.2H7.71Z" fill="currentColor" className="pv-hex__dash" />
-      )}
+      <path d="M7.71 12.2v1.08h7.58V12.2H7.71Z" fill="currentColor" className="pv-hex__dash" />
     </svg>
   );
 }
 
-const cell = (c: CompareCell) => (c === true ? <HexMark on /> : c === null ? <HexMark on={false} /> : c);
-
-/** 03 · Every plan side by side (Figma 3279:4426). */
+/** 02 · Every plan side by side; the hovered plan's column turns lime and its square fills (Figma 3279:4426, drawn on
+    Essentials). */
 export function PricingCompare() {
   return (
     <section className="hv-section pv-light pv-compare" id="compare" aria-labelledby="compare-title">
@@ -186,7 +111,7 @@ export function PricingCompare() {
                 <tr key={r.label}>
                   <th scope="row">{r.label}</th>
                   {r.cells.map((c, i) => (
-                    <td key={i}>{cell(c)}</td>
+                    <td key={i}>{c ?? <NoneMark />}</td>
                   ))}
                 </tr>
               ))}
@@ -199,10 +124,10 @@ export function PricingCompare() {
   );
 }
 
-/** 04 · The four sizes and their prices (Figma 3279:4621). */
+/** 03 · The four sizes and their prices; the hovered size's row turns lime (Figma 3279:4621, drawn on small). */
 export function PricingSizes() {
   return (
-    <section className="hv-section pv-light pv-sizes" aria-labelledby="sizes-title">
+    <section className="hv-section pv-light pv-sizes" aria-labelledby="sizes-title" data-sizes="">
       <SectionHead
         light
         className="pv-head pv-head--light"
@@ -217,14 +142,13 @@ export function PricingSizes() {
       />
       <div className="hv-row hv-row--light">
         <div className="pv-sizes__side">
-          <ul className="pv-sizes__facts">
-            {SIZES.facts.map((f) => (
-              <li key={f}>{f}</li>
+          <p className="pv-body">{SIZES.note}</p>
+          <div className="hv-cmp__switch pv-sizes__switch" role="group" aria-label="Show prices">
+            {SIZES.views.map((v, i) => (
+              <button key={v.id} type="button" aria-pressed={i === 0} data-sizes-view={v.id}>
+                {v.label}
+              </button>
             ))}
-          </ul>
-          <div className="pv-sizes__foot">
-            <p className="pv-body">{SIZES.note}</p>
-            <ScrambleButton variant="ink" href={route(SIZES.button.href)} label={SIZES.button.label} className="pv-sizes__btn" />
           </div>
         </div>
         <div className="pv-sizes__main">
@@ -252,28 +176,30 @@ export function PricingSizes() {
   );
 }
 
-/** 05 · What runs past a plan, from the balance (Figma 3279:4705). Cream reaches down into its top-left corner. */
+/** 04 · What runs past a plan, paid from the balance (Figma 3279:4705): how it is topped up | paused sandboxes, starts.
+    Cream reaches down into its top-left corner. */
 export function PricingBalance() {
   return (
-    <section className="hv-section pv-balance" aria-labelledby="balance-title">
-      <div className="pv-notch pv-notch--tl" aria-hidden="true">
-        <Notch src="notch-problem.svg" position="tl" />
-      </div>
-      <SectionHead
-        className="hv-head--tall pv-head"
-        title={
-          <SplitHeading id="balance-title" className="split-display hv-title" indent>
-            {BALANCE.title}
-            <br />
-            <span className="split-dim">{BALANCE.dim}</span>
-          </SplitHeading>
-        }
-        text={BALANCE.text}
-      />
-      <div className="hv-row">
+    <section className="hv-section pv-balance" aria-label={BALANCE.label}>
+      <div className="hv-row pv-balance__row">
         <div className="pv-balance__side">
-          <p className="pv-label">{BALANCE.label}</p>
-          <p className="pv-body">{BALANCE.note}</p>
+          <div className="pv-balance__lead">
+            <p className="pv-label">{BALANCE.label}</p>
+            <p className="pv-body">{BALANCE.text}</p>
+          </div>
+          <div className="pv-topup" data-top-up="">
+            <div className="pv-topup__amounts" role="group" aria-label="Top-up amount">
+              {BALANCE.amounts.map((a, i) => (
+                <button key={a} type="button" aria-pressed={i === 0} data-top-up-amount="">
+                  {a}
+                </button>
+              ))}
+            </div>
+            <button type="button" role="switch" aria-checked="true" className="pv-topup__auto" data-top-up-auto="">
+              {BALANCE.auto}
+              <span className="pv-topup__track" aria-hidden="true"></span>
+            </button>
+          </div>
         </div>
         {/* a glyph glow follows the cursor over each card, as on the home page's performance points (lib/effects/glyph-hover.ts) */}
         <ul className="pv-balance__items" data-glyph-hover="#ffffff" data-glyph-follow="0.08">
@@ -285,12 +211,13 @@ export function PricingBalance() {
                   <span>{it.figure}</span>
                   <span className="pv-unit">{it.unit}</span>
                 </p>
-                <p className="pv-body pv-balance__text">{it.text}</p>
+                <p className="pv-body">{it.text}</p>
               </div>
             </li>
           ))}
         </ul>
       </div>
+      <Corner position="tl" />
     </section>
   );
 }

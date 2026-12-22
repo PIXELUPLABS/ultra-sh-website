@@ -1,4 +1,6 @@
 /* ---------- the pricing page (Figma "Pricing", 3279:4290): modules/pricing-v2 ----------
+   First the parts the Ultra.cc page is built on too (its main carries .pv-page as well), then this page's own,
+   under .pr-page or in classes of its own.
    On the home page's grid and type (modules/home-v2/styles/home.css: .hv-section, .hv-head, .hv-row, the
    buttons): rem = Figma px / 10 at 1440, text sizes carry var(--ts) (exact Figma px from 1440 up). */
 
@@ -39,7 +41,6 @@
 .pv-hero .pv-head { border-bottom: 0; }
 /* its text sits right on the line below, no space under it (desktop) */
 @media (min-width: 901px) { .pv-hero .pv-head .hv-head__side { padding-bottom: 0; } }
-.pv-hero__strip { position: relative; flex: 1; min-width: 0; height: 15.6rem; background: #010101; }
 /* the pattern as the home hero's (home.css .hv-hero__pattern): 59.752 × 25.704rem in the strip's bottom-right corner,
    reaching up into the head (no rule between them), the picture and the live field at half strength under two black
    fades, from the top and from the left; the headline stays above it */
@@ -51,48 +52,9 @@
 .pv-hero__fade--y { inset: 0; background: linear-gradient(to bottom, #000, rgba(0, 0, 0, 0) 50%); }
 .pv-hero__fade--x { left: -0.048rem; top: 1.604rem; width: 59.8rem; height: 25.7rem; background: linear-gradient(to right, #000, rgba(0, 0, 0, 0) 60%); }
 .pv-hero .hv-head__main > * { position: relative; z-index: 1; }
-.pv-hero__ctas { flex: none; width: 34.8rem; display: flex; flex-direction: column; justify-content: flex-end; gap: 1.2rem; padding: 4rem 1.2rem; border-left: 1px solid var(--line-soft); }
-.pv-hero__ctas .btn { width: 100%; }
 
-/* ---------- 02 plans (Figma 3279:4338) ---------- */
-.pv-plans { padding-top: 2.4rem; padding-bottom: 12rem; }
-.pv-plans__row { display: flex; border: 1px solid var(--line-soft); }
-.pv-plans__side { flex: none; width: 34.8rem; display: flex; flex-direction: column; justify-content: space-between; gap: 4rem; padding: 2.4rem 1.2rem; border-right: 1px solid var(--line-soft); }
-.pv-plan { position: relative; flex: none; width: 34.8rem; display: flex; flex-direction: column; justify-content: space-between; gap: 4rem; padding: 2.4rem 1.2rem; border-right: 1px solid var(--line-soft); }
-.pv-plan--pro { flex: 1; width: auto; min-width: 0; border-right: 0; }
-/* a card lights up while hovered: a lime rule over its top edge, its name and its button in lime (none by default;
-   mouse / pen only) */
-.pv-plan::before { content: ""; position: absolute; left: 0; right: -1px; top: -1px; height: 1px; background: var(--lime); opacity: 0; transition: opacity 0.35s var(--ease-out); }
-.pv-plan__name { transition: color 0.35s var(--ease-out); }
-.pv-plan .pv-plan__btn { transition: color 0.45s var(--ease-out), border-color 0.45s var(--ease-out), background-color 0.35s var(--ease-out); }
-@media (hover: hover) {
-  .pv-plan:hover::before { opacity: 1; }
-  .pv-plan:hover .pv-plan__name { color: var(--lime); }
-  .pv-plan:hover .pv-plan__btn { background: var(--lime); border-color: var(--lime); color: #0a0a0a; }
-  /* the button's own hover still runs its wipe (white over the lime, as the lime button's) */
-  .pv-plan:hover .pv-plan__btn .btn__fill { background: #fff; }
-}
-.pv-plan__top { display: flex; flex-direction: column; gap: 3.2rem; }
-.pv-plan__head { display: flex; flex-direction: column; gap: 1.2rem; }
-.pv-plan__name { font: 400 calc(1.2rem * var(--ts, 1))/normal var(--f-mono); text-transform: uppercase; color: #fff; }
-.pv-plan__price { display: flex; align-items: baseline; gap: 0.8rem; white-space: nowrap; }
-.pv-plan__price > span:first-child { font: 400 calc(5.2rem * var(--ts, 1))/1 var(--f-sans); letter-spacing: calc(-0.208rem * var(--ts, 1)); color: #fff; }
-.pv-plan__rows { border-top: 1px solid var(--line-soft); }
-.pv-plan__row { display: flex; align-items: center; justify-content: space-between; gap: 1.2rem; padding: 1rem 0; border-bottom: 1px solid var(--line-soft); font-family: var(--f-mono); white-space: nowrap; }
-.pv-plan__row dt { font-size: calc(1.2rem * var(--ts, 1)); text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
-.pv-plan__row dd { font-size: calc(1.4rem * var(--ts, 1)); color: rgba(255, 255, 255, 0.85); }
-.pv-plan__row dd.is-none { color: rgba(255, 255, 255, 0.4); }
-/* Pro's tiers: three equal columns 1.2rem apart */
-.pv-plan__tiers { width: 100%; border-collapse: collapse; table-layout: fixed; border-top: 1px solid var(--line-soft); font-family: var(--f-mono); white-space: nowrap; }
-.pv-plan__tiers tr { border-bottom: 1px solid var(--line-soft); }
-.pv-plan__tiers th, .pv-plan__tiers td { padding: 1rem 1.2rem 1rem 0; text-align: left; font-weight: 400; }
-.pv-plan__tiers th:last-child, .pv-plan__tiers td:last-child { padding-right: 0; }
-.pv-plan__tiers th { font-size: calc(1.2rem * var(--ts, 1)); text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
-.pv-plan__tiers td { font-size: calc(1.4rem * var(--ts, 1)); color: rgba(255, 255, 255, 0.85); }
-.pv-plan__btn { width: 100%; }
-
-/* the cream corners: the plans' reaching up from the comparison below (sliding in from the left, as on the home
-   page: effects.ts initNotchSlide), the balance's reaching down from the sizes above; each with a band of cream
+/* the cream corners: a section's reaching up from the cream below (sliding in from the left, as on the home
+   page: effects.ts initNotchSlide), or down from the cream above; each with a band of cream
    out to the window's left edge past the 1494px frame */
 .pv-notch { position: absolute; left: 0; pointer-events: none; }
 .pv-notch .notch { position: static; display: block; }
@@ -102,73 +64,6 @@
 .pv-notch--tl .notch { transform: scaleY(-1); }
 .pv-notch.is-armed { transform: translateX(-100vw); transition: transform 1.2s cubic-bezier(0.7, 0, 0.84, 0); }
 .pv-notch.is-armed.is-in { transform: none; transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
-
-/* ---------- 03 compare (Figma 3279:4426) ---------- */
-.pv-compare__frame { border-left: 1px solid rgba(10, 10, 10, 0.12); border-right: 1px solid rgba(10, 10, 10, 0.12); }
-.pv-compare__table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-.pv-compare__col-label { width: 34.8rem; }
-.pv-compare__table tr { border-bottom: 1px solid rgba(10, 10, 10, 0.12); }
-.pv-compare__table th, .pv-compare__table td { border-right: 1px solid rgba(10, 10, 10, 0.12); font-weight: 400; }
-.pv-compare__table th:last-child, .pv-compare__table td:last-child { border-right: 0; }
-.pv-compare__table thead th { padding: 2rem 1.2rem; background: #e5e6d9; text-align: center; white-space: nowrap; }
-.pv-compare__table thead th.pv-compare__plan-label { text-align: left; }
-.pv-compare__plan-label, .pv-compare__price, .pv-compare__group th {
-  font: 400 calc(1.2rem * var(--ts, 1))/normal var(--f-mono); text-transform: uppercase; color: rgba(10, 10, 10, 0.5);
-}
-.pv-compare__plan { display: block; margin-bottom: 0.2rem; font: 500 calc(1.6rem * var(--ts, 1))/1.3 var(--f-sans); letter-spacing: calc(-0.032rem * var(--ts, 1)); color: #0a0a0a; }
-.pv-compare__price { display: block; }
-.pv-compare__group th { padding: 2.8rem 1.2rem 1.2rem; text-align: left; border-right: 0; }
-.pv-compare__table tbody th[scope="row"] { padding: 1.6rem 1.2rem; text-align: left; font: 400 calc(1.6rem * var(--ts, 1))/1.3 var(--f-sans); letter-spacing: calc(-0.016rem * var(--ts, 1)); color: #0a0a0a; }
-.pv-compare__table tbody td { padding: 1.6rem 1.2rem; text-align: center; vertical-align: middle; font: 400 calc(1.6rem * var(--ts, 1))/normal var(--f-mono); color: rgba(10, 10, 10, 0.8); white-space: nowrap; }
-.pv-hex { display: block; margin: 0 auto; width: 2.2rem; height: 2.4rem; color: #0a0a0a; overflow: visible; }
-.pv-hex .pv-hex__frame { stroke-opacity: 0.6; }
-.pv-hex.is-none .pv-hex__frame { stroke-opacity: 0.2; }
-.pv-hex.is-none .pv-hex__dash { fill-opacity: 0.35; }
-.pv-compare__note {
-  padding: 1.6rem 1.2rem; border: 1px solid rgba(10, 10, 10, 0.12); border-top: 0;
-  font: 400 calc(1.2rem * var(--ts, 1))/normal var(--f-mono); text-transform: uppercase; color: rgba(10, 10, 10, 0.5);
-}
-
-/* ---------- 04 sizes (Figma 3279:4621) ---------- */
-.pv-sizes { padding-top: 2.4rem; padding-bottom: 2.6rem; }
-.pv-sizes__side { flex: none; width: 34.8rem; min-height: 31.8rem; display: flex; flex-direction: column; justify-content: space-between; gap: 4rem; padding: 2.4rem 1.2rem; border-right: 1px solid rgba(10, 10, 10, 0.12); }
-.pv-sizes__facts { list-style: none; font: 400 calc(1.2rem * var(--ts, 1))/normal var(--f-mono); text-transform: uppercase; color: #676767; }
-.pv-sizes__foot { display: flex; flex-direction: column; gap: 2.4rem; }
-.pv-sizes__btn { width: 100%; }
-.pv-sizes__main { flex: 1; min-width: 0; display: flex; }
-.pv-sizes__table { width: 100%; height: 100%; border-collapse: collapse; table-layout: fixed; font-family: var(--f-mono); white-space: nowrap; }
-.pv-sizes__table tr { border-bottom: 1px solid rgba(10, 10, 10, 0.12); }
-.pv-sizes__table tbody tr:last-child { border-bottom: 0; }
-.pv-sizes__table th, .pv-sizes__table td { padding: 1.8rem 1.2rem; text-align: left; font-weight: 400; }
-.pv-sizes__table tr > :first-child { padding-left: 2.4rem; }
-.pv-sizes__table tr > :last-child { padding-right: 2.4rem; }
-.pv-sizes__table tr > :nth-child(n + 5) { text-align: right; }
-.pv-sizes__table thead th { padding-top: 1.4rem; padding-bottom: 1.4rem; font-size: calc(1.2rem * var(--ts, 1)); text-transform: uppercase; color: rgba(10, 10, 10, 0.5); }
-.pv-sizes__table tbody th, .pv-sizes__table tbody td { font-size: calc(1.6rem * var(--ts, 1)); color: rgba(10, 10, 10, 0.8); }
-.pv-sizes__table tbody th, .pv-sizes__table tbody td:last-child { color: #0a0a0a; }
-
-/* ---------- 05 balance (Figma 3279:4705) ---------- */
-.pv-balance { padding-top: 8.4rem; padding-bottom: 1.1rem; }
-.pv-balance__side { flex: none; width: 34.8rem; display: flex; flex-direction: column; justify-content: space-between; gap: 4rem; padding: 2.4rem 1.2rem; border-right: 1px solid var(--line-soft); }
-.pv-balance__items { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; }
-.pv-balance__item { display: flex; flex-direction: column; justify-content: space-between; gap: 4rem; min-height: 35.4rem; padding: 2.4rem 1.2rem; }
-.pv-balance__item:not(:last-child) { border-right: 1px solid var(--line-soft); }
-/* hover, as the home page's performance points: the card tints and a faint glyph field shows through a soft spot
-   that follows the cursor (lib/effects/glyph-hover.ts, styles/components/glyph-hover.css); mouse / pen only */
-.pv-balance__item { position: relative; overflow: hidden; transition: background-color 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
-.pv-balance__item > :not(.gglow) { position: relative; }
-.pv-balance__item .gglow { transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
-@media (hover: hover) {
-  .pv-balance__item:hover { background-color: rgba(255, 255, 255, 0.015); }
-  .pv-balance__item:hover .gglow { opacity: 0.55; }
-}
-.pv-balance__foot { display: flex; flex-direction: column; gap: 2.8rem; }
-/* every card's text takes three lines' room (the longest needs three), so the figures, their units and the texts'
-   first lines sit level across the cards, and level with the side's note */
-.pv-balance__text { min-height: 3.9em; }
-.pv-balance__figure { display: flex; flex-direction: column; gap: 0.8rem; white-space: nowrap; }
-.pv-balance__figure > span:first-child { font: 400 calc(4rem * var(--ts, 1))/1.1 var(--f-sans); letter-spacing: calc(-0.16rem * var(--ts, 1)); color: #fff; }
-
 
 /* the nav's Sign in cell 1px wider here (the home page's is 2px: its hero's rule sits a pixel further left than
    this page's heads'), so its left rule continues the heads' column line */
@@ -180,4 +75,178 @@
    (styles/scale-modes.css copies each section's background sideways in --bleed-bg, black by default) */
 @media (min-width: 901px) {
   html[data-scale^="max"] main > section.pv-light { --bleed-bg: var(--cream); }
+}
+
+/* ---------- the pricing page's own (updated Figma, December 2026) ---------- */
+/* the page's buttons as drawn: 32px tall (36px below 900px, as on the home page) */
+.pr-page .btn--light { background: #000; padding-left: 1.4rem; padding-right: 1.4rem; }
+@media (min-width: 901px) {
+  .pr-page .btn { height: calc(3.2rem * var(--ts, 1)); }
+  .pr-page .hv-cta .cta__action .btn { width: 32.2rem; }
+}
+
+/* ---------- section heads: 29.2rem, the headline and its text 4rem up from the bottom ---------- */
+.pr-page .pv-head { min-height: 29.2rem; }
+.pr-page .pv-head .hv-head__main { gap: 0; padding: 4rem 6rem 4.9rem 1.2rem; }
+.pr-page .pv-head .hv-head__side { padding: 4rem 1.2rem; border-left: 1px solid rgba(10, 10, 10, 0.12); }
+.pr-page .pv-head .hv-head__text { color: #0a0a0a; text-wrap: wrap; }
+/* 16px text on 21px lines */
+@media (min-width: 901px) { .pr-page :is(.hv-head__text, .pv-body) { line-height: 1.3125; } }
+/* the indent before a headline's first line: the design's twelve spaces; the dim line on cream #4e4e4e */
+.pr-page .pv-head .hv-title .ind { width: 2.63em; }
+.pr-page .pv-head .split-dim { color: #4e4e4e; }
+@media (min-width: 901px) {
+  /* the hero's headline 56px (it and the closing one a hair tighter than Figma's -4%: the browser sets the font wider) */
+  .pr-page .hv-section h1.hv-title { font-size: calc(5.6rem * var(--ts, 1)); letter-spacing: calc(-0.254rem * var(--ts, 1)); }
+  .pr-page .hv-cta.cta--wide .cta__title { letter-spacing: calc(-0.25rem * var(--ts, 1)); }
+  .pr-page .hv-cta .cta__title .ind { width: 2.63em; }
+  /* the two on cream: 52px on 57px lines */
+  .pr-page .hv-section.pv-light h2.hv-title { font-size: calc(5.2rem * var(--ts, 1)); line-height: 1.1; letter-spacing: calc(-0.234rem * var(--ts, 1)); }
+  /* each line whole, as drawn (the browser sets Bounded a hair wider than Figma, and a line would break early) */
+  .pr-page .hv-title { white-space: nowrap; }
+}
+
+/* ---------- 01 hero (Figma 3279:4316) ---------- */
+/* the frame 46.2rem from the nav's bottom rule (which is its top edge), then black for the cream corner */
+.pr-page .pv-hero { padding-bottom: 9rem; }
+.pv-hero__head { min-height: 46.1rem; border-top: 0; }
+.pv-hero__head .hv-head__main { position: relative; justify-content: flex-start; padding: 4rem 0 5.8rem 1.2rem; }
+.pv-hero__head .hv-head__main > .eyebrow, .pv-hero__title { position: relative; z-index: 1; }
+.pv-hero__title { margin-top: 7rem; }
+.pv-hero__head .hv-head__side { gap: 2.4rem; padding: 4rem 1.2rem 10.8rem; }
+.pv-hero__ctas { display: flex; flex-direction: column; gap: 1.2rem; }
+.pv-hero__ctas .btn { width: 100%; }
+/* the strip across the headline's column, 5.7rem above the frame's bottom line */
+.pr-page .pv-hero .pv-hero__strip { position: absolute; z-index: 0; left: 0; right: 0; bottom: 5.7rem; height: 15.6rem; overflow: hidden; background: #010101; }
+.pv-hero__strip img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; }
+/* the live field over the strip's right part (499 of its 1042px), dark towards the left as drawn */
+.pv-hero__field { position: absolute; top: 0; right: 0; bottom: 0; width: 47.89%; }
+.pv-hero__field .glyph-live { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.6; }
+.pv-hero__shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to right, #010101, rgba(1, 1, 1, 0.75) 40%, rgba(1, 1, 1, 0) 85%); }
+.pv-hero__strip:not(.is-live) .pv-hero__field { visibility: hidden; }
+.pv-hero__strip.is-live img { visibility: hidden; }
+
+/* ---------- 02 compare (Figma 3279:4426) ---------- */
+.pv-compare__frame { border-left: 1px solid rgba(10, 10, 10, 0.12); border-right: 1px solid rgba(10, 10, 10, 0.12); }
+.pv-compare__table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.pv-compare__col-label { width: 34.7rem; }
+.pv-compare__table tr { border-bottom: 1px solid rgba(10, 10, 10, 0.12); }
+.pv-compare__table th, .pv-compare__table td { border-right: 1px solid rgba(10, 10, 10, 0.12); font-weight: 400; }
+.pv-compare__table th:last-child, .pv-compare__table td:last-child { border-right: 0; }
+.pv-compare__table thead th { padding: 2rem 1.2rem; background: #e5e6d9; text-align: center; white-space: nowrap; }
+.pv-compare__table thead th.pv-compare__plan-label { text-align: left; }
+.pv-compare__plan-label, .pv-compare__price, .pv-compare__group th {
+  font: 400 calc(1.2rem * var(--ts, 1))/normal var(--f-mono); text-transform: uppercase; color: rgba(10, 10, 10, 0.5);
+}
+/* each plan's square over its name: outlined, filled while its column is hovered */
+.pv-compare__plan::before { content: ""; display: block; width: 1rem; height: 1rem; margin: 0 auto 0.6rem; border: 1px solid rgba(10, 10, 10, 0.4); transition: background-color 0.3s var(--ease-out), border-color 0.3s var(--ease-out); }
+.pv-compare__plan { display: block; margin-bottom: 0.6rem; font: 500 calc(1.6rem * var(--ts, 1))/1.3 var(--f-sans); letter-spacing: calc(-0.032rem * var(--ts, 1)); color: #0a0a0a; }
+.pv-compare__price { display: block; }
+.pv-compare__group th { padding: 2.8rem 1.2rem 1.2rem; text-align: left; border-right: 0; }
+.pv-compare__table tbody th[scope="row"] { padding: 1.6rem 1.2rem; text-align: left; font: 400 calc(1.6rem * var(--ts, 1))/1.3125 var(--f-sans); letter-spacing: calc(-0.016rem * var(--ts, 1)); color: #0a0a0a; }
+.pv-compare__table tbody td { padding: 1.6rem 1.2rem; text-align: center; vertical-align: middle; font: 400 calc(1.6rem * var(--ts, 1))/normal var(--f-mono); color: rgba(10, 10, 10, 0.8); white-space: nowrap; }
+.pv-hex { display: block; margin: 0 auto; width: 2.2rem; height: 2.4rem; color: #0a0a0a; overflow: visible; }
+.pv-hex__frame { stroke-opacity: 0.2; }
+.pv-hex__dash { fill-opacity: 0.35; }
+/* a hovered plan: its cells turn lime down the table (the group rows stay cream, as drawn) */
+.pv-compare__table :is(thead th, tbody td) { transition: background-color 0.3s var(--ease-out); }
+@media (hover: hover) {
+  .pv-compare__table:has(tr > :nth-child(2):hover) tr > :nth-child(2),
+  .pv-compare__table:has(tr > :nth-child(3):hover) tr > :nth-child(3),
+  .pv-compare__table:has(tr > :nth-child(4):hover) tr > :nth-child(4),
+  .pv-compare__table:has(tr > :nth-child(5):hover) tr > :nth-child(5),
+  .pv-compare__table:has(tr > :nth-child(6):hover) tr > :nth-child(6),
+  .pv-compare__table:has(tr > :nth-child(7):hover) tr > :nth-child(7) { background-color: var(--lime); }
+  .pv-compare__table:has(tr > :nth-child(2):hover) thead :nth-child(2) .pv-compare__plan::before,
+  .pv-compare__table:has(tr > :nth-child(3):hover) thead :nth-child(3) .pv-compare__plan::before,
+  .pv-compare__table:has(tr > :nth-child(4):hover) thead :nth-child(4) .pv-compare__plan::before,
+  .pv-compare__table:has(tr > :nth-child(5):hover) thead :nth-child(5) .pv-compare__plan::before,
+  .pv-compare__table:has(tr > :nth-child(6):hover) thead :nth-child(6) .pv-compare__plan::before,
+  .pv-compare__table:has(tr > :nth-child(7):hover) thead :nth-child(7) .pv-compare__plan::before { background-color: #0a0a0a; border-color: #0a0a0a; }
+}
+.pv-compare__note {
+  padding: 1.7rem 1.2rem 1.6rem; border: 1px solid rgba(10, 10, 10, 0.12); border-top: 0;
+  font: 400 calc(1.2rem * var(--ts, 1))/normal var(--f-mono); text-transform: uppercase; color: rgba(10, 10, 10, 0.5);
+}
+
+/* ---------- 03 sizes (Figma 3279:4621) ---------- */
+.pv-sizes { padding-top: 2.4rem; padding-bottom: 2.6rem; }
+.pv-sizes__side { flex: none; width: 34.8rem; min-height: 31.8rem; display: flex; flex-direction: column; justify-content: flex-end; gap: 2.4rem; padding: 2.4rem 1.2rem; border-right: 1px solid rgba(10, 10, 10, 0.12); }
+/* the switch as the home page's (home.css, .hv-cmp__switch), its halves sharing the column */
+.pv-sizes__switch button { flex: 1; justify-content: center; }
+.pv-sizes__main { flex: 1; min-width: 0; display: flex; }
+.pv-sizes__table { width: 100%; height: 100%; border-collapse: collapse; table-layout: fixed; font-family: var(--f-mono); white-space: nowrap; }
+.pv-sizes__table tr { border-bottom: 1px solid rgba(10, 10, 10, 0.12); }
+.pv-sizes__table tbody tr:last-child { border-bottom: 0; }
+.pv-sizes__table th, .pv-sizes__table td { padding: 1.8rem 1.2rem; text-align: left; font-weight: 400; }
+/* six equal columns inside the row's own 1.2rem at each end */
+.pv-sizes__table thead th { width: 16.283%; }
+.pv-sizes__table thead th:is(:first-child, :last-child) { width: 17.434%; }
+.pv-sizes__table tr > :first-child { padding-left: 2.4rem; }
+.pv-sizes__table tr > :last-child { padding-right: 2.4rem; }
+.pv-sizes__table tr > :nth-child(n + 5) { text-align: right; }
+.pv-sizes__table thead th { padding-top: 1.4rem; padding-bottom: 1.4rem; font-size: calc(1.2rem * var(--ts, 1)); text-transform: uppercase; color: rgba(10, 10, 10, 0.5); }
+.pv-sizes__table tbody th, .pv-sizes__table tbody td { font-size: calc(1.6rem * var(--ts, 1)); color: rgba(10, 10, 10, 0.8); }
+.pv-sizes__table tbody th, .pv-sizes__table tbody td:last-child { color: #0a0a0a; }
+/* each size's square, and the hovered size: its row lime, its square filled */
+.pv-sizes__table tbody th::before { content: ""; display: inline-block; width: 1rem; height: 1rem; margin-right: 1rem; border: 1px solid rgba(10, 10, 10, 0.4); transition: background-color 0.3s var(--ease-out), border-color 0.3s var(--ease-out); }
+.pv-sizes__table tbody :is(th, td) { transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out); }
+@media (hover: hover) {
+  .pv-sizes__table tbody tr:hover > * { background-color: var(--lime); }
+  .pv-sizes__table tbody tr:hover th::before { background-color: #0a0a0a; border-color: #0a0a0a; }
+}
+/* once the switch is used: the chosen price column in full ink, the other set back (effects.ts: initSizesView) */
+.pv-sizes__table thead th { transition: color 0.3s var(--ease-out); }
+[data-view="hour"] .pv-sizes__table tr > :nth-child(5), [data-view="month"] .pv-sizes__table tr > :nth-child(6) { color: #0a0a0a; }
+[data-view="hour"] .pv-sizes__table tr > :nth-child(6), [data-view="month"] .pv-sizes__table tr > :nth-child(5) { color: rgba(10, 10, 10, 0.35); }
+
+/* ---------- 04 balance (Figma 3279:4705) ---------- */
+.pv-balance { padding-top: 8.4rem; }
+.pv-balance__row { min-height: 35.7rem; border-top: 1px solid var(--line-soft); }
+.pv-balance__side { flex: none; width: 34.8rem; display: flex; flex-direction: column; justify-content: space-between; gap: 4rem; padding: 2.4rem 1.2rem; border-right: 1px solid var(--line-soft); }
+.pv-balance__lead { display: flex; flex-direction: column; gap: 0.8rem; }
+/* topping up: the amounts (the chosen one lime), then Auto top-up's toggle under a rule */
+.pv-topup { display: flex; flex-direction: column; gap: 1.6rem; }
+.pv-topup button { font: 500 calc(1.2rem * var(--ts, 1))/normal var(--f-mono); color: rgba(255, 255, 255, 0.7); background: none; border: 0; cursor: pointer; }
+.pv-topup__amounts { display: flex; gap: 0.6rem; }
+.pv-topup__amounts button { flex: 1 1 0; min-width: 0; padding: 0.9rem 0; border: 1px solid rgba(255, 255, 255, 0.2); transition: background-color 0.3s var(--ease-out), border-color 0.3s var(--ease-out), color 0.3s var(--ease-out); }
+.pv-topup__amounts button[aria-pressed="true"] { background: var(--lime); border-color: var(--lime); color: #0a0a0a; }
+.pv-topup button.pv-topup__auto { display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 0 0; border-top: 1px solid rgba(255, 255, 255, 0.1); font: 400 calc(1.4rem * var(--ts, 1))/normal var(--f-sans); text-align: left; }
+.pv-topup__track { position: relative; flex: none; width: 3.6rem; height: 2rem; background: rgba(255, 255, 255, 0.2); transition: background-color 0.3s var(--ease-out); }
+.pv-topup__track::after { content: ""; position: absolute; left: 0.3rem; top: 0.3rem; width: 1.4rem; height: 1.4rem; background: #0a0a0a; transition: transform 0.3s var(--ease-io); }
+.pv-topup__auto[aria-checked="true"] .pv-topup__track { background: var(--lime); }
+.pv-topup__auto[aria-checked="true"] .pv-topup__track::after { transform: translateX(1.6rem); }
+.pv-topup button:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+@media (hover: hover) {
+  .pv-topup__amounts button[aria-pressed="false"]:hover { border-color: rgba(255, 255, 255, 0.5); color: #fff; }
+  .pv-topup__auto:hover { color: #fff; }
+}
+.pv-balance__items { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; }
+.pv-balance__item { display: flex; flex-direction: column; justify-content: space-between; gap: 4rem; padding: 2.4rem 1.2rem; }
+.pv-balance__item:not(:last-child) { border-right: 1px solid var(--line-soft); }
+/* hover, as the home page's performance points: the card tints and a faint glyph field shows through a soft spot
+   that follows the cursor (lib/effects/glyph-hover.ts, styles/components/glyph-hover.css); mouse / pen only */
+.pv-balance__item { position: relative; overflow: hidden; transition: background-color 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+.pv-balance__item > :not(.gglow) { position: relative; }
+.pv-balance__item .gglow { transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+@media (hover: hover) {
+  .pv-balance__item:hover { background-color: rgba(255, 255, 255, 0.015); }
+  .pv-balance__item:hover .gglow { opacity: 0.55; }
+}
+.pv-balance__foot { display: flex; flex-direction: column; gap: 2.8rem; }
+.pv-balance__figure { display: flex; flex-direction: column; gap: 0.8rem; white-space: nowrap; }
+.pv-balance__figure > span:first-child { font: 400 calc(4rem * var(--ts, 1))/1.1 var(--f-sans); letter-spacing: calc(-0.16rem * var(--ts, 1)); color: #fff; }
+
+/* the closing section: its eyebrow at the top of the lead column, as drawn */
+@media (min-width: 901px) { .pr-page .hv-cta.cta--wide .cta__lead { justify-content: flex-start; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pr-page :is(.pv-compare__table, .pv-sizes__table, .pv-topup) :is(*, *::before, *::after) { transition: none; }
+}
+
+/* this page's nav: its three links at their drawn widths */
+@media (min-width: 901px) {
+  body:has(.pr-page) .nav--inner .nav__links .nav__link { width: 12.4rem; }
+  body:has(.pr-page) .nav--inner .nav__links .nav__link:nth-child(1) { width: calc(12.4rem + 1px); }
+  body:has(.pr-page) .nav--inner .nav__links .nav__link:nth-child(3) { width: 11.5rem; }
 }

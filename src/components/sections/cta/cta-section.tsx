@@ -82,9 +82,11 @@ export function CtaSection({
         <div className="cta__top">
           <div className="cta__lead">
             {eyebrow && <Eyebrow label={eyebrow} bracket="lime" />}
-            <p className="cta__text" data-reveal="">
-              {text}
-            </p>
+            {text && (
+              <p className="cta__text" data-reveal="">
+                {text}
+              </p>
+            )}
           </div>
         </div>
         <div className="cta__bottom">
