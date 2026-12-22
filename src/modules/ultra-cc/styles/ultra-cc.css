@@ -184,13 +184,14 @@
 .uc-perk { display: flex; flex-direction: column; justify-content: space-between; gap: 4.8rem; padding: 2.4rem 1.2rem; }
 .uc-perk:not(:nth-child(3n)) { border-right: 1px solid var(--line-soft); }
 .uc-perk:nth-child(n + 4) { border-top: 1px solid var(--line-soft); }
+@media (hover: hover) { .uc-perk:hover .hv-proof__icon img:first-child { opacity: 0; } .uc-perk:hover .hv-proof__icon img + img { opacity: 1; } }
 /* on desktop a row's titles sit level: each row shares its tracks (label, title, text) */
 @media (min-width: 901px) {
   /* the last column as wide as the head's text column, so their lines meet */
   .uc-perks { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 34.8rem; }
   .uc-perks__side { order: -1; }
   .uc-perk { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
-  .uc-perk > div { display: contents; }
+  .uc-perk__copy { display: contents; }
   .uc-perk .uc-point__title { margin-top: 4.8rem; }
 }
 

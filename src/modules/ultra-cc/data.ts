@@ -182,18 +182,19 @@ export const APPS = {
   all: { label: "See all apps", href: LINKS.allApps },
   missing: { text: "Missing one?", link: { label: "Request an app", href: LINKS.requestApp } },
   perks: [
-    { label: "One-click apps", title: "Install in one click.", text: "Install, restart and repair every official app from the control panel. Regular updates included." },
-    { label: "Media servers", title: "Plex, Jellyfin and Emby.", text: "Included with every Metaliux and Bolt NVMe plan. No add-on fee." },
-    { label: "Network", title: "50 Gbps, shared.", text: "Unmetered downloads and unmetered FTP uploads. Plex, Jellyfin and Emby streaming doesn’t count toward your upload." },
-    { label: "Your own shell", title: "A Linux shell of your own.", text: "SSH, SFTP and FTP access, jailed to your home directory. No root or sudo." },
+    { icon: "click", label: "One-click apps", title: "Install in one click.", text: "Install, restart and repair every official app from the control panel. Regular updates included." },
+    { icon: "media", label: "Media servers", title: "Plex, Jellyfin and Emby.", text: "Included with every Metaliux and Bolt NVMe plan. No add-on fee." },
+    { icon: "network", label: "Network", title: "50 Gbps, shared.", text: "Unmetered downloads and unmetered FTP uploads. Plex, Jellyfin and Emby streaming doesn’t count toward your upload." },
+    { icon: "shell", label: "Your own shell", title: "A Linux shell of your own.", text: "SSH, SFTP and FTP access, jailed to your home directory. No root or sudo." },
     {
+      icon: "install",
       label: "Your own apps",
       title: "Bring your own apps.",
       text: "Install apps we don’t offer, as long as they run from your home directory without Docker or sudo. You look after those yourself.",
       link: { label: "How to install your own", href: `${DOCS}/unofficial-application-installers/generic-software-installation` },
     },
-    { label: "Private access", title: "Your own VPN.", text: "WireGuard, OpenVPN and Tailscale on supported plans." },
-  ] as { label: string; title: string; text: string; link?: Link }[],
+    { icon: "private", label: "Private access", title: "Your own VPN.", text: "WireGuard, OpenVPN and Tailscale on supported plans." },
+  ] as { icon: string; label: string; title: string; text: string; link?: Link }[],
   note: "Everything on Ultra.cc is shared: you get a slice of a server and its network, never the whole thing. No root, sudo, Docker or dedicated IP. Media servers are not available on Essential plans. We support the apps in our one-click installer; apps you install yourself are yours to maintain.",
 };
 

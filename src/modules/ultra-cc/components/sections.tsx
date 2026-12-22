@@ -43,6 +43,19 @@ function Head({ id, lines, dim = lines.length, text, light }: { id: string; line
   );
 }
 
+/** a card's top line: its mark in the home hero's style, grey and turning lime while the card is hovered | its label */
+function CardTop({ icon, label }: { icon: string; label: string }) {
+  return (
+    <div className="uc-point__top">
+      <span className="hv-proof__icon">
+        <img src={img(`home-v2/proof-${icon}.svg`)} alt="" width={28} height={31} />
+        <img src={img(`home-v2/proof-${icon}-on.svg`)} alt="" width={28} height={31} />
+      </span>
+      <p className="pv-label">{label}</p>
+    </div>
+  );
+}
+
 /** 01 · The page's h1 (small) over the display headline, the glyph pattern under them; beside them the text, the two
     buttons. Then four points in a row, as the home hero's proof cards. */
 export function UltraCcHero() {
@@ -77,14 +90,7 @@ export function UltraCcHero() {
       <ul className="uc-points">
         {POINTS.map((p) => (
           <li className="hv-proof uc-point" key={p.label}>
-            <div className="uc-point__top">
-              {/* the mark in grey, turning lime while its card is hovered */}
-              <span className="hv-proof__icon">
-                <img src={img(`home-v2/proof-${p.icon}.svg`)} alt="" width={28} height={31} />
-                <img src={img(`home-v2/proof-${p.icon}-on.svg`)} alt="" width={28} height={31} />
-              </span>
-              <p className="pv-label">{p.label}</p>
-            </div>
+            <CardTop icon={p.icon} label={p.label} />
             <div className="hv-proof__copy">
               <p className="hv-proof__title" data-proof-title="">
                 {p.title}
@@ -202,8 +208,8 @@ export function UltraCcApps() {
         <ul className="uc-perks">
           {APPS.perks.map((p) => (
             <li className="uc-perk" key={p.label}>
-              <p className="pv-label">{p.label}</p>
-              <div>
+              <CardTop icon={p.icon} label={p.label} />
+              <div className="uc-perk__copy">
                 <h3 className="uc-point__title">{p.title}</h3>
                 <p className="pv-body">
                   {p.text}
