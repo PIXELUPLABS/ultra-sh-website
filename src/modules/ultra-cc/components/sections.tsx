@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { GlyphField } from "@/components/ui/glyph-field";
 import { Notch } from "@/components/ui/notch";
 import { ScrambleButton } from "@/components/ui/scramble-button";
@@ -56,9 +57,7 @@ export function UltraCcHero() {
             <span className="pv-hero__fade pv-hero__fade--y"></span>
             <span className="pv-hero__fade pv-hero__fade--x"></span>
           </div>
-          <h1 className="uc-hero__h1" id="ultra-cc-title">
-            {HERO.eyebrow}
-          </h1>
+          <Eyebrow as="h1" id="ultra-cc-title" label={HERO.eyebrow} bracket="lime" />
           <SplitHeading as="p" className="split-display uc-hero__title">
             {HERO.title[0]}
             <br />
