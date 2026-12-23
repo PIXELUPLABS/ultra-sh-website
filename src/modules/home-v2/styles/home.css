@@ -327,11 +327,12 @@
 .hv-bill, .hv-plans { margin-top: 8rem; border-top: 1px solid rgba(10, 10, 10, 0.12); }
 .hv-bill__side { padding: 3.2rem 1.6rem; }
 /* the cards over the lime wave canvas (lib/effects/card-wave.ts: drawn only in the hovered card) */
-.hv-bill__wave-row { position: relative; flex: 1; min-width: 0; display: flex; }
-.hv-bill__wave { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
-.hv-bill__points { position: relative; z-index: 1; flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; }
-.hv-bill__points li { display: flex; flex-direction: column; justify-content: space-between; gap: 4rem; padding: 3.2rem 1.6rem; }
+.hv-bill__wave { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hv-bill__points { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; }
+/* the card holds its wave in: nothing of it shows past the card's edges */
+.hv-bill__points li { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 4rem; padding: 3.2rem 1.6rem; }
 .hv-bill__points li:not(:last-child) { border-right: 1px solid rgba(10, 10, 10, 0.12); }
+.hv-bill__points img, .hv-bill__points p { position: relative; }
 .hv-bill__points img { width: 2.8rem; height: 3.1rem; transition: transform 0.9s var(--ease-io); }
 .hv-bill__points p { transition: color 0.5s var(--ease-out); }
 /* hovered, with the wave: the icon makes one full turn (it has a right way up) and the text goes a step darker */

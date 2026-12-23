@@ -21,7 +21,9 @@ interface TileRect {
   box: { l: number; t: number; r: number; b: number };
 }
 
-/** Every [data-wave-row] on the page (the Why cards, the feature cards) gets its own wave. */
+/** Every [data-wave-row] on the page (the Why cards, the feature cards) gets its own wave. A card that is both the row
+    and its tile (the home page's billing cards) has a canvas of its own: the card's overflow holds the colour in, with
+    no clip to keep in step, and a card the pointer leaves clears fast, so only the hovered one reads as lit. */
 export function initCardWave(scope: EffectScope): void {
   document.querySelectorAll<HTMLElement>("[data-wave-row]").forEach((row) => initRow(scope, row));
 }
@@ -30,7 +32,9 @@ function initRow(scope: EffectScope, row: HTMLElement): void {
   const cv = row?.querySelector<HTMLCanvasElement>("[data-wave]");
   const ctx = cv?.getContext("2d");
   if (!cv || !ctx) return;
-  const tiles = [...row.querySelectorAll<HTMLElement>("[data-wave-tile]")];
+  const own = row.matches("[data-wave-tile]");
+  const tiles = own ? [row] : [...row.querySelectorAll<HTMLElement>("[data-wave-tile]")];
+  const fall = own ? 16 : 5;
   const level = tiles.map(() => 0);
   const target = tiles.map(() => 0);
   const m = { x: 0, y: 0, tx: 0, ty: 0, fresh: true };
@@ -77,6 +81,7 @@ function initRow(scope: EffectScope, row: HTMLElement): void {
       }
     });
     ctx.putImageData(img, 0, 0);
+    if (own) return;
     // each card's patch runs a canvas pixel past its edges (so the upscaled, softened edge falls outside the
     // card); the canvas is clipped to the lit cards' own boxes, each one exactly, so the colour reaches their
     // edges, solid, and stops there. (One box around all the lit cards let a card that was fading out bleed
@@ -97,7 +102,7 @@ function initRow(scope: EffectScope, row: HTMLElement): void {
 
   const size = () => {
     const cw = row.clientWidth, ch = row.clientHeight;
-    if (!cv.style.clipPath) cv.style.clipPath = "inset(0 100% 0 0)"; // closed until a card lights up
+    if (!own && !cv.style.clipPath) cv.style.clipPath = "inset(0 100% 0 0)"; // closed until a card lights up
     W = Math.max(1, Math.round(cw * RES));
     H = Math.max(1, Math.round(ch * RES));
     cv.width = W;
@@ -121,12 +126,12 @@ function initRow(scope: EffectScope, row: HTMLElement): void {
   const tick = (now: number) => {
     const dt = Math.min(0.05, (now - (last || now)) / 1000);
     last = now;
-    const kPos = 1 - Math.exp(-dt * 4.5), kLvl = 1 - Math.exp(-dt * 5);
+    const kPos = 1 - Math.exp(-dt * 4.5), kRise = 1 - Math.exp(-dt * 5), kFall = 1 - Math.exp(-dt * fall);
     m.x += (m.tx - m.x) * kPos;
     m.y += (m.ty - m.y) * kPos;
     let busy = Math.abs(m.tx - m.x) > 0.3 || Math.abs(m.ty - m.y) > 0.3;
     level.forEach((v, k) => {
-      level[k] = v + (target[k] - v) * kLvl;
+      level[k] = v + (target[k] - v) * (target[k] < v ? kFall : kRise);
       if (Math.abs(target[k] - level[k]) > 0.002 || target[k] > 0) busy = true;
     });
     paint(now / 1000);

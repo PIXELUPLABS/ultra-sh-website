@@ -116,18 +116,16 @@ export function CompareSection() {
         <div className="hv-cmp__side hv-bill__side">
           <Eyebrow label={BILLING.eyebrow} bracket="dark" dark />
         </div>
-        {/* a lime wave rises in the hovered card, as in the first home page's cream cards (lib/effects/card-wave.ts) */}
-        <div className="hv-bill__wave-row" data-wave-row="">
-          <canvas className="hv-bill__wave" data-wave="" aria-hidden="true"></canvas>
-          <ul className="hv-bill__points">
-            {BILLING.points.map((p) => (
-              <li key={p.icon} data-wave-tile="">
-                <img src={img(`home-v2/bill-${p.icon}.svg`)} alt="" width={28} height={31} loading="lazy" />
-                <p>{p.text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
+        {/* a lime wave rises in the hovered card, each on its own canvas inside the card (lib/effects/card-wave.ts) */}
+        <ul className="hv-bill__points">
+          {BILLING.points.map((p) => (
+            <li key={p.icon} data-wave-row="" data-wave-tile="">
+              <canvas className="hv-bill__wave" data-wave="" aria-hidden="true"></canvas>
+              <img src={img(`home-v2/bill-${p.icon}.svg`)} alt="" width={28} height={31} loading="lazy" />
+              <p>{p.text}</p>
+            </li>
+          ))}
+        </ul>
       </div>
       <div className="hv-row hv-row--light hv-plans">
         <div className="hv-cmp__side hv-plans__side">
