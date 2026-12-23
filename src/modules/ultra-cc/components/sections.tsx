@@ -271,18 +271,17 @@ export function UltraCcVps() {
   );
 }
 
+/** The mark at the card's top; its label, title and text together at the bottom, over the button. */
 function InfoCard({ card }: { card: Card }) {
   return (
     <li className="uc-card">
-      <div className="uc-card__top">
-        <CardIcon icon={card.icon} />
+      <CardIcon icon={card.icon} />
+      <div className="uc-card__head">
         <p className="pv-label">{card.label}</p>
         <h3 className="uc-card__title">{card.title}</h3>
       </div>
-      <div className="uc-card__foot">
-        <p className="pv-body">{card.text}</p>
-        <ScrambleButton variant="ink" href={card.button.href} label={card.button.label} {...OUT} className="uc-card__btn" />
-      </div>
+      <p className="pv-body">{card.text}</p>
+      <ScrambleButton variant="ink" href={card.button.href} label={card.button.label} {...OUT} className="uc-card__btn" />
     </li>
   );
 }
