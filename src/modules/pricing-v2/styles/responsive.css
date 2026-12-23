@@ -36,12 +36,10 @@
   .pv-sizes__table { height: auto; }
   .pv-sizes__table thead th { white-space: normal; vertical-align: bottom; }
 
-  /* ---- balance: topping up, then the two figures side by side ---- */
-  .pv-balance { padding-top: 6rem; }
-  .pv-balance__row { min-height: 0; }
-  .pv-balance__items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pv-balance__item { min-height: 22rem; }
-  .pv-balance__item.pv-balance__side { grid-column: 1 / -1; min-height: 0; gap: 3.2rem; border-right: 0; border-bottom: 1px solid var(--line-soft); }
+  /* ---- the hero's cards three across, topping up in its own row under them ---- */
+  .pv-hero__low { flex-direction: column-reverse; }
+  .pv-facts .hv-proof__title { font-size: 1.8rem; letter-spacing: -0.054rem; }
+  .pv-hero__topup { width: auto; padding: 2.4rem 1.2rem; border-right: 0; border-top: 1px solid var(--line-soft); }
   .pv-topup__amounts button { min-height: 4.4rem; }
   .pv-topup button.pv-topup__auto { min-height: 4.4rem; }
 }
@@ -59,8 +57,12 @@
   .pv-sizes__table tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--cream); padding-left: 1.2rem; }
   .pv-sizes__table tr > :last-child { padding-right: 1.2rem; }
 
-  /* ---- balance: the figures stacked ---- */
-  .pv-balance__items { grid-template-columns: minmax(0, 1fr); }
-  .pv-balance__item { min-height: 0; }
-  .pv-balance__item:not(:last-child) { border-right: 0; border-bottom: 1px solid var(--line-soft); }
+  /* ---- the hero's cards stacked ---- */
+  .pv-facts { grid-template-columns: minmax(0, 1fr); }
+  .pv-facts .hv-proof__title { font-size: 2rem; letter-spacing: -0.06rem; }
+  .pv-facts .hv-proof:nth-child(n) { min-height: 16rem; border-right: 0; }
+  .pv-facts .hv-proof:not(:last-child) { border-bottom: 1px solid var(--line-soft); }
 }
+
+/* the hero's three cards side by side on tablet: each text takes four lines' room, so the titles sit level */
+@media (min-width: 601px) and (max-width: 900px) { .pv-facts .hv-proof__text { min-height: 5.2em; } }

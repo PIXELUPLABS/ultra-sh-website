@@ -194,11 +194,25 @@
 [data-view="hour"] .pv-sizes__table tr > :nth-child(5), [data-view="month"] .pv-sizes__table tr > :nth-child(6) { color: #0a0a0a; }
 [data-view="hour"] .pv-sizes__table tr > :nth-child(6), [data-view="month"] .pv-sizes__table tr > :nth-child(5) { color: rgba(10, 10, 10, 0.35); }
 
-/* ---------- 04 balance (Figma 3279:4705) ---------- */
-.pv-balance { padding-top: 8.4rem; }
-/* a little shorter than drawn (35.7rem) */
-.pv-balance__row { min-height: 30rem; border-top: 1px solid var(--line-soft); }
-.pv-balance__lead { display: flex; flex-direction: column; gap: 0.8rem; }
+/* ---------- 01 hero, its lower row: topping up | three cards, on the home hero's columns (home.css, .hv-hero__low) ---------- */
+/* (its top line is the head's bottom one) */
+.pv-hero__low { display: flex; border: 1px solid var(--line-soft); border-top: 0; }
+.pv-hero__topup { flex: none; width: 34.8rem; display: flex; flex-direction: column; justify-content: flex-end; padding: 1.2rem; border-right: 1px solid var(--line-soft); }
+.pv-facts { flex: 1; width: auto; min-width: 0; grid-template-rows: none; }
+.pv-facts .hv-proof:nth-child(n) { border-bottom: 0; border-right-color: var(--line-soft); }
+@media (min-width: 901px) {
+  /* the second a pixel narrower, so the last card's rule continues the head's column line */
+  .pv-facts { min-height: 23.6rem; grid-template-columns: 34.8rem calc(34.8rem - 1px) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto auto; }
+}
+/* hover, as the home page's performance points: the card tints and a faint glyph field shows through a soft spot
+   that follows the cursor (lib/effects/glyph-hover.ts, styles/components/glyph-hover.css); mouse / pen only */
+.pv-facts .hv-proof { position: relative; transition: background-color 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+.pv-facts :is(.hv-proof__title, .hv-proof__text) { position: relative; }
+.pv-facts .gglow { transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+@media (hover: hover) {
+  .pv-facts .hv-proof:hover { background-color: rgba(255, 255, 255, 0.03); }
+  .pv-facts .hv-proof:hover .gglow { opacity: 1; }
+}
 /* topping up: the amounts (the chosen one lime), then Auto top-up's toggle under a rule */
 .pv-topup { display: flex; flex-direction: column; gap: 1.6rem; }
 .pv-topup button { font: 500 calc(1.2rem * var(--ts, 1))/normal var(--f-mono); color: rgba(255, 255, 255, 0.7); background: none; border: 0; cursor: pointer; }
@@ -215,23 +229,12 @@
   .pv-topup__amounts button[aria-pressed="false"]:hover { border-color: rgba(255, 255, 255, 0.5); color: #fff; }
   .pv-topup__auto:hover { color: #fff; }
 }
-.pv-balance__items { flex: 1; min-width: 0; display: grid; grid-template-columns: 34.8rem repeat(2, minmax(0, 1fr)); list-style: none; }
-.pv-balance__item { display: flex; flex-direction: column; justify-content: space-between; gap: 4rem; padding: 2.4rem 1.2rem; }
-.pv-balance__item:not(:last-child) { border-right: 1px solid var(--line-soft); }
-/* hover, as the home page's performance points: the card tints and a faint glyph field shows through a soft spot
-   that follows the cursor (lib/effects/glyph-hover.ts, styles/components/glyph-hover.css), at full strength as these
-   cards are mostly empty black; mouse / pen only */
-.pv-balance__item { position: relative; overflow: hidden; transition: background-color 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
-.pv-balance__item > :not(.gglow) { position: relative; }
-.pv-balance__item .gglow { transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
-@media (hover: hover) {
-  .pv-balance__item:hover { background-color: rgba(255, 255, 255, 0.03); }
-  .pv-balance__item:hover .gglow { opacity: 1; }
-}
-.pv-balance__foot { display: flex; flex-direction: column; gap: 2.8rem; }
-.pv-balance__figure { display: flex; flex-direction: column; gap: 0.8rem; white-space: nowrap; }
-.pv-balance__figure > span:first-child { font: 400 calc(4rem * var(--ts, 1))/1.1 var(--f-sans); letter-spacing: calc(-0.16rem * var(--ts, 1)); color: #fff; }
 
+/* the closing section, right under the cream: the cream's corner reaches down into it, then its frame */
+@media (min-width: 901px) {
+  .pr-page .hv-cta.cta--wide { padding-top: 10.8rem; }
+  .pr-page .hv-cta.cta--wide .cta__field { top: 10.8rem; }
+}
 /* the closing section: its eyebrow at the top of the lead column, as drawn */
 @media (min-width: 901px) { .pr-page .hv-cta.cta--wide .cta__lead { justify-content: flex-start; } }
 

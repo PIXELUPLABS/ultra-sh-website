@@ -15,7 +15,7 @@ import { BALANCE, COMPARE, COMPARE_GROUPS, HERO, SIZES } from "../data";
  */
 
 /** 01 · Head: the eyebrow over the headline, the glyph pattern in the corner under it | the text over the two calls to action
-    (Figma 3279:4316). The comparison's cream reaches up into its bottom-left corner. */
+    (Figma 3279:4316); under them, topping up and what runs past a plan (Figma 3279:4705), moved up from its own section. The comparison's cream reaches up into its bottom-left corner. */
 export function PricingHero() {
   return (
     <section className="hv-section pv-hero" aria-labelledby="pricing-title">
@@ -45,8 +45,49 @@ export function PricingHero() {
           </div>
         </div>
       </div>
+      {/* what runs past a plan: topping up | three cards in the home hero's style (home.css, .hv-proof), their glyph glow
+          following the cursor (lib/effects/glyph-hover.ts) */}
+      <div className="pv-hero__low">
+        <div className="pv-hero__topup">
+          <TopUp />
+        </div>
+        <ul className="hv-proofs pv-facts" data-glyph-hover="#ffffff" data-glyph-follow="0.08">
+          {BALANCE.items.map((it) => (
+            <li className="hv-proof" key={it.icon}>
+              {/* the icon in grey, turning neon lime while its card is hovered */}
+              <span className="hv-proof__icon">
+                <img src={img(`home-v2/proof-${it.icon}.svg`)} alt="" width={28} height={31} />
+                <img src={img(`home-v2/proof-${it.icon}-on.svg`)} alt="" width={28} height={31} />
+              </span>
+              <div className="hv-proof__copy">
+                <p className="hv-proof__title">{it.title}</p>
+                <p className="hv-proof__text">{it.text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
       <Corner position="bl" />
     </section>
+  );
+}
+
+/** Topping up the balance: the amounts, and Auto top-up's toggle (effects.ts: initTopUp). */
+function TopUp() {
+  return (
+    <div className="pv-topup" data-top-up="">
+      <div className="pv-topup__amounts" role="group" aria-label="Top-up amount">
+        {BALANCE.amounts.map((a, i) => (
+          <button key={a} type="button" aria-pressed={i === 0} data-top-up-amount="">
+            {a}
+          </button>
+        ))}
+      </div>
+      <button type="button" role="switch" aria-checked="true" className="pv-topup__auto" data-top-up-auto="">
+        {BALANCE.auto}
+        <span className="pv-topup__track" aria-hidden="true"></span>
+      </button>
+    </div>
   );
 }
 
@@ -170,52 +211,6 @@ export function PricingSizes() {
           </table>
         </div>
       </div>
-    </section>
-  );
-}
-
-/** 04 · What runs past a plan, paid from the balance (Figma 3279:4705): how it is topped up | paused sandboxes, starts.
-    Cream reaches down into its top-left corner. */
-export function PricingBalance() {
-  return (
-    <section className="hv-section pv-balance" aria-label={BALANCE.label}>
-      <div className="hv-row pv-balance__row">
-        {/* a glyph glow follows the cursor over each card, as on the home page's performance points (lib/effects/glyph-hover.ts) */}
-        <ul className="pv-balance__items" data-glyph-hover="#ffffff" data-glyph-follow="0.08">
-          <li className="pv-balance__item pv-balance__side">
-            <div className="pv-balance__lead">
-              <p className="pv-label">{BALANCE.label}</p>
-              <p className="pv-body">{BALANCE.text}</p>
-            </div>
-            <div className="pv-topup" data-top-up="">
-              <div className="pv-topup__amounts" role="group" aria-label="Top-up amount">
-                {BALANCE.amounts.map((a, i) => (
-                  <button key={a} type="button" aria-pressed={i === 0} data-top-up-amount="">
-                    {a}
-                  </button>
-                ))}
-              </div>
-              <button type="button" role="switch" aria-checked="true" className="pv-topup__auto" data-top-up-auto="">
-                {BALANCE.auto}
-                <span className="pv-topup__track" aria-hidden="true"></span>
-              </button>
-            </div>
-          </li>
-          {BALANCE.items.map((it) => (
-            <li className="pv-balance__item" key={it.label}>
-              <p className="pv-label">{it.label}</p>
-              <div className="pv-balance__foot">
-                <p className="pv-balance__figure">
-                  <span>{it.figure}</span>
-                  <span className="pv-unit">{it.unit}</span>
-                </p>
-                <p className="pv-body">{it.text}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <Corner position="tl" />
     </section>
   );
 }

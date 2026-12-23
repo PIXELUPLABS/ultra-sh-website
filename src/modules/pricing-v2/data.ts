@@ -58,12 +58,12 @@ export const SIZES = {
 };
 
 export const BALANCE = {
-  label: "From your balance",
-  text: "Once included usage is spent, sandboxes keep running at the same per-second rates, paid from your balance.",
   amounts: ["$5", "$20", "$50", "$100"],
   auto: "Auto top-up",
+  /** icons: public/assets/img/home-v2/proof-*.svg */
   items: [
-    { label: "Paused sandboxes", figure: "$0.15", unit: "per GB a month", text: "A paused sandbox stops compute billing and costs only its disk. It still counts toward your plan’s limit." },
-    { label: "Starts", figure: "60 s", unit: "minimum per start", text: "Each time a sandbox starts, at least 60 seconds are billed." },
+    { icon: "card", title: "From your balance", text: "Once included usage is spent, sandboxes keep running at the same per-second rates, paid from your balance." },
+    { icon: "pause", title: "$0.15 per GB a month", text: "A paused sandbox stops compute billing and costs only its disk. It still counts toward your plan’s limit." },
+    { icon: "clock", title: "60 s minimum per start", text: "Each time a sandbox starts, at least 60 seconds are billed." },
   ],
 };
