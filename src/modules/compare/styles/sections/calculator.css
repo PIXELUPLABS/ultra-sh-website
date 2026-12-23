@@ -69,12 +69,12 @@
 }
 .cp-saving__mo { font: 400 calc(1.6rem * var(--ts, 1))/normal var(--f-mono); letter-spacing: 0; text-transform: none; color: #0a0a0a; }
 
-/* the cards at the right line up with the text in the head's right column (.hv-head__side: 34.8rem with its rule, 1.2rem
-   in at either side), with no rule of their own; the sliders and the plan table fill the column between. The plans' row 32rem, its table running a
+/* the cards at the right start on the rule of the head's right column (.hv-head__side, 34.8rem) and end 1.2rem short of the
+   frame; the sliders and the plan table fill the column between. The plans' row 32rem, its table running a
    little past the saving card (as drawn) */
 @media (min-width: 901px) {
   .cp-calc__content, .cp-plans { gap: 2.4rem; }
-  .cp-costs, .cp-saving { width: calc(34.8rem - 1px - 2.4rem); }
+  .cp-costs, .cp-saving { width: 33.6rem; }
   .cp-calc__inputs { flex: 1; min-width: 0; width: auto; }
   .cp-calc .slider__row { gap: 2.4rem; }
   .cp-calc .slider__ctl { --w: calc(100% - 0.2rem); flex: 1; min-width: 0; width: auto; }
