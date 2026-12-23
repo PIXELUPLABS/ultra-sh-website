@@ -10,7 +10,7 @@ import { CITIES } from "../../data/cities";
  */
 export function Globe() {
   return (
-    <div className="loc__stage-globe">
+    <div className="loc__stage-globe" data-glyph-skip="">
       <div className="globe" data-globe="" aria-hidden="true">
         <img className="globe__art" src={img("contact-globe.svg")} alt="" width={634} height={547} loading="lazy" />
         {CITIES.map((c, i) => (

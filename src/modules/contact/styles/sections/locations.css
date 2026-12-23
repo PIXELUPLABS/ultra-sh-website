@@ -11,6 +11,16 @@
 .loc__network { padding: 2.4rem 1.2rem 2.4rem 2.4rem; border-right: 1px solid var(--line-soft); }
 .loc__cities { padding: 2.4rem; border-left: 1px solid var(--line-soft); }
 
+/* hover, as the home page's performance points (.hv-perf__point): the card tints and a faint glyph field shows through a
+   soft spot that follows the cursor (lib/effects/glyph-hover.ts, styles/components/glyph-hover.css); mouse / pen only */
+.loc__network, .loc__cities { position: relative; overflow: hidden; transition: background-color 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+:is(.loc__network, .loc__cities) > :not(.gglow) { position: relative; }
+:is(.loc__network, .loc__cities) .gglow { transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+@media (hover: hover) {
+  :is(.loc__network, .loc__cities):hover { background-color: rgba(255, 255, 255, 0.015); }
+  :is(.loc__network, .loc__cities):hover .gglow { opacity: 0.55; }
+}
+
 .loc__checks { display: flex; flex-direction: column; gap: 1rem; list-style: none; }
 .loc__checks li { display: flex; align-items: center; gap: 1.6rem; height: 1.4rem; font: 500 calc(1.1rem * var(--ts, 1))/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.9); white-space: nowrap; }
 /* the check mark a size up */

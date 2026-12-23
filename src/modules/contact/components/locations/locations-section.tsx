@@ -20,7 +20,9 @@ export function LocationsSection() {
         }
         text={LOCATIONS_COPY.text}
       />
-      <div className="loc__stage" data-locations="">
+      {/* a glyph glow follows the cursor over the figures and the cities, as over the home page's performance points
+          (lib/effects/glyph-hover.ts); not over the globe */}
+      <div className="loc__stage" data-locations="" data-glyph-hover="#ffffff" data-glyph-follow="0.08">
         <NetworkStats />
         <Globe />
         <CityList />
