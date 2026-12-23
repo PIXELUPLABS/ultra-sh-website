@@ -54,8 +54,8 @@ export function PricingHero() {
 function NoneMark() {
   return (
     <svg className="pv-hex" viewBox="0 0 23 26" fill="none" role="img" aria-label="Not included">
-      <path d="M11.5.5l11 6.33v11.82l-11 6.33-11-6.33V6.83L11.5.5Z" stroke="currentColor" strokeLinejoin="round" className="pv-hex__frame" />
-      <path d="M7.71 12.2v1.08h7.58V12.2H7.71Z" fill="currentColor" className="pv-hex__dash" />
+      <path d="M11.5.5l11 6.33v11.82l-11 6.33-11-6.33V6.83L11.5.5Z" stroke="currentColor" strokeLinejoin="round" />
+      <path d="M7.71 12.2v1.08h7.58V12.2H7.71Z" fill="currentColor" />
     </svg>
   );
 }

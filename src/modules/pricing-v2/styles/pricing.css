@@ -142,9 +142,6 @@
 .pv-compare__table tbody th[scope="row"] { padding: 1.6rem 1.2rem; text-align: left; font: 400 calc(1.6rem * var(--ts, 1))/1.3125 var(--f-sans); letter-spacing: calc(-0.016rem * var(--ts, 1)); color: #0a0a0a; }
 .pv-compare__table tbody td { padding: 1.6rem 1.2rem; text-align: center; vertical-align: middle; font: 400 calc(1.6rem * var(--ts, 1))/normal var(--f-mono); color: rgba(10, 10, 10, 0.8); white-space: nowrap; }
 .pv-hex { display: block; margin: 0 auto; width: 2.2rem; height: 2.4rem; color: #0a0a0a; overflow: visible; }
-/* the "not included" mark: faint, and in full ink on its hovered (lime) column (--pv-hex-on, below) */
-.pv-hex__frame { stroke-opacity: var(--pv-hex-on, 0.2); transition: stroke-opacity 0.3s var(--ease-out); }
-.pv-hex__dash { fill-opacity: var(--pv-hex-on, 0.35); transition: fill-opacity 0.3s var(--ease-out); }
 /* a hovered plan: its cells turn lime down the table (the group rows stay cream, as drawn) */
 .pv-compare__table :is(thead th, tbody td) { transition: background-color 0.3s var(--ease-out); }
 @media (hover: hover) {
@@ -153,7 +150,7 @@
   .pv-compare__table:has(tr > :nth-child(4):hover) tr > :nth-child(4),
   .pv-compare__table:has(tr > :nth-child(5):hover) tr > :nth-child(5),
   .pv-compare__table:has(tr > :nth-child(6):hover) tr > :nth-child(6),
-  .pv-compare__table:has(tr > :nth-child(7):hover) tr > :nth-child(7) { --pv-hex-on: 1; background-color: var(--lime); }
+  .pv-compare__table:has(tr > :nth-child(7):hover) tr > :nth-child(7) { background-color: var(--lime); }
   .pv-compare__table:has(tr > :nth-child(2):hover) thead :nth-child(2) .pv-compare__plan::before,
   .pv-compare__table:has(tr > :nth-child(3):hover) thead :nth-child(3) .pv-compare__plan::before,
   .pv-compare__table:has(tr > :nth-child(4):hover) thead :nth-child(4) .pv-compare__plan::before,
