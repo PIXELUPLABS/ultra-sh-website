@@ -1,9 +1,16 @@
+import type { ReactNode } from "react";
 import { NAV_LINKS, site, type SiteLink, type SiteMenu } from "@/config/site";
 import { img } from "@/lib/utils/asset";
 import { cx } from "@/lib/utils/cx";
 import { route } from "@/lib/utils/route";
 import { NavLink } from "./nav-link";
 import { NavMenu } from "./nav-menu";
+
+export interface SiteNavBrand {
+  name: string;
+  bar: ReactNode;
+  menu: ReactNode;
+}
 
 interface SiteNavProps {
   /** the links beside the logo (default: the home page's sections) */
@@ -14,10 +21,12 @@ interface SiteNavProps {
   menu?: SiteMenu;
   /** where the logo goes (default: the top of this page) */
   logoHref?: string;
+  /** a page's own logo in place of the site's mark: in the bar, in the phone menu, and the name read out for it */
+  brand?: SiteNavBrand;
 }
 
 /** Sticky top bar; hides while scrolling down (lib/motion/smooth-scroll.ts). */
-export function SiteNav({ links = NAV_LINKS, actions, menu, logoHref = "#top" }: SiteNavProps) {
+export function SiteNav({ links = NAV_LINKS, actions, menu, logoHref = "#top", brand }: SiteNavProps) {
   const linkRow = (
     <nav className="nav__links" aria-label="Primary">
       {links.map((link) => (
@@ -28,8 +37,8 @@ export function SiteNav({ links = NAV_LINKS, actions, menu, logoHref = "#top" }:
   return (
     <header className={cx("nav", actions && "nav--inner")} data-nav="">
       <div className="nav__inner">
-        <a className="nav__logo" href={route(logoHref)} aria-label={`${site.name} home`}>
-          <img src={img("logo-mark.svg")} alt="" width={28.9427} height={28.9829} />
+        <a className="nav__logo" href={route(logoHref)} aria-label={`${brand?.name ?? site.name} home`}>
+          {brand?.bar ?? <img src={img("logo-mark.svg")} alt="" width={28.9427} height={28.9829} />}
         </a>
         {actions ? (
           <>
@@ -55,7 +64,7 @@ export function SiteNav({ links = NAV_LINKS, actions, menu, logoHref = "#top" }:
               <span className="nav__cta-dot"></span>
             </a>
             {/* phones: "Sign in" and the menu button in place of the row and the call to action */}
-            <NavMenu signIn={actions.secondary} cta={actions.primary} menu={menu} />
+            <NavMenu signIn={actions.secondary} cta={actions.primary} menu={menu} logo={brand && { name: brand.name, art: brand.menu, href: logoHref }} />
           </>
         ) : (
           linkRow

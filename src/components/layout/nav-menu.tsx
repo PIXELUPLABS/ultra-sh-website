@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { SITE_MENU, site, type SiteLink, type SiteMenu } from "@/config/site";
 import { img } from "@/lib/utils/asset";
 import { cx } from "@/lib/utils/cx";
@@ -10,13 +10,21 @@ import { route } from "@/lib/utils/route";
 /** "/company/" and "/company" are the same page. */
 const samePage = (a: string, b: string) => a.replace(/\/+$/, "") === b.replace(/\/+$/, "");
 
+interface NavMenuProps {
+  signIn: SiteLink;
+  cta: SiteLink;
+  menu?: SiteMenu;
+  /** a page's own logo at the top of the sheet (default: the site's mark, going home) */
+  logo?: { name: string; art: ReactNode; href: string };
+}
+
 /**
  * Phones only (styles/layout/nav.css): the nav's right-hand box, "Sign in" beside a menu button, and the
  * menu it opens: a panel inset from the screen's edges with the site's pages in large rows (the current one
  * dimmed), smaller links and the lime call to action below. A modal <dialog>, so focus stays in it, Escape
  * closes it and the page behind is inert; the page doesn't scroll while it is open.
  */
-export function NavMenu({ signIn, cta, menu = SITE_MENU }: { signIn: SiteLink; cta: SiteLink; menu?: SiteMenu }) {
+export function NavMenu({ signIn, cta, menu = SITE_MENU, logo }: NavMenuProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const sheet = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
@@ -102,8 +110,8 @@ export function NavMenu({ signIn, cta, menu = SITE_MENU }: { signIn: SiteLink; c
       >
         <div className="nav-m__sheet" ref={sheet} tabIndex={-1}>
           <div className="nav-m__top">
-            <a className="nav-m__logo" href={route("/")} aria-label={`${site.name} home`} onClick={close}>
-              <img src={img("logo-mark.svg")} alt="" width={28.9427} height={28.9829} />
+            <a className="nav-m__logo" href={route(logo?.href ?? "/")} aria-label={`${logo?.name ?? site.name} home`} onClick={close}>
+              {logo?.art ?? <img src={img("logo-mark.svg")} alt="" width={28.9427} height={28.9829} />}
             </a>
             <button type="button" className="nav-m__close" aria-label="Close menu" onClick={close}>
               <span></span>

@@ -278,10 +278,18 @@
 .uc-faq .ve-faq__a p { color: rgba(255, 255, 255, 0.7); }
 
 /* ---------- the nav and the footer ---------- */
-/* Ultra.cc's nav has five links and two plain actions: Control Panel's left rule continues the sections' column line
+/* Ultra.cc's logo (components/logo.tsx) on the bar's black, in place of the site's mark on lime: 3.2rem tall in a
+   15.8rem cell, on the sections' 1.2rem text edge; hovered it dims, as on ultra.cc */
+.uc-logo { display: block; flex: none; width: 13.478rem; height: 3.2rem; }
+html:has(.uc-page) .nav__logo { place-items: center start; width: 15.8rem; padding-left: 1.2rem; background: none; color: #fff; transition: opacity 0.35s var(--ease-out); }
+html:has(.uc-page) .nav__logo:is(:hover, :focus-visible) { opacity: 0.8; }
+html:has(.uc-page) .nav__logo:focus-visible { outline: 2px solid var(--lime); outline-offset: -2px; }
+/* the links share one width: the logo's cell, Plans and Apps make the page's 34.8rem lead column, so Apps' right rule
+   continues its line. Ultra.cc's nav has five links and two plain actions: Control Panel's left rule continues the sections' column line
    (its cell and the call to action make one page column), Client Area before it */
 @media (min-width: 901px) {
-  html:has(.uc-page) .nav__links .nav__link:nth-child(n + 3) { width: 12.4rem; }
+  html:has(.uc-page) .nav__links .nav__link:nth-child(n) { width: 9.5rem; }
+  html:has(.uc-page) .nav__links .nav__link:nth-child(1) { width: calc(9.5rem + 1px); }
   html:has(.uc-page) .nav--inner .nav__link--action:nth-child(n) { width: 14.8rem; }
   html:has(.uc-page) .nav--inner .nav__row .nav__link--action:last-child { width: calc(16rem + 1px); }
   html:has(.uc-page) .nav__cta { width: 18.8rem; }
