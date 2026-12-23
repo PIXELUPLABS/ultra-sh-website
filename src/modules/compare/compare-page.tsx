@@ -18,8 +18,8 @@ export function ComparePage() {
     <>
       <AnnouncementBar />
       <SiteNav links={SITE_NAV_LINKS} actions={SITE_NAV_ACTIONS} logoHref="/" />
-      {/* as on the home and pricing pages: no paragraph fills in on scroll; the headlines rise and the labels decode */}
-      <main id="top" className="inner-page hv-page cp-page" data-no-fill="">
+      {/* as on the pricing page: no paragraph fills in on scroll, and no text rises or decodes in ([data-still-start]) */}
+      <main id="top" className="inner-page hv-page cp-page" data-no-fill="" data-still-start="all">
         <CompareHeroSection />
         <PerformanceSection />
         <CalculatorSection />

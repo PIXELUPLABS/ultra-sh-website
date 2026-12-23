@@ -29,9 +29,3 @@
   .cp-stat:hover .cp-stat__icon { color: var(--lime); }
   .cp-stat:hover .cp-stat__hex { transform: rotate(30deg); }
 }
-
-/* the intro (effects/hero-intro.ts): while the fonts load these wait hidden, so they don't show and then jump
-   into their start pose; the rest of the page shows at once */
-@media (prefers-reduced-motion: no-preference) {
-  html.is-loading .cp-hero :is(.hv-title, .eyebrow > span) { visibility: hidden; }
-}
