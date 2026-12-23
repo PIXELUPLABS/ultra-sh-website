@@ -14,9 +14,9 @@
 .cp-cap__table thead th.is-ultra { background: var(--lime); color: #0a0a0a; }
 .cp-cap__table tbody th { text-align: left; font: 400 calc(1.6rem * var(--ts, 1))/1.3 var(--f-sans); letter-spacing: calc(-0.016rem * var(--ts, 1)); color: #fff; white-space: nowrap; }
 .cp-cap__table td.is-ultra { background: rgba(208, 239, 14, 0.06); }
-/* the hexagon marks at half strength; in Ultra's column all of them, and its "Coming", in the same soft lime */
+/* the hexagon marks at half strength; in Ultra's column all of them, and its "Coming", in full lime, as its price */
 .cp-hex { display: block; margin: 0 auto; width: 2.3rem; height: 2.55rem; color: rgba(255, 255, 255, 0.5); }
-.is-ultra :is(.cp-hex, .cp-cap__note) { color: rgba(208, 239, 14, 0.4); }
+.is-ultra :is(.cp-hex, .cp-cap__note) { color: var(--lime); }
 .cp-cap__price { font: 400 calc(1.6rem * var(--ts, 1))/normal var(--f-mono); color: rgba(255, 255, 255, 0.8); white-space: nowrap; }
 .is-ultra .cp-cap__price { color: var(--lime); }
 .cp-cap__note { font: 400 calc(1.2rem * var(--ts, 1))/normal var(--f-mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
