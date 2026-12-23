@@ -37,7 +37,7 @@ const GLYPHS = {
 export type ProofMark = keyof typeof GLYPHS;
 
 /** A hero card's hexagon mark (the home and pricing pages): while its card is hovered the hexagon turns 30° and the
-    mark lights up in lime, as the compare page's (styles/home.css, .hv-proof__mark). */
+    mark lights up in lime, as the compare page's (styles/home.css, .hv-proof__mark). The billing cards' marks turn too, staying in ink. */
 export function ProofIcon({ icon }: { icon: ProofMark }) {
   return (
     <svg className="hv-proof__mark" width={28} height={31} viewBox="0 0 28 31" fill="none" aria-hidden="true">

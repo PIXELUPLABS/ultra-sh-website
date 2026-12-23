@@ -131,7 +131,7 @@ export const BILLING = {
     { icon: "clock", text: "Per second while a sandbox runs, with a 60-second minimum per start." },
     { icon: "pause", text: "A paused sandbox costs only its disk: $0.15 per GB a month." },
     { icon: "card", text: "Top up by card from $5. Your first payment has a 7-day money-back guarantee." },
-  ],
+  ] satisfies { icon: ProofMark; text: string }[],
 } as const;
 
 export const PLANS = {

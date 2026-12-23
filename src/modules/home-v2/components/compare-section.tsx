@@ -1,9 +1,9 @@
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { SplitHeading } from "@/components/ui/split-heading";
 import { cssVars } from "@/lib/utils/css-vars";
-import { img } from "@/lib/utils/asset";
 import { cx } from "@/lib/utils/cx";
 import { BILLING, COMPARE, PLANS, PRICE_ROWS } from "../data";
+import { ProofIcon } from "./proof-icon";
 import { SectionHead } from "./section-head";
 
 const SEGMENTS = PLANS.items.map((_, i) => i);
@@ -121,7 +121,7 @@ export function CompareSection() {
           {BILLING.points.map((p) => (
             <li key={p.icon} data-wave-row="" data-wave-tile="">
               <canvas className="hv-bill__wave" data-wave="" aria-hidden="true"></canvas>
-              <img src={img(`home-v2/bill-${p.icon}.svg`)} alt="" width={28} height={31} loading="lazy" />
+              <ProofIcon icon={p.icon} />
               <p>{p.text}</p>
             </li>
           ))}

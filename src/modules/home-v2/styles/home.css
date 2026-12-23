@@ -337,15 +337,16 @@
 /* the card holds its wave in: nothing of it shows past the card's edges */
 .hv-bill__points li { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 4rem; padding: 3.2rem 1.6rem; }
 .hv-bill__points li:not(:last-child) { border-right: 1px solid rgba(10, 10, 10, 0.12); }
-.hv-bill__points img, .hv-bill__points p { position: relative; }
-.hv-bill__points img { width: 2.8rem; height: 3.1rem; transition: transform 0.9s var(--ease-io); }
+.hv-bill__points .hv-proof__mark, .hv-bill__points p { position: relative; }
+/* the mark in ink, on cream and on the lime wave alike */
+.hv-bill__points :is(.hv-proof__mark, .hv-proof__glyph) { color: #0a0a0a; }
 .hv-bill__points p { transition: color 0.5s var(--ease-out); }
-/* hovered, with the wave: the icon makes one full turn (it has a right way up) and the text goes a step darker */
+/* hovered, with the wave: the hexagon turns as in the hero cards and the text goes a step darker */
 @media (hover: hover) {
-  .hv-bill__points li:hover img { transform: rotate(360deg); }
+  .hv-bill__points li:hover .hv-proof__hex { transform: rotate(30deg); }
   .hv-bill__points li:hover p { color: #0a0a0a; }
 }
-@media (prefers-reduced-motion: reduce) { .hv-bill__points img, .hv-bill__points p { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .hv-bill__points p { transition: none; } }
 .hv-bill__points p, .hv-plans__side p:not(.eyebrow) { font: 400 calc(1.6rem * var(--ts, 1))/1.3 var(--f-sans); color: rgba(10, 10, 10, 0.85); }
 /* the plans */
 .hv-plans__side { display: flex; flex-direction: column; gap: 1.6rem; padding: 3.2rem 1.6rem; }

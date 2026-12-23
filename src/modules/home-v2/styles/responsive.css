@@ -146,7 +146,6 @@
   .hv-cmp__table tbody tr.is-ultra > :first-child { background: var(--lime); }
   .hv-bill__points { grid-template-columns: minmax(0, 1fr); }
   .hv-bill__points li { flex-direction: row; align-items: center; justify-content: flex-start; gap: 1.6rem; padding: 2rem 1.2rem; }
-  .hv-bill__points img { flex: none; }
   .hv-bill__points li:not(:last-child) { border-right: 0; border-bottom: 1px solid rgba(10, 10, 10, 0.12); }
   /* plans: two to a row, short cards (six stacked made a long strip), as the proofs */
   .hv-plans__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
