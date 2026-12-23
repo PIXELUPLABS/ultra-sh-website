@@ -14,6 +14,12 @@ const PULL = 1.75, GATHER = 1;
 /** the slow sway it never stops: radians, and seconds a cycle, sideways and up and down */
 const SWAY = { x: 0.045, xt: 19, y: 0.09, yt: 14 };
 
+/** in the hand: how closely it follows (a second's share), how soon a thrown globe slows, and the speed (radians a
+    second) under which it has come to rest */
+const FOLLOW = 20, DRAG = 1.7, REST = 0.3, FASTEST = 7;
+/** how much of the page's own scrolling rolls it */
+const ROLL = 0.3;
+
 const LINE = "217, 217, 217";
 const LIME = "#d0ef0e";
 
@@ -32,14 +38,22 @@ export interface GlobeController {
   show(i: number, atOnce?: boolean): void;
 }
 
+export interface GlobeEvents {
+  /** each frame's seconds, unless it is in the visitor's hand or still running on from it */
+  frame(seconds: number): void;
+  /** the visitor let go of it and it came to rest, with this city at the front (or none near it) */
+  rest(city: number | null): void;
+}
+
 /**
  * The turning globe: a canvas for the mesh, the dashed frame and the spare nodes, and the cities' own nodes and labels
  * (HTML, over it) moved along with it. It turns a picked city round to the front by the shortest way and sways slowly
  * meanwhile; a new pick on the way bends the movement instead of restarting it. A city's label opens once it has come
- * round (.is-active); what is behind the sphere dims. Runs only while on screen; `onFrame` gets each frame's seconds.
- * With reduced motion nothing moves by itself and a picked city is simply in front.
+ * round (.is-active); what is behind the sphere dims. Dragging turns it, as does a sideways swipe or wheel over it; let
+ * go, it runs on and slows down. Up-and-down scrolling stays the page's, and rolls it a little in passing. Runs only
+ * while on screen. With reduced motion it only follows the hand, and a picked city is simply in front.
  */
-export function createGlobe(scope: EffectScope, root: HTMLElement, onFrame: (seconds: number) => void): GlobeController | null {
+export function createGlobe(scope: EffectScope, root: HTMLElement, on: GlobeEvents): GlobeController | null {
   const canvas = root.querySelector<HTMLCanvasElement>(".globe__art");
   const ctx = canvas?.getContext("2d");
   if (!canvas || !ctx) return null;
@@ -50,6 +64,10 @@ export function createGlobe(scope: EffectScope, root: HTMLElement, onFrame: (sec
   let city = 0;
   let base: Mat3 = rotate(IDENTITY, [0.35, -0.5, 0.2]);
   let spin: Vec3 = [0, 0, 0];
+  /** the turn asked for by the hand or the scrolling and not yet made */
+  let push: Vec3 = [0, 0, 0];
+  /** held: in the hand; free: let go, not yet drawn to a city */
+  let held = false, free = false;
   let clock = 0;
   /** seconds since the city was picked */
   let since = GATHER;
@@ -62,6 +80,15 @@ export function createGlobe(scope: EffectScope, root: HTMLElement, onFrame: (sec
   const snap = () => {
     base = rotate(base, shortestTurn(turn(base, CORNERS[CITIES[city].corner]), aim(city)));
     spin = [0, 0, 0];
+  };
+
+  /** still running on after being let go */
+  let thrown = false;
+  /** the city nearest the front, if one is near it */
+  const nearest = (): number | null => {
+    const depth = CITIES.map((c) => turn(base, CORNERS[c.corner])[2]);
+    const best = depth.indexOf(Math.max(...depth));
+    return depth[best] > 0.55 ? best : null;
   };
 
   const measure = () => {
@@ -151,13 +178,33 @@ export function createGlobe(scope: EffectScope, root: HTMLElement, onFrame: (sec
       pin.classList.toggle("is-back", !front);
       // the label opens as the city comes round to the front, where there is room for it, and closes as another is picked
       const open = pin.classList.contains("is-active");
-      pin.classList.toggle("is-active", i === city && (open || (z > 0.62 && x < limits[i] + 0.11)));
+      pin.classList.toggle("is-active", i === city && (held || free ? z > 0.3 : open || (z > 0.62 && x < limits[i] + 0.11)));
     });
   };
 
   const advance = (seconds: number) => {
     clock += seconds;
     // small, even steps: the movement is the same at any frame rate
+    const share = 1 - Math.exp(-FOLLOW * seconds);
+    const step = push.map((v) => v * share) as Vec3;
+    push = push.map((v, i) => v - step[i]) as Vec3;
+    base = rotate(base, step);
+    if (held) {
+      // the speed it would leave the hand at
+      spin = spin.map((v, i) => v + (step[i] / seconds - v) * Math.min(1, seconds * 16)) as Vec3;
+      const speed = Math.hypot(...spin);
+      if (speed > FASTEST) spin = spin.map((v) => (v * FASTEST) / speed) as Vec3;
+      return;
+    }
+    if (free) {
+      base = rotate(base, spin.map((v) => v * seconds) as Vec3);
+      spin = spin.map((v) => v * Math.exp(-DRAG * seconds)) as Vec3;
+      if (thrown && Math.hypot(...spin) < REST) {
+        thrown = false;
+        on.rest(nearest());
+      }
+      return;
+    }
     const steps = Math.ceil(seconds / 0.008);
     const dt = seconds / steps;
     const to = aim(city);
@@ -184,7 +231,7 @@ export function createGlobe(scope: EffectScope, root: HTMLElement, onFrame: (sec
     const seconds = Math.min(0.05, last ? (now - last) / 1000 : 0);
     last = now;
     if (seconds > 0) {
-      onFrame(seconds);
+      if (!held && !thrown) on.frame(seconds);
       advance(seconds);
       draw();
     }
@@ -206,15 +253,97 @@ export function createGlobe(scope: EffectScope, root: HTMLElement, onFrame: (sec
   scope.observe(
     new ResizeObserver(() => {
       measure();
-      if (!scope.motion) snap();
+      if (!scope.motion && !free) snap();
       draw();
     }),
   ).observe(root);
+
+  // ---- in the visitor's hand (the whole panel, so it can be caught beside the sphere too)
+  const panel = root.parentElement ?? root;
+  const hold = () => {
+    if (!held) spin = [0, 0, 0];
+    held = free = true;
+    thrown = false;
+  };
+  const release = () => {
+    if (!held) return;
+    held = false;
+    thrown = true;
+  };
+  /** Turn it as if its surface were moved by (dx, dy) px. */
+  const move = (dx: number, dy: number) => {
+    const w: Vec3 = [-dy / (SPHERE * u), dx / (SPHERE * u), 0];
+    if (scope.motion) {
+      push = push.map((v, i) => v + w[i]) as Vec3;
+      return;
+    }
+    base = rotate(base, w);
+    draw();
+  };
+
+  let pointer = -1, px = 0, py = 0, dragged = false;
+  scope.on(panel, "pointerdown", (e) => {
+    if (pointer !== -1 || e.button !== 0) return;
+    pointer = e.pointerId;
+    px = e.clientX;
+    py = e.clientY;
+    dragged = false;
+  });
+  scope.on(panel, "pointermove", (e) => {
+    if (e.pointerId !== pointer) return;
+    // a press that hardly moves is a click on a node
+    if (!dragged) {
+      if (Math.hypot(e.clientX - px, e.clientY - py) < 5) return;
+      dragged = true;
+      panel.setPointerCapture(pointer);
+      panel.classList.add("is-held");
+      hold();
+    } else move(e.clientX - px, e.clientY - py);
+    px = e.clientX;
+    py = e.clientY;
+  });
+  const letGo = (e: PointerEvent) => {
+    if (e.pointerId !== pointer) return;
+    pointer = -1;
+    panel.classList.remove("is-held");
+    if (dragged) release();
+  };
+  // on the window: a press let go outside the panel before it became a drag has to end as well
+  scope.on(window, "pointerup", letGo);
+  scope.on(window, "pointercancel", letGo);
+  scope.on(panel, "click", (e) => {
+    if (dragged) e.stopPropagation();
+    dragged = false;
+  }, { capture: true });
+  scope.add(() => panel.classList.remove("is-held"));
+
+  // a sideways swipe on a trackpad, or a wheel with Shift; straight scrolling is left to the page
+  let swipe = 0;
+  scope.on(panel, "wheel", (e) => {
+    if (e.ctrlKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    if (pointer !== -1) return;
+    hold();
+    move(-e.deltaX * (e.deltaMode === 1 ? 16 : 1), 0);
+    window.clearTimeout(swipe);
+    swipe = window.setTimeout(release, 90);
+  }, { passive: false });
+  scope.add(() => window.clearTimeout(swipe));
+
+  // the page's scrolling rolls it a little, the way the page goes
+  let scrolled = window.scrollY;
+  scope.on(window, "scroll", () => {
+    const by = window.scrollY - scrolled;
+    scrolled = window.scrollY;
+    if (!raf || held) return;
+    push[0] += (Math.max(-160, Math.min(160, by)) * ROLL) / (SPHERE * u);
+  }, { passive: true });
 
   return {
     show(i, atOnce = false) {
       city = i;
       since = 0;
+      held = free = thrown = false;
       if (!atOnce && scope.motion) return;
       snap();
       draw();

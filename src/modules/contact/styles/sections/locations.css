@@ -66,7 +66,9 @@
 
 /* the globe, in its own units: --u is one unit (resolved in each child, where 100cqw is the globe's width) */
 /* (clipped: labels swinging round the far side would widen a phone's page) */
-.loc__stage-globe { flex: 1; min-width: 0; overflow: clip; display: flex; align-items: center; justify-content: center; }
+.loc__stage-globe { flex: 1; min-width: 0; overflow: clip; display: flex; align-items: center; justify-content: center; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+/* in the hand (effects/locations/globe.ts); on a touch screen, up and down stays the page's scrolling */
+.loc__stage-globe.is-held, .loc__stage-globe.is-held .globe__pin { cursor: grabbing; }
 .globe { position: relative; width: 63.4272rem; max-width: 100%; aspect-ratio: 634.272 / 547.025; container-type: inline-size; }
 /* drawn 24 units past the box above and below (effects/locations/globe.ts, BLEED) */
 .globe__art { position: absolute; left: 0; top: calc(-24 / 634.272 * 100cqw); width: 100%; height: calc((547.025 + 48) / 634.272 * 100cqw); }
