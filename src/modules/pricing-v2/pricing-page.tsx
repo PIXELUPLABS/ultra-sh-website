@@ -14,8 +14,8 @@ export function PricingPage() {
     <>
       <AnnouncementBar />
       <SiteNav links={SITE_NAV_LINKS} actions={SITE_NAV_ACTIONS} logoHref="/" />
-      {/* as on the home page, no paragraph fills in on scroll; the headlines rise and the labels decode */}
-      <main id="top" className="inner-page hv-page pv-page pr-page" data-no-fill="">
+      {/* the text is simply there, on load and on scroll: no paragraph fills in, no headline rises, no label decodes */}
+      <main id="top" className="inner-page hv-page pv-page pr-page" data-no-fill="" data-still-start="all">
         <PricingHero />
         <PricingCompare />
         <PricingSizes />
