@@ -36,11 +36,6 @@
 .hv-row--light { border-color: rgba(10, 10, 10, 0.12); }
 
 /* ---------- 01 hero ---------- */
-/* the intro (effects.ts): while the fonts load these wait hidden, so they don't show and then jump into their
-   start pose; the rest of the hero shows at once */
-@media (prefers-reduced-motion: no-preference) {
-  html.is-loading :is(.hv-hero__title, .hv-hero .eyebrow > span, .hv-mono-status, .hv-hero [data-install-command]) { visibility: hidden; }
-}
 .hv-hero { position: relative; margin-top: -1px; padding: 0 2.4rem; background: #000; border-top: 1px solid var(--line); scroll-margin-top: 20rem; }
 .hv-hero__top { position: relative; display: flex; height: 58.2rem; border: 1px solid var(--line); border-top: 0; }
 .hv-hero__head {

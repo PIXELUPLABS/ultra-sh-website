@@ -60,7 +60,7 @@ export function HeroSection() {
                 <img src={img(`home-v2/proof-${p.icon}-on.svg`)} alt="" width={28} height={31} />
               </span>
               <div className="hv-proof__copy">
-                <p className="hv-proof__title" data-proof-title="once">{p.title}</p>
+                <p className="hv-proof__title">{p.title}</p>
                 <p className="hv-proof__text">{p.text}</p>
               </div>
             </li>

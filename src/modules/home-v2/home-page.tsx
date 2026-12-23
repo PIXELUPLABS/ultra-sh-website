@@ -19,8 +19,9 @@ export function HomePage() {
       <AnnouncementBar announcement={ANNOUNCEMENT} />
       <SiteNav links={SITE_NAV_LINKS} actions={SITE_NAV_ACTIONS} logoHref="#top" />
       {/* no paragraph fills in on scroll on this page (lib/effects/text-reveals.ts skips [data-no-fill]); the
-          headlines still rise and the labels still decode */}
-      <main id="top" className="inner-page hv-page hv-home" data-no-fill="">
+          headlines still rise and the labels still decode as they scroll in, but the text on screen as the page opens
+          or reloads is simply there ([data-still-start]) */}
+      <main id="top" className="inner-page hv-page hv-home" data-no-fill="" data-still-start="">
         <HeroSection />
         <PerformanceSection />
         <FeaturesSection />

@@ -1,4 +1,5 @@
 import type { EffectScope } from "@/lib/effects/effect-scope";
+import { startsStill } from "@/lib/effects/still-start";
 import { gsap, ScrollTrigger, SplitText } from "@/lib/motion/gsap";
 import { originalText, scrambleIn } from "@/lib/motion/scramble";
 
@@ -74,7 +75,7 @@ export function initTextReveals(scope: EffectScope): void {
   });
 
   document.querySelectorAll<HTMLElement>(APPEAR_TEXT).forEach((el) => {
-    if (inHero(el) || !el.textContent?.trim()) return;
+    if (inHero(el) || startsStill(el) || !el.textContent?.trim()) return;
     const text = originalText(el);
     // blank until in view, keeping its line (a no-break space)
     el.textContent = " ";

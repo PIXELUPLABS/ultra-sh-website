@@ -2,6 +2,7 @@ import type { EffectScope } from "@/lib/effects/effect-scope";
 import { EXPO } from "@/lib/motion/eases";
 import { gsap } from "@/lib/motion/gsap";
 import { splitWords } from "@/lib/motion/split-words";
+import { startsStill } from "@/lib/effects/still-start";
 
 /**
  * Section headlines ([data-split]) rise word by word as they scroll into view, on every page. The first
@@ -11,7 +12,7 @@ import { splitWords } from "@/lib/motion/split-words";
 export function initHeadlineReveals(scope: EffectScope): void {
   if (!scope.motion) return;
   document.querySelectorAll<HTMLElement>("main [data-split]").forEach((el) => {
-    if (el.closest("main > section:first-of-type")) return;
+    if (el.closest("main > section:first-of-type") || startsStill(el)) return;
     const { words, revert } = splitWords(el);
     scope.add(revert);
     gsap.from(words, {
