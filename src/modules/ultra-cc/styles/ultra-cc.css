@@ -280,7 +280,9 @@
 /* ---------- the nav and the footer ---------- */
 /* Ultra.cc's logo (components/logo.tsx) on the bar's black, in place of the site's mark on lime: 3.2rem tall in a
    15.8rem cell, on the sections' 1.2rem text edge; hovered it dims, as on ultra.cc */
-.uc-logo { display: block; flex: none; width: 13.478rem; height: 3.2rem; }
+.uc-logo { --uc-mark: var(--lime); display: block; flex: none; width: 13.478rem; height: 3.2rem; }
+.uc-logo__mark { fill: var(--uc-mark); }
+.uc-logo stop { stop-color: var(--uc-mark); }
 html:has(.uc-page) .nav__logo { place-items: center start; width: 15.8rem; padding-left: 1.2rem; background: none; color: #fff; transition: opacity 0.35s var(--ease-out); }
 html:has(.uc-page) .nav__logo:is(:hover, :focus-visible) { opacity: 0.8; }
 html:has(.uc-page) .nav__logo:focus-visible { outline: 2px solid var(--lime); outline-offset: -2px; }

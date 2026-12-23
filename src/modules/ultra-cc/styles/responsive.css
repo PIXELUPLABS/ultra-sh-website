@@ -70,10 +70,11 @@
 
 @media (max-width: 600px) {
   /* the logo flush with the page's gutter; once the bar is clear over the page, on black, so its white letters still
-     read over the cream sections; dark letters on the menu's cream sheet */
+     read over the cream sections; all dark on the menu's cream sheet, where lime would hardly show */
   html:has(.uc-page) .nav--inner .nav__logo { width: 13.478rem; height: 3.9rem; padding: 0; }
   html:has(.uc-page) .nav.is-scrolled .nav__logo { background: #000; box-shadow: -0.8rem 0 #000, 0.8rem 0 #000; }
   html:has(.uc-page) .nav-m__logo { width: auto; background: none; color: #0a0a0a; }
+  .nav-m__logo .uc-logo { --uc-mark: #0a0a0a; }
   /* the plan table: each row a block, name and price on top, the storage and upload labelled, then the button */
   .uc-table__grid thead { display: none; }
   .uc-table__grid, .uc-table__grid tbody { display: block; }

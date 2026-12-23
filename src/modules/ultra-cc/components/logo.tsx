@@ -1,20 +1,20 @@
-/** Ultra.cc's own logo, as on ultra.cc: the teal hexagon and the wordmark, which takes the text colour.
+/** Ultra.cc's own logo, its shapes as on ultra.cc: the hexagon in the site's lime (--uc-mark,
+    styles/ultra-cc.css) and the wordmark, which takes the text colour.
     `id` keeps the gradients' ids apart where the page draws it more than once. */
 export function UltraCcLogo({ id }: { id: string }) {
-  const teal = "#14b89f";
   return (
     <svg className="uc-logo" viewBox="0 0 252.72 60" fill="none" aria-hidden="true">
       <defs>
         <linearGradient id={`${id}-a`} gradientTransform="matrix(.04 0 0 .04 -101.92 -396.85)" gradientUnits="userSpaceOnUse" x1="3198" x2="3619.5" y1="10725" y2="10725">
-          <stop offset="0" stopColor={teal} stopOpacity="0" />
-          <stop offset="1" stopColor={teal} stopOpacity=".5" />
+          <stop offset="0" stopOpacity="0" />
+          <stop offset="1" stopOpacity=".5" />
         </linearGradient>
         <linearGradient id={`${id}-b`} gradientTransform="matrix(.04 0 0 .04 -101.92 -396.85)" gradientUnits="userSpaceOnUse" x1="3151.34" x2="3373.99" y1="10644.32" y2="10258.67">
-          <stop offset="0" stopColor={teal} stopOpacity="0" />
-          <stop offset="1" stopColor={teal} stopOpacity=".5" />
+          <stop offset="0" stopOpacity="0" />
+          <stop offset="1" stopOpacity=".5" />
         </linearGradient>
       </defs>
-      <g fill={teal}>
+      <g className="uc-logo__mark">
         <path d="m0 15 26-15 9.14 5.26-26 15z" opacity=".5" />
         <path d="m0 45v-30l9.14 5.26v19.46l16.86 9.74v10.54z" />
         <path d="m26 60v-10.54l26-15v10.54z" opacity=".75" />
