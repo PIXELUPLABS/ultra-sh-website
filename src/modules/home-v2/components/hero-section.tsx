@@ -56,8 +56,8 @@ export function HeroSection() {
             <li className="hv-proof" key={p.title}>
               {/* the icon in grey, turning neon lime while its card is hovered */}
               <span className="hv-proof__icon">
-                <img src={img(`home-v2/proof-${p.icon}.svg`)} alt="" width={25.32} height={25.32} />
-                <img src={img(`home-v2/proof-${p.icon}-on.svg`)} alt="" width={25.32} height={25.32} />
+                <img src={img(`home-v2/proof-${p.icon}.svg`)} alt="" width={28} height={31} />
+                <img src={img(`home-v2/proof-${p.icon}-on.svg`)} alt="" width={28} height={31} />
               </span>
               <div className="hv-proof__copy">
                 <p className="hv-proof__title" data-proof-title="once">{p.title}</p>

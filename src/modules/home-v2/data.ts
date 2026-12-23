@@ -21,12 +21,12 @@ export const HERO = {
 
 /** the six proof cards under the hero, two rows of three (icons: public/assets/img/home-v2/proof-*.svg) */
 export const PROOFS = [
-  { icon: "node", title: "Fastest sandboxes", text: "Top single-core speed on a tier-1 network." },
-  { icon: "node-alt", title: "Pause and resume", text: "Memory and running processes kept" },
-  { icon: "node", title: "$0.0151 an hour", text: "For 2 vCPU, 4 GB of memory, 40 GB of disk" },
-  { icon: "node", title: "Tier-1", text: "Our own servers and network around the world." },
-  { icon: "node", title: "35,000+", text: "Active customers. Hosting since 2011." },
-  { icon: "node", title: "People, 24/7", text: "Real support around the clock" },
+  { icon: "speed", title: "Fastest sandboxes", text: "Top single-core speed on a tier-1 network." },
+  { icon: "pause", title: "Pause and resume", text: "Memory and running processes kept" },
+  { icon: "price", title: "$0.0151 an hour", text: "For 2 vCPU, 4 GB of memory, 40 GB of disk" },
+  { icon: "network", title: "Tier-1", text: "Our own servers and network around the world." },
+  { icon: "customers", title: "35,000+", text: "Active customers. Hosting since 2011." },
+  { icon: "support", title: "People, 24/7", text: "Real support around the clock" },
 ];
 
 export const PERF = {
