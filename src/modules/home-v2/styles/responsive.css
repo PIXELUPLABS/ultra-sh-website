@@ -51,7 +51,8 @@
   .hv-perf__chart { padding: 2rem 1.2rem; }
 
   /* ---- features: the list as a row of chips that scrolls sideways, above the open feature ---- */
-  .hv-feat { padding-top: 6rem; padding-bottom: 6rem; }   /* the cream corners are desktop only */
+  /* 1.6rem under the runners row, then the cream corner (8.4rem tall, less where the window is narrower than it) */
+  .hv-feat { padding-top: 6rem; padding-bottom: calc(min(8.4rem, 18.1vw) + 1.6rem); }
   /* the column dissolves: the list above the open feature, what's coming under it */
   .hv-feat__side { display: contents; }
   .hv-feat__list { order: 0; flex-direction: row; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; border-bottom: 1px solid var(--line-soft); }

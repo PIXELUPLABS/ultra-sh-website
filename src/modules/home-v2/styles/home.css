@@ -189,7 +189,8 @@
   .hv-feat__heading { white-space: nowrap; }
 }
 /* the cream corner (8.4rem tall) begins right under the GitHub Actions row */
-.hv-feat { padding-top: 2.4rem; padding-bottom: 8.4rem; }
+/* 2.4rem under the runners row, then the cream corner's 8.4rem */
+.hv-feat { padding-top: 2.4rem; padding-bottom: 10.8rem; }
 .hv-feat__side { flex: none; width: 34.8rem; padding: 4.4rem 0; border-right: 1px solid var(--line-soft); }
 .hv-feat__list { display: flex; flex-direction: column; }
 .hv-feat__tab {
