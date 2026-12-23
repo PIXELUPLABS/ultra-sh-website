@@ -278,14 +278,8 @@
 .uc-faq .ve-faq__a p { color: rgba(255, 255, 255, 0.7); }
 
 /* ---------- the nav and the footer ---------- */
-/* Ultra.cc's mark (components/logo.tsx) on the bar's black, in the same square cell as the site's mark on lime;
-   hovered it dims, as on ultra.cc */
-.uc-logo { --uc-mark: var(--lime); display: block; flex: none; width: 2.773rem; height: 3.2rem; }
-.uc-logo__mark { fill: var(--uc-mark); }
-.uc-logo stop { stop-color: var(--uc-mark); }
-html:has(.uc-page) .nav__logo { background: none; transition: opacity 0.35s var(--ease-out); }
-html:has(.uc-page) .nav__logo:is(:hover, :focus-visible) { opacity: 0.8; }
-html:has(.uc-page) .nav__logo:focus-visible { outline: 2px solid var(--lime); outline-offset: -2px; }
+/* Ultra.cc's mark (components/logo.tsx), black on the nav's lime square in place of the site's mark */
+.uc-logo { display: block; width: 2.427rem; height: 2.8rem; }
 /* Ultra.cc's nav has five links and two plain actions: Control Panel's left rule continues the sections' column line
    (its cell and the call to action make one page column), Client Area before it */
 @media (min-width: 901px) {

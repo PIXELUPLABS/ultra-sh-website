@@ -1,27 +1,10 @@
-/** Ultra.cc's hexagon mark, its shapes as on ultra.cc, in the site's lime (--uc-mark, styles/ultra-cc.css).
-    `id` keeps the gradients' ids apart where the page draws it more than once. */
-export function UltraCcLogo({ id }: { id: string }) {
+/** Ultra.cc's hexagon, its outline as on ultra.cc, drawn flat in black for the nav's lime square like the site's own
+    mark (there its sides are shaded see-through, which turns olive on lime, around a faint inner cube, left out). */
+export function UltraCcLogo() {
   return (
-    <svg className="uc-logo" viewBox="0 0 52 60" fill="none" aria-hidden="true">
-      <defs>
-        <linearGradient id={`${id}-a`} gradientTransform="matrix(.04 0 0 .04 -101.92 -396.85)" gradientUnits="userSpaceOnUse" x1="3198" x2="3619.5" y1="10725" y2="10725">
-          <stop offset="0" stopOpacity="0" />
-          <stop offset="1" stopOpacity=".5" />
-        </linearGradient>
-        <linearGradient id={`${id}-b`} gradientTransform="matrix(.04 0 0 .04 -101.92 -396.85)" gradientUnits="userSpaceOnUse" x1="3151.34" x2="3373.99" y1="10644.32" y2="10258.67">
-          <stop offset="0" stopOpacity="0" />
-          <stop offset="1" stopOpacity=".5" />
-        </linearGradient>
-      </defs>
-      <g className="uc-logo__mark">
-        <path d="m0 15 26-15 9.14 5.26-26 15z" opacity=".5" />
-        <path d="m0 45v-30l9.14 5.26v19.46l16.86 9.74v10.54z" />
-        <path d="m26 60v-10.54l26-15v10.54z" opacity=".75" />
-        <path d="m42.86 20.26-16.86 9.74v14l16.86-9.7z" fill={`url(#${id}-a)`} opacity=".75" />
-        <path d="m42.86 20.26v14l9.14-5.26v-14z" opacity=".75" />
-        <path d="m30.7 13.24-16.86 9.76 12.16 7 16.86-9.74z" fill={`url(#${id}-b)`} opacity=".5" />
-        <path d="m39.82 8-9.14 5.26 12.18 7 9.14-5.26z" opacity=".5" />
-      </g>
+    <svg className="uc-logo" viewBox="0 0 52 60" fill="#000" aria-hidden="true">
+      <path d="M26 0L35.14 5.26L9.14 20.26V39.72L26 49.46L52 34.46V45L26 60L0 45V15L26 0Z" />
+      <path d="M39.82 8L52 15V29L42.86 34.26V20.26L30.68 13.26L39.82 8Z" />
     </svg>
   );
 }

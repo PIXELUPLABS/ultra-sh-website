@@ -10,7 +10,7 @@ import { CLOSE, UC_ANNOUNCEMENT, UC_FOOTER, UC_MENU, UC_NAV_ACTIONS, UC_NAV_LINK
 import { UltraCcEffects } from "./ultra-cc-effects";
 
 /** Ultra.cc's logo in the nav; it goes to the top of this page, as on ultra.cc it goes to its home page */
-const UC_BRAND = { name: "Ultra.cc", bar: <UltraCcLogo id="uc-logo-bar" />, menu: <UltraCcLogo id="uc-logo-menu" /> };
+const UC_BRAND = { name: "Ultra.cc", bar: <UltraCcLogo />, menu: <UltraCcLogo /> };
 
 /** The Ultra.cc page (copy: data.ts), on the pricing page's grid, type and parts (its main carries .pv-page for the
     pricing page's buttons and nav cell), with Ultra.cc's own announcement, logo, nav links and footer. */

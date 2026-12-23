@@ -69,11 +69,7 @@
 }
 
 @media (max-width: 600px) {
-  /* once the bar is clear over the page, the mark on black, so it still reads over the cream sections; dark on the
-     menu's cream sheet, where lime would hardly show */
-  html:has(.uc-page) .nav.is-scrolled .nav__logo { background: #000; }
-  html:has(.uc-page) .nav-m__logo { place-items: center start; background: none; }
-  .nav-m__logo .uc-logo { --uc-mark: #0a0a0a; }
+  .uc-logo { width: 1.907rem; height: 2.2rem; }
   /* the plan table: each row a block, name and price on top, the storage and upload labelled, then the button */
   .uc-table__grid thead { display: none; }
   .uc-table__grid, .uc-table__grid tbody { display: block; }
