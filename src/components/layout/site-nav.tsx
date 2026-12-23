@@ -48,17 +48,17 @@ export function SiteNav({ links = NAV_LINKS, actions, menu, logoHref = "#top", b
               {[actions.secondary, actions.tertiary].map(
                 (link) =>
                   link && (
-                    <a className="nav__link nav__link--action" href={route(link.href)} key={link.label}>
+                    <a className="nav__link nav__link--action" href={route(link.href)} key={link.label} data-scramble-hover="">
                       <span className="nav__fill"></span>
-                      <span className="nav__txt">
+                      <span className="nav__txt" data-scramble-hover-text="">
                         {link.label}
                       </span>
                     </a>
                   ),
               )}
             </div>
-            <a className="nav__cta" href={route(actions.primary.href)}>
-              <span className="nav__cta-txt">
+            <a className="nav__cta" href={route(actions.primary.href)} data-scramble-hover="">
+              <span className="nav__cta-txt" data-scramble-hover-text="">
                 {actions.primary.label}
               </span>
               <span className="nav__cta-dot"></span>
