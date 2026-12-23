@@ -65,19 +65,24 @@
 .loc__coords { font: 400 calc(1rem * var(--ts, 1))/1.3rem var(--f-mono); color: rgba(255, 255, 255, 0.45); white-space: nowrap; }
 
 /* the globe, in its own units: --u is one unit (resolved in each child, where 100cqw is the globe's width) */
-.loc__stage-globe { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; }
+/* (clipped: labels swinging round the far side would widen a phone's page) */
+.loc__stage-globe { flex: 1; min-width: 0; overflow: clip; display: flex; align-items: center; justify-content: center; }
 .globe { position: relative; width: 63.4272rem; max-width: 100%; aspect-ratio: 634.272 / 547.025; container-type: inline-size; }
-.globe__art { position: absolute; inset: 0; width: 100%; height: 100%; }
-/* a city: a 4.4rem target centred on its node */
+/* drawn 24 units past the box above and below (effects/locations/globe.ts, BLEED) */
+.globe__art { position: absolute; left: 0; top: calc(-24 / 634.272 * 100cqw); width: 100%; height: calc((547.025 + 48) / 634.272 * 100cqw); }
+.globe:not([data-ready]) .globe__pin { visibility: hidden; }
+/* a city: a 4.4rem target centred on its node, moved with the globe; --seen dims the node behind the sphere and --named
+   its small label, sooner (effects/locations/globe.ts) */
 .globe__pin {
   --u: calc(100cqw / 634.272); --lu: var(--u);
-  position: absolute; z-index: 1; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: 4.4rem; height: 4.4rem; margin: -2.2rem 0 0 -2.2rem;
-  padding: 0; background: none; border: 0; font-family: var(--f-mono); font-weight: 400; text-align: left; text-transform: uppercase; cursor: pointer;
+  position: absolute; z-index: 1; left: 0; top: 0; width: 4.4rem; height: 4.4rem; margin: -2.2rem 0 0 -2.2rem;
+  padding: 0; background: none; border: 0; font-family: var(--f-mono); font-weight: 400; text-align: left; text-transform: uppercase; cursor: pointer; will-change: transform;
 }
+.globe__pin.is-back { z-index: 0; pointer-events: none; }
 .globe__pin.is-active { z-index: 2; }
 .globe__node {
   position: absolute; left: 50%; top: 50%; width: calc(9.689 * var(--lu)); height: calc(9.689 * var(--lu)); transform: translate(-50%, -50%);
-  background: #2b2b2b; border: calc(1.2206 * var(--lu)) solid var(--lime); transition: background-color 0.3s var(--ease-out);
+  background: #2b2b2b; border: calc(1.2206 * var(--lu)) solid var(--lime); opacity: var(--seen, 1); transition: background-color 0.3s var(--ease-out);
 }
 .globe__pin.is-active .globe__node { background: var(--lime); }
 /* a square ring leaves the picked node every few seconds */
@@ -87,9 +92,9 @@
 }
 @keyframes globe-ping { 0% { opacity: 0.8; transform: none; } 55%, 100% { opacity: 0; transform: scale(3.4); } }
 .globe__tag {
-  position: absolute; left: calc(50% + (var(--tx) - 0.6) * var(--u)); top: calc(50% + var(--ty) * var(--u)); width: calc(46.575 * var(--u)); padding: calc(2.117 * var(--u)) calc(2.823 * var(--u));
+  position: absolute; left: calc(50% + 4.2 * var(--u)); top: calc(50% - 25.4 * var(--u)); width: calc(46.575 * var(--u)); padding: calc(2.117 * var(--u)) calc(2.823 * var(--u));
   display: flex; flex-direction: column; background: #2b2b2b; border: calc(0.706 * var(--u)) solid rgba(255, 255, 255, 0.24);
-  font-size: calc(5.645 * var(--u)); line-height: calc(7 * var(--u)); color: #fff; white-space: nowrap; transition: opacity 0.25s var(--ease-out);
+  font-size: calc(5.645 * var(--u)); line-height: calc(7 * var(--u)); color: #fff; white-space: nowrap; opacity: var(--named, 1); transition: opacity 0.2s linear;
 }
 .globe__tag > :last-child { color: rgba(255, 255, 255, 0.35); }
 .globe__pin.is-active .globe__tag { opacity: 0; }
@@ -99,5 +104,4 @@
   pointer-events: none; opacity: 0; clip-path: inset(0 100% 0 0); transition: opacity 0.2s var(--ease-out), clip-path 0.45s var(--ease-out);
 }
 .globe__dms { display: flex; flex-direction: column; align-items: flex-end; gap: calc(2.654 * var(--lu)); font-size: calc(6.945 * var(--lu)); line-height: calc(9 * var(--lu)); }
-.globe__pin--flip .globe__label { left: auto; right: calc(50% + 16.58 * var(--lu)); clip-path: inset(0 0 0 100%); }
 .globe__pin.is-active .globe__label { opacity: 1; clip-path: inset(0); }

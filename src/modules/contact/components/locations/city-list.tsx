@@ -20,7 +20,7 @@ export function CityList() {
           </li>
         ))}
       </ul>
-      <p className="loc__coords" data-coords="" aria-live="polite">
+      <p className="loc__coords" data-coords="" aria-live="off">
         {CITIES[0].lat} · {CITIES[0].lon}
       </p>
     </div>
