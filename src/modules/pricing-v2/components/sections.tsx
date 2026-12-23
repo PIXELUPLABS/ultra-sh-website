@@ -45,13 +45,12 @@ export function PricingHero() {
           </div>
         </div>
       </div>
-      {/* what runs past a plan: topping up | three cards in the home hero's style (home.css, .hv-proof), their glyph glow
-          following the cursor (lib/effects/glyph-hover.ts) */}
+      {/* what runs past a plan: topping up | three cards in the home hero's style (home.css, .hv-proof) */}
       <div className="pv-hero__low">
         <div className="pv-hero__topup">
           <TopUp />
         </div>
-        <ul className="hv-proofs pv-facts" data-glyph-hover="#ffffff" data-glyph-follow="0.08">
+        <ul className="hv-proofs pv-facts">
           {BALANCE.items.map((it) => (
             <li className="hv-proof" key={it.icon}>
               {/* the icon in grey, turning neon lime while its card is hovered */}

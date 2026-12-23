@@ -204,15 +204,6 @@
   /* the second a pixel narrower, so the last card's rule continues the head's column line */
   .pv-facts { min-height: 23.6rem; grid-template-columns: 34.8rem calc(34.8rem - 1px) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto auto; }
 }
-/* hover, as the home page's performance points: the card tints and a faint glyph field shows through a soft spot
-   that follows the cursor (lib/effects/glyph-hover.ts, styles/components/glyph-hover.css); mouse / pen only */
-.pv-facts .hv-proof { position: relative; transition: background-color 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
-.pv-facts :is(.hv-proof__title, .hv-proof__text) { position: relative; }
-.pv-facts .gglow { transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
-@media (hover: hover) {
-  .pv-facts .hv-proof:hover { background-color: rgba(255, 255, 255, 0.03); }
-  .pv-facts .hv-proof:hover .gglow { opacity: 1; }
-}
 /* topping up: the amounts (the chosen one lime), then Auto top-up's toggle under a rule */
 .pv-topup { display: flex; flex-direction: column; gap: 1.6rem; }
 .pv-topup button { font: 500 calc(1.2rem * var(--ts, 1))/normal var(--f-mono); color: rgba(255, 255, 255, 0.7); background: none; border: 0; cursor: pointer; }
