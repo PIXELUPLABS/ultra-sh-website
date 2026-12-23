@@ -5,6 +5,7 @@ import { SplitHeading } from "@/components/ui/split-heading";
 import { img } from "@/lib/utils/asset";
 import { route } from "@/lib/utils/route";
 import { Corner } from "@/modules/home-v2/components/corner";
+import { ProofIcon } from "@/modules/home-v2/components/proof-icon";
 import { SectionHead } from "@/modules/home-v2/components/section-head";
 import { BALANCE, COMPARE, COMPARE_GROUPS, HERO, SIZES } from "../data";
 
@@ -53,11 +54,7 @@ export function PricingHero() {
         <ul className="hv-proofs pv-facts">
           {BALANCE.items.map((it) => (
             <li className="hv-proof" key={it.icon}>
-              {/* the icon in grey, turning neon lime while its card is hovered */}
-              <span className="hv-proof__icon">
-                <img src={img(`home-v2/proof-${it.icon}.svg`)} alt="" width={28} height={31} />
-                <img src={img(`home-v2/proof-${it.icon}-on.svg`)} alt="" width={28} height={31} />
-              </span>
+              <ProofIcon icon={it.icon} />
               <div className="hv-proof__copy">
                 <p className="hv-proof__title">{it.title}</p>
                 <p className="hv-proof__text">{it.text}</p>

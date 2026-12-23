@@ -6,6 +6,7 @@ import { img } from "@/lib/utils/asset";
 import { route } from "@/lib/utils/route";
 import { InstallBox } from "@/modules/home/components/hero/install-box";
 import { HERO, PROOFS } from "../data";
+import { ProofIcon } from "./proof-icon";
 
 /** 01 · Eyebrow, headline, install command and calls to action beside the intro; the sandbox's status and six proofs below (Figma 3549:240). */
 export function HeroSection() {
@@ -54,11 +55,7 @@ export function HeroSection() {
         <ul className="hv-proofs">
           {PROOFS.map((p) => (
             <li className="hv-proof" key={p.title}>
-              {/* the icon in grey, turning neon lime while its card is hovered */}
-              <span className="hv-proof__icon">
-                <img src={img(`home-v2/proof-${p.icon}.svg`)} alt="" width={28} height={31} />
-                <img src={img(`home-v2/proof-${p.icon}-on.svg`)} alt="" width={28} height={31} />
-              </span>
+              <ProofIcon icon={p.icon} />
               <div className="hv-proof__copy">
                 <p className="hv-proof__title">{p.title}</p>
                 <p className="hv-proof__text">{p.text}</p>

@@ -1,4 +1,5 @@
 import type { BenchmarkRowData } from "@/components/sections/benchmark-row";
+import type { ProofMark } from "./components/proof-icon";
 import { type Announcement, type SiteLink } from "@/config/site";
 
 /* The home page's copy, word for word from the Figma "LP V2" frame (3549:207, December 2026). */
@@ -19,8 +20,8 @@ export const HERO = {
   status: ["Sandbox · running", "2 vCPU · 4 GB · 40 GB"],
 } as const;
 
-/** the six proof cards under the hero, two rows of three (icons: public/assets/img/home-v2/proof-*.svg) */
-export const PROOFS = [
+/** the six proof cards under the hero, two rows of three (icons: components/proof-icon.tsx) */
+export const PROOFS: { icon: ProofMark; title: string; text: string }[] = [
   { icon: "speed", title: "Fastest sandboxes", text: "Top single-core speed on a tier-1 network." },
   { icon: "pause", title: "Pause and resume", text: "Memory and running processes kept" },
   { icon: "price", title: "$0.0151 an hour", text: "For 2 vCPU, 4 GB of memory, 40 GB of disk" },
